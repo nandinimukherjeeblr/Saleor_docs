@@ -1,0 +1,52 @@
+---
+title: Weight Object
+seo:
+  title: Weight Object
+  description: 'Object: Weight Object'
+slug: api-reference/miscellaneous/objects/weight
+sidebar:
+  label: Weight
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents weight value in a specific weight unit.
+
+
+
+```graphql
+type Weight {
+  unit: WeightUnitsEnum!
+  value: Float!
+}
+```
+
+
+## Fields
+
+### unit [#unit]
+
+**`unit`** · [`WeightUnitsEnum!`](/api-reference/miscellaneous/enums/weight-units-enum)
+
+Weight unit.
+### value [#value]
+
+**`value`** · [`Float!`](/api-reference/miscellaneous/scalars/float)
+
+Weight value. Returns a value with maximal three decimal places
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [ShippingMethod (objects)](/api-reference/shipping/objects/shipping-method)
+- [ShippingMethodType (objects)](/api-reference/shipping/objects/shipping-method-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

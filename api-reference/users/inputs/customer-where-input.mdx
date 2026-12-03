@@ -1,0 +1,125 @@
+---
+title: CustomerWhereInput Input Type
+seo:
+  title: CustomerWhereInput Input Type
+  description: CustomerWhereInput Input Type - no description
+slug: api-reference/users/inputs/customer-where-input
+sidebar:
+  label: CustomerWhereInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+input CustomerWhereInput {
+  metadata: MetadataFilterInput
+  ids: [ID!]
+  email: StringFilterInput
+  firstName: StringFilterInput
+  lastName: StringFilterInput
+  isActive: Boolean
+  dateJoined: DateTimeRangeInput
+  updatedAt: DateTimeRangeInput
+  placedOrdersAt: DateTimeRangeInput
+  addresses: AddressFilterInput
+  numberOfOrders: IntFilterInput
+  customerType: GlobalIDFilterInput
+  attributes: [AssignedAttributeWhereInput!]
+  AND: [CustomerWhereInput!]
+  OR: [CustomerWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### email [#email]
+
+**`email`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by email address.
+### firstName [#first-name]
+
+**`firstName`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by first name.
+### lastName [#last-name]
+
+**`lastName`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by last name.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by whether the user is active.
+### dateJoined [#date-joined]
+
+**`dateJoined`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by date joined.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by last updated date.
+### placedOrdersAt [#placed-orders-at]
+
+**`placedOrdersAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by date when orders were placed.
+### addresses [#addresses]
+
+**`addresses`** · [`AddressFilterInput`](/api-reference/users/inputs/address-filter-input)
+
+Filter by addresses data associated with user.
+### numberOfOrders [#number-of-orders]
+
+**`numberOfOrders`** · [`IntFilterInput`](/api-reference/miscellaneous/inputs/int-filter-input)
+
+Filter by number of orders placed by the user.
+### customerType [#customer-type]
+
+**`customerType`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by customer type. Filtering by the default customer type also matches users without an explicitly assigned customer type.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### attributes [#attributes]
+
+**`attributes`** · [`[AssignedAttributeWhereInput!]`](/api-reference/miscellaneous/inputs/assigned-attribute-where-input)
+
+Filter by attributes associated with the customer.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### AND [#and]
+
+**`AND`** · [`[CustomerWhereInput!]`](/api-reference/users/inputs/customer-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[CustomerWhereInput!]`](/api-reference/users/inputs/customer-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [customers (queries)](/api-reference/users/queries/customers)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

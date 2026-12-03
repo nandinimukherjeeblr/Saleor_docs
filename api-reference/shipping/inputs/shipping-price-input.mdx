@@ -1,0 +1,104 @@
+---
+title: ShippingPriceInput Input Type
+seo:
+  title: ShippingPriceInput Input Type
+  description: ShippingPriceInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-price-input
+sidebar:
+  label: ShippingPriceInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingPriceInput {
+  name: String
+  description: JSONString
+  minimumOrderWeight: WeightScalar
+  maximumOrderWeight: WeightScalar
+  maximumDeliveryDays: Int
+  minimumDeliveryDays: Int
+  type: ShippingMethodTypeEnum
+  shippingZone: ID
+  addPostalCodeRules: [ShippingPostalCodeRulesCreateInputRange!]
+  deletePostalCodeRules: [ID!]
+  inclusionType: PostalCodeRuleInclusionTypeEnum
+  taxClass: ID
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the shipping method.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Shipping method description.
+### minimumOrderWeight [#minimum-order-weight]
+
+**`minimumOrderWeight`** · [`WeightScalar`](/api-reference/miscellaneous/scalars/weight-scalar)
+
+Minimum order weight to use this shipping method.
+### maximumOrderWeight [#maximum-order-weight]
+
+**`maximumOrderWeight`** · [`WeightScalar`](/api-reference/miscellaneous/scalars/weight-scalar)
+
+Maximum order weight to use this shipping method.
+### maximumDeliveryDays [#maximum-delivery-days]
+
+**`maximumDeliveryDays`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Maximum number of days for delivery.
+### minimumDeliveryDays [#minimum-delivery-days]
+
+**`minimumDeliveryDays`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Minimal number of days for delivery.
+### type [#type]
+
+**`type`** · [`ShippingMethodTypeEnum`](/api-reference/shipping/enums/shipping-method-type-enum)
+
+Shipping type: price or weight based.
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Shipping zone this method belongs to.
+### addPostalCodeRules [#add-postal-code-rules]
+
+**`addPostalCodeRules`** · [`[ShippingPostalCodeRulesCreateInputRange!]`](/api-reference/shipping/inputs/shipping-postal-code-rules-create-input-range)
+
+Postal code rules to add.
+### deletePostalCodeRules [#delete-postal-code-rules]
+
+**`deletePostalCodeRules`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Postal code rules to delete.
+### inclusionType [#inclusion-type]
+
+**`inclusionType`** · [`PostalCodeRuleInclusionTypeEnum`](/api-reference/shipping/enums/postal-code-rule-inclusion-type-enum)
+
+Inclusion type for currently assigned postal code rules.
+### taxClass [#tax-class]
+
+**`taxClass`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a tax class to assign to this shipping method. If not provided, the default tax class will be used.
+
+## Used by
+
+- [shippingPriceCreate (mutations)](/api-reference/shipping/mutations/shipping-price-create)
+- [shippingPriceUpdate (mutations)](/api-reference/shipping/mutations/shipping-price-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

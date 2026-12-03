@@ -1,0 +1,53 @@
+---
+title: TaxCountryConfigurationUpdate Object
+seo:
+  title: TaxCountryConfigurationUpdate Object
+  description: 'Object: TaxCountryConfigurationUpdate Object'
+slug: api-reference/taxes/objects/tax-country-configuration-update
+sidebar:
+  label: TaxCountryConfigurationUpdate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Updates tax class rates for a specific country. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxCountryConfigurationUpdate {
+  taxCountryConfiguration: TaxCountryConfiguration
+  errors: [TaxCountryConfigurationUpdateError!]!
+}
+```
+
+
+## Fields
+
+### taxCountryConfiguration [#tax-country-configuration]
+
+**`taxCountryConfiguration`** · [`TaxCountryConfiguration`](/api-reference/taxes/objects/tax-country-configuration)
+
+Updated tax class rates grouped by a country.
+### errors [#errors]
+
+**`errors`** · [`[TaxCountryConfigurationUpdateError!]!`](/api-reference/taxes/objects/tax-country-configuration-update-error)
+
+
+
+## Used by
+
+- [taxCountryConfigurationUpdate (mutations)](/api-reference/taxes/mutations/tax-country-configuration-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

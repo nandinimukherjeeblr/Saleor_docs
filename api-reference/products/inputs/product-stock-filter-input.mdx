@@ -1,0 +1,44 @@
+---
+title: ProductStockFilterInput Input Type
+seo:
+  title: ProductStockFilterInput Input Type
+  description: ProductStockFilterInput Input Type - no description
+slug: api-reference/products/inputs/product-stock-filter-input
+sidebar:
+  label: ProductStockFilterInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductStockFilterInput {
+  warehouseIds: [ID!]
+  quantity: IntRangeInput
+}
+```
+
+
+## Fields
+
+### warehouseIds [#warehouse-ids]
+
+**`warehouseIds`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### quantity [#quantity]
+
+**`quantity`** · [`IntRangeInput`](/api-reference/miscellaneous/inputs/int-range-input)
+
+
+
+## Used by
+
+- [ProductFilterInput (inputs)](/api-reference/products/inputs/product-filter-input)
+- [ProductWhereInput (inputs)](/api-reference/products/inputs/product-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

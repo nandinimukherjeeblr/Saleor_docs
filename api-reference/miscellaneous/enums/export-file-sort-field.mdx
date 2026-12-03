@@ -1,0 +1,63 @@
+---
+title: ExportFileSortField Enum
+seo:
+  title: ExportFileSortField Enum
+  description: ExportFileSortField Enum - no description
+slug: api-reference/miscellaneous/enums/export-file-sort-field
+sidebar:
+  label: ExportFileSortField
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum ExportFileSortField {
+  STATUS
+  CREATED_AT
+  UPDATED_AT @deprecated(reason: "Use `LAST_MODIFIED_AT` instead.")
+  LAST_MODIFIED_AT
+}
+```
+
+
+## Values
+
+### STATUS [#status]
+
+`STATUS`
+
+
+
+### CREATED_AT [#created-at]
+
+`CREATED_AT`
+
+
+
+### UPDATED_AT [#updated-at]
+
+`UPDATED_AT`
+
+
+
+:::warning[Deprecated]
+Use `LAST_MODIFIED_AT` instead.
+:::
+
+
+### LAST_MODIFIED_AT [#last-modified-at]
+
+`LAST_MODIFIED_AT`
+
+
+
+## Used by
+
+- [ExportFileSortingInput (inputs)](/api-reference/miscellaneous/inputs/export-file-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

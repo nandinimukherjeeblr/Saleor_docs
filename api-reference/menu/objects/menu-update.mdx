@@ -1,0 +1,75 @@
+---
+title: MenuUpdate Object
+seo:
+  title: MenuUpdate Object
+  description: 'Object: MenuUpdate Object'
+slug: api-reference/menu/objects/menu-update
+sidebar:
+  label: MenuUpdate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Updates a menu. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_UPDATED (async): A menu was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type MenuUpdate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menu: Menu
+}
+```
+
+
+## Fields
+
+### menuErrors [#menu-errors]
+
+**`menuErrors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+### menu [#menu]
+
+**`menu`** · [`Menu`](/api-reference/menu/objects/menu)
+
+
+
+## Used by
+
+- [menuUpdate (mutations)](/api-reference/menu/mutations/menu-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

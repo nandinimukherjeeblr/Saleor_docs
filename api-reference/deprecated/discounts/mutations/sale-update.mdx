@@ -1,0 +1,83 @@
+---
+title: saleUpdate Mutation
+seo:
+  title: saleUpdate Mutation
+  description: 'Mutation: saleUpdate Mutation'
+slug: api-reference/deprecated/discounts/mutations/sale-update
+sidebar:
+  label: saleUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Updates a sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_UPDATED (async): A sale was updated.
+- SALE_TOGGLE (async): Optionally triggered when a sale is started or stopped.
+
+:::warning[Deprecated]
+Use `promotionUpdate` mutation instead.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_UPDATED, SALE_TOGGLE], syncEvents: [])
+```
+
+
+
+```graphql
+saleUpdate(id: ID!, input: SaleInput!): SaleUpdate
+```
+
+## Returns
+
+[`SaleUpdate`](/api-reference/discounts/objects/sale-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleUpdate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  sale: Sale
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a sale to update.
+
+### input [#input]
+
+**`input`** · [`SaleInput!`](/api-reference/discounts/inputs/sale-input)
+
+Fields required to update a sale.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

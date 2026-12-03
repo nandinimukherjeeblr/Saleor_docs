@@ -1,0 +1,64 @@
+---
+title: OrderDiscountAdd Object
+seo:
+  title: OrderDiscountAdd Object
+  description: 'Object: OrderDiscountAdd Object'
+slug: api-reference/orders/objects/order-discount-add
+sidebar:
+  label: OrderDiscountAdd
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Adds discount to the order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderDiscountAdd {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which has been discounted.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderDiscountAdd (mutations)](/api-reference/orders/mutations/order-discount-add)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

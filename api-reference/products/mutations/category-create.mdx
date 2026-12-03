@@ -1,0 +1,65 @@
+---
+title: categoryCreate Mutation
+seo:
+  title: categoryCreate Mutation
+  description: 'Mutation: categoryCreate Mutation'
+slug: api-reference/products/mutations/category-create
+sidebar:
+  label: categoryCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+categoryCreate(input: CategoryInput!, parent: ID): CategoryCreate
+```
+
+## Returns
+
+[`CategoryCreate`](/api-reference/products/objects/category-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CategoryCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  category: Category
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`CategoryInput!`](/api-reference/products/inputs/category-input)
+
+Fields required to create a category.
+
+### parent [#parent]
+
+**`parent`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the parent category. If empty, category will be top level category.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

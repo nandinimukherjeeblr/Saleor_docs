@@ -1,0 +1,49 @@
+---
+title: VoucherCountableConnection Object
+seo:
+  title: VoucherCountableConnection Object
+  description: VoucherCountableConnection Object - no description
+slug: api-reference/discounts/objects/voucher-countable-connection
+sidebar:
+  label: VoucherCountableConnection
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type VoucherCountableConnection {
+  pageInfo: PageInfo!
+  edges: [VoucherCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[VoucherCountableEdge!]!`](/api-reference/discounts/objects/voucher-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [vouchers (queries)](/api-reference/discounts/queries/vouchers)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

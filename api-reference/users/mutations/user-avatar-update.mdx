@@ -1,0 +1,59 @@
+---
+title: userAvatarUpdate Mutation
+seo:
+  title: userAvatarUpdate Mutation
+  description: 'Mutation: userAvatarUpdate Mutation'
+slug: api-reference/users/mutations/user-avatar-update
+sidebar:
+  label: userAvatarUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Create a user avatar. Only for staff members. This mutation must be sent as a `multipart` request. More detailed specs of the upload format can be found here: https://github.com/jaydenseric/graphql-multipart-request-spec 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+userAvatarUpdate(image: Upload!): UserAvatarUpdate
+```
+
+## Returns
+
+[`UserAvatarUpdate`](/api-reference/users/objects/user-avatar-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UserAvatarUpdate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### image [#image]
+
+**`image`** · [`Upload!`](/api-reference/miscellaneous/scalars/upload)
+
+Represents an image file in a multipart request.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,55 @@
+---
+title: ProductBulkTranslateInput Input Type
+seo:
+  title: ProductBulkTranslateInput Input Type
+  description: ProductBulkTranslateInput Input Type - no description
+slug: api-reference/products/inputs/product-bulk-translate-input
+sidebar:
+  label: ProductBulkTranslateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductBulkTranslateInput {
+  id: ID
+  externalReference: String
+  languageCode: LanguageCodeEnum!
+  translationFields: TranslationInput!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Product ID.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External reference of an product.
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Translation language code.
+### translationFields [#translation-fields]
+
+**`translationFields`** · [`TranslationInput!`](/api-reference/miscellaneous/inputs/translation-input)
+
+Translation fields.
+
+## Used by
+
+- [productBulkTranslate (mutations)](/api-reference/products/mutations/product-bulk-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

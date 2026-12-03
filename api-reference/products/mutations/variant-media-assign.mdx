@@ -1,0 +1,66 @@
+---
+title: variantMediaAssign Mutation
+seo:
+  title: variantMediaAssign Mutation
+  description: 'Mutation: variantMediaAssign Mutation'
+slug: api-reference/products/mutations/variant-media-assign
+sidebar:
+  label: variantMediaAssign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Assign an media to a product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+variantMediaAssign(mediaId: ID!, variantId: ID!): VariantMediaAssign
+```
+
+## Returns
+
+[`VariantMediaAssign`](/api-reference/products/objects/variant-media-assign)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VariantMediaAssign {
+  productVariant: ProductVariant
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### mediaId [#media-id]
+
+**`mediaId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product media to assign to a variant.
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product variant.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

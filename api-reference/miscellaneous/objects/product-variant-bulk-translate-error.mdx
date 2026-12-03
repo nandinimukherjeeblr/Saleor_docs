@@ -1,0 +1,50 @@
+---
+title: ProductVariantBulkTranslateError Object
+seo:
+  title: ProductVariantBulkTranslateError Object
+  description: ProductVariantBulkTranslateError Object - no description
+slug: api-reference/miscellaneous/objects/product-variant-bulk-translate-error
+sidebar:
+  label: ProductVariantBulkTranslateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductVariantBulkTranslateError {
+  path: String
+  message: String
+  code: ProductVariantTranslateErrorCode!
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ProductVariantTranslateErrorCode!`](/api-reference/products/enums/product-variant-translate-error-code)
+
+The error code.
+
+## Used by
+
+- [ProductVariantBulkTranslate (objects)](/api-reference/products/objects/product-variant-bulk-translate)
+- [ProductVariantBulkTranslateResult (objects)](/api-reference/products/objects/product-variant-bulk-translate-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

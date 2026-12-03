@@ -1,0 +1,49 @@
+---
+title: ReturnSettingsUpdateError Object
+seo:
+  title: ReturnSettingsUpdateError Object
+  description: ReturnSettingsUpdateError Object - no description
+slug: api-reference/shop/objects/return-settings-update-error
+sidebar:
+  label: ReturnSettingsUpdateError
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-08-10'
+---
+
+```graphql
+type ReturnSettingsUpdateError {
+  field: String
+  message: String
+  code: ReturnSettingsErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ReturnSettingsErrorCode!`](/api-reference/shop/enums/return-settings-error-code)
+
+Failed to update Return Settings
+
+## Used by
+
+- [ReturnSettingsUpdate (objects)](/api-reference/shop/objects/return-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

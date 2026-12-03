@@ -1,0 +1,70 @@
+---
+title: permissionGroupCreate Mutation
+seo:
+  title: permissionGroupCreate Mutation
+  description: 'Mutation: permissionGroupCreate Mutation'
+slug: api-reference/users/mutations/permission-group-create
+sidebar:
+  label: permissionGroupCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Create new permission group. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- PERMISSION_GROUP_CREATED (async)
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PERMISSION_GROUP_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+permissionGroupCreate(input: PermissionGroupCreateInput!): PermissionGroupCreate
+```
+
+## Returns
+
+[`PermissionGroupCreate`](/api-reference/users/objects/permission-group-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PermissionGroupCreate {
+  permissionGroupErrors: [PermissionGroupError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PermissionGroupError!]!
+  group: Group
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`PermissionGroupCreateInput!`](/api-reference/users/inputs/permission-group-create-input)
+
+Input fields to create permission group.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

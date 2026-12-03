@@ -1,0 +1,43 @@
+---
+title: TimePeriodInputType Input Type
+seo:
+  title: TimePeriodInputType Input Type
+  description: TimePeriodInputType Input Type - no description
+slug: api-reference/miscellaneous/inputs/time-period-input-type
+sidebar:
+  label: TimePeriodInputType
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TimePeriodInputType {
+  amount: Int!
+  type: TimePeriodTypeEnum!
+}
+```
+
+
+## Fields
+
+### amount [#amount]
+
+**`amount`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The length of the period.
+### type [#type]
+
+**`type`** · [`TimePeriodTypeEnum!`](/api-reference/miscellaneous/enums/time-period-type-enum)
+
+The type of the period.
+
+## Used by
+
+- [GiftCardSettingsUpdateInput (inputs)](/api-reference/gift-cards/inputs/gift-card-settings-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

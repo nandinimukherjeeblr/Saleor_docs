@@ -1,0 +1,69 @@
+---
+title: PermissionGroupError Object
+seo:
+  title: PermissionGroupError Object
+  description: PermissionGroupError Object - no description
+slug: api-reference/users/objects/permission-group-error
+sidebar:
+  label: PermissionGroupError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PermissionGroupError {
+  field: String
+  message: String
+  code: PermissionGroupErrorCode!
+  permissions: [PermissionEnum!]
+  users: [ID!]
+  channels: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PermissionGroupErrorCode!`](/api-reference/users/enums/permission-group-error-code)
+
+The error code.
+### permissions [#permissions]
+
+**`permissions`** · [`[PermissionEnum!]`](/api-reference/users/enums/permission-enum)
+
+List of permissions which causes the error.
+### users [#users]
+
+**`users`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of user IDs which causes the error.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels IDs which causes the error.
+
+## Used by
+
+- [PermissionGroupCreate (objects)](/api-reference/users/objects/permission-group-create)
+- [PermissionGroupDelete (objects)](/api-reference/users/objects/permission-group-delete)
+- [PermissionGroupUpdate (objects)](/api-reference/users/objects/permission-group-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

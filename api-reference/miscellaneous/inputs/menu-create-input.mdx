@@ -1,0 +1,49 @@
+---
+title: MenuCreateInput Input Type
+seo:
+  title: MenuCreateInput Input Type
+  description: MenuCreateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-create-input
+sidebar:
+  label: MenuCreateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuCreateInput {
+  name: String!
+  slug: String
+  items: [MenuItemInput!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the menu.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the menu. Will be generated if not provided.
+### items [#items]
+
+**`items`** · [`[MenuItemInput!]`](/api-reference/miscellaneous/inputs/menu-item-input)
+
+List of menu items.
+
+## Used by
+
+- [menuCreate (mutations)](/api-reference/menu/mutations/menu-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

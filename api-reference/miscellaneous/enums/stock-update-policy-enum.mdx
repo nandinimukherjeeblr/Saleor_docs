@@ -1,0 +1,59 @@
+---
+title: StockUpdatePolicyEnum Enum
+seo:
+  title: StockUpdatePolicyEnum Enum
+  description: 'Enum: StockUpdatePolicyEnum Enum'
+slug: api-reference/miscellaneous/enums/stock-update-policy-enum
+sidebar:
+  label: StockUpdatePolicyEnum
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Determine how stocks should be updated, while processing an order.
+
+    SKIP - stocks are not checked and not updated.
+    UPDATE - only do update, if there is enough stock.
+    FORCE - force update, if there is not enough stock.
+
+
+
+```graphql
+enum StockUpdatePolicyEnum {
+  SKIP
+  UPDATE
+  FORCE
+}
+```
+
+
+## Values
+
+### SKIP [#skip]
+
+`SKIP`
+
+
+
+### UPDATE [#update]
+
+`UPDATE`
+
+
+
+### FORCE [#force]
+
+`FORCE`
+
+
+
+## Used by
+
+- [orderBulkCreate (mutations)](/api-reference/orders/mutations/order-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

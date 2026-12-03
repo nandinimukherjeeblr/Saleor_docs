@@ -1,0 +1,59 @@
+---
+title: appFetchManifest Mutation
+seo:
+  title: appFetchManifest Mutation
+  description: 'Mutation: appFetchManifest Mutation'
+slug: api-reference/apps/mutations/app-fetch-manifest
+sidebar:
+  label: appFetchManifest
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Fetch and validate manifest. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+appFetchManifest(manifestUrl: String!): AppFetchManifest
+```
+
+## Returns
+
+[`AppFetchManifest`](/api-reference/apps/objects/app-fetch-manifest)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppFetchManifest {
+  manifest: Manifest
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### manifestUrl [#manifest-url]
+
+**`manifestUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+URL to app's manifest in JSON format.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

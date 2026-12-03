@@ -1,0 +1,70 @@
+---
+title: customerBulkDelete Mutation
+seo:
+  title: customerBulkDelete Mutation
+  description: 'Mutation: customerBulkDelete Mutation'
+slug: api-reference/users/mutations/customer-bulk-delete
+sidebar:
+  label: customerBulkDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes customers. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_DELETED (async): A customer account was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+customerBulkDelete(ids: [ID!]!): CustomerBulkDelete
+```
+
+## Returns
+
+[`CustomerBulkDelete`](/api-reference/users/objects/customer-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerBulkDelete {
+  count: Int!
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of user IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

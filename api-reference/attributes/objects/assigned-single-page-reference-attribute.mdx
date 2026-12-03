@@ -1,0 +1,49 @@
+---
+title: AssignedSinglePageReferenceAttribute Object
+seo:
+  title: AssignedSinglePageReferenceAttribute Object
+  description: 'Object: AssignedSinglePageReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-page-reference-attribute
+sidebar:
+  label: AssignedSinglePageReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents single page reference attribute.
+
+
+
+
+
+```graphql
+type AssignedSinglePageReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Page
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Page`](/api-reference/pages/objects/page)
+
+The assigned page reference.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: OrderChargeStatusEnumFilterInput Input Type
+seo:
+  title: OrderChargeStatusEnumFilterInput Input Type
+  description: 'Input Type: OrderChargeStatusEnumFilterInput Input Type'
+slug: api-reference/orders/inputs/order-charge-status-enum-filter-input
+sidebar:
+  label: OrderChargeStatusEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter by charge status.
+
+
+
+```graphql
+input OrderChargeStatusEnumFilterInput {
+  eq: OrderChargeStatusEnum
+  oneOf: [OrderChargeStatusEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`OrderChargeStatusEnum`](/api-reference/orders/enums/order-charge-status-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[OrderChargeStatusEnum!]`](/api-reference/orders/enums/order-charge-status-enum)
+
+The value included in.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

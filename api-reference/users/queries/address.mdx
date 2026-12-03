@@ -1,0 +1,76 @@
+---
+title: address Query
+seo:
+  title: address Query
+  description: 'Query: address Query'
+slug: api-reference/users/queries/address
+sidebar:
+  label: address
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Look up an address by ID.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS,OWNER" />
+
+
+
+
+
+```graphql
+address(id: ID!): Address
+```
+
+## Returns
+
+[`Address`](/api-reference/users/objects/address)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Address implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  firstName: String!
+  lastName: String!
+  companyName: String!
+  streetAddress1: String!
+  streetAddress2: String!
+  city: String!
+  cityArea: String!
+  postalCode: String!
+  country: CountryDisplay!
+  countryArea: String!
+  phone: String
+  isDefaultShippingAddress: Boolean
+  isDefaultBillingAddress: Boolean
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an address.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

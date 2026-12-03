@@ -1,0 +1,64 @@
+---
+title: ShippingMethodChannelListingUpdate Object
+seo:
+  title: ShippingMethodChannelListingUpdate Object
+  description: 'Object: ShippingMethodChannelListingUpdate Object'
+slug: api-reference/shipping/objects/shipping-method-channel-listing-update
+sidebar:
+  label: ShippingMethodChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Manage shipping method's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingMethodChannelListingUpdate {
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+## Fields
+
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+An updated shipping method instance.
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+## Used by
+
+- [shippingMethodChannelListingUpdate (mutations)](/api-reference/shipping/mutations/shipping-method-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: RefundReasonReferenceTypeClearError Object
+seo:
+  title: RefundReasonReferenceTypeClearError Object
+  description: RefundReasonReferenceTypeClearError Object - no description
+slug: api-reference/shop/objects/refund-reason-reference-type-clear-error
+sidebar:
+  label: RefundReasonReferenceTypeClearError
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+```graphql
+type RefundReasonReferenceTypeClearError {
+  field: String
+  message: String
+  code: RefundSettingsErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`RefundSettingsErrorCode!`](/api-reference/shop/enums/refund-settings-error-code)
+
+Failed to clear refund reason reference type
+
+## Used by
+
+- [RefundReasonReferenceTypeClear (objects)](/api-reference/orders/objects/refund-reason-reference-type-clear)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

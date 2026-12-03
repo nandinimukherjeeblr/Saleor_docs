@@ -1,0 +1,64 @@
+---
+title: webhookTrigger Mutation
+seo:
+  title: webhookTrigger Mutation
+  description: 'Mutation: webhookTrigger Mutation'
+slug: api-reference/webhooks/mutations/webhook-trigger
+sidebar:
+  label: webhookTrigger
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Trigger a webhook event. Supports a single event (the first, if multiple provided in the `webhook.subscription_query`). Requires permission relevant to processed event. Successfully delivered webhook returns `delivery` with status='PENDING' and empty payload. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+webhookTrigger(objectId: ID!, webhookId: ID!): WebhookTrigger
+```
+
+## Returns
+
+[`WebhookTrigger`](/api-reference/webhooks/objects/webhook-trigger)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WebhookTrigger {
+  delivery: EventDelivery
+  errors: [WebhookTriggerError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### objectId [#object-id]
+
+**`objectId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of an object to serialize.
+
+### webhookId [#webhook-id]
+
+**`webhookId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the webhook.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

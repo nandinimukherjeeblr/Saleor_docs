@@ -1,0 +1,43 @@
+---
+title: SaleChannelListingAddInput Input Type
+seo:
+  title: SaleChannelListingAddInput Input Type
+  description: SaleChannelListingAddInput Input Type - no description
+slug: api-reference/discounts/inputs/sale-channel-listing-add-input
+sidebar:
+  label: SaleChannelListingAddInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input SaleChannelListingAddInput {
+  channelId: ID!
+  discountValue: PositiveDecimal!
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+### discountValue [#discount-value]
+
+**`discountValue`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+The value of the discount.
+
+## Used by
+
+- [SaleChannelListingInput (inputs)](/api-reference/discounts/inputs/sale-channel-listing-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

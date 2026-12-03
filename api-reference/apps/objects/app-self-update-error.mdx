@@ -1,0 +1,56 @@
+---
+title: AppSelfUpdateError Object
+description: Object AppSelfUpdateError in Saleor’s Apps API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: AppSelfUpdateError Object
+slug: api-reference/apps/objects/app-self-update-error
+sidebar:
+  label: AppSelfUpdateError
+search:
+  tags:
+    - API reference
+    - Apps
+---
+
+Represents errors in the appSelfUpdate mutation.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type AppSelfUpdateError {
+  field: String
+  message: String
+  code: AppSelfUpdateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AppSelfUpdateErrorCode!`](/api-reference/miscellaneous/enums/app-self-update-error-code)
+
+The error code.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [AppSelfUpdate (objects)](/api-reference/apps/objects/app-self-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

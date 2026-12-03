@@ -1,0 +1,92 @@
+---
+title: ProductError Object
+seo:
+  title: ProductError Object
+  description: ProductError Object - no description
+slug: api-reference/products/objects/product-error
+sidebar:
+  label: ProductError
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductError {
+  field: String
+  message: String
+  code: ProductErrorCode!
+  attributes: [ID!]
+  values: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ProductErrorCode!`](/api-reference/products/enums/product-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+### values [#values]
+
+**`values`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute values IDs which causes the error.
+
+## Used by
+
+- [CategoryBulkDelete (objects)](/api-reference/products/objects/category-bulk-delete)
+- [CategoryCreate (objects)](/api-reference/products/objects/category-create)
+- [CategoryDelete (objects)](/api-reference/products/objects/category-delete)
+- [CategoryUpdate (objects)](/api-reference/products/objects/category-update)
+- [ProductAttributeAssign (objects)](/api-reference/products/objects/product-attribute-assign)
+- [ProductAttributeAssignmentUpdate (objects)](/api-reference/products/objects/product-attribute-assignment-update)
+- [ProductAttributeUnassign (objects)](/api-reference/products/objects/product-attribute-unassign)
+- [ProductBulkDelete (objects)](/api-reference/products/objects/product-bulk-delete)
+- [ProductCreate (objects)](/api-reference/products/objects/product-create)
+- [ProductDelete (objects)](/api-reference/products/objects/product-delete)
+- [ProductMediaBulkDelete (objects)](/api-reference/products/objects/product-media-bulk-delete)
+- [ProductMediaCreate (objects)](/api-reference/products/objects/product-media-create)
+- [ProductMediaDelete (objects)](/api-reference/products/objects/product-media-delete)
+- [ProductMediaReorder (objects)](/api-reference/products/objects/product-media-reorder)
+- [ProductMediaUpdate (objects)](/api-reference/products/objects/product-media-update)
+- [ProductReorderAttributeValues (objects)](/api-reference/products/objects/product-reorder-attribute-values)
+- [ProductTypeBulkDelete (objects)](/api-reference/products/objects/product-type-bulk-delete)
+- [ProductTypeCreate (objects)](/api-reference/products/objects/product-type-create)
+- [ProductTypeDelete (objects)](/api-reference/products/objects/product-type-delete)
+- [ProductTypeReorderAttributes (objects)](/api-reference/products/objects/product-type-reorder-attributes)
+- [ProductTypeUpdate (objects)](/api-reference/products/objects/product-type-update)
+- [ProductUpdate (objects)](/api-reference/products/objects/product-update)
+- [ProductVariantBulkDelete (objects)](/api-reference/products/objects/product-variant-bulk-delete)
+- [ProductVariantCreate (objects)](/api-reference/products/objects/product-variant-create)
+- [ProductVariantDelete (objects)](/api-reference/products/objects/product-variant-delete)
+- [ProductVariantPreorderDeactivate (objects)](/api-reference/products/objects/product-variant-preorder-deactivate)
+- [ProductVariantReorder (objects)](/api-reference/products/objects/product-variant-reorder)
+- [ProductVariantReorderAttributeValues (objects)](/api-reference/products/objects/product-variant-reorder-attribute-values)
+- [ProductVariantSetDefault (objects)](/api-reference/products/objects/product-variant-set-default)
+- [ProductVariantUpdate (objects)](/api-reference/products/objects/product-variant-update)
+- [VariantMediaAssign (objects)](/api-reference/products/objects/variant-media-assign)
+- [VariantMediaUnassign (objects)](/api-reference/products/objects/variant-media-unassign)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,37 @@
+---
+title: Upload Scalar
+seo:
+  title: Upload Scalar
+  description: 'Scalar: Upload Scalar'
+slug: api-reference/miscellaneous/scalars/upload
+sidebar:
+  label: Upload
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Variables of this type must be set to null in mutations. They will be replaced with a filename from a following multipart part containing a binary file. See: https://github.com/jaydenseric/graphql-multipart-request-spec.
+
+
+
+```graphql
+scalar Upload
+```
+
+
+## Used by
+
+- [MediaInput (inputs)](/api-reference/miscellaneous/inputs/media-input)
+- [fileUpload (mutations)](/api-reference/miscellaneous/mutations/file-upload)
+- [CategoryInput (inputs)](/api-reference/products/inputs/category-input)
+- [CollectionCreateInput (inputs)](/api-reference/products/inputs/collection-create-input)
+- [CollectionInput (inputs)](/api-reference/products/inputs/collection-input)
+- [ProductMediaCreateInput (inputs)](/api-reference/products/inputs/product-media-create-input)
+- [userAvatarUpdate (mutations)](/api-reference/users/mutations/user-avatar-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

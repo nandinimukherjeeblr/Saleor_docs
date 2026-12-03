@@ -1,0 +1,59 @@
+---
+title: pageCreate Mutation
+seo:
+  title: pageCreate Mutation
+  description: 'Mutation: pageCreate Mutation'
+slug: api-reference/pages/mutations/page-create
+sidebar:
+  label: pageCreate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Creates a new page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+pageCreate(input: PageCreateInput!): PageCreate
+```
+
+## Returns
+
+[`PageCreate`](/api-reference/pages/objects/page-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageCreate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`PageCreateInput!`](/api-reference/pages/inputs/page-create-input)
+
+Fields required to create a page.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

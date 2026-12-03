@@ -1,0 +1,43 @@
+---
+title: PaymentMethodDetailsFilterInput Input Type
+seo:
+  title: PaymentMethodDetailsFilterInput Input Type
+  description: PaymentMethodDetailsFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/payment-method-details-filter-input
+sidebar:
+  label: PaymentMethodDetailsFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PaymentMethodDetailsFilterInput {
+  type: PaymentMethodTypeEnumFilterInput
+  card: PaymentMethodDetailsCardFilterInput
+}
+```
+
+
+## Fields
+
+### type [#type]
+
+**`type`** · [`PaymentMethodTypeEnumFilterInput`](/api-reference/miscellaneous/inputs/payment-method-type-enum-filter-input)
+
+Filter by payment method type used to pay for the order.
+### card [#card]
+
+**`card`** · [`PaymentMethodDetailsCardFilterInput`](/api-reference/miscellaneous/inputs/payment-method-details-card-filter-input)
+
+Filter by card details used to pay for the order. Skips `type` filter if provided.
+
+## Used by
+
+- [TransactionFilterInput (inputs)](/api-reference/orders/inputs/transaction-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

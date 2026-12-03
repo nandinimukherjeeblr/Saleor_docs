@@ -1,0 +1,65 @@
+---
+title: productVariantReorder Mutation
+seo:
+  title: productVariantReorder Mutation
+  description: 'Mutation: productVariantReorder Mutation'
+slug: api-reference/products/mutations/product-variant-reorder
+sidebar:
+  label: productVariantReorder
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder the variants of a product. Mutation updates updated_at on product and triggers PRODUCT_UPDATED webhook. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantReorder(moves: [ReorderInput!]!, productId: ID!): ProductVariantReorder
+```
+
+## Returns
+
+[`ProductVariantReorder`](/api-reference/products/objects/product-variant-reorder)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantReorder {
+  product: Product
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of variant reordering operations.
+
+### productId [#product-id]
+
+**`productId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Id of product that variants order will be altered.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: TaxClassDeleteError Object
+seo:
+  title: TaxClassDeleteError Object
+  description: TaxClassDeleteError Object - no description
+slug: api-reference/taxes/objects/tax-class-delete-error
+sidebar:
+  label: TaxClassDeleteError
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxClassDeleteError {
+  field: String
+  message: String
+  code: TaxClassDeleteErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TaxClassDeleteErrorCode!`](/api-reference/taxes/enums/tax-class-delete-error-code)
+
+The error code.
+
+## Used by
+
+- [TaxClassDelete (objects)](/api-reference/taxes/objects/tax-class-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

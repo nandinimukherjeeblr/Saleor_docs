@@ -1,0 +1,59 @@
+---
+title: OrderNoteUpdate Object
+seo:
+  title: OrderNoteUpdate Object
+  description: 'Object: OrderNoteUpdate Object'
+slug: api-reference/orders/objects/order-note-update
+sidebar:
+  label: OrderNoteUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates note of an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderNoteUpdate {
+  order: Order
+  event: OrderEvent
+  errors: [OrderNoteUpdateError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order with the note updated.
+### event [#event]
+
+**`event`** · [`OrderEvent`](/api-reference/orders/objects/order-event)
+
+Order note updated.
+### errors [#errors]
+
+**`errors`** · [`[OrderNoteUpdateError!]!`](/api-reference/orders/objects/order-note-update-error)
+
+
+
+## Used by
+
+- [orderNoteUpdate (mutations)](/api-reference/orders/mutations/order-note-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

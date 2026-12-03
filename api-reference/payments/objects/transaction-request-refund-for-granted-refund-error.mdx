@@ -1,0 +1,49 @@
+---
+title: TransactionRequestRefundForGrantedRefundError Object
+seo:
+  title: TransactionRequestRefundForGrantedRefundError Object
+  description: TransactionRequestRefundForGrantedRefundError Object - no description
+slug: api-reference/payments/objects/transaction-request-refund-for-granted-refund-error
+sidebar:
+  label: TransactionRequestRefundForGrantedRefundError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionRequestRefundForGrantedRefundError {
+  field: String
+  message: String
+  code: TransactionRequestRefundForGrantedRefundErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TransactionRequestRefundForGrantedRefundErrorCode!`](/api-reference/payments/enums/transaction-request-refund-for-granted-refund-error-code)
+
+The error code.
+
+## Used by
+
+- [TransactionRequestRefundForGrantedRefund (objects)](/api-reference/payments/objects/transaction-request-refund-for-granted-refund)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

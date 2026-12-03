@@ -1,0 +1,76 @@
+---
+title: accountSetDefaultAddress Mutation
+seo:
+  title: accountSetDefaultAddress Mutation
+  description: 'Mutation: accountSetDefaultAddress Mutation'
+slug: api-reference/users/mutations/account-set-default-address
+sidebar:
+  label: accountSetDefaultAddress
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Sets a default address for the authenticated user. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_UPDATED (async): A customer's address was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+accountSetDefaultAddress(id: ID!, type: AddressTypeEnum!): AccountSetDefaultAddress
+```
+
+## Returns
+
+[`AccountSetDefaultAddress`](/api-reference/users/objects/account-set-default-address)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AccountSetDefaultAddress {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the address to set as default.
+
+### type [#type]
+
+**`type`** · [`AddressTypeEnum!`](/api-reference/miscellaneous/enums/address-type-enum)
+
+The type of address.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: MenuItemFilterInput Input Type
+seo:
+  title: MenuItemFilterInput Input Type
+  description: MenuItemFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-item-filter-input
+sidebar:
+  label: MenuItemFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuItemFilterInput {
+  search: String
+  metadata: [MetadataFilter!]
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+
+## Used by
+
+- [menuItems (queries)](/api-reference/menu/queries/menu-items)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

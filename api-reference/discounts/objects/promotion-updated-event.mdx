@@ -1,0 +1,69 @@
+---
+title: PromotionUpdatedEvent Object
+seo:
+  title: PromotionUpdatedEvent Object
+  description: 'Object: PromotionUpdatedEvent Object'
+slug: api-reference/discounts/objects/promotion-updated-event
+sidebar:
+  label: PromotionUpdatedEvent
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+History log of the promotion updated event.
+
+
+
+```graphql
+type PromotionUpdatedEvent implements Node & PromotionEventInterface {
+  id: ID!
+  date: DateTime!
+  type: PromotionEventsEnum!
+  createdBy: UserOrApp
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`PromotionEventInterface`](/api-reference/miscellaneous/interfaces/promotion-event-interface)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### date [#date]
+
+**`date`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when event happened.
+### type [#type]
+
+**`type`** · [`PromotionEventsEnum!`](/api-reference/discounts/enums/promotion-events-enum)
+
+Promotion event type.
+### createdBy [#created-by]
+
+**`createdBy`** · [`UserOrApp`](/api-reference/miscellaneous/unions/user-or-app)
+
+User or App that created the promotion event. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF,MANAGE_APPS,OWNER" />
+
+
+
+## Used by
+
+- [PromotionEvent (unions)](/api-reference/miscellaneous/unions/promotion-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

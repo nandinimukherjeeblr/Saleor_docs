@@ -1,0 +1,60 @@
+---
+title: orderLineDiscountRemove Mutation
+seo:
+  title: orderLineDiscountRemove Mutation
+  description: 'Mutation: orderLineDiscountRemove Mutation'
+slug: api-reference/orders/mutations/order-line-discount-remove
+sidebar:
+  label: orderLineDiscountRemove
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Remove discount applied to the order line. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderLineDiscountRemove(orderLineId: ID!): OrderLineDiscountRemove
+```
+
+## Returns
+
+[`OrderLineDiscountRemove`](/api-reference/orders/objects/order-line-discount-remove)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderLineDiscountRemove {
+  orderLine: OrderLine
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### orderLineId [#order-line-id]
+
+**`orderLineId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a order line to remove its discount
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,81 @@
+---
+title: FulfillmentUpdateTracking Object
+seo:
+  title: FulfillmentUpdateTracking Object
+  description: 'Object: FulfillmentUpdateTracking Object'
+slug: api-reference/orders/objects/fulfillment-update-tracking
+sidebar:
+  label: FulfillmentUpdateTracking
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates a fulfillment for an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_TRACKING_NUMBER_UPDATED (async): Fulfillment tracking number is updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_TRACKING_NUMBER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type FulfillmentUpdateTracking {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### fulfillment [#fulfillment]
+
+**`fulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+A fulfillment with updated tracking.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order for which fulfillment was updated.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfillmentUpdateTracking (mutations)](/api-reference/orders/mutations/order-fulfillment-update-tracking)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

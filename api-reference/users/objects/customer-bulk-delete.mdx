@@ -1,0 +1,75 @@
+---
+title: CustomerBulkDelete Object
+seo:
+  title: CustomerBulkDelete Object
+  description: 'Object: CustomerBulkDelete Object'
+slug: api-reference/users/objects/customer-bulk-delete
+sidebar:
+  label: CustomerBulkDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes customers. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_DELETED (async): A customer account was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerBulkDelete {
+  count: Int!
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [customerBulkDelete (mutations)](/api-reference/users/mutations/customer-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

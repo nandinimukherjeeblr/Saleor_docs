@@ -1,0 +1,97 @@
+---
+title: customerTypes Query
+seo:
+  title: customerTypes Query
+  description: 'Query: customerTypes Query'
+slug: api-reference/users/queries/customer-types
+sidebar:
+  label: customerTypes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+List of the customer types.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP,MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES,MANAGE_USERS" />
+
+
+
+
+
+```graphql
+customerTypes(where: CustomerTypeWhereInput, search: String, sortBy: CustomerTypeSortingInput, before: String, after: String, first: Int, last: Int): CustomerTypeCountableConnection
+```
+
+## Returns
+
+[`CustomerTypeCountableConnection`](/api-reference/users/objects/customer-type-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerTypeCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CustomerTypeCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### where [#where]
+
+**`where`** · [`CustomerTypeWhereInput`](/api-reference/users/inputs/customer-type-where-input)
+
+Where filtering options for customer types.
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search customer types by name or slug.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`CustomerTypeSortingInput`](/api-reference/users/inputs/customer-type-sorting-input)
+
+Sort customer types.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,55 @@
+---
+title: CheckoutCreateFromOrderUnavailableVariant Object
+seo:
+  title: CheckoutCreateFromOrderUnavailableVariant Object
+  description: CheckoutCreateFromOrderUnavailableVariant Object - no description
+slug: api-reference/checkout/objects/checkout-create-from-order-unavailable-variant
+sidebar:
+  label: CheckoutCreateFromOrderUnavailableVariant
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CheckoutCreateFromOrderUnavailableVariant {
+  message: String!
+  code: CheckoutCreateFromOrderUnavailableVariantErrorCode!
+  variantId: ID!
+  lineId: ID!
+}
+```
+
+
+## Fields
+
+### message [#message]
+
+**`message`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CheckoutCreateFromOrderUnavailableVariantErrorCode!`](/api-reference/checkout/enums/checkout-create-from-order-unavailable-variant-error-code)
+
+The error code.
+### variantId [#variant-id]
+
+**`variantId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Variant ID that is unavailable.
+### lineId [#line-id]
+
+**`lineId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Order line ID that is unavailable.
+
+## Used by
+
+- [CheckoutCreateFromOrder (objects)](/api-reference/checkout/objects/checkout-create-from-order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

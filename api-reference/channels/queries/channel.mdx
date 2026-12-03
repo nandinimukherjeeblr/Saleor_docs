@@ -1,0 +1,77 @@
+---
+title: channel Query
+seo:
+  title: channel Query
+  description: 'Query: channel Query'
+slug: api-reference/channels/queries/channel
+sidebar:
+  label: channel
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Look up a channel by ID or slug.
+
+
+
+```graphql
+channel(id: ID, slug: String): Channel
+```
+
+## Returns
+
+[`Channel`](/api-reference/channels/objects/channel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Channel implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  slug: String!
+  name: String!
+  isActive: Boolean!
+  currencyCode: String!
+  hasOrders: Boolean!
+  defaultCountry: CountryDisplay!
+  warehouses: [Warehouse!]!
+  countries: [CountryDisplay!]
+  availableShippingMethodsPerCountry(countries: [CountryCode!]): [ShippingMethodsPerCountry!]
+  stockSettings: StockSettings!
+  orderSettings: OrderSettings!
+  checkoutSettings: CheckoutSettings!
+  paymentSettings: PaymentSettings!
+  taxConfiguration: TaxConfiguration!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the channel.
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the channel.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

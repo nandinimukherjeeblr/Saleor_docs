@@ -1,0 +1,69 @@
+---
+title: CheckoutLineDelete Object
+seo:
+  title: CheckoutLineDelete Object
+  description: 'Object: CheckoutLineDelete Object'
+slug: api-reference/checkout/objects/checkout-line-delete
+sidebar:
+  label: CheckoutLineDelete
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Deletes a CheckoutLine.
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CheckoutLineDelete {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+## Fields
+
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+An updated checkout.
+### checkoutErrors [#checkout-errors]
+
+**`checkoutErrors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+## Used by
+
+- [checkoutLineDelete (mutations)](/api-reference/deprecated/checkout/mutations/checkout-line-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

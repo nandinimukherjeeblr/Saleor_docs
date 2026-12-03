@@ -1,0 +1,81 @@
+---
+title: InvoiceRequest Object
+seo:
+  title: InvoiceRequest Object
+  description: 'Object: InvoiceRequest Object'
+slug: api-reference/orders/objects/invoice-request
+sidebar:
+  label: InvoiceRequest
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Request an invoice for the order using plugin. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- INVOICE_REQUESTED (async): An invoice was requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [INVOICE_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type InvoiceRequest {
+  order: Order
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order related to an invoice.
+### invoiceErrors [#invoice-errors]
+
+**`invoiceErrors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+### invoice [#invoice]
+
+**`invoice`** · [`Invoice`](/api-reference/orders/objects/invoice)
+
+
+
+## Used by
+
+- [invoiceRequest (mutations)](/api-reference/orders/mutations/invoice-request)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

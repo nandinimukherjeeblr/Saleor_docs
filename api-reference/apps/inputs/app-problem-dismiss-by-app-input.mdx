@@ -1,0 +1,47 @@
+---
+title: AppProblemDismissByAppInput Input Type
+seo:
+  title: AppProblemDismissByAppInput Input Type
+  description: 'Input Type: AppProblemDismissByAppInput Input Type'
+slug: api-reference/apps/inputs/app-problem-dismiss-by-app-input
+sidebar:
+  label: AppProblemDismissByAppInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Input for app callers to dismiss their own problems.
+
+
+
+```graphql
+input AppProblemDismissByAppInput {
+  ids: [ID!]
+  keys: [String!]
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of problem IDs to dismiss. Cannot be combined with keys. Max 100.
+### keys [#keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of problem keys to dismiss. Cannot be combined with ids. Max 100.
+
+## Used by
+
+- [AppProblemDismissInput (inputs)](/api-reference/apps/inputs/app-problem-dismiss-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

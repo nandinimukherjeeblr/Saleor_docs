@@ -1,0 +1,262 @@
+---
+title: Payment Object
+seo:
+  title: Payment Object
+  description: 'Object: Payment Object'
+slug: api-reference/payments/objects/payment
+sidebar:
+  label: Payment
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-08-10'
+---
+
+Represents a payment of a given type.
+
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+
+
+
+```graphql
+type Payment implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  gateway: String!
+  isActive: Boolean!
+  created: DateTime!
+  modified: DateTime!
+  token: String!
+  checkout: Checkout
+  order: Order
+  paymentMethodType: String!
+  customerIpAddress: String
+  chargeStatus: PaymentChargeStatusEnum!
+  actions: [OrderAction!]!
+  total: Money
+  capturedAmount: Money
+  transactions: [Transaction!]
+  availableCaptureAmount: Money
+  availableRefundAmount: Money
+  creditCard: CreditCard
+  pspReference: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the payment.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#payment-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#payment-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#payment-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#payment-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### gateway [#gateway]
+
+**`gateway`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Payment gateway used for payment.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if the payment is active or not.
+### created [#created]
+
+**`created`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which payment was created.
+### modified [#modified]
+
+**`modified`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which payment was modified.
+### token [#token]
+
+**`token`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Unique token associated with a payment.
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+Checkout associated with a payment.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order associated with a payment.
+### paymentMethodType [#payment-method-type]
+
+**`paymentMethodType`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Type of method used for payment.
+### customerIpAddress [#customer-ip-address]
+
+**`customerIpAddress`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+IP address of the user who created the payment.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### chargeStatus [#charge-status]
+
+**`chargeStatus`** · [`PaymentChargeStatusEnum!`](/api-reference/payments/enums/payment-charge-status-enum)
+
+Internal payment status.
+### actions [#actions]
+
+**`actions`** · [`[OrderAction!]!`](/api-reference/payments/enums/order-action)
+
+List of actions that can be performed in the current state of a payment.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### total [#total]
+
+**`total`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Total amount of the payment.
+### capturedAmount [#captured-amount]
+
+**`capturedAmount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Total amount captured for this payment.
+### transactions [#transactions]
+
+**`transactions`** · [`[Transaction!]`](/api-reference/payments/objects/transaction)
+
+List of all transactions within this payment.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### availableCaptureAmount [#available-capture-amount]
+
+**`availableCaptureAmount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Maximum amount of money that can be captured.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### availableRefundAmount [#available-refund-amount]
+
+**`availableRefundAmount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Maximum amount of money that can be refunded.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### creditCard [#credit-card]
+
+**`creditCard`** · [`CreditCard`](/api-reference/payments/objects/credit-card)
+
+The details of the card used for this payment.
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+PSP reference of the payment.
+
+## Used by
+
+- [CheckoutPaymentCreate (objects)](/api-reference/checkout/objects/checkout-payment-create)
+- [payment (queries)](/api-reference/deprecated/payments/queries/payment)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [PaymentAuthorize (objects)](/api-reference/payments/objects/payment-authorize)
+- [PaymentCapture (objects)](/api-reference/payments/objects/payment-capture)
+- [PaymentCaptureEvent (objects)](/api-reference/payments/objects/payment-capture-event)
+- [PaymentConfirmEvent (objects)](/api-reference/payments/objects/payment-confirm-event)
+- [PaymentCountableEdge (objects)](/api-reference/payments/objects/payment-countable-edge)
+- [PaymentProcessEvent (objects)](/api-reference/payments/objects/payment-process-event)
+- [PaymentRefund (objects)](/api-reference/payments/objects/payment-refund)
+- [PaymentRefundEvent (objects)](/api-reference/payments/objects/payment-refund-event)
+- [PaymentVoid (objects)](/api-reference/payments/objects/payment-void)
+- [PaymentVoidEvent (objects)](/api-reference/payments/objects/payment-void-event)
+- [Transaction (objects)](/api-reference/payments/objects/transaction)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

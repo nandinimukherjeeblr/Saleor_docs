@@ -1,0 +1,54 @@
+---
+title: AppProblemCreate Object
+seo:
+  title: AppProblemCreate Object
+  description: 'Object: AppProblemCreate Object'
+slug: api-reference/apps/objects/app-problem-create
+sidebar:
+  label: AppProblemCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Add a problem to the calling app.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+type AppProblemCreate {
+  appProblem: AppProblem
+  errors: [AppProblemCreateError!]!
+}
+```
+
+
+## Fields
+
+### appProblem [#app-problem]
+
+**`appProblem`** · [`AppProblem`](/api-reference/apps/objects/app-problem)
+
+The created or updated app problem.
+### errors [#errors]
+
+**`errors`** · [`[AppProblemCreateError!]!`](/api-reference/miscellaneous/objects/app-problem-create-error)
+
+
+
+## Used by
+
+- [appProblemCreate (mutations)](/api-reference/apps/mutations/app-problem-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

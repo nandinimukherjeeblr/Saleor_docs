@@ -1,0 +1,65 @@
+---
+title: AttributeDeleted Object
+seo:
+  title: AttributeDeleted Object
+  description: 'Object: AttributeDeleted Object'
+slug: api-reference/attributes/objects/attribute-deleted
+sidebar:
+  label: AttributeDeleted
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Event sent when attribute is deleted.
+
+
+
+```graphql
+type AttributeDeleted implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  attribute: Attribute
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute`](/api-reference/attributes/objects/attribute)
+
+The attribute the event relates to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

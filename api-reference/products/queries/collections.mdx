@@ -1,0 +1,99 @@
+---
+title: collections Query
+seo:
+  title: collections Query
+  description: 'Query: collections Query'
+slug: api-reference/products/queries/collections
+sidebar:
+  label: collections
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+List of the shop's collections. 
+
+<Permissions label="Requires one of the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collections(filter: CollectionFilterInput, where: CollectionWhereInput, sortBy: CollectionSortingInput, channel: String, before: String, after: String, first: Int, last: Int): CollectionCountableConnection
+```
+
+## Returns
+
+[`CollectionCountableConnection`](/api-reference/products/objects/collection-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CollectionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`CollectionFilterInput`](/api-reference/products/inputs/collection-filter-input)
+
+Filtering options for collections.
+
+### where [#where]
+
+**`where`** · [`CollectionWhereInput`](/api-reference/products/inputs/collection-where-input)
+
+Where filtering options for collections.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`CollectionSortingInput`](/api-reference/products/inputs/collection-sorting-input)
+
+Sort collections.
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

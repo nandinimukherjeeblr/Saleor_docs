@@ -1,0 +1,64 @@
+---
+title: InvoiceCreate Object
+seo:
+  title: InvoiceCreate Object
+  description: 'Object: InvoiceCreate Object'
+slug: api-reference/orders/objects/invoice-create
+sidebar:
+  label: InvoiceCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates a ready to send invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type InvoiceCreate {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+## Fields
+
+### invoiceErrors [#invoice-errors]
+
+**`invoiceErrors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+### invoice [#invoice]
+
+**`invoice`** · [`Invoice`](/api-reference/orders/objects/invoice)
+
+
+
+## Used by
+
+- [invoiceCreate (mutations)](/api-reference/orders/mutations/invoice-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,75 @@
+---
+title: ChannelCreate Object
+seo:
+  title: ChannelCreate Object
+  description: 'Object: ChannelCreate Object'
+slug: api-reference/channels/objects/channel-create
+sidebar:
+  label: ChannelCreate
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Creates a new channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+Triggers the following webhook events:
+- CHANNEL_CREATED (async): A channel was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type ChannelCreate {
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+  channel: Channel
+}
+```
+
+
+## Fields
+
+### channelErrors [#channel-errors]
+
+**`channelErrors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+### channel [#channel]
+
+**`channel`** · [`Channel`](/api-reference/channels/objects/channel)
+
+
+
+## Used by
+
+- [channelCreate (mutations)](/api-reference/channels/mutations/channel-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

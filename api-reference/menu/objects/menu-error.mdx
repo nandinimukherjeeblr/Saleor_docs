@@ -1,0 +1,58 @@
+---
+title: MenuError Object
+seo:
+  title: MenuError Object
+  description: MenuError Object - no description
+slug: api-reference/menu/objects/menu-error
+sidebar:
+  label: MenuError
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+```graphql
+type MenuError {
+  field: String
+  message: String
+  code: MenuErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`MenuErrorCode!`](/api-reference/miscellaneous/enums/menu-error-code)
+
+The error code.
+
+## Used by
+
+- [AssignNavigation (objects)](/api-reference/menu/objects/assign-navigation)
+- [MenuBulkDelete (objects)](/api-reference/menu/objects/menu-bulk-delete)
+- [MenuCreate (objects)](/api-reference/menu/objects/menu-create)
+- [MenuDelete (objects)](/api-reference/menu/objects/menu-delete)
+- [MenuItemBulkDelete (objects)](/api-reference/menu/objects/menu-item-bulk-delete)
+- [MenuItemCreate (objects)](/api-reference/menu/objects/menu-item-create)
+- [MenuItemDelete (objects)](/api-reference/menu/objects/menu-item-delete)
+- [MenuItemMove (objects)](/api-reference/menu/objects/menu-item-move)
+- [MenuItemUpdate (objects)](/api-reference/menu/objects/menu-item-update)
+- [MenuUpdate (objects)](/api-reference/menu/objects/menu-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

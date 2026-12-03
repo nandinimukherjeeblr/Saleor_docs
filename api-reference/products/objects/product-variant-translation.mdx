@@ -1,0 +1,66 @@
+---
+title: ProductVariantTranslation Object
+seo:
+  title: ProductVariantTranslation Object
+  description: 'Object: ProductVariantTranslation Object'
+slug: api-reference/products/objects/product-variant-translation
+sidebar:
+  label: ProductVariantTranslation
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents product variant translations.
+
+
+
+```graphql
+type ProductVariantTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String!
+  translatableContent: ProductVariantTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product variant translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated product variant name.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`ProductVariantTranslatableContent`](/api-reference/products/objects/product-variant-translatable-content)
+
+Represents the product variant fields to translate.
+
+## Used by
+
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [ProductVariantBulkTranslateResult (objects)](/api-reference/products/objects/product-variant-bulk-translate-result)
+- [ProductVariantTranslatableContent (objects)](/api-reference/products/objects/product-variant-translatable-content)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,85 @@
+---
+title: orderFulfillmentApprove Mutation
+seo:
+  title: orderFulfillmentApprove Mutation
+  description: 'Mutation: orderFulfillmentApprove Mutation'
+slug: api-reference/orders/mutations/order-fulfillment-approve
+sidebar:
+  label: orderFulfillmentApprove
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Approve existing fulfillment. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_APPROVED (async): Fulfillment is approved.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_APPROVED], syncEvents: [])
+```
+
+
+
+```graphql
+orderFulfillmentApprove(allowStockToBeExceeded: Boolean = false, id: ID!, notifyCustomer: Boolean!): FulfillmentApprove
+```
+
+## Returns
+
+[`FulfillmentApprove`](/api-reference/orders/objects/fulfillment-approve)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type FulfillmentApprove {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### allowStockToBeExceeded [#allow-stock-to-be-exceeded]
+
+**`allowStockToBeExceeded`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+True if stock could be exceeded.
+
+Default: `false`.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a fulfillment to approve.
+
+### notifyCustomer [#notify-customer]
+
+**`notifyCustomer`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+True if confirmation email should be send.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

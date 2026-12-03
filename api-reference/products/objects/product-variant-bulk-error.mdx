@@ -1,0 +1,92 @@
+---
+title: ProductVariantBulkError Object
+seo:
+  title: ProductVariantBulkError Object
+  description: ProductVariantBulkError Object - no description
+slug: api-reference/products/objects/product-variant-bulk-error
+sidebar:
+  label: ProductVariantBulkError
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductVariantBulkError {
+  field: String
+  message: String
+  code: ProductVariantBulkErrorCode!
+  path: String
+  attributes: [ID!]
+  values: [ID!]
+  warehouses: [ID!]
+  stocks: [ID!]
+  channels: [ID!]
+  channelListings: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ProductVariantBulkErrorCode!`](/api-reference/products/enums/product-variant-bulk-error-code)
+
+The error code.
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+### values [#values]
+
+**`values`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute values IDs which causes the error.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouse IDs which causes the error.
+### stocks [#stocks]
+
+**`stocks`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of stocks IDs which causes the error.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channel IDs which causes the error.
+### channelListings [#channel-listings]
+
+**`channelListings`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channel listings IDs which causes the error.
+
+## Used by
+
+- [ProductVariantBulkResult (objects)](/api-reference/products/objects/product-variant-bulk-result)
+- [ProductVariantBulkUpdate (objects)](/api-reference/products/objects/product-variant-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

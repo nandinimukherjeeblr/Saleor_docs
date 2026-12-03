@@ -1,0 +1,43 @@
+---
+title: ProductChannelListingUpdateInput Input Type
+seo:
+  title: ProductChannelListingUpdateInput Input Type
+  description: ProductChannelListingUpdateInput Input Type - no description
+slug: api-reference/products/inputs/product-channel-listing-update-input
+sidebar:
+  label: ProductChannelListingUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductChannelListingUpdateInput {
+  updateChannels: [ProductChannelListingAddInput!]
+  removeChannels: [ID!]
+}
+```
+
+
+## Fields
+
+### updateChannels [#update-channels]
+
+**`updateChannels`** · [`[ProductChannelListingAddInput!]`](/api-reference/products/inputs/product-channel-listing-add-input)
+
+List of channels to which the product should be assigned or updated.
+### removeChannels [#remove-channels]
+
+**`removeChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels from which the product should be unassigned.
+
+## Used by
+
+- [productChannelListingUpdate (mutations)](/api-reference/products/mutations/product-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

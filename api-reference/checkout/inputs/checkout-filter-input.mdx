@@ -1,0 +1,79 @@
+---
+title: CheckoutFilterInput Input Type
+seo:
+  title: CheckoutFilterInput Input Type
+  description: CheckoutFilterInput Input Type - no description
+slug: api-reference/checkout/inputs/checkout-filter-input
+sidebar:
+  label: CheckoutFilterInput
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CheckoutFilterInput {
+  customer: String
+  created: DateRangeInput
+  search: String
+  metadata: [MetadataFilter!]
+  channels: [ID!]
+  updatedAt: DateRangeInput
+  authorizeStatus: [CheckoutAuthorizeStatusEnum!]
+  chargeStatus: [CheckoutChargeStatusEnum!]
+}
+```
+
+
+## Fields
+
+### customer [#customer]
+
+**`customer`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### created [#created]
+
+**`created`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+
+### authorizeStatus [#authorize-status]
+
+**`authorizeStatus`** · [`[CheckoutAuthorizeStatusEnum!]`](/api-reference/checkout/enums/checkout-authorize-status-enum)
+
+
+### chargeStatus [#charge-status]
+
+**`chargeStatus`** · [`[CheckoutChargeStatusEnum!]`](/api-reference/checkout/enums/checkout-charge-status-enum)
+
+
+
+## Used by
+
+- [checkouts (queries)](/api-reference/checkout/queries/checkouts)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

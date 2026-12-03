@@ -1,0 +1,60 @@
+---
+title: PublishableChannelListingInput Input Type
+seo:
+  title: PublishableChannelListingInput Input Type
+  description: PublishableChannelListingInput Input Type - no description
+slug: api-reference/products/inputs/publishable-channel-listing-input
+sidebar:
+  label: PublishableChannelListingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PublishableChannelListingInput {
+  channelId: ID!
+  isPublished: Boolean
+  publicationDate: Date @deprecated(reason: "Use `publishedAt` field instead.")
+  publishedAt: DateTime
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if object is visible to customers.
+### publicationDate [#publication-date]
+
+**`publicationDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+Publication date. ISO 8601 standard.
+
+:::warning[Deprecated]
+Use `publishedAt` field instead.
+:::
+
+### publishedAt [#published-at]
+
+**`publishedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Publication date time. ISO 8601 standard.
+
+## Used by
+
+- [CollectionChannelListingUpdateInput (inputs)](/api-reference/products/inputs/collection-channel-listing-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

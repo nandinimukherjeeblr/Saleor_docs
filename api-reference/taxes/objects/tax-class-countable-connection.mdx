@@ -1,0 +1,49 @@
+---
+title: TaxClassCountableConnection Object
+seo:
+  title: TaxClassCountableConnection Object
+  description: TaxClassCountableConnection Object - no description
+slug: api-reference/taxes/objects/tax-class-countable-connection
+sidebar:
+  label: TaxClassCountableConnection
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxClassCountableConnection {
+  pageInfo: PageInfo!
+  edges: [TaxClassCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[TaxClassCountableEdge!]!`](/api-reference/taxes/objects/tax-class-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [taxClasses (queries)](/api-reference/taxes/queries/tax-classes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

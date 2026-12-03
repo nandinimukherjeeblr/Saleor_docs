@@ -1,0 +1,65 @@
+---
+title: productAttributeUnassign Mutation
+seo:
+  title: productAttributeUnassign Mutation
+  description: 'Mutation: productAttributeUnassign Mutation'
+slug: api-reference/products/mutations/product-attribute-unassign
+sidebar:
+  label: productAttributeUnassign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Un-assign attributes from a given product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productAttributeUnassign(attributeIds: [ID!]!, productTypeId: ID!): ProductAttributeUnassign
+```
+
+## Returns
+
+[`ProductAttributeUnassign`](/api-reference/products/objects/product-attribute-unassign)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductAttributeUnassign {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributeIds [#attribute-ids]
+
+**`attributeIds`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+The IDs of the attributes to unassign.
+
+### productTypeId [#product-type-id]
+
+**`productTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product type from which the attributes should be unassigned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

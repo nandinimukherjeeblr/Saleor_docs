@@ -1,0 +1,71 @@
+---
+title: MenuCreated Object
+seo:
+  title: MenuCreated Object
+  description: 'Object: MenuCreated Object'
+slug: api-reference/menu/objects/menu-created
+sidebar:
+  label: MenuCreated
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Event sent when new menu is created.
+
+
+
+```graphql
+type MenuCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  menu(channel: String): Menu
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### menu [#menu]
+
+**`menu`** · [`Menu`](/api-reference/menu/objects/menu)
+
+The menu the event relates to.
+
+#### channel [#menu-created-menu-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

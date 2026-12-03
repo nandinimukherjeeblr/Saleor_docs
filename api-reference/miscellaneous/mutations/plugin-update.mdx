@@ -1,0 +1,71 @@
+---
+title: pluginUpdate Mutation
+seo:
+  title: pluginUpdate Mutation
+  description: 'Mutation: pluginUpdate Mutation'
+slug: api-reference/miscellaneous/mutations/plugin-update
+sidebar:
+  label: pluginUpdate
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Update plugin configuration. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PLUGINS" />
+
+
+
+
+
+```graphql
+pluginUpdate(channelId: ID, id: ID!, input: PluginUpdateInput!): PluginUpdate
+```
+
+## Returns
+
+[`PluginUpdate`](/api-reference/miscellaneous/objects/plugin-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PluginUpdate {
+  plugin: Plugin
+  pluginsErrors: [PluginError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PluginError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel for which the data should be modified.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of plugin to update.
+
+### input [#input]
+
+**`input`** · [`PluginUpdateInput!`](/api-reference/miscellaneous/inputs/plugin-update-input)
+
+Fields required to update a plugin configuration.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

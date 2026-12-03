@@ -1,0 +1,41 @@
+---
+title: UserOrApp Union
+seo:
+  title: UserOrApp Union
+  description: UserOrApp Union - no description
+slug: api-reference/miscellaneous/unions/user-or-app
+sidebar:
+  label: UserOrApp
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+union UserOrApp = User | App
+```
+
+
+## Members
+
+- [`User`](/api-reference/users/objects/user)
+- [`App`](/api-reference/apps/objects/app)
+
+## Used by
+
+- [PromotionCreatedEvent (objects)](/api-reference/discounts/objects/promotion-created-event)
+- [PromotionEndedEvent (objects)](/api-reference/discounts/objects/promotion-ended-event)
+- [PromotionRuleCreatedEvent (objects)](/api-reference/discounts/objects/promotion-rule-created-event)
+- [PromotionRuleDeletedEvent (objects)](/api-reference/discounts/objects/promotion-rule-deleted-event)
+- [PromotionRuleUpdatedEvent (objects)](/api-reference/discounts/objects/promotion-rule-updated-event)
+- [PromotionStartedEvent (objects)](/api-reference/discounts/objects/promotion-started-event)
+- [PromotionUpdatedEvent (objects)](/api-reference/discounts/objects/promotion-updated-event)
+- [PromotionEventInterface (interfaces)](/api-reference/miscellaneous/interfaces/promotion-event-interface)
+- [TransactionEvent (objects)](/api-reference/payments/objects/transaction-event)
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

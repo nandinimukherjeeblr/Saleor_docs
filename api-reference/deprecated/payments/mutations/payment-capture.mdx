@@ -1,0 +1,71 @@
+---
+title: paymentCapture Mutation
+seo:
+  title: paymentCapture Mutation
+  description: 'Mutation: paymentCapture Mutation'
+slug: api-reference/deprecated/payments/mutations/payment-capture
+sidebar:
+  label: paymentCapture
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Captures the authorized payment amount. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+paymentCapture(amount: PositiveDecimal, paymentId: ID!): PaymentCapture
+```
+
+## Returns
+
+[`PaymentCapture`](/api-reference/payments/objects/payment-capture)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentCapture {
+  payment: Payment
+  paymentErrors: [PaymentError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PaymentError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Transaction amount.
+
+### paymentId [#payment-id]
+
+**`paymentId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Payment ID.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

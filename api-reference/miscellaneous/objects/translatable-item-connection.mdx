@@ -1,0 +1,49 @@
+---
+title: TranslatableItemConnection Object
+seo:
+  title: TranslatableItemConnection Object
+  description: TranslatableItemConnection Object - no description
+slug: api-reference/miscellaneous/objects/translatable-item-connection
+sidebar:
+  label: TranslatableItemConnection
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TranslatableItemConnection {
+  pageInfo: PageInfo!
+  edges: [TranslatableItemEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[TranslatableItemEdge!]!`](/api-reference/miscellaneous/objects/translatable-item-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [translations (queries)](/api-reference/miscellaneous/queries/translations)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,72 @@
+---
+title: GiftCardExportCompleted Object
+seo:
+  title: GiftCardExportCompleted Object
+  description: 'Object: GiftCardExportCompleted Object'
+slug: api-reference/gift-cards/objects/gift-card-export-completed
+sidebar:
+  label: GiftCardExportCompleted
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-08-19'
+---
+
+Event sent when gift card export is completed.
+
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+
+
+
+```graphql
+type GiftCardExportCompleted implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  export: ExportFile @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### export [#export]
+
+**`export`** · [`ExportFile`](/api-reference/miscellaneous/objects/export-file)
+
+The export file for gift cards.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

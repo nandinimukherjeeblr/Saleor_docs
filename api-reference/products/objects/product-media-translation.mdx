@@ -1,0 +1,66 @@
+---
+title: ProductMediaTranslation Object
+description: Object ProductMediaTranslation in Saleor’s Products API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: ProductMediaTranslation Object
+slug: api-reference/products/objects/product-media-translation
+sidebar:
+  label: ProductMediaTranslation
+search:
+  tags:
+    - API reference
+    - Products
+---
+
+Represents product media translations.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type ProductMediaTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  alt: String!
+  translatableContent: ProductMediaTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product media translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### alt [#alt]
+
+**`alt`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated product media alt text.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`ProductMediaTranslatableContent`](/api-reference/products/objects/product-media-translatable-content)
+
+Represents the product media fields to translate.
+
+## Used by
+
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+- [ProductMedia (objects)](/api-reference/products/objects/product-media)
+- [ProductMediaTranslatableContent (objects)](/api-reference/products/objects/product-media-translatable-content)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

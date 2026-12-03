@@ -1,0 +1,66 @@
+---
+title: orderLineDiscountUpdate Mutation
+seo:
+  title: orderLineDiscountUpdate Mutation
+  description: 'Mutation: orderLineDiscountUpdate Mutation'
+slug: api-reference/orders/mutations/order-line-discount-update
+sidebar:
+  label: orderLineDiscountUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Update discount for the order line. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderLineDiscountUpdate(input: OrderDiscountCommonInput!, orderLineId: ID!): OrderLineDiscountUpdate
+```
+
+## Returns
+
+[`OrderLineDiscountUpdate`](/api-reference/orders/objects/order-line-discount-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderLineDiscountUpdate {
+  orderLine: OrderLine
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`OrderDiscountCommonInput!`](/api-reference/orders/inputs/order-discount-common-input)
+
+Fields required to update price for the order line.
+
+### orderLineId [#order-line-id]
+
+**`orderLineId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a order line to update price
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

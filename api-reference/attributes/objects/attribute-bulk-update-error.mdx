@@ -1,0 +1,50 @@
+---
+title: AttributeBulkUpdateError Object
+seo:
+  title: AttributeBulkUpdateError Object
+  description: AttributeBulkUpdateError Object - no description
+slug: api-reference/attributes/objects/attribute-bulk-update-error
+sidebar:
+  label: AttributeBulkUpdateError
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeBulkUpdateError {
+  path: String
+  message: String
+  code: AttributeBulkUpdateErrorCode!
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AttributeBulkUpdateErrorCode!`](/api-reference/attributes/enums/attribute-bulk-update-error-code)
+
+The error code.
+
+## Used by
+
+- [AttributeBulkUpdate (objects)](/api-reference/attributes/objects/attribute-bulk-update)
+- [AttributeBulkUpdateResult (objects)](/api-reference/attributes/objects/attribute-bulk-update-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

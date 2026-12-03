@@ -1,0 +1,54 @@
+---
+title: CategorySortingInput Input Type
+seo:
+  title: CategorySortingInput Input Type
+  description: CategorySortingInput Input Type - no description
+slug: api-reference/products/inputs/category-sorting-input
+sidebar:
+  label: CategorySortingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CategorySortingInput {
+  direction: OrderDirection!
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+  field: CategorySortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort categories.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel in which to sort the data.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+### field [#field]
+
+**`field`** · [`CategorySortField!`](/api-reference/products/enums/category-sort-field)
+
+Sort categories by the selected field.
+
+## Used by
+
+- [categories (queries)](/api-reference/products/queries/categories)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

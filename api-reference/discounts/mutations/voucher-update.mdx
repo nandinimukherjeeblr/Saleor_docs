@@ -1,0 +1,85 @@
+---
+title: voucherUpdate Mutation
+seo:
+  title: voucherUpdate Mutation
+  description: 'Mutation: voucherUpdate Mutation'
+slug: api-reference/discounts/mutations/voucher-update
+sidebar:
+  label: voucherUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Updates a voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+- VOUCHER_CODES_CREATED (async): A voucher code was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED, VOUCHER_CODES_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherUpdate(externalReference: String, id: ID, input: VoucherInput!): VoucherUpdate
+```
+
+## Returns
+
+[`VoucherUpdate`](/api-reference/discounts/objects/voucher-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherUpdate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  voucher: Voucher
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a voucher to update.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a voucher to update.
+
+### input [#input]
+
+**`input`** · [`VoucherInput!`](/api-reference/discounts/inputs/voucher-input)
+
+Fields required to update a voucher.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,53 @@
+---
+title: WebhookTrigger Object
+seo:
+  title: WebhookTrigger Object
+  description: 'Object: WebhookTrigger Object'
+slug: api-reference/webhooks/objects/webhook-trigger
+sidebar:
+  label: WebhookTrigger
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Trigger a webhook event. Supports a single event (the first, if multiple provided in the `webhook.subscription_query`). Requires permission relevant to processed event. Successfully delivered webhook returns `delivery` with status='PENDING' and empty payload. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+type WebhookTrigger {
+  delivery: EventDelivery
+  errors: [WebhookTriggerError!]!
+}
+```
+
+
+## Fields
+
+### delivery [#delivery]
+
+**`delivery`** · [`EventDelivery`](/api-reference/miscellaneous/objects/event-delivery)
+
+
+### errors [#errors]
+
+**`errors`** · [`[WebhookTriggerError!]!`](/api-reference/webhooks/objects/webhook-trigger-error)
+
+
+
+## Used by
+
+- [webhookTrigger (mutations)](/api-reference/webhooks/mutations/webhook-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

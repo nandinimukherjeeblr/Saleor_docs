@@ -1,0 +1,44 @@
+---
+title: PriceRangeInput Input Type
+seo:
+  title: PriceRangeInput Input Type
+  description: PriceRangeInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/price-range-input
+sidebar:
+  label: PriceRangeInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PriceRangeInput {
+  gte: Float
+  lte: Float
+}
+```
+
+
+## Fields
+
+### gte [#gte]
+
+**`gte`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Price greater than or equal to.
+### lte [#lte]
+
+**`lte`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Price less than or equal to.
+
+## Used by
+
+- [GiftCardFilterInput (inputs)](/api-reference/gift-cards/inputs/gift-card-filter-input)
+- [ProductFilterInput (inputs)](/api-reference/products/inputs/product-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

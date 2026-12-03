@@ -1,0 +1,70 @@
+---
+title: menuDelete Mutation
+seo:
+  title: menuDelete Mutation
+  description: 'Mutation: menuDelete Mutation'
+slug: api-reference/menu/mutations/menu-delete
+sidebar:
+  label: menuDelete
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Deletes a menu. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_DELETED (async): A menu was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+menuDelete(id: ID!): MenuDelete
+```
+
+## Returns
+
+[`MenuDelete`](/api-reference/menu/objects/menu-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuDelete {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menu: Menu
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a menu to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

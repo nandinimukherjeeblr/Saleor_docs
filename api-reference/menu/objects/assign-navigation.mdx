@@ -1,0 +1,64 @@
+---
+title: AssignNavigation Object
+seo:
+  title: AssignNavigation Object
+  description: 'Object: AssignNavigation Object'
+slug: api-reference/menu/objects/assign-navigation
+sidebar:
+  label: AssignNavigation
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Assigns storefront's navigation menus. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS,MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type AssignNavigation {
+  menu: Menu
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+}
+```
+
+
+## Fields
+
+### menu [#menu]
+
+**`menu`** · [`Menu`](/api-reference/menu/objects/menu)
+
+Assigned navigation menu.
+### menuErrors [#menu-errors]
+
+**`menuErrors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+## Used by
+
+- [assignNavigation (mutations)](/api-reference/menu/mutations/assign-navigation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

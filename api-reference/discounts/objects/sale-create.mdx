@@ -1,0 +1,75 @@
+---
+title: SaleCreate Object
+seo:
+  title: SaleCreate Object
+  description: 'Object: SaleCreate Object'
+slug: api-reference/discounts/objects/sale-create
+sidebar:
+  label: SaleCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates a new sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_CREATED (async): A sale was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type SaleCreate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  sale: Sale
+}
+```
+
+
+## Fields
+
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+### sale [#sale]
+
+**`sale`** · [`Sale`](/api-reference/discounts/objects/sale)
+
+
+
+## Used by
+
+- [saleCreate (mutations)](/api-reference/deprecated/discounts/mutations/sale-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,52 @@
+---
+title: Delivery Object
+seo:
+  title: Delivery Object
+  description: 'Object: Delivery Object'
+slug: api-reference/miscellaneous/objects/delivery
+sidebar:
+  label: Delivery
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a delivery option for the checkout.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type Delivery {
+  id: ID!
+  shippingMethod: ShippingMethod
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the delivery.
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethod`](/api-reference/shipping/objects/shipping-method)
+
+Shipping method represented by the delivery.
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [CheckoutProblemDeliveryMethodInvalid (objects)](/api-reference/checkout/objects/checkout-problem-delivery-method-invalid)
+- [CheckoutProblemDeliveryMethodStale (objects)](/api-reference/checkout/objects/checkout-problem-delivery-method-stale)
+- [DeliveryOptionsCalculate (objects)](/api-reference/shipping/objects/delivery-options-calculate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

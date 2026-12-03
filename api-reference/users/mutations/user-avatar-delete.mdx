@@ -1,0 +1,51 @@
+---
+title: userAvatarDelete Mutation
+seo:
+  title: userAvatarDelete Mutation
+  description: 'Mutation: userAvatarDelete Mutation'
+slug: api-reference/users/mutations/user-avatar-delete
+sidebar:
+  label: userAvatarDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes a user avatar. Only for staff members. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+userAvatarDelete: UserAvatarDelete
+```
+
+## Returns
+
+[`UserAvatarDelete`](/api-reference/users/objects/user-avatar-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UserAvatarDelete {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

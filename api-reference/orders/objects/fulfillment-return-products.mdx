@@ -1,0 +1,82 @@
+---
+title: FulfillmentReturnProducts Object
+seo:
+  title: FulfillmentReturnProducts Object
+  description: 'Object: FulfillmentReturnProducts Object'
+slug: api-reference/orders/objects/fulfillment-return-products
+sidebar:
+  label: FulfillmentReturnProducts
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Return products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type FulfillmentReturnProducts {
+  returnFulfillment: Fulfillment
+  replaceFulfillment: Fulfillment
+  order: Order
+  replaceOrder: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### returnFulfillment [#return-fulfillment]
+
+**`returnFulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+A return fulfillment.
+### replaceFulfillment [#replace-fulfillment]
+
+**`replaceFulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+A replace fulfillment.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which fulfillment was returned.
+### replaceOrder [#replace-order]
+
+**`replaceOrder`** · [`Order`](/api-reference/orders/objects/order)
+
+A draft order which was created for products with replace flag.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfillmentReturnProducts (mutations)](/api-reference/orders/mutations/order-fulfillment-return-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

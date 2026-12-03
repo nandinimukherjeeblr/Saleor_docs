@@ -1,0 +1,73 @@
+---
+title: WarehouseUpdateInput Input Type
+seo:
+  title: WarehouseUpdateInput Input Type
+  description: WarehouseUpdateInput Input Type - no description
+slug: api-reference/products/inputs/warehouse-update-input
+sidebar:
+  label: WarehouseUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input WarehouseUpdateInput {
+  slug: String
+  email: String
+  externalReference: String
+  name: String
+  address: AddressInput
+  clickAndCollectOption: WarehouseClickAndCollectOptionEnum
+  isPrivate: Boolean
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Warehouse slug.
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The email address of the warehouse.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the warehouse.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Warehouse name.
+### address [#address]
+
+**`address`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Address of the warehouse.
+### clickAndCollectOption [#click-and-collect-option]
+
+**`clickAndCollectOption`** · [`WarehouseClickAndCollectOptionEnum`](/api-reference/products/enums/warehouse-click-and-collect-option-enum)
+
+Click and collect options: local, all or disabled.
+### isPrivate [#is-private]
+
+**`isPrivate`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Visibility of warehouse stocks.
+
+## Used by
+
+- [updateWarehouse (mutations)](/api-reference/products/mutations/update-warehouse)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

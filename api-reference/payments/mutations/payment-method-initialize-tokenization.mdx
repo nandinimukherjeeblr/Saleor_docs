@@ -1,0 +1,89 @@
+---
+title: paymentMethodInitializeTokenization Mutation
+seo:
+  title: paymentMethodInitializeTokenization Mutation
+  description: 'Mutation: paymentMethodInitializeTokenization Mutation'
+slug: api-reference/payments/mutations/payment-method-initialize-tokenization
+sidebar:
+  label: paymentMethodInitializeTokenization
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Tokenize payment method. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION (sync): The customer requested to tokenize payment method.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION])
+```
+
+
+
+```graphql
+paymentMethodInitializeTokenization(channel: String!, data: JSON, id: String!, paymentFlowToSupport: TokenizedPaymentFlowEnum!): PaymentMethodInitializeTokenization
+```
+
+## Returns
+
+[`PaymentMethodInitializeTokenization`](/api-reference/payments/objects/payment-method-initialize-tokenization)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentMethodInitializeTokenization {
+  result: PaymentMethodTokenizationResult!
+  id: String
+  data: JSON
+  errors: [PaymentMethodInitializeTokenizationError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel related to tokenization request.
+
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The data that will be passed to the payment gateway.
+
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the payment gateway app to initialize payment method tokenization.
+
+### paymentFlowToSupport [#payment-flow-to-support]
+
+**`paymentFlowToSupport`** · [`TokenizedPaymentFlowEnum!`](/api-reference/payments/enums/tokenized-payment-flow-enum)
+
+The payment flow that the tokenized payment method should support.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

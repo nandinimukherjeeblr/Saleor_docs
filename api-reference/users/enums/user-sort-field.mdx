@@ -1,0 +1,79 @@
+---
+title: UserSortField Enum
+seo:
+  title: UserSortField Enum
+  description: UserSortField Enum - no description
+slug: api-reference/users/enums/user-sort-field
+sidebar:
+  label: UserSortField
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum UserSortField {
+  FIRST_NAME
+  LAST_NAME
+  EMAIL
+  ORDER_COUNT
+  CREATED_AT
+  LAST_MODIFIED_AT
+  RANK
+}
+```
+
+
+## Values
+
+### FIRST_NAME [#first-name]
+
+`FIRST_NAME`
+
+Sort users by first name.
+
+### LAST_NAME [#last-name]
+
+`LAST_NAME`
+
+Sort users by last name.
+
+### EMAIL [#email]
+
+`EMAIL`
+
+Sort users by email.
+
+### ORDER_COUNT [#order-count]
+
+`ORDER_COUNT`
+
+Sort users by order count.
+
+### CREATED_AT [#created-at]
+
+`CREATED_AT`
+
+Sort users by created at.
+
+### LAST_MODIFIED_AT [#last-modified-at]
+
+`LAST_MODIFIED_AT`
+
+Sort users by last modified at.
+
+### RANK [#rank]
+
+`RANK`
+
+Sort users by rank. Note: This option is available only with the `search` filter.
+
+## Used by
+
+- [UserSortingInput (inputs)](/api-reference/users/inputs/user-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

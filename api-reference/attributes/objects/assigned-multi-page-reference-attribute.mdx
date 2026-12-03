@@ -1,0 +1,57 @@
+---
+title: AssignedMultiPageReferenceAttribute Object
+seo:
+  title: AssignedMultiPageReferenceAttribute Object
+  description: 'Object: AssignedMultiPageReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-multi-page-reference-attribute
+sidebar:
+  label: AssignedMultiPageReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents multi page reference attribute.
+
+
+
+
+
+```graphql
+type AssignedMultiPageReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value(limit: PositiveInt = 100): [Page!]!
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`[Page!]!`](/api-reference/pages/objects/page)
+
+List of assigned page references.
+
+#### limit [#assigned-multi-page-reference-attribute-value-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of referenced pages to return. Default is 100.
+
+Default: `100`.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

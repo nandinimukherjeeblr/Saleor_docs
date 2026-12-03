@@ -1,0 +1,61 @@
+---
+title: StoredPaymentMethodRequestDeleteResult Enum
+seo:
+  title: StoredPaymentMethodRequestDeleteResult Enum
+  description: 'Enum: StoredPaymentMethodRequestDeleteResult Enum'
+slug: api-reference/payments/enums/stored-payment-method-request-delete-result
+sidebar:
+  label: StoredPaymentMethodRequestDeleteResult
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Result of deleting a stored payment method.
+
+    This enum is used to determine the result of deleting a stored payment method.
+    SUCCESSFULLY_DELETED - The stored payment method was successfully deleted.
+    FAILED_TO_DELETE - The stored payment method was not deleted.
+    FAILED_TO_DELIVER - The request to delete the stored payment method was not
+    delivered.
+
+
+
+```graphql
+enum StoredPaymentMethodRequestDeleteResult {
+  SUCCESSFULLY_DELETED
+  FAILED_TO_DELETE
+  FAILED_TO_DELIVER
+}
+```
+
+
+## Values
+
+### SUCCESSFULLY_DELETED [#successfully-deleted]
+
+`SUCCESSFULLY_DELETED`
+
+
+
+### FAILED_TO_DELETE [#failed-to-delete]
+
+`FAILED_TO_DELETE`
+
+
+
+### FAILED_TO_DELIVER [#failed-to-deliver]
+
+`FAILED_TO_DELIVER`
+
+
+
+## Used by
+
+- [StoredPaymentMethodRequestDelete (objects)](/api-reference/payments/objects/stored-payment-method-request-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

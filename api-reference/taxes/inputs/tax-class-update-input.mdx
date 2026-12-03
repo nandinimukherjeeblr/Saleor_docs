@@ -1,0 +1,49 @@
+---
+title: TaxClassUpdateInput Input Type
+seo:
+  title: TaxClassUpdateInput Input Type
+  description: TaxClassUpdateInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-class-update-input
+sidebar:
+  label: TaxClassUpdateInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxClassUpdateInput {
+  name: String
+  updateCountryRates: [CountryRateUpdateInput!]
+  removeCountryRates: [CountryCode!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the tax class.
+### updateCountryRates [#update-country-rates]
+
+**`updateCountryRates`** · [`[CountryRateUpdateInput!]`](/api-reference/taxes/inputs/country-rate-update-input)
+
+List of country-specific tax rates to create or update for this tax class.
+### removeCountryRates [#remove-country-rates]
+
+**`removeCountryRates`** · [`[CountryCode!]`](/api-reference/miscellaneous/enums/country-code)
+
+List of country codes for which to remove the tax class rates. Note: It removes all rates for given country code.
+
+## Used by
+
+- [taxClassUpdate (mutations)](/api-reference/taxes/mutations/tax-class-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

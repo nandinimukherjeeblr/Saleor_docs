@@ -1,0 +1,64 @@
+---
+title: checkoutCreated Subscription
+seo:
+  title: checkoutCreated Subscription
+  description: 'Subscription: checkoutCreated Subscription'
+slug: api-reference/checkout/subscriptions/checkout-created
+sidebar:
+  label: checkoutCreated
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Event sent when new checkout is created.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+checkoutCreated(channels: [String!]): CheckoutCreated
+```
+
+## Returns
+
+[`CheckoutCreated`](/api-reference/checkout/objects/checkout-created)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  checkout: Checkout
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,70 @@
+---
+title: attributeBulkCreate Mutation
+seo:
+  title: attributeBulkCreate Mutation
+  description: 'Mutation: attributeBulkCreate Mutation'
+slug: api-reference/attributes/mutations/attribute-bulk-create
+sidebar:
+  label: attributeBulkCreate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_CREATED (async): An attribute was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+attributeBulkCreate(attributes: [AttributeCreateInput!]!, errorPolicy: ErrorPolicyEnum): AttributeBulkCreate
+```
+
+## Returns
+
+[`AttributeBulkCreate`](/api-reference/attributes/objects/attribute-bulk-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeBulkCreate {
+  count: Int!
+  results: [AttributeBulkCreateResult!]!
+  errors: [AttributeBulkCreateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributes [#attributes]
+
+**`attributes`** · [`[AttributeCreateInput!]!`](/api-reference/attributes/inputs/attribute-create-input)
+
+Input list of attributes to create.
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

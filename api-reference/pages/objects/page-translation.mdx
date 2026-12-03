@@ -1,0 +1,106 @@
+---
+title: PageTranslation Object
+seo:
+  title: PageTranslation Object
+  description: 'Object: PageTranslation Object'
+slug: api-reference/pages/objects/page-translation
+sidebar:
+  label: PageTranslation
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Represents page translations.
+
+
+
+```graphql
+type PageTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  seoTitle: String
+  seoDescription: String
+  slug: String
+  title: String
+  content: JSONString
+  contentJson: JSONString @deprecated(reason: "Use the `content` field instead.")
+  translatableContent: PageTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the page translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO title.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO description.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated page slug.
+
+
+### title [#title]
+
+**`title`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated page title.
+### content [#content]
+
+**`content`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated content of the page.
+
+Rich text format. For reference see https://editorjs.io/
+### contentJson [#content-json]
+
+**`contentJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the page.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `content` field instead.
+:::
+
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`PageTranslatableContent`](/api-reference/pages/objects/page-translatable-content)
+
+Represents the page fields to translate.
+
+## Used by
+
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+- [Page (objects)](/api-reference/pages/objects/page)
+- [PageTranslatableContent (objects)](/api-reference/pages/objects/page-translatable-content)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

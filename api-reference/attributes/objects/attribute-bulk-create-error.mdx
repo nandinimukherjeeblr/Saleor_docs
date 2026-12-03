@@ -1,0 +1,50 @@
+---
+title: AttributeBulkCreateError Object
+seo:
+  title: AttributeBulkCreateError Object
+  description: AttributeBulkCreateError Object - no description
+slug: api-reference/attributes/objects/attribute-bulk-create-error
+sidebar:
+  label: AttributeBulkCreateError
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeBulkCreateError {
+  path: String
+  message: String
+  code: AttributeBulkCreateErrorCode!
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AttributeBulkCreateErrorCode!`](/api-reference/attributes/enums/attribute-bulk-create-error-code)
+
+The error code.
+
+## Used by
+
+- [AttributeBulkCreate (objects)](/api-reference/attributes/objects/attribute-bulk-create)
+- [AttributeBulkCreateResult (objects)](/api-reference/attributes/objects/attribute-bulk-create-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

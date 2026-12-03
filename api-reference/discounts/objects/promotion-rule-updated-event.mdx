@@ -1,0 +1,75 @@
+---
+title: PromotionRuleUpdatedEvent Object
+seo:
+  title: PromotionRuleUpdatedEvent Object
+  description: 'Object: PromotionRuleUpdatedEvent Object'
+slug: api-reference/discounts/objects/promotion-rule-updated-event
+sidebar:
+  label: PromotionRuleUpdatedEvent
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+History log of the promotion rule created event.
+
+
+
+```graphql
+type PromotionRuleUpdatedEvent implements Node & PromotionEventInterface & PromotionRuleEventInterface {
+  id: ID!
+  date: DateTime!
+  type: PromotionEventsEnum!
+  createdBy: UserOrApp
+  ruleId: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`PromotionEventInterface`](/api-reference/miscellaneous/interfaces/promotion-event-interface), [`PromotionRuleEventInterface`](/api-reference/miscellaneous/interfaces/promotion-rule-event-interface)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### date [#date]
+
+**`date`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when event happened.
+### type [#type]
+
+**`type`** · [`PromotionEventsEnum!`](/api-reference/discounts/enums/promotion-events-enum)
+
+Promotion event type.
+### createdBy [#created-by]
+
+**`createdBy`** · [`UserOrApp`](/api-reference/miscellaneous/unions/user-or-app)
+
+User or App that created the promotion event. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF,MANAGE_APPS,OWNER" />
+
+
+### ruleId [#rule-id]
+
+**`ruleId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The rule ID associated with the promotion event.
+
+## Used by
+
+- [PromotionEvent (unions)](/api-reference/miscellaneous/unions/promotion-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

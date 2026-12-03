@@ -1,0 +1,65 @@
+---
+title: RefundSettingsUpdate Object
+seo:
+  title: RefundSettingsUpdate Object
+  description: 'Object: RefundSettingsUpdate Object'
+slug: api-reference/shop/objects/refund-settings-update
+sidebar:
+  label: RefundSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Update refund settings across all channels.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type RefundSettingsUpdate {
+  refundSettings: RefundSettings
+  refundSettingsErrors: [RefundSettingsUpdateError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [RefundSettingsUpdateError!]!
+}
+```
+
+
+## Fields
+
+### refundSettings [#refund-settings]
+
+**`refundSettings`** · [`RefundSettings`](/api-reference/orders/objects/refund-settings)
+
+Refund settings.
+### refundSettingsErrors [#refund-settings-errors]
+
+**`refundSettingsErrors`** · [`[RefundSettingsUpdateError!]!`](/api-reference/shop/objects/refund-settings-update-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[RefundSettingsUpdateError!]!`](/api-reference/shop/objects/refund-settings-update-error)
+
+
+
+## Used by
+
+- [refundSettingsUpdate (mutations)](/api-reference/shop/mutations/refund-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

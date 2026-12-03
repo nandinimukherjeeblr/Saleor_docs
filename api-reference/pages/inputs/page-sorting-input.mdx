@@ -1,0 +1,43 @@
+---
+title: PageSortingInput Input Type
+seo:
+  title: PageSortingInput Input Type
+  description: PageSortingInput Input Type - no description
+slug: api-reference/pages/inputs/page-sorting-input
+sidebar:
+  label: PageSortingInput
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageSortingInput {
+  direction: OrderDirection!
+  field: PageSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort pages.
+### field [#field]
+
+**`field`** · [`PageSortField!`](/api-reference/pages/enums/page-sort-field)
+
+Sort pages by the selected field.
+
+## Used by
+
+- [pages (queries)](/api-reference/pages/queries/pages)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

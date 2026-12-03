@@ -1,0 +1,59 @@
+---
+title: PaymentMethodDetailsInput Input Type
+seo:
+  title: PaymentMethodDetailsInput Input Type
+  description: 'Input Type: PaymentMethodDetailsInput Input Type'
+slug: api-reference/miscellaneous/inputs/payment-method-details-input
+sidebar:
+  label: PaymentMethodDetailsInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Details of the payment method used for the transaction. One of `card`, `other`, or `giftCard` is required.
+
+
+
+
+
+```graphql
+input PaymentMethodDetailsInput {
+  card: CardPaymentMethodDetailsInput
+  other: OtherPaymentMethodDetailsInput
+  giftCard: GiftCardPaymentMethodDetailsInput
+}
+```
+
+
+## Fields
+
+### card [#card]
+
+**`card`** · [`CardPaymentMethodDetailsInput`](/api-reference/miscellaneous/inputs/card-payment-method-details-input)
+
+Details of the card payment method used for the transaction.
+### other [#other]
+
+**`other`** · [`OtherPaymentMethodDetailsInput`](/api-reference/miscellaneous/inputs/other-payment-method-details-input)
+
+Details of the non-card payment method used for this transaction.
+### giftCard [#gift-card]
+
+**`giftCard`** · [`GiftCardPaymentMethodDetailsInput`](/api-reference/miscellaneous/inputs/gift-card-payment-method-details-input)
+
+Details of the gift card payment method used for the transaction.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [TransactionCreateInput (inputs)](/api-reference/payments/inputs/transaction-create-input)
+- [TransactionUpdateInput (inputs)](/api-reference/payments/inputs/transaction-update-input)
+- [transactionEventReport (mutations)](/api-reference/payments/mutations/transaction-event-report)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

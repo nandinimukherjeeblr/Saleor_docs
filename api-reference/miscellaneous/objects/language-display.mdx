@@ -1,0 +1,58 @@
+---
+title: LanguageDisplay Object
+seo:
+  title: LanguageDisplay Object
+  description: LanguageDisplay Object - no description
+slug: api-reference/miscellaneous/objects/language-display
+sidebar:
+  label: LanguageDisplay
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type LanguageDisplay {
+  code: LanguageCodeEnum!
+  language: String!
+}
+```
+
+
+## Fields
+
+### code [#code]
+
+**`code`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+ISO 639 representation of the language name.
+### language [#language]
+
+**`language`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Full name of the language.
+
+## Used by
+
+- [AttributeTranslation (objects)](/api-reference/attributes/objects/attribute-translation)
+- [AttributeValueTranslation (objects)](/api-reference/attributes/objects/attribute-value-translation)
+- [PromotionRuleTranslation (objects)](/api-reference/discounts/objects/promotion-rule-translation)
+- [PromotionTranslation (objects)](/api-reference/discounts/objects/promotion-translation)
+- [SaleTranslation (objects)](/api-reference/discounts/objects/sale-translation)
+- [VoucherTranslation (objects)](/api-reference/discounts/objects/voucher-translation)
+- [MenuItemTranslation (objects)](/api-reference/menu/objects/menu-item-translation)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [PageTranslation (objects)](/api-reference/pages/objects/page-translation)
+- [CategoryTranslation (objects)](/api-reference/products/objects/category-translation)
+- [CollectionTranslation (objects)](/api-reference/products/objects/collection-translation)
+- [ProductMediaTranslation (objects)](/api-reference/products/objects/product-media-translation)
+- [ProductTranslation (objects)](/api-reference/products/objects/product-translation)
+- [ProductVariantTranslation (objects)](/api-reference/products/objects/product-variant-translation)
+- [ShippingMethodTranslation (objects)](/api-reference/shipping/objects/shipping-method-translation)
+- [ShopTranslation (objects)](/api-reference/shop/objects/shop-translation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

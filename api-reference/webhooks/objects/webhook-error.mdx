@@ -1,0 +1,52 @@
+---
+title: WebhookError Object
+seo:
+  title: WebhookError Object
+  description: WebhookError Object - no description
+slug: api-reference/webhooks/objects/webhook-error
+sidebar:
+  label: WebhookError
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+```graphql
+type WebhookError {
+  field: String
+  message: String
+  code: WebhookErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`WebhookErrorCode!`](/api-reference/webhooks/enums/webhook-error-code)
+
+The error code.
+
+## Used by
+
+- [EventDeliveryRetry (objects)](/api-reference/webhooks/objects/event-delivery-retry)
+- [WebhookCreate (objects)](/api-reference/webhooks/objects/webhook-create)
+- [WebhookDelete (objects)](/api-reference/webhooks/objects/webhook-delete)
+- [WebhookUpdate (objects)](/api-reference/webhooks/objects/webhook-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

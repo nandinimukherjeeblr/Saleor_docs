@@ -1,0 +1,56 @@
+---
+title: DecimalFilterInput Input Type
+seo:
+  title: DecimalFilterInput Input Type
+  description: 'Input Type: DecimalFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/decimal-filter-input
+sidebar:
+  label: DecimalFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for decimal fields.
+
+
+
+```graphql
+input DecimalFilterInput {
+  eq: Decimal
+  oneOf: [Decimal!]
+  range: DecimalRangeInput
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`Decimal`](/api-reference/miscellaneous/scalars/decimal)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[Decimal!]`](/api-reference/miscellaneous/scalars/decimal)
+
+The value included in.
+### range [#range]
+
+**`range`** · [`DecimalRangeInput`](/api-reference/miscellaneous/inputs/decimal-range-input)
+
+The value in range.
+
+## Used by
+
+- [DiscountedObjectWhereInput (inputs)](/api-reference/discounts/inputs/discounted-object-where-input)
+- [AssignedAttributeValueInput (inputs)](/api-reference/miscellaneous/inputs/assigned-attribute-value-input)
+- [PriceFilterInput (inputs)](/api-reference/miscellaneous/inputs/price-filter-input)
+- [ProductWhereInput (inputs)](/api-reference/products/inputs/product-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

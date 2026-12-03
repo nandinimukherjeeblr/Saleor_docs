@@ -1,0 +1,75 @@
+---
+title: AssignedSwatchAttributeValue Object
+seo:
+  title: AssignedSwatchAttributeValue Object
+  description: 'Object: AssignedSwatchAttributeValue Object'
+slug: api-reference/attributes/objects/assigned-swatch-attribute-value
+sidebar:
+  label: AssignedSwatchAttributeValue
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Represents a single swatch value.
+
+
+
+
+
+```graphql
+type AssignedSwatchAttributeValue {
+  name: String
+  slug: String
+  hexColor: String
+  file: File
+  translation(languageCode: LanguageCodeEnum!): String
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the selected swatch value.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the selected swatch value.
+### hexColor [#hex-color]
+
+**`hexColor`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Hex color code.
+### file [#file]
+
+**`file`** · [`File`](/api-reference/miscellaneous/objects/file)
+
+File associated with the attribute.
+### translation [#translation]
+
+**`translation`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the name.
+
+
+
+#### languageCode [#assigned-swatch-attribute-value-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+
+
+## Used by
+
+- [AssignedSwatchAttribute (objects)](/api-reference/attributes/objects/assigned-swatch-attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

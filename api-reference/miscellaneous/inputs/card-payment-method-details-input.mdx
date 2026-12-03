@@ -1,0 +1,67 @@
+---
+title: CardPaymentMethodDetailsInput Input Type
+seo:
+  title: CardPaymentMethodDetailsInput Input Type
+  description: CardPaymentMethodDetailsInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/card-payment-method-details-input
+sidebar:
+  label: CardPaymentMethodDetailsInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CardPaymentMethodDetailsInput {
+  name: String!
+  brand: String
+  firstDigits: String
+  lastDigits: String
+  expMonth: Int
+  expYear: Int
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the payment method used for the transaction. Max length is 256 characters.
+### brand [#brand]
+
+**`brand`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Brand of the payment method used for the transaction. Max length is 40 characters.
+### firstDigits [#first-digits]
+
+**`firstDigits`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+First digits of the card used for the transaction. Max length is 4 characters.
+### lastDigits [#last-digits]
+
+**`lastDigits`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Last digits of the card used for the transaction. Max length is 4 characters.
+### expMonth [#exp-month]
+
+**`expMonth`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Expiration month of the card used for the transaction. Value must be between 1 and 12.
+### expYear [#exp-year]
+
+**`expYear`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Expiration year of the card used for the transaction. Value must be between 2000 and 9999.
+
+## Used by
+
+- [PaymentMethodDetailsInput (inputs)](/api-reference/miscellaneous/inputs/payment-method-details-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

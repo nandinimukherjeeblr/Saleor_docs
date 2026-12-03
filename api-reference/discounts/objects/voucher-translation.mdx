@@ -1,0 +1,65 @@
+---
+title: VoucherTranslation Object
+seo:
+  title: VoucherTranslation Object
+  description: 'Object: VoucherTranslation Object'
+slug: api-reference/discounts/objects/voucher-translation
+sidebar:
+  label: VoucherTranslation
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents voucher translations.
+
+
+
+```graphql
+type VoucherTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String
+  translatableContent: VoucherTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the voucher translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated voucher name.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`VoucherTranslatableContent`](/api-reference/discounts/objects/voucher-translatable-content)
+
+Represents the voucher fields to translate.
+
+## Used by
+
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [VoucherTranslatableContent (objects)](/api-reference/discounts/objects/voucher-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

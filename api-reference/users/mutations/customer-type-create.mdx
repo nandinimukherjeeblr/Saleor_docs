@@ -1,0 +1,71 @@
+---
+title: customerTypeCreate Mutation
+seo:
+  title: customerTypeCreate Mutation
+  description: 'Mutation: customerTypeCreate Mutation'
+slug: api-reference/users/mutations/customer-type-create
+sidebar:
+  label: customerTypeCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Creates a new customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_CREATED (async): A new customer type was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+customerTypeCreate(input: CustomerTypeCreateInput!): CustomerTypeCreate
+```
+
+## Returns
+
+[`CustomerTypeCreate`](/api-reference/users/objects/customer-type-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerTypeCreate {
+  errors: [CustomerTypeCreateError!]!
+  customerType: CustomerType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`CustomerTypeCreateInput!`](/api-reference/users/inputs/customer-type-create-input)
+
+Fields required to create a customer type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

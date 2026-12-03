@@ -1,0 +1,64 @@
+---
+title: ShopDomainUpdate Object
+seo:
+  title: ShopDomainUpdate Object
+  description: 'Object: ShopDomainUpdate Object'
+slug: api-reference/shop/objects/shop-domain-update
+sidebar:
+  label: ShopDomainUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Updates site domain of the shop. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type ShopDomainUpdate {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+## Fields
+
+### shop [#shop]
+
+**`shop`** · [`Shop`](/api-reference/miscellaneous/objects/shop)
+
+Updated shop.
+### shopErrors [#shop-errors]
+
+**`shopErrors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+
+## Used by
+
+- [shopDomainUpdate (mutations)](/api-reference/deprecated/shop/mutations/shop-domain-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

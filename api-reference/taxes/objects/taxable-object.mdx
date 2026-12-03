@@ -1,0 +1,83 @@
+---
+title: TaxableObject Object
+seo:
+  title: TaxableObject Object
+  description: 'Object: TaxableObject Object'
+slug: api-reference/taxes/objects/taxable-object
+sidebar:
+  label: TaxableObject
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Taxable object.
+
+
+
+```graphql
+type TaxableObject {
+  sourceObject: TaxSourceObject!
+  pricesEnteredWithTax: Boolean!
+  currency: String!
+  shippingPrice: Money!
+  address: Address
+  discounts: [TaxableObjectDiscount!]!
+  lines: [TaxableObjectLine!]!
+  channel: Channel!
+}
+```
+
+
+## Fields
+
+### sourceObject [#source-object]
+
+**`sourceObject`** · [`TaxSourceObject!`](/api-reference/miscellaneous/unions/tax-source-object)
+
+The source object related to this tax object.
+### pricesEnteredWithTax [#prices-entered-with-tax]
+
+**`pricesEnteredWithTax`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if prices contain entered tax..
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The currency of the object.
+### shippingPrice [#shipping-price]
+
+**`shippingPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The price of shipping method, includes shipping voucher discount if applied.
+### address [#address]
+
+**`address`** · [`Address`](/api-reference/users/objects/address)
+
+The address data.
+### discounts [#discounts]
+
+**`discounts`** · [`[TaxableObjectDiscount!]!`](/api-reference/taxes/objects/taxable-object-discount)
+
+List of discounts.
+### lines [#lines]
+
+**`lines`** · [`[TaxableObjectLine!]!`](/api-reference/taxes/objects/taxable-object-line)
+
+List of lines assigned to the object.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+
+
+## Used by
+
+- [CalculateTaxes (objects)](/api-reference/taxes/objects/calculate-taxes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

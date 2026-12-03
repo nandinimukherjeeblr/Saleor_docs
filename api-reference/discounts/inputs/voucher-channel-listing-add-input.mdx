@@ -1,0 +1,49 @@
+---
+title: VoucherChannelListingAddInput Input Type
+seo:
+  title: VoucherChannelListingAddInput Input Type
+  description: VoucherChannelListingAddInput Input Type - no description
+slug: api-reference/discounts/inputs/voucher-channel-listing-add-input
+sidebar:
+  label: VoucherChannelListingAddInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input VoucherChannelListingAddInput {
+  channelId: ID!
+  discountValue: PositiveDecimal
+  minAmountSpent: PositiveDecimal
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+### discountValue [#discount-value]
+
+**`discountValue`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the voucher.
+### minAmountSpent [#min-amount-spent]
+
+**`minAmountSpent`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Min purchase amount required to apply the voucher.
+
+## Used by
+
+- [VoucherChannelListingInput (inputs)](/api-reference/discounts/inputs/voucher-channel-listing-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

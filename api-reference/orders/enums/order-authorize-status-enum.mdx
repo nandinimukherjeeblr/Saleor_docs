@@ -1,0 +1,70 @@
+---
+title: OrderAuthorizeStatusEnum Enum
+seo:
+  title: OrderAuthorizeStatusEnum Enum
+  description: 'Enum: OrderAuthorizeStatusEnum Enum'
+slug: api-reference/orders/enums/order-authorize-status-enum
+sidebar:
+  label: OrderAuthorizeStatusEnum
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Determine a current authorize status for order.
+
+    We treat the order as fully authorized when the sum of authorized and charged funds
+    cover the `order.total`-`order.totalGrantedRefund`.
+    We treat the order as partially authorized when the sum of authorized and charged
+    funds covers only part of the `order.total`-`order.totalGrantedRefund`.
+    We treat the order as not authorized when the sum of authorized and charged funds is
+    0.
+
+    NONE - the funds are not authorized
+    PARTIAL - the funds that are authorized and charged don't cover fully the
+    `order.total`-`order.totalGrantedRefund`
+    FULL - the funds that are authorized and charged fully cover the
+    `order.total`-`order.totalGrantedRefund`
+
+
+
+```graphql
+enum OrderAuthorizeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+}
+```
+
+
+## Values
+
+### NONE [#none]
+
+`NONE`
+
+
+
+### PARTIAL [#partial]
+
+`PARTIAL`
+
+
+
+### FULL [#full]
+
+`FULL`
+
+
+
+## Used by
+
+- [OrderAuthorizeStatusEnumFilterInput (inputs)](/api-reference/orders/inputs/order-authorize-status-enum-filter-input)
+- [OrderFilterInput (inputs)](/api-reference/orders/inputs/order-filter-input)
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

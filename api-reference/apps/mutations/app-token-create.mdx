@@ -1,0 +1,60 @@
+---
+title: appTokenCreate Mutation
+seo:
+  title: appTokenCreate Mutation
+  description: 'Mutation: appTokenCreate Mutation'
+slug: api-reference/apps/mutations/app-token-create
+sidebar:
+  label: appTokenCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Creates a new token. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+appTokenCreate(input: AppTokenInput!): AppTokenCreate
+```
+
+## Returns
+
+[`AppTokenCreate`](/api-reference/apps/objects/app-token-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppTokenCreate {
+  authToken: String
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appToken: AppToken
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AppTokenInput!`](/api-reference/apps/inputs/app-token-input)
+
+Fields required to create a new auth token.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

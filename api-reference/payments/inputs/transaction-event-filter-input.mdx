@@ -1,0 +1,53 @@
+---
+title: TransactionEventFilterInput Input Type
+seo:
+  title: TransactionEventFilterInput Input Type
+  description: 'Input Type: TransactionEventFilterInput Input Type'
+slug: api-reference/payments/inputs/transaction-event-filter-input
+sidebar:
+  label: TransactionEventFilterInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Filter input for transaction events data.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+input TransactionEventFilterInput {
+  createdAt: DateTimeRangeInput
+  type: TransactionEventTypeEnumFilterInput
+}
+```
+
+
+## Fields
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter transaction events by created at date.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### type [#type]
+
+**`type`** · [`TransactionEventTypeEnumFilterInput`](/api-reference/payments/inputs/transaction-event-type-enum-filter-input)
+
+Filter transaction events by type.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [TransactionWhereInput (inputs)](/api-reference/payments/inputs/transaction-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

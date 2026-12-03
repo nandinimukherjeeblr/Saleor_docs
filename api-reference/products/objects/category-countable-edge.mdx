@@ -1,0 +1,43 @@
+---
+title: CategoryCountableEdge Object
+seo:
+  title: CategoryCountableEdge Object
+  description: CategoryCountableEdge Object - no description
+slug: api-reference/products/objects/category-countable-edge
+sidebar:
+  label: CategoryCountableEdge
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CategoryCountableEdge {
+  node: Category!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Category!`](/api-reference/products/objects/category)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [CategoryCountableConnection (objects)](/api-reference/products/objects/category-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

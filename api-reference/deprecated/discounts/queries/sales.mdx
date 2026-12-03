@@ -1,0 +1,112 @@
+---
+title: sales Query
+seo:
+  title: sales Query
+  description: 'Query: sales Query'
+slug: api-reference/deprecated/discounts/queries/sales
+sidebar:
+  label: sales
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+List of the shop's sales.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+:::warning[Deprecated]
+Use the `promotions` query instead.
+:::
+
+
+
+
+```graphql
+sales(filter: SaleFilterInput, sortBy: SaleSortingInput, query: String, channel: String, before: String, after: String, first: Int, last: Int): SaleCountableConnection
+```
+
+## Returns
+
+[`SaleCountableConnection`](/api-reference/discounts/objects/sale-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleCountableConnection {
+  pageInfo: PageInfo!
+  edges: [SaleCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`SaleFilterInput`](/api-reference/discounts/inputs/sale-filter-input)
+
+Filtering options for sales.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`SaleSortingInput`](/api-reference/discounts/inputs/sale-sorting-input)
+
+Sort sales.
+
+### query [#query]
+
+**`query`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search sales by name, value or type.
+
+:::warning[Deprecated]
+Use `filter.search` input instead.
+:::
+
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

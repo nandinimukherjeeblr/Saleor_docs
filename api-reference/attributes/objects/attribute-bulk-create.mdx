@@ -1,0 +1,64 @@
+---
+title: AttributeBulkCreate Object
+seo:
+  title: AttributeBulkCreate Object
+  description: 'Object: AttributeBulkCreate Object'
+slug: api-reference/attributes/objects/attribute-bulk-create
+sidebar:
+  label: AttributeBulkCreate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_CREATED (async): An attribute was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AttributeBulkCreate {
+  count: Int!
+  results: [AttributeBulkCreateResult!]!
+  errors: [AttributeBulkCreateError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were created.
+### results [#results]
+
+**`results`** · [`[AttributeBulkCreateResult!]!`](/api-reference/attributes/objects/attribute-bulk-create-result)
+
+List of the created attributes.
+### errors [#errors]
+
+**`errors`** · [`[AttributeBulkCreateError!]!`](/api-reference/attributes/objects/attribute-bulk-create-error)
+
+
+
+## Used by
+
+- [attributeBulkCreate (mutations)](/api-reference/attributes/mutations/attribute-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

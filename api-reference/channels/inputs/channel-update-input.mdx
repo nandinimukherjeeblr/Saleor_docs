@@ -1,0 +1,119 @@
+---
+title: ChannelUpdateInput Input Type
+seo:
+  title: ChannelUpdateInput Input Type
+  description: ChannelUpdateInput Input Type - no description
+slug: api-reference/channels/inputs/channel-update-input
+sidebar:
+  label: ChannelUpdateInput
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ChannelUpdateInput {
+  isActive: Boolean
+  stockSettings: StockSettingsInput
+  addShippingZones: [ID!]
+  addWarehouses: [ID!]
+  orderSettings: OrderSettingsInput
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  checkoutSettings: CheckoutSettingsInput
+  paymentSettings: PaymentSettingsInput
+  name: String
+  slug: String
+  defaultCountry: CountryCode
+  removeShippingZones: [ID!]
+  removeWarehouses: [ID!]
+}
+```
+
+
+## Fields
+
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if channel will be set active or not.
+### stockSettings [#stock-settings]
+
+**`stockSettings`** · [`StockSettingsInput`](/api-reference/products/inputs/stock-settings-input)
+
+The channel stock settings.
+### addShippingZones [#add-shipping-zones]
+
+**`addShippingZones`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zones to assign to the channel.
+### addWarehouses [#add-warehouses]
+
+**`addWarehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses to assign to the channel.
+### orderSettings [#order-settings]
+
+**`orderSettings`** · [`OrderSettingsInput`](/api-reference/orders/inputs/order-settings-input)
+
+The channel order settings
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Channel public metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Channel private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### checkoutSettings [#checkout-settings]
+
+**`checkoutSettings`** · [`CheckoutSettingsInput`](/api-reference/checkout/inputs/checkout-settings-input)
+
+The channel checkout settings
+### paymentSettings [#payment-settings]
+
+**`paymentSettings`** · [`PaymentSettingsInput`](/api-reference/payments/inputs/payment-settings-input)
+
+The channel payment settings
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the channel.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the channel.
+### defaultCountry [#default-country]
+
+**`defaultCountry`** · [`CountryCode`](/api-reference/miscellaneous/enums/country-code)
+
+Default country for the channel. Default country can be used in checkout to determine the stock quantities or calculate taxes when the country was not explicitly provided.
+### removeShippingZones [#remove-shipping-zones]
+
+**`removeShippingZones`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zones to unassign from the channel.
+### removeWarehouses [#remove-warehouses]
+
+**`removeWarehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses to unassign from the channel.
+
+## Used by
+
+- [channelUpdate (mutations)](/api-reference/channels/mutations/channel-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

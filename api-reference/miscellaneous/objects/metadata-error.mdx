@@ -1,0 +1,52 @@
+---
+title: MetadataError Object
+seo:
+  title: MetadataError Object
+  description: MetadataError Object - no description
+slug: api-reference/miscellaneous/objects/metadata-error
+sidebar:
+  label: MetadataError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type MetadataError {
+  field: String
+  message: String
+  code: MetadataErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`MetadataErrorCode!`](/api-reference/miscellaneous/enums/metadata-error-code)
+
+The error code.
+
+## Used by
+
+- [DeleteMetadata (objects)](/api-reference/miscellaneous/objects/delete-metadata)
+- [DeletePrivateMetadata (objects)](/api-reference/miscellaneous/objects/delete-private-metadata)
+- [UpdateMetadata (objects)](/api-reference/miscellaneous/objects/update-metadata)
+- [UpdatePrivateMetadata (objects)](/api-reference/miscellaneous/objects/update-private-metadata)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

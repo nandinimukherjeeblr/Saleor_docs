@@ -1,0 +1,57 @@
+---
+title: AppProblemCreateInput Input Type
+seo:
+  title: AppProblemCreateInput Input Type
+  description: AppProblemCreateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/app-problem-create-input
+sidebar:
+  label: AppProblemCreateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppProblemCreateInput {
+  message: String!
+  key: String!
+  criticalThreshold: PositiveInt
+  aggregationPeriod: Minute = 60
+}
+```
+
+
+## Fields
+
+### message [#message]
+
+**`message`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The problem message to display. Must be at least 3 characters. Messages longer than 2048 characters will be truncated to 2048 characters with '...' suffix.
+### key [#key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Key identifying the type of problem. App can add multiple problems under the same key, to merge them together or delete them in batch. Must be between 3 and 128 characters.
+### criticalThreshold [#critical-threshold]
+
+**`criticalThreshold`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+If set, the problem becomes critical when count reaches this value. If sent again with higher value than already counted, problem can be de-escalated.
+### aggregationPeriod [#aggregation-period]
+
+**`aggregationPeriod`** · [`Minute`](/api-reference/miscellaneous/scalars/minute)
+
+Time window in minutes for aggregating problems with the same key. Defaults to 60. If 0, a new problem is always created.
+
+Default: `60`.
+
+## Used by
+
+- [appProblemCreate (mutations)](/api-reference/apps/mutations/app-problem-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

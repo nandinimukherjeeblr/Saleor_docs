@@ -1,0 +1,61 @@
+---
+title: PageFilterInput Input Type
+seo:
+  title: PageFilterInput Input Type
+  description: PageFilterInput Input Type - no description
+slug: api-reference/pages/inputs/page-filter-input
+sidebar:
+  label: PageFilterInput
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageFilterInput {
+  search: String
+  metadata: [MetadataFilter!]
+  pageTypes: [ID!]
+  ids: [ID!]
+  slugs: [String!]
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### pageTypes [#page-types]
+
+**`pageTypes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### slugs [#slugs]
+
+**`slugs`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [pages (queries)](/api-reference/pages/queries/pages)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

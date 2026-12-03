@@ -1,0 +1,49 @@
+---
+title: AttributeValueFilterInput Input Type
+seo:
+  title: AttributeValueFilterInput Input Type
+  description: AttributeValueFilterInput Input Type - no description
+slug: api-reference/attributes/inputs/attribute-value-filter-input
+sidebar:
+  label: AttributeValueFilterInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeValueFilterInput {
+  search: String
+  ids: [ID!]
+  slugs: [String!]
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### slugs [#slugs]
+
+**`slugs`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

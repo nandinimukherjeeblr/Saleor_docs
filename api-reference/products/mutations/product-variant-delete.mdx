@@ -1,0 +1,71 @@
+---
+title: productVariantDelete Mutation
+seo:
+  title: productVariantDelete Mutation
+  description: 'Mutation: productVariantDelete Mutation'
+slug: api-reference/products/mutations/product-variant-delete
+sidebar:
+  label: productVariantDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantDelete(externalReference: String, id: ID, sku: String): ProductVariantDelete
+```
+
+## Returns
+
+[`ProductVariantDelete`](/api-reference/products/objects/product-variant-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productVariant: ProductVariant
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a product variant to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product variant to delete.
+
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of a product variant to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

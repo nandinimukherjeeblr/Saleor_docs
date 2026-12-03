@@ -1,0 +1,58 @@
+---
+title: taxClassCreate Mutation
+seo:
+  title: taxClassCreate Mutation
+  description: 'Mutation: taxClassCreate Mutation'
+slug: api-reference/taxes/mutations/tax-class-create
+sidebar:
+  label: taxClassCreate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Creates a tax class. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+taxClassCreate(input: TaxClassCreateInput!): TaxClassCreate
+```
+
+## Returns
+
+[`TaxClassCreate`](/api-reference/taxes/objects/tax-class-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxClassCreate {
+  errors: [TaxClassCreateError!]!
+  taxClass: TaxClass
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`TaxClassCreateInput!`](/api-reference/taxes/inputs/tax-class-create-input)
+
+Fields required to create a tax class.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: CustomerTypeUnassignAttributesError Object
+seo:
+  title: CustomerTypeUnassignAttributesError Object
+  description: CustomerTypeUnassignAttributesError Object - no description
+slug: api-reference/users/objects/customer-type-unassign-attributes-error
+sidebar:
+  label: CustomerTypeUnassignAttributesError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeUnassignAttributesError {
+  field: String
+  message: String
+  code: CustomerTypeUnassignAttributesErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CustomerTypeUnassignAttributesErrorCode!`](/api-reference/users/enums/customer-type-unassign-attributes-error-code)
+
+The error code.
+
+## Used by
+
+- [CustomerTypeUnassignAttributes (objects)](/api-reference/users/objects/customer-type-unassign-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

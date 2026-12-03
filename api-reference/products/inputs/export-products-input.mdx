@@ -1,0 +1,61 @@
+---
+title: ExportProductsInput Input Type
+seo:
+  title: ExportProductsInput Input Type
+  description: ExportProductsInput Input Type - no description
+slug: api-reference/products/inputs/export-products-input
+sidebar:
+  label: ExportProductsInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExportProductsInput {
+  scope: ExportScope!
+  filter: ProductFilterInput
+  ids: [ID!]
+  exportInfo: ExportInfoInput
+  fileType: FileTypesEnum!
+}
+```
+
+
+## Fields
+
+### scope [#scope]
+
+**`scope`** · [`ExportScope!`](/api-reference/products/enums/export-scope)
+
+Determine which products should be exported.
+### filter [#filter]
+
+**`filter`** · [`ProductFilterInput`](/api-reference/products/inputs/product-filter-input)
+
+Filtering options for products.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of products IDs to export.
+### exportInfo [#export-info]
+
+**`exportInfo`** · [`ExportInfoInput`](/api-reference/products/inputs/export-info-input)
+
+Input with info about fields which should be exported.
+### fileType [#file-type]
+
+**`fileType`** · [`FileTypesEnum!`](/api-reference/miscellaneous/enums/file-types-enum)
+
+Type of exported file.
+
+## Used by
+
+- [exportProducts (mutations)](/api-reference/deprecated/products/mutations/export-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

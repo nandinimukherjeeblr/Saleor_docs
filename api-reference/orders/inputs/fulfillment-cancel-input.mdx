@@ -1,0 +1,37 @@
+---
+title: FulfillmentCancelInput Input Type
+seo:
+  title: FulfillmentCancelInput Input Type
+  description: FulfillmentCancelInput Input Type - no description
+slug: api-reference/orders/inputs/fulfillment-cancel-input
+sidebar:
+  label: FulfillmentCancelInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input FulfillmentCancelInput {
+  warehouseId: ID
+}
+```
+
+
+## Fields
+
+### warehouseId [#warehouse-id]
+
+**`warehouseId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a warehouse where items will be restocked. Optional when fulfillment is in WAITING_FOR_APPROVAL state.
+
+## Used by
+
+- [orderFulfillmentCancel (mutations)](/api-reference/orders/mutations/order-fulfillment-cancel)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

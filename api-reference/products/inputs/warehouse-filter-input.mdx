@@ -1,0 +1,73 @@
+---
+title: WarehouseFilterInput Input Type
+seo:
+  title: WarehouseFilterInput Input Type
+  description: WarehouseFilterInput Input Type - no description
+slug: api-reference/products/inputs/warehouse-filter-input
+sidebar:
+  label: WarehouseFilterInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input WarehouseFilterInput {
+  clickAndCollectOption: WarehouseClickAndCollectOptionEnum
+  metadata: [MetadataFilter!]
+  search: String
+  ids: [ID!]
+  isPrivate: Boolean
+  channels: [ID!]
+  slugs: [String!]
+}
+```
+
+
+## Fields
+
+### clickAndCollectOption [#click-and-collect-option]
+
+**`clickAndCollectOption`** · [`WarehouseClickAndCollectOptionEnum`](/api-reference/products/enums/warehouse-click-and-collect-option-enum)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### isPrivate [#is-private]
+
+**`isPrivate`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### slugs [#slugs]
+
+**`slugs`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [warehouses (queries)](/api-reference/products/queries/warehouses)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

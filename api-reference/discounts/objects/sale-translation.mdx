@@ -1,0 +1,67 @@
+---
+title: SaleTranslation Object
+seo:
+  title: SaleTranslation Object
+  description: 'Object: SaleTranslation Object'
+slug: api-reference/discounts/objects/sale-translation
+sidebar:
+  label: SaleTranslation
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents sale translations.
+
+DEPRECATED: this type will be removed. Use `PromotionTranslation` instead.
+
+
+
+```graphql
+type SaleTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String
+  translatableContent: SaleTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the sale translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated name of sale.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`SaleTranslatableContent`](/api-reference/discounts/objects/sale-translatable-content)
+
+Represents the sale fields to translate.
+
+## Used by
+
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+- [SaleTranslatableContent (objects)](/api-reference/discounts/objects/sale-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

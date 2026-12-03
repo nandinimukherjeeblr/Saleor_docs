@@ -1,0 +1,70 @@
+---
+title: VariantMediaUnassign Object
+seo:
+  title: VariantMediaUnassign Object
+  description: 'Object: VariantMediaUnassign Object'
+slug: api-reference/products/objects/variant-media-unassign
+sidebar:
+  label: VariantMediaUnassign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Unassign an media from a product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type VariantMediaUnassign {
+  productVariant: ProductVariant
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+
+### media [#media]
+
+**`media`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [variantMediaUnassign (mutations)](/api-reference/products/mutations/variant-media-unassign)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

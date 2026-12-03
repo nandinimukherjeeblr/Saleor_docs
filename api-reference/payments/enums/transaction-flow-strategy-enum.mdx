@@ -1,0 +1,54 @@
+---
+title: TransactionFlowStrategyEnum Enum
+seo:
+  title: TransactionFlowStrategyEnum Enum
+  description: 'Enum: TransactionFlowStrategyEnum Enum'
+slug: api-reference/payments/enums/transaction-flow-strategy-enum
+sidebar:
+  label: TransactionFlowStrategyEnum
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Determine the transaction flow strategy.
+
+    AUTHORIZATION - the processed transaction should be only authorized
+    CHARGE - the processed transaction should be charged.
+
+
+
+```graphql
+enum TransactionFlowStrategyEnum {
+  AUTHORIZATION
+  CHARGE
+}
+```
+
+
+## Values
+
+### AUTHORIZATION [#authorization]
+
+`AUTHORIZATION`
+
+
+
+### CHARGE [#charge]
+
+`CHARGE`
+
+
+
+## Used by
+
+- [PaymentSettings (objects)](/api-reference/miscellaneous/objects/payment-settings)
+- [PaymentSettingsInput (inputs)](/api-reference/payments/inputs/payment-settings-input)
+- [transactionInitialize (mutations)](/api-reference/payments/mutations/transaction-initialize)
+- [TransactionProcessAction (objects)](/api-reference/payments/objects/transaction-process-action)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,53 @@
+---
+title: TaxConfigurationUpdate Object
+seo:
+  title: TaxConfigurationUpdate Object
+  description: 'Object: TaxConfigurationUpdate Object'
+slug: api-reference/taxes/objects/tax-configuration-update
+sidebar:
+  label: TaxConfigurationUpdate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Updates tax configuration for a channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxConfigurationUpdate {
+  errors: [TaxConfigurationUpdateError!]!
+  taxConfiguration: TaxConfiguration
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TaxConfigurationUpdateError!]!`](/api-reference/taxes/objects/tax-configuration-update-error)
+
+
+### taxConfiguration [#tax-configuration]
+
+**`taxConfiguration`** · [`TaxConfiguration`](/api-reference/taxes/objects/tax-configuration)
+
+
+
+## Used by
+
+- [taxConfigurationUpdate (mutations)](/api-reference/taxes/mutations/tax-configuration-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: CustomerTypeCountableConnection Object
+seo:
+  title: CustomerTypeCountableConnection Object
+  description: CustomerTypeCountableConnection Object - no description
+slug: api-reference/users/objects/customer-type-countable-connection
+sidebar:
+  label: CustomerTypeCountableConnection
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CustomerTypeCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[CustomerTypeCountableEdge!]!`](/api-reference/users/objects/customer-type-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [customerTypes (queries)](/api-reference/users/queries/customer-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

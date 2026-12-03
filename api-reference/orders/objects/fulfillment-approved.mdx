@@ -1,0 +1,77 @@
+---
+title: FulfillmentApproved Object
+seo:
+  title: FulfillmentApproved Object
+  description: 'Object: FulfillmentApproved Object'
+slug: api-reference/orders/objects/fulfillment-approved
+sidebar:
+  label: FulfillmentApproved
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Event sent when fulfillment is approved.
+
+
+
+```graphql
+type FulfillmentApproved implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  fulfillment: Fulfillment
+  order: Order
+  notifyCustomer: Boolean!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### fulfillment [#fulfillment]
+
+**`fulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+The fulfillment the event relates to.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+The order the fulfillment belongs to.
+### notifyCustomer [#notify-customer]
+
+**`notifyCustomer`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, send a notification to the customer.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

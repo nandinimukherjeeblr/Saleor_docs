@@ -1,0 +1,65 @@
+---
+title: RefundReasonReferenceTypeClear Object
+seo:
+  title: RefundReasonReferenceTypeClear Object
+  description: 'Object: RefundReasonReferenceTypeClear Object'
+slug: api-reference/orders/objects/refund-reason-reference-type-clear
+sidebar:
+  label: RefundReasonReferenceTypeClear
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type RefundReasonReferenceTypeClear {
+  refundSettings: RefundSettings!
+  refundSettingsErrors: [RefundReasonReferenceTypeClearError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [RefundReasonReferenceTypeClearError!]!
+}
+```
+
+
+## Fields
+
+### refundSettings [#refund-settings]
+
+**`refundSettings`** · [`RefundSettings!`](/api-reference/orders/objects/refund-settings)
+
+Refund settings.
+### refundSettingsErrors [#refund-settings-errors]
+
+**`refundSettingsErrors`** · [`[RefundReasonReferenceTypeClearError!]!`](/api-reference/shop/objects/refund-reason-reference-type-clear-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[RefundReasonReferenceTypeClearError!]!`](/api-reference/shop/objects/refund-reason-reference-type-clear-error)
+
+
+
+## Used by
+
+- [refundReasonReferenceClear (mutations)](/api-reference/orders/mutations/refund-reason-reference-clear)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

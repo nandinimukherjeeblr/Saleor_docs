@@ -1,0 +1,96 @@
+---
+title: Stock Object
+seo:
+  title: Stock Object
+  description: 'Object: Stock Object'
+slug: api-reference/products/objects/stock
+sidebar:
+  label: Stock
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents stock.
+
+
+
+```graphql
+type Stock implements Node {
+  id: ID!
+  warehouse: Warehouse!
+  productVariant: ProductVariant!
+  quantity: Int!
+  quantityAllocated: Int!
+  quantityReserved: Int!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of stock.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse!`](/api-reference/products/objects/warehouse)
+
+The warehouse associated with the stock.
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant!`](/api-reference/products/objects/product-variant)
+
+Information about the product variant.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity of a product in the warehouse's possession, including the allocated stock that is waiting for shipment.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS" />
+
+
+### quantityAllocated [#quantity-allocated]
+
+**`quantityAllocated`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity allocated for orders.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS" />
+
+
+### quantityReserved [#quantity-reserved]
+
+**`quantityReserved`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity reserved for checkouts.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS" />
+
+
+
+## Used by
+
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [StockBulkResult (objects)](/api-reference/products/objects/stock-bulk-result)
+- [StockCountableEdge (objects)](/api-reference/products/objects/stock-countable-edge)
+- [stock (queries)](/api-reference/products/queries/stock)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

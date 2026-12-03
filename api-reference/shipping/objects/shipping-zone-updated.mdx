@@ -1,0 +1,71 @@
+---
+title: ShippingZoneUpdated Object
+seo:
+  title: ShippingZoneUpdated Object
+  description: 'Object: ShippingZoneUpdated Object'
+slug: api-reference/shipping/objects/shipping-zone-updated
+sidebar:
+  label: ShippingZoneUpdated
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Event sent when shipping zone is updated.
+
+
+
+```graphql
+type ShippingZoneUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  shippingZone(channel: String): ShippingZone
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ShippingZone`](/api-reference/shipping/objects/shipping-zone)
+
+The shipping zone the event relates to.
+
+#### channel [#shipping-zone-updated-shipping-zone-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

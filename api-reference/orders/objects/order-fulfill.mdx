@@ -1,0 +1,84 @@
+---
+title: OrderFulfill Object
+seo:
+  title: OrderFulfill Object
+  description: 'Object: OrderFulfill Object'
+slug: api-reference/orders/objects/order-fulfill
+sidebar:
+  label: OrderFulfill
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates new fulfillments for an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_CREATED (async): A new fulfillment is created.
+- ORDER_FULFILLED (async): Order is fulfilled.
+- FULFILLMENT_TRACKING_NUMBER_UPDATED (async): Sent when fulfillment tracking number is updated.
+- FULFILLMENT_APPROVED (async): A fulfillment is approved.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_CREATED, ORDER_FULFILLED, FULFILLMENT_TRACKING_NUMBER_UPDATED, FULFILLMENT_APPROVED], syncEvents: [])
+```
+
+
+
+```graphql
+type OrderFulfill {
+  fulfillments: [Fulfillment!]
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### fulfillments [#fulfillments]
+
+**`fulfillments`** · [`[Fulfillment!]`](/api-reference/orders/objects/fulfillment)
+
+List of created fulfillments.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Fulfilled order.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfill (mutations)](/api-reference/orders/mutations/order-fulfill)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

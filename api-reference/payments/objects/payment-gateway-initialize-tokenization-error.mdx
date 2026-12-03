@@ -1,0 +1,49 @@
+---
+title: PaymentGatewayInitializeTokenizationError Object
+seo:
+  title: PaymentGatewayInitializeTokenizationError Object
+  description: PaymentGatewayInitializeTokenizationError Object - no description
+slug: api-reference/payments/objects/payment-gateway-initialize-tokenization-error
+sidebar:
+  label: PaymentGatewayInitializeTokenizationError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PaymentGatewayInitializeTokenizationError {
+  field: String
+  message: String
+  code: PaymentGatewayInitializeTokenizationErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PaymentGatewayInitializeTokenizationErrorCode!`](/api-reference/payments/enums/payment-gateway-initialize-tokenization-error-code)
+
+The error code.
+
+## Used by
+
+- [PaymentGatewayInitializeTokenization (objects)](/api-reference/payments/objects/payment-gateway-initialize-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

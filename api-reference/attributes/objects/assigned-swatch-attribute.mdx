@@ -1,0 +1,49 @@
+---
+title: AssignedSwatchAttribute Object
+seo:
+  title: AssignedSwatchAttribute Object
+  description: 'Object: AssignedSwatchAttribute Object'
+slug: api-reference/attributes/objects/assigned-swatch-attribute
+sidebar:
+  label: AssignedSwatchAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a swatch attribute.
+
+
+
+
+
+```graphql
+type AssignedSwatchAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: AssignedSwatchAttributeValue
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`AssignedSwatchAttributeValue`](/api-reference/attributes/objects/assigned-swatch-attribute-value)
+
+The assigned swatch value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

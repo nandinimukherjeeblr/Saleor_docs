@@ -1,0 +1,73 @@
+---
+title: PageWhereInput Input Type
+seo:
+  title: PageWhereInput Input Type
+  description: PageWhereInput Input Type - no description
+slug: api-reference/pages/inputs/page-where-input
+sidebar:
+  label: PageWhereInput
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageWhereInput {
+  metadata: MetadataFilterInput
+  ids: [ID!]
+  slug: StringFilterInput
+  pageType: GlobalIDFilterInput
+  attributes: [AssignedAttributeWhereInput!]
+  AND: [PageWhereInput!]
+  OR: [PageWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by page slug.
+### pageType [#page-type]
+
+**`pageType`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by page type.
+### attributes [#attributes]
+
+**`attributes`** · [`[AssignedAttributeWhereInput!]`](/api-reference/miscellaneous/inputs/assigned-attribute-where-input)
+
+Filter by attributes associated with the page.
+### AND [#and]
+
+**`AND`** · [`[PageWhereInput!]`](/api-reference/pages/inputs/page-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[PageWhereInput!]`](/api-reference/pages/inputs/page-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [pages (queries)](/api-reference/pages/queries/pages)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

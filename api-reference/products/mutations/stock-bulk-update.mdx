@@ -1,0 +1,76 @@
+---
+title: stockBulkUpdate Mutation
+seo:
+  title: stockBulkUpdate Mutation
+  description: 'Mutation: stockBulkUpdate Mutation'
+slug: api-reference/products/mutations/stock-bulk-update
+sidebar:
+  label: stockBulkUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates stocks for a given variant and warehouse. Variant and warehouse selectors have to be the same for all stock inputs. Is not allowed to use 'variantId' in one input and 'variantExternalReference' in another. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- PRODUCT_VARIANT_STOCK_UPDATED (async): A product variant stock details were updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_STOCK_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+stockBulkUpdate(errorPolicy: ErrorPolicyEnum, stocks: [StockBulkUpdateInput!]!): StockBulkUpdate
+```
+
+## Returns
+
+[`StockBulkUpdate`](/api-reference/products/objects/stock-bulk-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StockBulkUpdate {
+  count: Int!
+  results: [StockBulkResult!]!
+  errors: [StockBulkUpdateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### stocks [#stocks]
+
+**`stocks`** · [`[StockBulkUpdateInput!]!`](/api-reference/products/inputs/stock-bulk-update-input)
+
+Input list of stocks to update.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

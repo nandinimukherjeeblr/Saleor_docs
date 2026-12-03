@@ -1,0 +1,66 @@
+---
+title: CustomerTypeAssignAttributes Object
+seo:
+  title: CustomerTypeAssignAttributes Object
+  description: 'Object: CustomerTypeAssignAttributes Object'
+slug: api-reference/users/objects/customer-type-assign-attributes
+sidebar:
+  label: CustomerTypeAssignAttributes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Assign attributes to a given customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_UPDATED (async): A customer type was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerTypeAssignAttributes {
+  customerType: CustomerType
+  errors: [CustomerTypeAssignAttributesError!]!
+}
+```
+
+
+## Fields
+
+### customerType [#customer-type]
+
+**`customerType`** · [`CustomerType`](/api-reference/users/objects/customer-type)
+
+The updated customer type.
+### errors [#errors]
+
+**`errors`** · [`[CustomerTypeAssignAttributesError!]!`](/api-reference/users/objects/customer-type-assign-attributes-error)
+
+
+
+## Used by
+
+- [customerTypeAssignAttributes (mutations)](/api-reference/users/mutations/customer-type-assign-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

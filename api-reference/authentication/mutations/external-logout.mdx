@@ -1,0 +1,59 @@
+---
+title: externalLogout Mutation
+seo:
+  title: externalLogout Mutation
+  description: 'Mutation: externalLogout Mutation'
+slug: api-reference/authentication/mutations/external-logout
+sidebar:
+  label: externalLogout
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Logout user by custom plugin.
+
+
+
+```graphql
+externalLogout(input: JSONString!, pluginId: String!): ExternalLogout
+```
+
+## Returns
+
+[`ExternalLogout`](/api-reference/authentication/objects/external-logout)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExternalLogout {
+  logoutData: JSONString
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`JSONString!`](/api-reference/miscellaneous/scalars/jsonstring)
+
+The data required by plugin to proceed the logout process.
+
+### pluginId [#plugin-id]
+
+**`pluginId`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The ID of the authentication plugin.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

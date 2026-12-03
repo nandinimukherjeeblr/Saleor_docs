@@ -1,0 +1,95 @@
+---
+title: OrderBulkCreateDeliveryMethodInput Input Type
+seo:
+  title: OrderBulkCreateDeliveryMethodInput Input Type
+  description: OrderBulkCreateDeliveryMethodInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-delivery-method-input
+sidebar:
+  label: OrderBulkCreateDeliveryMethodInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateDeliveryMethodInput {
+  warehouseId: ID
+  warehouseName: String
+  shippingMethodId: ID
+  shippingMethodName: String
+  shippingPrice: TaxedMoneyInput
+  shippingTaxRate: PositiveDecimal
+  shippingTaxClassId: ID
+  shippingTaxClassName: String
+  shippingTaxClassMetadata: [MetadataInput!]
+  shippingTaxClassPrivateMetadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### warehouseId [#warehouse-id]
+
+**`warehouseId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the warehouse.
+### warehouseName [#warehouse-name]
+
+**`warehouseName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the warehouse.
+### shippingMethodId [#shipping-method-id]
+
+**`shippingMethodId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the shipping method.
+### shippingMethodName [#shipping-method-name]
+
+**`shippingMethodName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the shipping method.
+### shippingPrice [#shipping-price]
+
+**`shippingPrice`** · [`TaxedMoneyInput`](/api-reference/orders/inputs/taxed-money-input)
+
+The price of the shipping.
+### shippingTaxRate [#shipping-tax-rate]
+
+**`shippingTaxRate`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Tax rate of the shipping.
+### shippingTaxClassId [#shipping-tax-class-id]
+
+**`shippingTaxClassId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the tax class.
+### shippingTaxClassName [#shipping-tax-class-name]
+
+**`shippingTaxClassName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the tax class.
+### shippingTaxClassMetadata [#shipping-tax-class-metadata]
+
+**`shippingTaxClassMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Metadata of the tax class. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### shippingTaxClassPrivateMetadata [#shipping-tax-class-private-metadata]
+
+**`shippingTaxClassPrivateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Private metadata of the tax class. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,76 @@
+---
+title: saleCreate Mutation
+seo:
+  title: saleCreate Mutation
+  description: 'Mutation: saleCreate Mutation'
+slug: api-reference/deprecated/discounts/mutations/sale-create
+sidebar:
+  label: saleCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Creates a new sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_CREATED (async): A sale was created.
+
+:::warning[Deprecated]
+Use `promotionCreate` mutation instead.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+saleCreate(input: SaleInput!): SaleCreate
+```
+
+## Returns
+
+[`SaleCreate`](/api-reference/discounts/objects/sale-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleCreate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  sale: Sale
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`SaleInput!`](/api-reference/discounts/inputs/sale-input)
+
+Fields required to create a sale.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,73 @@
+---
+title: CardPaymentMethodDetails Object
+seo:
+  title: CardPaymentMethodDetails Object
+  description: 'Object: CardPaymentMethodDetails Object'
+slug: api-reference/miscellaneous/objects/card-payment-method-details
+sidebar:
+  label: CardPaymentMethodDetails
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a card payment method used for a transaction.
+
+
+
+
+
+```graphql
+type CardPaymentMethodDetails implements PaymentMethodDetails {
+  name: String!
+  brand: String
+  firstDigits: String
+  lastDigits: String
+  expMonth: Int
+  expYear: Int
+}
+```
+
+
+## Interfaces
+
+[`PaymentMethodDetails`](/api-reference/miscellaneous/interfaces/payment-method-details)
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the payment method.
+### brand [#brand]
+
+**`brand`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Card brand.
+### firstDigits [#first-digits]
+
+**`firstDigits`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+First 4 digits of the card number.
+### lastDigits [#last-digits]
+
+**`lastDigits`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Last 4 digits of the card number.
+### expMonth [#exp-month]
+
+**`expMonth`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Two-digit number representing the card’s expiration month.
+### expYear [#exp-year]
+
+**`expYear`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Four-digit number representing the card’s expiration year.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

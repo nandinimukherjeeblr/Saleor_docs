@@ -1,0 +1,43 @@
+---
+title: OrderFulfillLineInput Input Type
+seo:
+  title: OrderFulfillLineInput Input Type
+  description: OrderFulfillLineInput Input Type - no description
+slug: api-reference/orders/inputs/order-fulfill-line-input
+sidebar:
+  label: OrderFulfillLineInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderFulfillLineInput {
+  orderLineId: ID
+  stocks: [OrderFulfillStockInput!]!
+}
+```
+
+
+## Fields
+
+### orderLineId [#order-line-id]
+
+**`orderLineId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the order line.
+### stocks [#stocks]
+
+**`stocks`** · [`[OrderFulfillStockInput!]!`](/api-reference/orders/inputs/order-fulfill-stock-input)
+
+List of stock items to create.
+
+## Used by
+
+- [OrderFulfillInput (inputs)](/api-reference/orders/inputs/order-fulfill-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,60 @@
+---
+title: shippingPriceCreate Mutation
+seo:
+  title: shippingPriceCreate Mutation
+  description: 'Mutation: shippingPriceCreate Mutation'
+slug: api-reference/shipping/mutations/shipping-price-create
+sidebar:
+  label: shippingPriceCreate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Creates a new shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingPriceCreate(input: ShippingPriceInput!): ShippingPriceCreate
+```
+
+## Returns
+
+[`ShippingPriceCreate`](/api-reference/shipping/objects/shipping-price-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingPriceCreate {
+  shippingZone: ShippingZone
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ShippingPriceInput!`](/api-reference/shipping/inputs/shipping-price-input)
+
+Fields required to create a shipping price.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

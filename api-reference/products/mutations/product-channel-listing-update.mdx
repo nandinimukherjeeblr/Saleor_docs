@@ -1,0 +1,65 @@
+---
+title: productChannelListingUpdate Mutation
+seo:
+  title: productChannelListingUpdate Mutation
+  description: 'Mutation: productChannelListingUpdate Mutation'
+slug: api-reference/products/mutations/product-channel-listing-update
+sidebar:
+  label: productChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage product's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productChannelListingUpdate(id: ID!, input: ProductChannelListingUpdateInput!): ProductChannelListingUpdate
+```
+
+## Returns
+
+[`ProductChannelListingUpdate`](/api-reference/products/objects/product-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductChannelListingUpdate {
+  product: Product
+  productChannelListingErrors: [ProductChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductChannelListingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product to update.
+
+### input [#input]
+
+**`input`** · [`ProductChannelListingUpdateInput!`](/api-reference/products/inputs/product-channel-listing-update-input)
+
+Fields required to create or update product channel listings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

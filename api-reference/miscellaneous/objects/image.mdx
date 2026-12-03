@@ -1,0 +1,51 @@
+---
+title: Image Object
+seo:
+  title: Image Object
+  description: 'Object: Image Object'
+slug: api-reference/miscellaneous/objects/image
+sidebar:
+  label: Image
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents an image.
+
+
+
+```graphql
+type Image {
+  url: String!
+  alt: String
+}
+```
+
+
+## Fields
+
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The URL of the image.
+### alt [#alt]
+
+**`alt`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Alt text for an image.
+
+## Used by
+
+- [OrderLine (objects)](/api-reference/orders/objects/order-line)
+- [Category (objects)](/api-reference/products/objects/category)
+- [Collection (objects)](/api-reference/products/objects/collection)
+- [Product (objects)](/api-reference/products/objects/product)
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

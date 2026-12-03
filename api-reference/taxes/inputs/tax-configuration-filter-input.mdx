@@ -1,0 +1,43 @@
+---
+title: TaxConfigurationFilterInput Input Type
+seo:
+  title: TaxConfigurationFilterInput Input Type
+  description: TaxConfigurationFilterInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-configuration-filter-input
+sidebar:
+  label: TaxConfigurationFilterInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxConfigurationFilterInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [taxConfigurations (queries)](/api-reference/taxes/queries/tax-configurations)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: ExportVoucherCodes Object
+seo:
+  title: ExportVoucherCodes Object
+  description: 'Object: ExportVoucherCodes Object'
+slug: api-reference/discounts/objects/export-voucher-codes
+sidebar:
+  label: ExportVoucherCodes
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Export voucher codes to csv/xlsx file.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_CODE_EXPORT_COMPLETED (async): A notification for the exported file.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_CODE_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+type ExportVoucherCodes {
+  exportFile: ExportFile
+  errors: [ExportError!]!
+}
+```
+
+
+## Fields
+
+### exportFile [#export-file]
+
+**`exportFile`** · [`ExportFile`](/api-reference/miscellaneous/objects/export-file)
+
+The newly created export file job which is responsible for export data.
+### errors [#errors]
+
+**`errors`** · [`[ExportError!]!`](/api-reference/miscellaneous/objects/export-error)
+
+
+
+## Used by
+
+- [exportVoucherCodes (mutations)](/api-reference/deprecated/discounts/mutations/export-voucher-codes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

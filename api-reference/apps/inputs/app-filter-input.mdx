@@ -1,0 +1,49 @@
+---
+title: AppFilterInput Input Type
+seo:
+  title: AppFilterInput Input Type
+  description: AppFilterInput Input Type - no description
+slug: api-reference/apps/inputs/app-filter-input
+sidebar:
+  label: AppFilterInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppFilterInput {
+  search: String
+  isActive: Boolean
+  type: AppTypeEnum
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### type [#type]
+
+**`type`** · [`AppTypeEnum`](/api-reference/apps/enums/app-type-enum)
+
+
+
+## Used by
+
+- [apps (queries)](/api-reference/apps/queries/apps)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

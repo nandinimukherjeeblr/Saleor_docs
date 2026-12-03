@@ -1,0 +1,63 @@
+---
+title: PromotionUpdateInput Input Type
+seo:
+  title: PromotionUpdateInput Input Type
+  description: PromotionUpdateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/promotion-update-input
+sidebar:
+  label: PromotionUpdateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionUpdateInput {
+  description: JSON
+  startDate: DateTime
+  endDate: DateTime
+  externalReference: String
+  name: String
+}
+```
+
+
+## Fields
+
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Promotion description.
+### startDate [#start-date]
+
+**`startDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The start date of the promotion in ISO 8601 format.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The end date of the promotion in ISO 8601 format.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this promotion.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Promotion name.
+
+## Used by
+
+- [promotionUpdate (mutations)](/api-reference/discounts/mutations/promotion-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

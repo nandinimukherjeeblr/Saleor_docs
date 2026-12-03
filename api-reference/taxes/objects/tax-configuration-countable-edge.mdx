@@ -1,0 +1,43 @@
+---
+title: TaxConfigurationCountableEdge Object
+seo:
+  title: TaxConfigurationCountableEdge Object
+  description: TaxConfigurationCountableEdge Object - no description
+slug: api-reference/taxes/objects/tax-configuration-countable-edge
+sidebar:
+  label: TaxConfigurationCountableEdge
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxConfigurationCountableEdge {
+  node: TaxConfiguration!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`TaxConfiguration!`](/api-reference/taxes/objects/tax-configuration)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [TaxConfigurationCountableConnection (objects)](/api-reference/taxes/objects/tax-configuration-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

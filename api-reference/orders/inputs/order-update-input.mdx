@@ -1,0 +1,83 @@
+---
+title: OrderUpdateInput Input Type
+seo:
+  title: OrderUpdateInput Input Type
+  description: OrderUpdateInput Input Type - no description
+slug: api-reference/orders/inputs/order-update-input
+sidebar:
+  label: OrderUpdateInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderUpdateInput {
+  billingAddress: AddressInput
+  userEmail: String
+  shippingAddress: AddressInput
+  externalReference: String
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  languageCode: LanguageCodeEnum
+}
+```
+
+
+## Fields
+
+### billingAddress [#billing-address]
+
+**`billingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Billing address of the customer.
+### userEmail [#user-email]
+
+**`userEmail`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Email address of the customer.
+### shippingAddress [#shipping-address]
+
+**`shippingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Shipping address of the customer.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this order.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Order public metadata. 
+
+Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Order private metadata. 
+
+Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Order language code.
+
+
+
+## Used by
+
+- [orderUpdate (mutations)](/api-reference/orders/mutations/order-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

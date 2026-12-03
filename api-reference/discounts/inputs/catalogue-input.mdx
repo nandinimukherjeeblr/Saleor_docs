@@ -1,0 +1,58 @@
+---
+title: CatalogueInput Input Type
+seo:
+  title: CatalogueInput Input Type
+  description: CatalogueInput Input Type - no description
+slug: api-reference/discounts/inputs/catalogue-input
+sidebar:
+  label: CatalogueInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CatalogueInput {
+  products: [ID!]
+  categories: [ID!]
+  collections: [ID!]
+  variants: [ID!]
+}
+```
+
+
+## Fields
+
+### products [#products]
+
+**`products`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Products related to the discount.
+### categories [#categories]
+
+**`categories`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Categories related to the discount.
+### collections [#collections]
+
+**`collections`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Collections related to the discount.
+### variants [#variants]
+
+**`variants`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Product variant related to the discount.
+
+## Used by
+
+- [saleCataloguesAdd (mutations)](/api-reference/deprecated/discounts/mutations/sale-catalogues-add)
+- [saleCataloguesRemove (mutations)](/api-reference/deprecated/discounts/mutations/sale-catalogues-remove)
+- [voucherCataloguesAdd (mutations)](/api-reference/discounts/mutations/voucher-catalogues-add)
+- [voucherCataloguesRemove (mutations)](/api-reference/discounts/mutations/voucher-catalogues-remove)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

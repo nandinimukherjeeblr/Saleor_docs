@@ -1,0 +1,53 @@
+---
+title: TransactionRequestAction Object
+seo:
+  title: TransactionRequestAction Object
+  description: 'Object: TransactionRequestAction Object'
+slug: api-reference/payments/objects/transaction-request-action
+sidebar:
+  label: TransactionRequestAction
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Request an action for payment transaction. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="HANDLE_PAYMENTS" />
+
+
+
+
+
+```graphql
+type TransactionRequestAction {
+  transaction: TransactionItem
+  errors: [TransactionRequestActionError!]!
+}
+```
+
+
+## Fields
+
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+
+### errors [#errors]
+
+**`errors`** · [`[TransactionRequestActionError!]!`](/api-reference/payments/objects/transaction-request-action-error)
+
+
+
+## Used by
+
+- [transactionRequestAction (mutations)](/api-reference/payments/mutations/transaction-request-action)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

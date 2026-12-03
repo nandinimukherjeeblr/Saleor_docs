@@ -1,0 +1,49 @@
+---
+title: CheckoutDelete Object
+seo:
+  title: CheckoutDelete Object
+  description: 'Object: CheckoutDelete Object'
+slug: api-reference/checkout/objects/checkout-delete
+sidebar:
+  label: CheckoutDelete
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+Deletes a checkout.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHECKOUTS" />
+
+
+
+
+
+```graphql
+type CheckoutDelete {
+  errors: [CheckoutDeleteError!]!
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[CheckoutDeleteError!]!`](/api-reference/checkout/objects/checkout-delete-error)
+
+
+
+## Used by
+
+- [checkoutDelete (mutations)](/api-reference/checkout/mutations/checkout-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

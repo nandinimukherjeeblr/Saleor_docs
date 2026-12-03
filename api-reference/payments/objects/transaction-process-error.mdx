@@ -1,0 +1,49 @@
+---
+title: TransactionProcessError Object
+seo:
+  title: TransactionProcessError Object
+  description: TransactionProcessError Object - no description
+slug: api-reference/payments/objects/transaction-process-error
+sidebar:
+  label: TransactionProcessError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionProcessError {
+  field: String
+  message: String
+  code: TransactionProcessErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TransactionProcessErrorCode!`](/api-reference/payments/enums/transaction-process-error-code)
+
+The error code.
+
+## Used by
+
+- [TransactionProcess (objects)](/api-reference/payments/objects/transaction-process)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

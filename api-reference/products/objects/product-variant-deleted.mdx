@@ -1,0 +1,71 @@
+---
+title: ProductVariantDeleted Object
+seo:
+  title: ProductVariantDeleted Object
+  description: 'Object: ProductVariantDeleted Object'
+slug: api-reference/products/objects/product-variant-deleted
+sidebar:
+  label: ProductVariantDeleted
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Event sent when product variant is deleted.
+
+
+
+```graphql
+type ProductVariantDeleted implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant(channel: String): ProductVariant
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+The product variant the event relates to.
+
+#### channel [#product-variant-deleted-product-variant-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

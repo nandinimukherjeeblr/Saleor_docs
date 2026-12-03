@@ -1,0 +1,68 @@
+---
+title: orderFulfillmentReturnProducts Mutation
+seo:
+  title: orderFulfillmentReturnProducts Mutation
+  description: 'Mutation: orderFulfillmentReturnProducts Mutation'
+slug: api-reference/orders/mutations/order-fulfillment-return-products
+sidebar:
+  label: orderFulfillmentReturnProducts
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Return products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderFulfillmentReturnProducts(input: OrderReturnProductsInput!, order: ID!): FulfillmentReturnProducts
+```
+
+## Returns
+
+[`FulfillmentReturnProducts`](/api-reference/orders/objects/fulfillment-return-products)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type FulfillmentReturnProducts {
+  returnFulfillment: Fulfillment
+  replaceFulfillment: Fulfillment
+  order: Order
+  replaceOrder: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`OrderReturnProductsInput!`](/api-reference/orders/inputs/order-return-products-input)
+
+Fields required to return products.
+
+### order [#order]
+
+**`order`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,78 @@
+---
+title: PromotionTranslatableContent Object
+seo:
+  title: PromotionTranslatableContent Object
+  description: 'Object: PromotionTranslatableContent Object'
+slug: api-reference/discounts/objects/promotion-translatable-content
+sidebar:
+  label: PromotionTranslatableContent
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents promotion's original translatable fields and related translations.
+
+
+
+```graphql
+type PromotionTranslatableContent implements Node {
+  id: ID!
+  promotionId: ID!
+  name: String!
+  description: JSONString
+  translation(languageCode: LanguageCodeEnum!): PromotionTranslation
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the promotion translatable content.
+### promotionId [#promotion-id]
+
+**`promotionId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the promotion to translate.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the promotion.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the promotion.
+
+Rich text format. For reference see https://editorjs.io/
+### translation [#translation]
+
+**`translation`** · [`PromotionTranslation`](/api-reference/discounts/objects/promotion-translation)
+
+Returns translated promotion fields for the given language code.
+
+#### languageCode [#promotion-translatable-content-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for promotion.
+
+## Used by
+
+- [PromotionTranslation (objects)](/api-reference/discounts/objects/promotion-translation)
+- [TranslatableItem (unions)](/api-reference/miscellaneous/unions/translatable-item)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

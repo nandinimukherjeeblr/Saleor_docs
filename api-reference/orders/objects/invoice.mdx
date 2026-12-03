@@ -1,0 +1,171 @@
+---
+title: Invoice Object
+seo:
+  title: Invoice Object
+  description: 'Object: Invoice Object'
+slug: api-reference/orders/objects/invoice
+sidebar:
+  label: Invoice
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Represents an Invoice.
+
+
+
+```graphql
+type Invoice implements ObjectWithMetadata & Job & Node {
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  status: JobStatusEnum!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  message: String
+  id: ID!
+  number: String
+  externalUrl: String @deprecated(reason: "Use `url` field.")
+  url: String
+  order: Order
+}
+```
+
+
+## Interfaces
+
+[`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata), [`Job`](/api-reference/miscellaneous/interfaces/job), [`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#invoice-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#invoice-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#invoice-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#invoice-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### status [#status]
+
+**`status`** · [`JobStatusEnum!`](/api-reference/miscellaneous/enums/job-status-enum)
+
+Job status.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which invoice was created.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which invoice was updated.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Message associated with an invoice.
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### number [#number]
+
+**`number`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Invoice number.
+### externalUrl [#external-url]
+
+**`externalUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL to view an invoice.
+
+:::warning[Deprecated]
+Use `url` field.
+:::
+
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL to view/download an invoice.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order related to the invoice.
+
+## Used by
+
+- [InvoiceCreate (objects)](/api-reference/orders/objects/invoice-create)
+- [InvoiceDelete (objects)](/api-reference/orders/objects/invoice-delete)
+- [InvoiceDeleted (objects)](/api-reference/orders/objects/invoice-deleted)
+- [InvoiceRequest (objects)](/api-reference/orders/objects/invoice-request)
+- [InvoiceRequestDelete (objects)](/api-reference/orders/objects/invoice-request-delete)
+- [InvoiceRequested (objects)](/api-reference/orders/objects/invoice-requested)
+- [InvoiceSendNotification (objects)](/api-reference/orders/objects/invoice-send-notification)
+- [InvoiceSent (objects)](/api-reference/orders/objects/invoice-sent)
+- [InvoiceUpdate (objects)](/api-reference/orders/objects/invoice-update)
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

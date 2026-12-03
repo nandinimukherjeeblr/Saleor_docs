@@ -1,0 +1,75 @@
+---
+title: AppActivate Object
+seo:
+  title: AppActivate Object
+  description: 'Object: AppActivate Object'
+slug: api-reference/apps/objects/app-activate
+sidebar:
+  label: AppActivate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Activate the app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_STATUS_CHANGED (async): An app was activated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+type AppActivate {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### app [#app]
+
+**`app`** · [`App`](/api-reference/apps/objects/app)
+
+
+
+## Used by
+
+- [appActivate (mutations)](/api-reference/apps/mutations/app-activate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

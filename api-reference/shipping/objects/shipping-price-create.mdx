@@ -1,0 +1,70 @@
+---
+title: ShippingPriceCreate Object
+seo:
+  title: ShippingPriceCreate Object
+  description: 'Object: ShippingPriceCreate Object'
+slug: api-reference/shipping/objects/shipping-price-create
+sidebar:
+  label: ShippingPriceCreate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Creates a new shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingPriceCreate {
+  shippingZone: ShippingZone
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+## Fields
+
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ShippingZone`](/api-reference/shipping/objects/shipping-zone)
+
+A shipping zone to which the shipping method belongs.
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+## Used by
+
+- [shippingPriceCreate (mutations)](/api-reference/shipping/mutations/shipping-price-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

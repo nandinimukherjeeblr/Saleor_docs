@@ -1,0 +1,65 @@
+---
+title: orderSettingsUpdate Mutation
+seo:
+  title: orderSettingsUpdate Mutation
+  description: 'Mutation: orderSettingsUpdate Mutation'
+slug: api-reference/deprecated/orders/mutations/order-settings-update
+sidebar:
+  label: orderSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Update shop order settings across all channels. Returns `orderSettings` for the first `channel` in alphabetical order.  
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+Use `channelUpdate` mutation instead.
+:::
+
+
+
+
+```graphql
+orderSettingsUpdate(input: OrderSettingsUpdateInput!): OrderSettingsUpdate
+```
+
+## Returns
+
+[`OrderSettingsUpdate`](/api-reference/orders/objects/order-settings-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderSettingsUpdate {
+  orderSettings: OrderSettings
+  orderSettingsErrors: [OrderSettingsError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderSettingsError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`OrderSettingsUpdateInput!`](/api-reference/orders/inputs/order-settings-update-input)
+
+Fields required to update shop order settings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

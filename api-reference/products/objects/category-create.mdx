@@ -1,0 +1,64 @@
+---
+title: CategoryCreate Object
+seo:
+  title: CategoryCreate Object
+  description: 'Object: CategoryCreate Object'
+slug: api-reference/products/objects/category-create
+sidebar:
+  label: CategoryCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CategoryCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  category: Category
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### category [#category]
+
+**`category`** · [`Category`](/api-reference/products/objects/category)
+
+
+
+## Used by
+
+- [categoryCreate (mutations)](/api-reference/products/mutations/category-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

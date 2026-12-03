@@ -1,0 +1,72 @@
+---
+title: staffCreate Mutation
+seo:
+  title: staffCreate Mutation
+  description: 'Mutation: staffCreate Mutation'
+slug: api-reference/users/mutations/staff-create
+sidebar:
+  label: staffCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates a new staff user. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- STAFF_CREATED (async): A new staff account was created.
+- NOTIFY_USER (async): A notification for setting the password.
+- STAFF_SET_PASSWORD_REQUESTED (async): Setting a new password for the staff account is requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [STAFF_CREATED, NOTIFY_USER, STAFF_SET_PASSWORD_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+staffCreate(input: StaffCreateInput!): StaffCreate
+```
+
+## Returns
+
+[`StaffCreate`](/api-reference/users/objects/staff-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StaffCreate {
+  staffErrors: [StaffError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StaffError!]!
+  user: User
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`StaffCreateInput!`](/api-reference/users/inputs/staff-create-input)
+
+Fields required to create a staff user.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

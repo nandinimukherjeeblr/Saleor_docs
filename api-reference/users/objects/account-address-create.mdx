@@ -1,0 +1,78 @@
+---
+title: AccountAddressCreate Object
+seo:
+  title: AccountAddressCreate Object
+  description: 'Object: AccountAddressCreate Object'
+slug: api-reference/users/objects/account-address-create
+sidebar:
+  label: AccountAddressCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Create a new address for the customer.
+
+Requires one of following set of permissions: AUTHENTICATED_USER or AUTHENTICATED_APP + IMPERSONATE_USER.
+
+Triggers the following webhook events:
+- CUSTOMER_UPDATED (async): A customer account was updated.
+- ADDRESS_CREATED (async): An address was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_UPDATED, ADDRESS_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AccountAddressCreate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user instance for which the address was created.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+### address [#address]
+
+**`address`** · [`Address`](/api-reference/users/objects/address)
+
+
+
+## Used by
+
+- [accountAddressCreate (mutations)](/api-reference/users/mutations/account-address-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

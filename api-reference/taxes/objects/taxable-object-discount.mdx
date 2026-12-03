@@ -1,0 +1,53 @@
+---
+title: TaxableObjectDiscount Object
+seo:
+  title: TaxableObjectDiscount Object
+  description: 'Object: TaxableObjectDiscount Object'
+slug: api-reference/taxes/objects/taxable-object-discount
+sidebar:
+  label: TaxableObjectDiscount
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Taxable object discount.
+
+
+
+```graphql
+type TaxableObjectDiscount {
+  name: String
+  amount: Money!
+  type: TaxableObjectDiscountTypeEnum!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the discount.
+### amount [#amount]
+
+**`amount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The amount of the discount.
+### type [#type]
+
+**`type`** · [`TaxableObjectDiscountTypeEnum!`](/api-reference/taxes/enums/taxable-object-discount-type-enum)
+
+Indicates which part of the order the discount should affect: SUBTOTAL or SHIPPING.
+
+## Used by
+
+- [TaxableObject (objects)](/api-reference/taxes/objects/taxable-object)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,72 @@
+---
+title: WarehouseCreateInput Input Type
+seo:
+  title: WarehouseCreateInput Input Type
+  description: WarehouseCreateInput Input Type - no description
+slug: api-reference/products/inputs/warehouse-create-input
+sidebar:
+  label: WarehouseCreateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input WarehouseCreateInput {
+  slug: String
+  email: String
+  externalReference: String
+  name: String!
+  address: AddressInput!
+  shippingZones: [ID!] @deprecated(reason: "Providing the zone ids will raise a ValidationError.")
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Warehouse slug.
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The email address of the warehouse.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the warehouse.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Warehouse name.
+### address [#address]
+
+**`address`** · [`AddressInput!`](/api-reference/miscellaneous/inputs/address-input)
+
+Address of the warehouse.
+### shippingZones [#shipping-zones]
+
+**`shippingZones`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Shipping zones supported by the warehouse.
+
+:::warning[Deprecated]
+Providing the zone ids will raise a ValidationError.
+:::
+
+
+## Used by
+
+- [createWarehouse (mutations)](/api-reference/products/mutations/create-warehouse)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

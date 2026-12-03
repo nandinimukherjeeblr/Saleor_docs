@@ -1,0 +1,64 @@
+---
+title: ProductCreate Object
+seo:
+  title: ProductCreate Object
+  description: 'Object: ProductCreate Object'
+slug: api-reference/products/objects/product-create
+sidebar:
+  label: ProductCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+
+## Used by
+
+- [productCreate (mutations)](/api-reference/products/mutations/product-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

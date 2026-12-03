@@ -1,0 +1,59 @@
+---
+title: appProblemCreate Mutation
+seo:
+  title: appProblemCreate Mutation
+  description: 'Mutation: appProblemCreate Mutation'
+slug: api-reference/apps/mutations/app-problem-create
+sidebar:
+  label: appProblemCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Add a problem to the calling app.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+appProblemCreate(input: AppProblemCreateInput!): AppProblemCreate
+```
+
+## Returns
+
+[`AppProblemCreate`](/api-reference/apps/objects/app-problem-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppProblemCreate {
+  appProblem: AppProblem
+  errors: [AppProblemCreateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AppProblemCreateInput!`](/api-reference/miscellaneous/inputs/app-problem-create-input)
+
+Fields required to create an app problem.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

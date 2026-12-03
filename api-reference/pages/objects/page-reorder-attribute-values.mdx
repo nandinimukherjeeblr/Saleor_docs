@@ -1,0 +1,64 @@
+---
+title: PageReorderAttributeValues Object
+seo:
+  title: PageReorderAttributeValues Object
+  description: 'Object: PageReorderAttributeValues Object'
+slug: api-reference/pages/objects/page-reorder-attribute-values
+sidebar:
+  label: PageReorderAttributeValues
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Reorder page attribute values. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+type PageReorderAttributeValues {
+  page: Page
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+## Fields
+
+### page [#page]
+
+**`page`** · [`Page`](/api-reference/pages/objects/page)
+
+Page from which attribute values are reordered.
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+## Used by
+
+- [pageReorderAttributeValues (mutations)](/api-reference/pages/mutations/page-reorder-attribute-values)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

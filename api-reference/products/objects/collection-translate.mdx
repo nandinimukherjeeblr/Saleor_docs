@@ -1,0 +1,64 @@
+---
+title: CollectionTranslate Object
+seo:
+  title: CollectionTranslate Object
+  description: 'Object: CollectionTranslate Object'
+slug: api-reference/products/objects/collection-translate
+sidebar:
+  label: CollectionTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type CollectionTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  collection: Collection
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+
+
+## Used by
+
+- [collectionTranslate (mutations)](/api-reference/products/mutations/collection-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: EventDeliveryCountableEdge Object
+seo:
+  title: EventDeliveryCountableEdge Object
+  description: EventDeliveryCountableEdge Object - no description
+slug: api-reference/miscellaneous/objects/event-delivery-countable-edge
+sidebar:
+  label: EventDeliveryCountableEdge
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type EventDeliveryCountableEdge {
+  node: EventDelivery!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`EventDelivery!`](/api-reference/miscellaneous/objects/event-delivery)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [EventDeliveryCountableConnection (objects)](/api-reference/miscellaneous/objects/event-delivery-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,71 @@
+---
+title: CheckoutFullyPaid Object
+seo:
+  title: CheckoutFullyPaid Object
+  description: 'Object: CheckoutFullyPaid Object'
+slug: api-reference/checkout/objects/checkout-fully-paid
+sidebar:
+  label: CheckoutFullyPaid
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Event sent when a checkout was fully paid. A checkout is considered fully paid when its `chargeStatus` is `FULL` or `OVERCHARGED`. This event is not sent if payments are only authorized but not fully charged.
+
+It is triggered only for checkouts whose payments are processed through the Transaction API.
+
+
+
+```graphql
+type CheckoutFullyPaid implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  checkout: Checkout
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+The checkout the event relates to.
+
+## Used by
+
+- [checkoutFullyPaid (subscriptions)](/api-reference/checkout/subscriptions/checkout-fully-paid)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

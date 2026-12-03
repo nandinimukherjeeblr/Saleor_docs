@@ -1,0 +1,66 @@
+---
+title: ChannelError Object
+seo:
+  title: ChannelError Object
+  description: ChannelError Object - no description
+slug: api-reference/channels/objects/channel-error
+sidebar:
+  label: ChannelError
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ChannelError {
+  field: String
+  message: String
+  code: ChannelErrorCode!
+  shippingZones: [ID!]
+  warehouses: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ChannelErrorCode!`](/api-reference/channels/enums/channel-error-code)
+
+The error code.
+### shippingZones [#shipping-zones]
+
+**`shippingZones`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zone IDs which causes the error.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses IDs which causes the error.
+
+## Used by
+
+- [ChannelActivate (objects)](/api-reference/channels/objects/channel-activate)
+- [ChannelCreate (objects)](/api-reference/channels/objects/channel-create)
+- [ChannelDeactivate (objects)](/api-reference/channels/objects/channel-deactivate)
+- [ChannelDelete (objects)](/api-reference/channels/objects/channel-delete)
+- [ChannelReorderWarehouses (objects)](/api-reference/channels/objects/channel-reorder-warehouses)
+- [ChannelUpdate (objects)](/api-reference/channels/objects/channel-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: collectionReorderProducts Mutation
+seo:
+  title: collectionReorderProducts Mutation
+  description: 'Mutation: collectionReorderProducts Mutation'
+slug: api-reference/products/mutations/collection-reorder-products
+sidebar:
+  label: collectionReorderProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder the products of a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionReorderProducts(collectionId: ID!, moves: [MoveProductInput!]!): CollectionReorderProducts
+```
+
+## Returns
+
+[`CollectionReorderProducts`](/api-reference/products/objects/collection-reorder-products)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionReorderProducts {
+  collection: Collection
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### collectionId [#collection-id]
+
+**`collectionId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection.
+
+### moves [#moves]
+
+**`moves`** · [`[MoveProductInput!]!`](/api-reference/products/inputs/move-product-input)
+
+The collection products position operations.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

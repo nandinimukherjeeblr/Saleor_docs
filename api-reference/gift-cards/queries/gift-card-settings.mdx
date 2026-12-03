@@ -1,0 +1,50 @@
+---
+title: giftCardSettings Query
+seo:
+  title: giftCardSettings Query
+  description: 'Query: giftCardSettings Query'
+slug: api-reference/gift-cards/queries/gift-card-settings
+sidebar:
+  label: giftCardSettings
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Gift card related settings from site settings.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+
+
+```graphql
+giftCardSettings: GiftCardSettings!
+```
+
+## Returns
+
+[`GiftCardSettings!`](/api-reference/gift-cards/objects/gift-card-settings)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardSettings {
+  expiryType: GiftCardSettingsExpiryTypeEnum!
+  expiryPeriod: TimePeriod
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

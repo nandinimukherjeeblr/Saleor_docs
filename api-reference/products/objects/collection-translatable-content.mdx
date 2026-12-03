@@ -1,0 +1,132 @@
+---
+title: CollectionTranslatableContent Object
+seo:
+  title: CollectionTranslatableContent Object
+  description: 'Object: CollectionTranslatableContent Object'
+slug: api-reference/products/objects/collection-translatable-content
+sidebar:
+  label: CollectionTranslatableContent
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents collection's original translatable fields and related translations.
+
+
+
+```graphql
+type CollectionTranslatableContent implements Node {
+  id: ID!
+  collectionId: ID!
+  seoTitle: String
+  seoDescription: String
+  slug: String
+  name: String!
+  description: JSONString
+  fullDescription: JSONString
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  translation(languageCode: LanguageCodeEnum!): CollectionTranslation
+  collection: Collection @deprecated(reason: "Get model fields from the root level queries.")
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the collection translatable content.
+### collectionId [#collection-id]
+
+**`collectionId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the collection to translate.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO title to translate.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO description to translate.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug to translate
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Collection's name to translate.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Collection's description to translate.
+
+Rich text format. For reference see https://editorjs.io/
+### fullDescription [#full-description]
+
+**`fullDescription`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Collection's full description to translate. Returns null when unset.
+
+Rich text format. For reference see https://editorjs.io/
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the collection.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### translation [#translation]
+
+**`translation`** · [`CollectionTranslation`](/api-reference/products/objects/collection-translation)
+
+Returns translated collection fields for the given language code.
+
+#### languageCode [#collection-translatable-content-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for collection.
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+Represents a collection of products.
+
+:::warning[Deprecated]
+Get model fields from the root level queries.
+:::
+
+
+## Used by
+
+- [TranslatableItem (unions)](/api-reference/miscellaneous/unions/translatable-item)
+- [CollectionTranslation (objects)](/api-reference/products/objects/collection-translation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,48 @@
+---
+title: OrderStatusEnumFilterInput Input Type
+seo:
+  title: OrderStatusEnumFilterInput Input Type
+  description: 'Input Type: OrderStatusEnumFilterInput Input Type'
+slug: api-reference/orders/inputs/order-status-enum-filter-input
+sidebar:
+  label: OrderStatusEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter by order status.
+
+
+
+```graphql
+input OrderStatusEnumFilterInput {
+  eq: OrderStatus
+  oneOf: [OrderStatus!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`OrderStatus`](/api-reference/orders/enums/order-status)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[OrderStatus!]`](/api-reference/orders/enums/order-status)
+
+The value included in.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

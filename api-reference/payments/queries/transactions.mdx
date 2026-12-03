@@ -1,0 +1,92 @@
+---
+title: transactions Query
+seo:
+  title: transactions Query
+  description: 'Query: transactions Query'
+slug: api-reference/payments/queries/transactions
+sidebar:
+  label: transactions
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+List of transactions. For apps with `MANAGE_ORDERS` permission, returns all transactions. For apps with just `HANDLE_PAYMENTS` permission, returns only transactions created by that app. For staff users, returns transactions from orders and checkouts in channels they have access to.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="HANDLE_PAYMENTS,MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+transactions(where: TransactionWhereInput, sortBy: TransactionSortingInput, before: String, after: String, first: Int, last: Int): TransactionCountableConnection
+```
+
+## Returns
+
+[`TransactionCountableConnection`](/api-reference/payments/objects/transaction-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TransactionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [TransactionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### where [#where]
+
+**`where`** · [`TransactionWhereInput`](/api-reference/payments/inputs/transaction-where-input)
+
+Where filtering options for transactions.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`TransactionSortingInput`](/api-reference/payments/inputs/transaction-sorting-input)
+
+Sort transactions.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

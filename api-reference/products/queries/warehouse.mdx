@@ -1,0 +1,79 @@
+---
+title: warehouse Query
+seo:
+  title: warehouse Query
+  description: 'Query: warehouse Query'
+slug: api-reference/products/queries/warehouse
+sidebar:
+  label: warehouse
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Look up a warehouse by ID.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS,MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+warehouse(id: ID, externalReference: String): Warehouse
+```
+
+## Returns
+
+[`Warehouse`](/api-reference/products/objects/warehouse)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Warehouse implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  slug: String!
+  email: String!
+  isPrivate: Boolean!
+  address: Address!
+  companyName: String! @deprecated(reason: "Use `Address.companyName` instead.")
+  clickAndCollectOption: WarehouseClickAndCollectOptionEnum!
+  shippingZones(before: String, after: String, first: Int, last: Int): ShippingZoneCountableConnection!
+  stocks(before: String, after: String, first: Int, last: Int): StockCountableConnection
+  externalReference: String
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a warehouse.
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a warehouse.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

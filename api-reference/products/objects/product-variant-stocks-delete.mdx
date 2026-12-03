@@ -1,0 +1,81 @@
+---
+title: ProductVariantStocksDelete Object
+seo:
+  title: ProductVariantStocksDelete Object
+  description: 'Object: ProductVariantStocksDelete Object'
+slug: api-reference/products/objects/product-variant-stocks-delete
+sidebar:
+  label: ProductVariantStocksDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Deletes stocks from product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- PRODUCT_VARIANT_OUT_OF_STOCK (async): A product variant stock is deleted from a warehouse.
+- PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL (async): A product variant is out of stock in a channel (non click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT (async): A product variant is out of stock in a channel (click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_OUT_OF_STOCK, PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL, PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT], syncEvents: [])
+```
+
+
+
+```graphql
+type ProductVariantStocksDelete {
+  productVariant: ProductVariant
+  stockErrors: [StockError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StockError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Updated product variant.
+### stockErrors [#stock-errors]
+
+**`stockErrors`** · [`[StockError!]!`](/api-reference/products/objects/stock-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[StockError!]!`](/api-reference/products/objects/stock-error)
+
+
+
+## Used by
+
+- [productVariantStocksDelete (mutations)](/api-reference/products/mutations/product-variant-stocks-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

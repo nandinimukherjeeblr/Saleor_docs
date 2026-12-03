@@ -1,0 +1,71 @@
+---
+title: pageReorderAttributeValues Mutation
+seo:
+  title: pageReorderAttributeValues Mutation
+  description: 'Mutation: pageReorderAttributeValues Mutation'
+slug: api-reference/pages/mutations/page-reorder-attribute-values
+sidebar:
+  label: pageReorderAttributeValues
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Reorder page attribute values. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+pageReorderAttributeValues(attributeId: ID!, moves: [ReorderInput!]!, pageId: ID!): PageReorderAttributeValues
+```
+
+## Returns
+
+[`PageReorderAttributeValues`](/api-reference/pages/objects/page-reorder-attribute-values)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageReorderAttributeValues {
+  page: Page
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributeId [#attribute-id]
+
+**`attributeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an attribute.
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of reordering operations for given attribute values.
+
+### pageId [#page-id]
+
+**`pageId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a page.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

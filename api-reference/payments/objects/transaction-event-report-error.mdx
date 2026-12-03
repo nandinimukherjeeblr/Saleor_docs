@@ -1,0 +1,49 @@
+---
+title: TransactionEventReportError Object
+seo:
+  title: TransactionEventReportError Object
+  description: TransactionEventReportError Object - no description
+slug: api-reference/payments/objects/transaction-event-report-error
+sidebar:
+  label: TransactionEventReportError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionEventReportError {
+  field: String
+  message: String
+  code: TransactionEventReportErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TransactionEventReportErrorCode!`](/api-reference/payments/enums/transaction-event-report-error-code)
+
+The error code.
+
+## Used by
+
+- [TransactionEventReport (objects)](/api-reference/payments/objects/transaction-event-report)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

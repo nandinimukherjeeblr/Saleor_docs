@@ -1,0 +1,76 @@
+---
+title: VoucherCode Object
+seo:
+  title: VoucherCode Object
+  description: 'Object: VoucherCode Object'
+slug: api-reference/miscellaneous/objects/voucher-code
+sidebar:
+  label: VoucherCode
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents voucher code.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+type VoucherCode {
+  id: ID!
+  code: String
+  used: Int
+  isActive: Boolean
+  createdAt: DateTime!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the voucher code.
+### code [#code]
+
+**`code`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Code to use the voucher.
+### used [#used]
+
+**`used`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Number of times a code has been used.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether a code is active or not.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date time of code creation.
+
+## Used by
+
+- [VoucherCodeCountableEdge (objects)](/api-reference/discounts/objects/voucher-code-countable-edge)
+- [VoucherCodesCreated (objects)](/api-reference/miscellaneous/objects/voucher-codes-created)
+- [VoucherCodesDeleted (objects)](/api-reference/miscellaneous/objects/voucher-codes-deleted)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

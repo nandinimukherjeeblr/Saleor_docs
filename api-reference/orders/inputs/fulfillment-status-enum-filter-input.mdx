@@ -1,0 +1,47 @@
+---
+title: FulfillmentStatusEnumFilterInput Input Type
+seo:
+  title: FulfillmentStatusEnumFilterInput Input Type
+  description: 'Input Type: FulfillmentStatusEnumFilterInput Input Type'
+slug: api-reference/orders/inputs/fulfillment-status-enum-filter-input
+sidebar:
+  label: FulfillmentStatusEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter by fulfillment status.
+
+
+
+```graphql
+input FulfillmentStatusEnumFilterInput {
+  eq: FulfillmentStatus
+  oneOf: [FulfillmentStatus!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`FulfillmentStatus`](/api-reference/orders/enums/fulfillment-status)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[FulfillmentStatus!]`](/api-reference/orders/enums/fulfillment-status)
+
+The value included in.
+
+## Used by
+
+- [FulfillmentFilterInput (inputs)](/api-reference/orders/inputs/fulfillment-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,77 @@
+---
+title: invoiceRequest Mutation
+seo:
+  title: invoiceRequest Mutation
+  description: 'Mutation: invoiceRequest Mutation'
+slug: api-reference/orders/mutations/invoice-request
+sidebar:
+  label: invoiceRequest
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Request an invoice for the order using plugin. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- INVOICE_REQUESTED (async): An invoice was requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [INVOICE_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+invoiceRequest(number: String, orderId: ID!): InvoiceRequest
+```
+
+## Returns
+
+[`InvoiceRequest`](/api-reference/orders/objects/invoice-request)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type InvoiceRequest {
+  order: Order
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+</details>
+
+## Arguments
+
+### number [#number]
+
+**`number`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Invoice number, if not provided it will be generated.
+
+### orderId [#order-id]
+
+**`orderId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order related to invoice.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

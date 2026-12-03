@@ -1,0 +1,71 @@
+---
+title: giftCardBulkCreate Mutation
+seo:
+  title: giftCardBulkCreate Mutation
+  description: 'Mutation: giftCardBulkCreate Mutation'
+slug: api-reference/gift-cards/mutations/gift-card-bulk-create
+sidebar:
+  label: giftCardBulkCreate
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Creates gift cards. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+Triggers the following webhook events:
+- GIFT_CARD_CREATED (async): A gift card was created.
+- NOTIFY_USER (async): A notification for created gift card.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [GIFT_CARD_CREATED, NOTIFY_USER], syncEvents: [])
+```
+
+
+
+```graphql
+giftCardBulkCreate(input: GiftCardBulkCreateInput!): GiftCardBulkCreate
+```
+
+## Returns
+
+[`GiftCardBulkCreate`](/api-reference/gift-cards/objects/gift-card-bulk-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardBulkCreate {
+  count: Int!
+  giftCards: [GiftCard!]!
+  errors: [GiftCardError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`GiftCardBulkCreateInput!`](/api-reference/gift-cards/inputs/gift-card-bulk-create-input)
+
+Fields required to create gift cards.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

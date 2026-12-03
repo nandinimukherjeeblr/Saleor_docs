@@ -1,0 +1,49 @@
+---
+title: OrderAuthorizeStatusEnumFilterInput Input Type
+seo:
+  title: OrderAuthorizeStatusEnumFilterInput Input Type
+  description: 'Input Type: OrderAuthorizeStatusEnumFilterInput Input Type'
+slug: api-reference/orders/inputs/order-authorize-status-enum-filter-input
+sidebar:
+  label: OrderAuthorizeStatusEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter by authorize status.
+
+
+
+```graphql
+input OrderAuthorizeStatusEnumFilterInput {
+  eq: OrderAuthorizeStatusEnum
+  oneOf: [OrderAuthorizeStatusEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`OrderAuthorizeStatusEnum`](/api-reference/orders/enums/order-authorize-status-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[OrderAuthorizeStatusEnum!]`](/api-reference/orders/enums/order-authorize-status-enum)
+
+The value included in.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

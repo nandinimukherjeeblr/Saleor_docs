@@ -1,0 +1,71 @@
+---
+title: orderUpdate Mutation
+seo:
+  title: orderUpdate Mutation
+  description: 'Mutation: orderUpdate Mutation'
+slug: api-reference/orders/mutations/order-update
+sidebar:
+  label: orderUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderUpdate(externalReference: String, id: ID, input: OrderUpdateInput!): OrderUpdate
+```
+
+## Returns
+
+[`OrderUpdate`](/api-reference/orders/objects/order-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderUpdate {
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of an order to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of an order to update.
+
+### input [#input]
+
+**`input`** · [`OrderUpdateInput!`](/api-reference/orders/inputs/order-update-input)
+
+Fields required to update an order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

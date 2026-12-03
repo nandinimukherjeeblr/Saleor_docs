@@ -1,0 +1,52 @@
+---
+title: CategoryCountableConnection Object
+seo:
+  title: CategoryCountableConnection Object
+  description: CategoryCountableConnection Object - no description
+slug: api-reference/products/objects/category-countable-connection
+sidebar:
+  label: CategoryCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CategoryCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CategoryCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[CategoryCountableEdge!]!`](/api-reference/products/objects/category-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [Category (objects)](/api-reference/products/objects/category)
+- [categories (queries)](/api-reference/products/queries/categories)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

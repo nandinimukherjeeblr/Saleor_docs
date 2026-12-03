@@ -1,0 +1,65 @@
+---
+title: draftOrderLinesBulkDelete Mutation
+seo:
+  title: draftOrderLinesBulkDelete Mutation
+  description: 'Mutation: draftOrderLinesBulkDelete Mutation'
+slug: api-reference/deprecated/orders/mutations/draft-order-lines-bulk-delete
+sidebar:
+  label: draftOrderLinesBulkDelete
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Deletes order lines. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+
+
+```graphql
+draftOrderLinesBulkDelete(ids: [ID!]!): DraftOrderLinesBulkDelete
+```
+
+## Returns
+
+[`DraftOrderLinesBulkDelete`](/api-reference/orders/objects/draft-order-lines-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type DraftOrderLinesBulkDelete {
+  count: Int!
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of order lines IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,59 @@
+---
+title: InvoiceCreateInput Input Type
+seo:
+  title: InvoiceCreateInput Input Type
+  description: InvoiceCreateInput Input Type - no description
+slug: api-reference/orders/inputs/invoice-create-input
+sidebar:
+  label: InvoiceCreateInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input InvoiceCreateInput {
+  number: String!
+  url: String!
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### number [#number]
+
+**`number`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Invoice number.
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+URL of an invoice to download.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the invoice metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the invoice private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [invoiceCreate (mutations)](/api-reference/orders/mutations/invoice-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

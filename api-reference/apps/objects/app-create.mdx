@@ -1,0 +1,79 @@
+---
+title: AppCreate Object
+seo:
+  title: AppCreate Object
+  description: 'Object: AppCreate Object'
+slug: api-reference/apps/objects/app-create
+sidebar:
+  label: AppCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Creates a new app. 
+
+<Permissions label="Requires the following permissions" values="AUTHENTICATED_STAFF_USER,MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_INSTALLED (async): An app was installed.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_INSTALLED], syncEvents: [])
+```
+
+
+
+```graphql
+type AppCreate {
+  authToken: String
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+## Fields
+
+### authToken [#auth-token]
+
+**`authToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The newly created authentication token.
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### app [#app]
+
+**`app`** · [`App`](/api-reference/apps/objects/app)
+
+
+
+## Used by
+
+- [appCreate (mutations)](/api-reference/apps/mutations/app-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

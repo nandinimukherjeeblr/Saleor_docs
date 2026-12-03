@@ -1,0 +1,59 @@
+---
+title: orderBulkCancel Mutation
+seo:
+  title: orderBulkCancel Mutation
+  description: 'Mutation: orderBulkCancel Mutation'
+slug: api-reference/orders/mutations/order-bulk-cancel
+sidebar:
+  label: orderBulkCancel
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Cancels orders. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderBulkCancel(ids: [ID!]!): OrderBulkCancel
+```
+
+## Returns
+
+[`OrderBulkCancel`](/api-reference/orders/objects/order-bulk-cancel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderBulkCancel {
+  count: Int!
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of orders IDs to cancel.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

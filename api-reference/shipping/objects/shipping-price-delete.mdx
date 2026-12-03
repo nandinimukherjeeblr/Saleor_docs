@@ -1,0 +1,70 @@
+---
+title: ShippingPriceDelete Object
+seo:
+  title: ShippingPriceDelete Object
+  description: 'Object: ShippingPriceDelete Object'
+slug: api-reference/shipping/objects/shipping-price-delete
+sidebar:
+  label: ShippingPriceDelete
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Deletes a shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingPriceDelete {
+  shippingMethod: ShippingMethodType
+  shippingZone: ShippingZone
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+## Fields
+
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+A shipping method to delete.
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ShippingZone`](/api-reference/shipping/objects/shipping-zone)
+
+A shipping zone to which the shipping method belongs.
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+## Used by
+
+- [shippingPriceDelete (mutations)](/api-reference/shipping/mutations/shipping-price-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

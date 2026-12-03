@@ -1,0 +1,65 @@
+---
+title: pageTypeUpdate Mutation
+seo:
+  title: pageTypeUpdate Mutation
+  description: 'Mutation: pageTypeUpdate Mutation'
+slug: api-reference/pages/mutations/page-type-update
+sidebar:
+  label: pageTypeUpdate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Updates page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+pageTypeUpdate(id: ID, input: PageTypeUpdateInput!): PageTypeUpdate
+```
+
+## Returns
+
+[`PageTypeUpdate`](/api-reference/pages/objects/page-type-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageTypeUpdate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the page type to update.
+
+### input [#input]
+
+**`input`** · [`PageTypeUpdateInput!`](/api-reference/pages/inputs/page-type-update-input)
+
+Fields required to update page type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

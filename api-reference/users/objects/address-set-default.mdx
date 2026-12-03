@@ -1,0 +1,75 @@
+---
+title: AddressSetDefault Object
+seo:
+  title: AddressSetDefault Object
+  description: 'Object: AddressSetDefault Object'
+slug: api-reference/users/objects/address-set-default
+sidebar:
+  label: AddressSetDefault
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Sets a default address for the given user. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_UPDATED (async): A customer was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AddressSetDefault {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+An updated user instance.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [addressSetDefault (mutations)](/api-reference/users/mutations/address-set-default)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

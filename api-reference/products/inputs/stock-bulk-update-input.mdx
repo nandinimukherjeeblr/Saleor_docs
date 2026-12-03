@@ -1,0 +1,61 @@
+---
+title: StockBulkUpdateInput Input Type
+seo:
+  title: StockBulkUpdateInput Input Type
+  description: StockBulkUpdateInput Input Type - no description
+slug: api-reference/products/inputs/stock-bulk-update-input
+sidebar:
+  label: StockBulkUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StockBulkUpdateInput {
+  variantId: ID
+  variantExternalReference: String
+  warehouseId: ID
+  warehouseExternalReference: String
+  quantity: Int!
+}
+```
+
+
+## Fields
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Variant ID.
+### variantExternalReference [#variant-external-reference]
+
+**`variantExternalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Variant external reference.
+### warehouseId [#warehouse-id]
+
+**`warehouseId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Warehouse ID.
+### warehouseExternalReference [#warehouse-external-reference]
+
+**`warehouseExternalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Warehouse external reference.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity of items available for sell.
+
+## Used by
+
+- [stockBulkUpdate (mutations)](/api-reference/products/mutations/stock-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

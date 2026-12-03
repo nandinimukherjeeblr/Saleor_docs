@@ -1,0 +1,64 @@
+---
+title: WarehouseUpdate Object
+seo:
+  title: WarehouseUpdate Object
+  description: 'Object: WarehouseUpdate Object'
+slug: api-reference/products/objects/warehouse-update
+sidebar:
+  label: WarehouseUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates given warehouse. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type WarehouseUpdate {
+  warehouseErrors: [WarehouseError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WarehouseError!]!
+  warehouse: Warehouse
+}
+```
+
+
+## Fields
+
+### warehouseErrors [#warehouse-errors]
+
+**`warehouseErrors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse`](/api-reference/products/objects/warehouse)
+
+
+
+## Used by
+
+- [updateWarehouse (mutations)](/api-reference/products/mutations/update-warehouse)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

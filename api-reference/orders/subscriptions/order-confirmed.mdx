@@ -1,0 +1,64 @@
+---
+title: orderConfirmed Subscription
+seo:
+  title: orderConfirmed Subscription
+  description: 'Subscription: orderConfirmed Subscription'
+slug: api-reference/orders/subscriptions/order-confirmed
+sidebar:
+  label: orderConfirmed
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Event sent when order is confirmed.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+orderConfirmed(channels: [String!]): OrderConfirmed
+```
+
+## Returns
+
+[`OrderConfirmed`](/api-reference/orders/objects/order-confirmed)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderConfirmed implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

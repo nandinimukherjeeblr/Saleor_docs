@@ -1,0 +1,65 @@
+---
+title: userBulkSetActive Mutation
+seo:
+  title: userBulkSetActive Mutation
+  description: 'Mutation: userBulkSetActive Mutation'
+slug: api-reference/users/mutations/user-bulk-set-active
+sidebar:
+  label: userBulkSetActive
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Activate or deactivate users. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+
+
+```graphql
+userBulkSetActive(ids: [ID!]!, isActive: Boolean!): UserBulkSetActive
+```
+
+## Returns
+
+[`UserBulkSetActive`](/api-reference/users/objects/user-bulk-set-active)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UserBulkSetActive {
+  count: Int!
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of user IDs to activate/deactivate.
+
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if users will be set active or not.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

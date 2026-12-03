@@ -1,0 +1,70 @@
+---
+title: shopSettingsUpdate Mutation
+seo:
+  title: shopSettingsUpdate Mutation
+  description: 'Mutation: shopSettingsUpdate Mutation'
+slug: api-reference/shop/mutations/shop-settings-update
+sidebar:
+  label: shopSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Updates shop settings. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+Triggers the following webhook events:
+- SHOP_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SHOP_METADATA_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+shopSettingsUpdate(input: ShopSettingsInput!): ShopSettingsUpdate
+```
+
+## Returns
+
+[`ShopSettingsUpdate`](/api-reference/shop/objects/shop-settings-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShopSettingsUpdate {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ShopSettingsInput!`](/api-reference/miscellaneous/inputs/shop-settings-input)
+
+Fields required to update shop settings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

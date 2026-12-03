@@ -1,0 +1,70 @@
+---
+title: channelActivate Mutation
+seo:
+  title: channelActivate Mutation
+  description: 'Mutation: channelActivate Mutation'
+slug: api-reference/channels/mutations/channel-activate
+sidebar:
+  label: channelActivate
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Activate a channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+Triggers the following webhook events:
+- CHANNEL_STATUS_CHANGED (async): A channel was activated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+channelActivate(id: ID!): ChannelActivate
+```
+
+## Returns
+
+[`ChannelActivate`](/api-reference/channels/objects/channel-activate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ChannelActivate {
+  channel: Channel
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the channel to activate.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

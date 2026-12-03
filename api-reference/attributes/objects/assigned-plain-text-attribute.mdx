@@ -1,0 +1,61 @@
+---
+title: AssignedPlainTextAttribute Object
+seo:
+  title: AssignedPlainTextAttribute Object
+  description: 'Object: AssignedPlainTextAttribute Object'
+slug: api-reference/attributes/objects/assigned-plain-text-attribute
+sidebar:
+  label: AssignedPlainTextAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents plain text attribute.
+
+
+
+
+
+```graphql
+type AssignedPlainTextAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: String
+  translation(languageCode: LanguageCodeEnum!): String
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The assigned plain text content.
+### translation [#translation]
+
+**`translation`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the plain text content in the specified language.
+
+#### languageCode [#assigned-plain-text-attribute-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

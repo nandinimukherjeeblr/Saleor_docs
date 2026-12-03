@@ -1,0 +1,93 @@
+---
+title: EventDeliveryAttempt Object
+seo:
+  title: EventDeliveryAttempt Object
+  description: 'Object: EventDeliveryAttempt Object'
+slug: api-reference/webhooks/objects/event-delivery-attempt
+sidebar:
+  label: EventDeliveryAttempt
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Event delivery attempts.
+
+
+
+```graphql
+type EventDeliveryAttempt implements Node {
+  id: ID!
+  createdAt: DateTime!
+  taskId: String
+  duration: Float
+  response: String
+  responseHeaders: String
+  responseStatusCode: Int
+  requestHeaders: String
+  status: EventDeliveryStatusEnum!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of Event Delivery Attempt.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Event delivery creation date and time.
+### taskId [#task-id]
+
+**`taskId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Task id for delivery attempt.
+### duration [#duration]
+
+**`duration`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Delivery attempt duration.
+### response [#response]
+
+**`response`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Delivery attempt response content.
+### responseHeaders [#response-headers]
+
+**`responseHeaders`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Response headers for delivery attempt.
+### responseStatusCode [#response-status-code]
+
+**`responseStatusCode`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Delivery attempt response status code.
+### requestHeaders [#request-headers]
+
+**`requestHeaders`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Request headers for delivery attempt.
+### status [#status]
+
+**`status`** · [`EventDeliveryStatusEnum!`](/api-reference/webhooks/enums/event-delivery-status-enum)
+
+Event delivery status.
+
+## Used by
+
+- [EventDeliveryAttemptCountableEdge (objects)](/api-reference/miscellaneous/objects/event-delivery-attempt-countable-edge)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

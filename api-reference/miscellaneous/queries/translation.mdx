@@ -1,0 +1,61 @@
+---
+title: translation Query
+seo:
+  title: translation Query
+  description: 'Query: translation Query'
+slug: api-reference/miscellaneous/queries/translation
+sidebar:
+  label: translation
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Lookup a translatable item by ID.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+translation(id: ID!, kind: TranslatableKinds!): TranslatableItem
+```
+
+## Returns
+
+[`TranslatableItem`](/api-reference/miscellaneous/unions/translatable-item)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+union TranslatableItem = ProductTranslatableContent | CollectionTranslatableContent | CategoryTranslatableContent | AttributeTranslatableContent | AttributeValueTranslatableContent | ProductMediaTranslatableContent | ProductVariantTranslatableContent | PageTranslatableContent | ShippingMethodTranslatableContent | VoucherTranslatableContent | MenuItemTranslatableContent | PromotionTranslatableContent | PromotionRuleTranslatableContent | SaleTranslatableContent
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the object to retrieve.
+
+### kind [#kind]
+
+**`kind`** · [`TranslatableKinds!`](/api-reference/miscellaneous/enums/translatable-kinds)
+
+Kind of the object to retrieve.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

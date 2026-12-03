@@ -1,0 +1,43 @@
+---
+title: AttributeChoicesSortingInput Input Type
+seo:
+  title: AttributeChoicesSortingInput Input Type
+  description: AttributeChoicesSortingInput Input Type - no description
+slug: api-reference/attributes/inputs/attribute-choices-sorting-input
+sidebar:
+  label: AttributeChoicesSortingInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeChoicesSortingInput {
+  direction: OrderDirection!
+  field: AttributeChoicesSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort attribute choices.
+### field [#field]
+
+**`field`** · [`AttributeChoicesSortField!`](/api-reference/attributes/enums/attribute-choices-sort-field)
+
+Sort attribute choices by the selected field.
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,197 @@
+---
+title: OrderBulkCreateOrderLineInput Input Type
+seo:
+  title: OrderBulkCreateOrderLineInput Input Type
+  description: OrderBulkCreateOrderLineInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-order-line-input
+sidebar:
+  label: OrderBulkCreateOrderLineInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateOrderLineInput {
+  variantId: ID
+  variantSku: String
+  variantExternalReference: String
+  variantName: String
+  productName: String
+  productSku: String
+  translatedVariantName: String
+  translatedProductName: String
+  createdAt: DateTime!
+  isShippingRequired: Boolean!
+  isGiftCard: Boolean!
+  quantity: Int!
+  totalPrice: TaxedMoneyInput!
+  undiscountedTotalPrice: TaxedMoneyInput!
+  unitDiscountReason: String
+  unitDiscountType: DiscountValueTypeEnum
+  unitDiscountValue: PositiveDecimal
+  warehouse: ID!
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  taxRate: PositiveDecimal
+  taxClassId: ID
+  taxClassName: String
+  taxClassMetadata: [MetadataInput!]
+  taxClassPrivateMetadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product variant.
+### variantSku [#variant-sku]
+
+**`variantSku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The SKU of the product variant.
+### variantExternalReference [#variant-external-reference]
+
+**`variantExternalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The external ID of the product variant.
+### variantName [#variant-name]
+
+**`variantName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the product variant.
+### productName [#product-name]
+
+**`productName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the product.
+### productSku [#product-sku]
+
+**`productSku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The SKU of the product.
+
+
+### translatedVariantName [#translated-variant-name]
+
+**`translatedVariantName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the product variant name.
+### translatedProductName [#translated-product-name]
+
+**`translatedProductName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the product name.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date, when the order line was created.
+### isShippingRequired [#is-shipping-required]
+
+**`isShippingRequired`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether shipping of the order line items is required.
+### isGiftCard [#is-gift-card]
+
+**`isGiftCard`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Gift card flag.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of items in the order line
+### totalPrice [#total-price]
+
+**`totalPrice`** · [`TaxedMoneyInput!`](/api-reference/orders/inputs/taxed-money-input)
+
+Price of the order line.
+### undiscountedTotalPrice [#undiscounted-total-price]
+
+**`undiscountedTotalPrice`** · [`TaxedMoneyInput!`](/api-reference/orders/inputs/taxed-money-input)
+
+Price of the order line excluding applied discount.
+### unitDiscountReason [#unit-discount-reason]
+
+**`unitDiscountReason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason of the discount on order line.
+
+
+### unitDiscountType [#unit-discount-type]
+
+**`unitDiscountType`** · [`DiscountValueTypeEnum`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Type of the discount: fixed or percent
+
+
+### unitDiscountValue [#unit-discount-value]
+
+**`unitDiscountValue`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the discount. Can store fixed value or percent value
+
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the warehouse, where the line will be allocated.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Metadata of the order line. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Private metadata of the order line. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### taxRate [#tax-rate]
+
+**`taxRate`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Tax rate of the order line.
+### taxClassId [#tax-class-id]
+
+**`taxClassId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the tax class.
+### taxClassName [#tax-class-name]
+
+**`taxClassName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the tax class.
+### taxClassMetadata [#tax-class-metadata]
+
+**`taxClassMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Metadata of the tax class. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### taxClassPrivateMetadata [#tax-class-private-metadata]
+
+**`taxClassPrivateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Private metadata of the tax class. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

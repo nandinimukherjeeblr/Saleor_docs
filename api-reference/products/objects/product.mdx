@@ -1,0 +1,594 @@
+---
+title: Product Object
+seo:
+  title: Product Object
+  description: 'Object: Product Object'
+slug: api-reference/products/objects/product
+sidebar:
+  label: Product
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents an individual item for sale in the storefront.
+
+
+
+```graphql
+type Product implements Node & ObjectWithMetadata & ObjectWithAttributes {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  assignedAttribute(slug: String!): AssignedAttribute
+  assignedAttributes(limit: PositiveInt = 100): [AssignedAttribute!]!
+  seoTitle: String
+  seoDescription: String
+  name: String!
+  description: JSONString
+  productType: ProductType!
+  slug: String!
+  category: Category
+  created: DateTime!
+  updatedAt: DateTime!
+  chargeTaxes: Boolean! @deprecated(reason: "Use `Channel.taxConfiguration` field to determine whether tax collection is enabled.")
+  weight: Weight
+  defaultVariant: ProductVariant
+  rating: Float @deprecated(reason: "Product rating is deprecated and will be removed. Use a numeric attribute instead.")
+  channel: String
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  thumbnail(size: Int, sizeRounding: ThumbnailSizeRoundingEnum = NEAREST, format: ThumbnailFormatEnum = ORIGINAL): Image
+  pricing(address: AddressInput): ProductPricingInfo
+  isAvailable(address: AddressInput @deprecated): Boolean
+  taxType: TaxType @deprecated(reason: "Use `taxClass` field instead.")
+  attribute(slug: String!): SelectedAttribute @deprecated(reason: "Use the `assignedAttribute` field instead.")
+  attributes: [SelectedAttribute!]! @deprecated(reason: "Use the `assignedAttributes` field instead.")
+  channelListings: [ProductChannelListing!]
+  mediaById(id: ID!): ProductMedia
+  imageById(id: ID!): ProductImage @deprecated(reason: "Use the `mediaById` field instead.")
+  variant(id: ID, sku: String): ProductVariant @deprecated(reason: "Use top-level `variant` query.")
+  variants: [ProductVariant!] @deprecated(reason: "Use `productVariants` field instead.")
+  productVariants(filter: ProductVariantFilterInput @deprecated(reason: "Use `where` filter instead."), where: ProductVariantWhereInput, sortBy: ProductVariantSortingInput, before: String, after: String, first: Int, last: Int): ProductVariantCountableConnection
+  media(sortBy: MediaSortingInput): [ProductMedia!]
+  images: [ProductImage!] @deprecated(reason: "Use the `media` field instead.")
+  collections: [Collection!]
+  translation(languageCode: LanguageCodeEnum!): ProductTranslation
+  availableForPurchase: Date @deprecated(reason: "Use the `availableForPurchaseAt` field to fetch the available for purchase date.")
+  availableForPurchaseAt: DateTime
+  isAvailableForPurchase: Boolean
+  taxClass: TaxClass
+  externalReference: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata), [`ObjectWithAttributes`](/api-reference/attributes/interfaces/object-with-attributes)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#product-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#product-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#product-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#product-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### assignedAttribute [#assigned-attribute]
+
+**`assignedAttribute`** · [`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+Get a single attribute attached to product by attribute slug.
+
+
+
+#### slug [#product-assigned-attribute-slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the attribute
+### assignedAttributes [#assigned-attributes]
+
+**`assignedAttributes`** · [`[AssignedAttribute!]!`](/api-reference/attributes/interfaces/assigned-attribute)
+
+List of attributes assigned to this product.
+
+
+
+#### limit [#product-assigned-attributes-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of attributes to return. Default is 100.
+
+Default: `100`.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO title of the product.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO description of the product.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+SEO description of the product.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the product.
+
+Rich text format. For reference see https://editorjs.io/
+### productType [#product-type]
+
+**`productType`** · [`ProductType!`](/api-reference/products/objects/product-type)
+
+Type of the product.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the product.
+### category [#category]
+
+**`category`** · [`Category`](/api-reference/products/objects/category)
+
+
+### created [#created]
+
+**`created`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the product was created.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the product was last updated.
+### chargeTaxes [#charge-taxes]
+
+**`chargeTaxes`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+
+
+:::warning[Deprecated]
+Use `Channel.taxConfiguration` field to determine whether tax collection is enabled.
+:::
+
+### weight [#weight]
+
+**`weight`** · [`Weight`](/api-reference/miscellaneous/objects/weight)
+
+Weight of the product.
+### defaultVariant [#default-variant]
+
+**`defaultVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Default variant of the product.
+### rating [#rating]
+
+**`rating`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Rating of the product.
+
+:::warning[Deprecated]
+Product rating is deprecated and will be removed. Use a numeric attribute instead.
+:::
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Channel given to retrieve this product. Also used by federation gateway to resolve this object in a federated query.
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the product.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### thumbnail [#thumbnail]
+
+**`thumbnail`** · [`Image`](/api-reference/miscellaneous/objects/image)
+
+Thumbnail of the product.
+
+#### size [#product-thumbnail-size]
+
+**`size`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Desired longest side the image in pixels. Defaults to 4096. Images are never cropped. Pass 0 to retrieve the original size (not recommended). Thumbnails are generated only in the available sizes: 32, 64, 128, 256, 512, 1024, 2048, 4096; `sizeRounding` determines which one is used.
+
+#### sizeRounding [#product-thumbnail-size-rounding]
+
+**`sizeRounding`** · [`ThumbnailSizeRoundingEnum`](/api-reference/miscellaneous/enums/thumbnail-size-rounding-enum)
+
+Determines how the requested size is matched to an available thumbnail size.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+Default: `NEAREST`.
+
+#### format [#product-thumbnail-format]
+
+**`format`** · [`ThumbnailFormatEnum`](/api-reference/miscellaneous/enums/thumbnail-format-enum)
+
+The format of the image. When not provided, format of the original image will be used.
+
+Default: `ORIGINAL`.
+### pricing [#pricing]
+
+**`pricing`** · [`ProductPricingInfo`](/api-reference/products/objects/product-pricing-info)
+
+Lists the storefront product's pricing, the current price and discounts, only meant for displaying.
+
+#### address [#product-pricing-address]
+
+**`address`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Destination address used to find warehouses where stock availability for this product is checked. If address is empty, uses `Shop.companyAddress` or fallbacks to server's `settings.DEFAULT_COUNTRY` configuration.
+### isAvailable [#is-available]
+
+**`isAvailable`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the product is in stock, set as available for purchase in the given channel, and published.
+
+#### address [#product-is-available-address]
+
+**`address`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Destination address used to find warehouses where stock availability for this product is checked. If address is empty, uses `Shop.companyAddress` or fallbacks to server's `settings.DEFAULT_COUNTRY` configuration. When `Shop.useLegacyShippingZoneStockAvailability` is disabled, this argument is ignored — stock availability is determined by the direct warehouse-channel link instead of shipping zones.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### taxType [#tax-type]
+
+**`taxType`** · [`TaxType`](/api-reference/taxes/objects/tax-type)
+
+A type of tax. Assigned by enabled tax gateway
+
+:::warning[Deprecated]
+Use `taxClass` field instead.
+:::
+
+### attribute [#attribute]
+
+**`attribute`** · [`SelectedAttribute`](/api-reference/attributes/objects/selected-attribute)
+
+Get a single attribute attached to product by attribute slug.
+
+:::warning[Deprecated]
+Use the `assignedAttribute` field instead.
+:::
+
+
+#### slug [#product-attribute-slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the attribute
+### attributes [#attributes]
+
+**`attributes`** · [`[SelectedAttribute!]!`](/api-reference/attributes/objects/selected-attribute)
+
+List of attributes assigned to this product.
+
+:::warning[Deprecated]
+Use the `assignedAttributes` field instead.
+:::
+
+### channelListings [#channel-listings]
+
+**`channelListings`** · [`[ProductChannelListing!]`](/api-reference/products/objects/product-channel-listing)
+
+List of availability in channels for the product.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+### mediaById [#media-by-id]
+
+**`mediaById`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+Get a single product media by ID.
+
+#### id [#product-media-by-id-id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product media.
+### imageById [#image-by-id]
+
+**`imageById`** · [`ProductImage`](/api-reference/products/objects/product-image)
+
+Get a single product image by ID.
+
+:::warning[Deprecated]
+Use the `mediaById` field instead.
+:::
+
+
+#### id [#product-image-by-id-id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product image.
+### variant [#variant]
+
+**`variant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Get a single variant by SKU or ID.
+
+:::warning[Deprecated]
+Use top-level `variant` query.
+:::
+
+
+#### id [#product-variant-id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the variant.
+
+#### sku [#product-variant-sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of the variant.
+### variants [#variants]
+
+**`variants`** · [`[ProductVariant!]`](/api-reference/products/objects/product-variant)
+
+List of variants for the product. 
+
+<Permissions label="Requires the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+
+:::warning[Deprecated]
+Use `productVariants` field instead.
+:::
+
+### productVariants [#product-variants]
+
+**`productVariants`** · [`ProductVariantCountableConnection`](/api-reference/products/objects/product-variant-countable-connection)
+
+List of variants for the product. 
+
+<Permissions label="Requires the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+
+
+
+#### filter [#product-product-variants-filter]
+
+**`filter`** · [`ProductVariantFilterInput`](/api-reference/products/inputs/product-variant-filter-input)
+
+Filtering options for product variant.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+#### where [#product-product-variants-where]
+
+**`where`** · [`ProductVariantWhereInput`](/api-reference/products/inputs/product-variant-where-input)
+
+Where filtering options for product variants.
+
+#### sortBy [#product-product-variants-sort-by]
+
+**`sortBy`** · [`ProductVariantSortingInput`](/api-reference/products/inputs/product-variant-sorting-input)
+
+Sort products variants.
+
+#### before [#product-product-variants-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#product-product-variants-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#product-product-variants-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#product-product-variants-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### media [#media]
+
+**`media`** · [`[ProductMedia!]`](/api-reference/products/objects/product-media)
+
+List of media for the product.
+
+#### sortBy [#product-media-sort-by]
+
+**`sortBy`** · [`MediaSortingInput`](/api-reference/products/inputs/media-sorting-input)
+
+Sort media.
+### images [#images]
+
+**`images`** · [`[ProductImage!]`](/api-reference/products/objects/product-image)
+
+List of images for the product.
+
+:::warning[Deprecated]
+Use the `media` field instead.
+:::
+
+### collections [#collections]
+
+**`collections`** · [`[Collection!]`](/api-reference/products/objects/collection)
+
+List of collections for the product. 
+
+<Permissions label="Requires the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+### translation [#translation]
+
+**`translation`** · [`ProductTranslation`](/api-reference/products/objects/product-translation)
+
+Returns translated product fields for the given language code.
+
+#### languageCode [#product-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for product.
+### availableForPurchase [#available-for-purchase]
+
+**`availableForPurchase`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+Date when product is available for purchase.
+
+:::warning[Deprecated]
+Use the `availableForPurchaseAt` field to fetch the available for purchase date.
+:::
+
+### availableForPurchaseAt [#available-for-purchase-at]
+
+**`availableForPurchaseAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when product is available for purchase.
+### isAvailableForPurchase [#is-available-for-purchase]
+
+**`isAvailableForPurchase`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Refers to a state that can be set by admins to control whether a product is available for purchase in storefronts. This does not guarantee the availability of stock. When set to `False`, this product is still visible to customers, but it cannot be purchased.
+### taxClass [#tax-class]
+
+**`taxClass`** · [`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+Tax class assigned to this product type. All products of this product type use this tax class, unless it's overridden in the `Product` type.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this product.
+
+## Used by
+
+- [AssignedMultiProductReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-product-reference-attribute)
+- [AssignedSingleProductReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-product-reference-attribute)
+- [GiftCard (objects)](/api-reference/gift-cards/objects/gift-card)
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [ProductBulkResult (objects)](/api-reference/products/objects/product-bulk-result)
+- [ProductChannelListingUpdate (objects)](/api-reference/products/objects/product-channel-listing-update)
+- [ProductCountableEdge (objects)](/api-reference/products/objects/product-countable-edge)
+- [ProductCreate (objects)](/api-reference/products/objects/product-create)
+- [ProductCreated (objects)](/api-reference/products/objects/product-created)
+- [ProductDelete (objects)](/api-reference/products/objects/product-delete)
+- [ProductDeleted (objects)](/api-reference/products/objects/product-deleted)
+- [ProductMediaCreate (objects)](/api-reference/products/objects/product-media-create)
+- [ProductMediaDelete (objects)](/api-reference/products/objects/product-media-delete)
+- [ProductMediaReorder (objects)](/api-reference/products/objects/product-media-reorder)
+- [ProductMediaUpdate (objects)](/api-reference/products/objects/product-media-update)
+- [ProductMetadataUpdated (objects)](/api-reference/products/objects/product-metadata-updated)
+- [ProductReorderAttributeValues (objects)](/api-reference/products/objects/product-reorder-attribute-values)
+- [ProductTranslatableContent (objects)](/api-reference/products/objects/product-translatable-content)
+- [ProductTranslate (objects)](/api-reference/products/objects/product-translate)
+- [ProductUpdate (objects)](/api-reference/products/objects/product-update)
+- [ProductUpdated (objects)](/api-reference/products/objects/product-updated)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [ProductVariantReorder (objects)](/api-reference/products/objects/product-variant-reorder)
+- [ProductVariantSetDefault (objects)](/api-reference/products/objects/product-variant-set-default)
+- [product (queries)](/api-reference/products/queries/product)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

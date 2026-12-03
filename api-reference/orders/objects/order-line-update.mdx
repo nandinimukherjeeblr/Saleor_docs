@@ -1,0 +1,70 @@
+---
+title: OrderLineUpdate Object
+seo:
+  title: OrderLineUpdate Object
+  description: 'Object: OrderLineUpdate Object'
+slug: api-reference/orders/objects/order-line-update
+sidebar:
+  label: OrderLineUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates an order line of an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderLineUpdate {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  orderLine: OrderLine
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Related order.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine`](/api-reference/orders/objects/order-line)
+
+
+
+## Used by
+
+- [orderLineUpdate (mutations)](/api-reference/orders/mutations/order-line-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

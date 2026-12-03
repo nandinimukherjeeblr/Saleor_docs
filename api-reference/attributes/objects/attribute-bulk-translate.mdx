@@ -1,0 +1,59 @@
+---
+title: AttributeBulkTranslate Object
+seo:
+  title: AttributeBulkTranslate Object
+  description: 'Object: AttributeBulkTranslate Object'
+slug: api-reference/attributes/objects/attribute-bulk-translate
+sidebar:
+  label: AttributeBulkTranslate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for attributes. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type AttributeBulkTranslate {
+  count: Int!
+  results: [AttributeBulkTranslateResult!]!
+  errors: [AttributeBulkTranslateError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many translations were created/updated.
+### results [#results]
+
+**`results`** · [`[AttributeBulkTranslateResult!]!`](/api-reference/attributes/objects/attribute-bulk-translate-result)
+
+List of the translations.
+### errors [#errors]
+
+**`errors`** · [`[AttributeBulkTranslateError!]!`](/api-reference/miscellaneous/objects/attribute-bulk-translate-error)
+
+
+
+## Used by
+
+- [attributeBulkTranslate (mutations)](/api-reference/attributes/mutations/attribute-bulk-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

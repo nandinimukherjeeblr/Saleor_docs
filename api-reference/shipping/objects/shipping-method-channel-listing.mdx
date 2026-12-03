@@ -1,0 +1,69 @@
+---
+title: ShippingMethodChannelListing Object
+seo:
+  title: ShippingMethodChannelListing Object
+  description: 'Object: ShippingMethodChannelListing Object'
+slug: api-reference/shipping/objects/shipping-method-channel-listing
+sidebar:
+  label: ShippingMethodChannelListing
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Represents shipping method channel listing.
+
+
+
+```graphql
+type ShippingMethodChannelListing implements Node {
+  id: ID!
+  channel: Channel!
+  maximumOrderPrice: Money
+  minimumOrderPrice: Money
+  price: Money
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of shipping method channel listing.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel associated with the shipping method channel listing.
+### maximumOrderPrice [#maximum-order-price]
+
+**`maximumOrderPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Maximum order price.
+### minimumOrderPrice [#minimum-order-price]
+
+**`minimumOrderPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Minimum order price.
+### price [#price]
+
+**`price`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Price of the shipping method in the associated channel.
+
+## Used by
+
+- [ShippingMethodType (objects)](/api-reference/shipping/objects/shipping-method-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

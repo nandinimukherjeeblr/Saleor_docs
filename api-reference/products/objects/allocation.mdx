@@ -1,0 +1,69 @@
+---
+title: Allocation Object
+seo:
+  title: Allocation Object
+  description: 'Object: Allocation Object'
+slug: api-reference/products/objects/allocation
+sidebar:
+  label: Allocation
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents allocation.
+
+
+
+```graphql
+type Allocation implements Node {
+  id: ID!
+  quantity: Int!
+  warehouse: Warehouse!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of allocation.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity allocated for orders.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS" />
+
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse!`](/api-reference/products/objects/warehouse)
+
+The warehouse were items were allocated.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS,MANAGE_ORDERS" />
+
+
+
+## Used by
+
+- [OrderLine (objects)](/api-reference/orders/objects/order-line)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

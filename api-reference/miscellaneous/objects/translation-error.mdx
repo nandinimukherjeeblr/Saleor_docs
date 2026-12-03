@@ -1,0 +1,62 @@
+---
+title: TranslationError Object
+seo:
+  title: TranslationError Object
+  description: TranslationError Object - no description
+slug: api-reference/miscellaneous/objects/translation-error
+sidebar:
+  label: TranslationError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TranslationError {
+  field: String
+  message: String
+  code: TranslationErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TranslationErrorCode!`](/api-reference/miscellaneous/enums/translation-error-code)
+
+The error code.
+
+## Used by
+
+- [AttributeTranslate (objects)](/api-reference/attributes/objects/attribute-translate)
+- [AttributeValueTranslate (objects)](/api-reference/attributes/objects/attribute-value-translate)
+- [PromotionRuleTranslate (objects)](/api-reference/discounts/objects/promotion-rule-translate)
+- [PromotionTranslate (objects)](/api-reference/discounts/objects/promotion-translate)
+- [SaleTranslate (objects)](/api-reference/discounts/objects/sale-translate)
+- [VoucherTranslate (objects)](/api-reference/discounts/objects/voucher-translate)
+- [MenuItemTranslate (objects)](/api-reference/menu/objects/menu-item-translate)
+- [PageTranslate (objects)](/api-reference/pages/objects/page-translate)
+- [CategoryTranslate (objects)](/api-reference/products/objects/category-translate)
+- [CollectionTranslate (objects)](/api-reference/products/objects/collection-translate)
+- [ProductTranslate (objects)](/api-reference/products/objects/product-translate)
+- [ProductVariantTranslate (objects)](/api-reference/products/objects/product-variant-translate)
+- [ShippingPriceTranslate (objects)](/api-reference/shipping/objects/shipping-price-translate)
+- [ShopSettingsTranslate (objects)](/api-reference/shop/objects/shop-settings-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: SaleCountableEdge Object
+seo:
+  title: SaleCountableEdge Object
+  description: SaleCountableEdge Object - no description
+slug: api-reference/discounts/objects/sale-countable-edge
+sidebar:
+  label: SaleCountableEdge
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type SaleCountableEdge {
+  node: Sale!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Sale!`](/api-reference/discounts/objects/sale)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [SaleCountableConnection (objects)](/api-reference/discounts/objects/sale-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,66 @@
+---
+title: CustomerTypeReorderAttributes Object
+seo:
+  title: CustomerTypeReorderAttributes Object
+  description: 'Object: CustomerTypeReorderAttributes Object'
+slug: api-reference/users/objects/customer-type-reorder-attributes
+sidebar:
+  label: CustomerTypeReorderAttributes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Reorder the attributes of a customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_UPDATED (async): A customer type was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerTypeReorderAttributes {
+  customerType: CustomerType
+  errors: [CustomerTypeReorderAttributesError!]!
+}
+```
+
+
+## Fields
+
+### customerType [#customer-type]
+
+**`customerType`** · [`CustomerType`](/api-reference/users/objects/customer-type)
+
+Customer type from which attributes are reordered.
+### errors [#errors]
+
+**`errors`** · [`[CustomerTypeReorderAttributesError!]!`](/api-reference/users/objects/customer-type-reorder-attributes-error)
+
+
+
+## Used by
+
+- [customerTypeReorderAttributes (mutations)](/api-reference/users/mutations/customer-type-reorder-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

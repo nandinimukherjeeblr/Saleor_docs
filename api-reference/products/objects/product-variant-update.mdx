@@ -1,0 +1,64 @@
+---
+title: ProductVariantUpdate Object
+seo:
+  title: ProductVariantUpdate Object
+  description: 'Object: ProductVariantUpdate Object'
+slug: api-reference/products/objects/product-variant-update
+sidebar:
+  label: ProductVariantUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates an existing variant for product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productVariant: ProductVariant
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+
+
+## Used by
+
+- [productVariantUpdate (mutations)](/api-reference/products/mutations/product-variant-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

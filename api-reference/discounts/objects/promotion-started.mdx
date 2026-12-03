@@ -1,0 +1,65 @@
+---
+title: PromotionStarted Object
+seo:
+  title: PromotionStarted Object
+  description: 'Object: PromotionStarted Object'
+slug: api-reference/discounts/objects/promotion-started
+sidebar:
+  label: PromotionStarted
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+The event informs about the start of the promotion.
+
+
+
+```graphql
+type PromotionStarted implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  promotion: Promotion
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### promotion [#promotion]
+
+**`promotion`** · [`Promotion`](/api-reference/discounts/objects/promotion)
+
+The promotion the event relates to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

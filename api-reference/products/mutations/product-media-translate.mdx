@@ -1,0 +1,71 @@
+---
+title: productMediaTranslate Mutation
+description: Mutation productMediaTranslate in Saleor’s Products API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: productMediaTranslate Mutation
+slug: api-reference/products/mutations/product-media-translate
+sidebar:
+  label: productMediaTranslate
+search:
+  tags:
+    - API reference
+    - Products
+---
+
+Creates or updates a product media translation.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+productMediaTranslate(id: ID!, input: ProductMediaTranslationInput!, languageCode: LanguageCodeEnum!): ProductMediaTranslate
+```
+
+## Returns
+
+[`ProductMediaTranslate`](/api-reference/products/objects/product-media-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductMediaTranslate {
+  errors: [ProductMediaTranslateError!]!
+  productMedia: ProductMedia
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ProductMedia ID or ProductMediaTranslatableContent ID.
+
+### input [#input]
+
+**`input`** · [`ProductMediaTranslationInput!`](/api-reference/products/inputs/product-media-translation-input)
+
+Fields required to update product media translations.
+
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Translation language code.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

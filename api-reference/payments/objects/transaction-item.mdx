@@ -1,0 +1,270 @@
+---
+title: TransactionItem Object
+seo:
+  title: TransactionItem Object
+  description: 'Object: TransactionItem Object'
+slug: api-reference/payments/objects/transaction-item
+sidebar:
+  label: TransactionItem
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Represents a payment transaction.
+
+
+
+```graphql
+type TransactionItem implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  token: UUID!
+  createdAt: DateTime!
+  modifiedAt: DateTime!
+  actions: [TransactionActionEnum!]!
+  authorizedAmount: Money!
+  authorizePendingAmount: Money!
+  refundedAmount: Money!
+  refundPendingAmount: Money!
+  canceledAmount: Money!
+  cancelPendingAmount: Money!
+  chargedAmount: Money!
+  chargePendingAmount: Money!
+  name: String!
+  message: String!
+  pspReference: String!
+  order: Order
+  checkout: Checkout
+  events: [TransactionEvent!]!
+  createdBy: UserOrApp
+  externalUrl: String!
+  paymentMethodDetails: PaymentMethodDetails
+  reason: String
+  reasonReference: Page
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#transaction-item-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#transaction-item-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#transaction-item-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#transaction-item-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### token [#token]
+
+**`token`** · [`UUID!`](/api-reference/miscellaneous/scalars/uuid)
+
+The transaction token.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which payment transaction was created.
+### modifiedAt [#modified-at]
+
+**`modifiedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which payment transaction was modified.
+### actions [#actions]
+
+**`actions`** · [`[TransactionActionEnum!]!`](/api-reference/payments/enums/transaction-action-enum)
+
+List of actions that can be performed in the current state of a payment.
+### authorizedAmount [#authorized-amount]
+
+**`authorizedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount authorized for this payment.
+### authorizePendingAmount [#authorize-pending-amount]
+
+**`authorizePendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing authorization requests for the transaction.
+### refundedAmount [#refunded-amount]
+
+**`refundedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount refunded for this payment.
+### refundPendingAmount [#refund-pending-amount]
+
+**`refundPendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing refund requests for the transaction.
+### canceledAmount [#canceled-amount]
+
+**`canceledAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount canceled for this payment.
+### cancelPendingAmount [#cancel-pending-amount]
+
+**`cancelPendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing cancel requests for the transaction.
+### chargedAmount [#charged-amount]
+
+**`chargedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount charged for this payment.
+### chargePendingAmount [#charge-pending-amount]
+
+**`chargePendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing charge requests for the transaction.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the transaction.
+### message [#message]
+
+**`message`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Message related to the transaction.
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+PSP reference of transaction.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+The related order.
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+The related checkout.
+### events [#events]
+
+**`events`** · [`[TransactionEvent!]!`](/api-reference/payments/objects/transaction-event)
+
+List of all transaction's events.
+### createdBy [#created-by]
+
+**`createdBy`** · [`UserOrApp`](/api-reference/miscellaneous/unions/user-or-app)
+
+User or App that created the transaction.
+### externalUrl [#external-url]
+
+**`externalUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The url that will allow to redirect user to payment provider page with transaction details.
+### paymentMethodDetails [#payment-method-details]
+
+**`paymentMethodDetails`** · [`PaymentMethodDetails`](/api-reference/miscellaneous/interfaces/payment-method-details)
+
+The payment method used for this transaction.
+
+
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason of the refund.
+
+
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`Page`](/api-reference/pages/objects/page)
+
+Reason `Page` (Model) for refund.
+
+
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderGrantedRefund (objects)](/api-reference/orders/objects/order-granted-refund)
+- [TransactionCancelationRequested (objects)](/api-reference/payments/objects/transaction-cancelation-requested)
+- [TransactionChargeRequested (objects)](/api-reference/payments/objects/transaction-charge-requested)
+- [TransactionCountableEdge (objects)](/api-reference/payments/objects/transaction-countable-edge)
+- [TransactionCreate (objects)](/api-reference/payments/objects/transaction-create)
+- [TransactionEventReport (objects)](/api-reference/payments/objects/transaction-event-report)
+- [TransactionInitialize (objects)](/api-reference/payments/objects/transaction-initialize)
+- [TransactionInitializeSession (objects)](/api-reference/payments/objects/transaction-initialize-session)
+- [TransactionItemMetadataUpdated (objects)](/api-reference/payments/objects/transaction-item-metadata-updated)
+- [TransactionProcess (objects)](/api-reference/payments/objects/transaction-process)
+- [TransactionProcessSession (objects)](/api-reference/payments/objects/transaction-process-session)
+- [TransactionRefundRequested (objects)](/api-reference/payments/objects/transaction-refund-requested)
+- [TransactionRequestAction (objects)](/api-reference/payments/objects/transaction-request-action)
+- [TransactionRequestRefundForGrantedRefund (objects)](/api-reference/payments/objects/transaction-request-refund-for-granted-refund)
+- [TransactionUpdate (objects)](/api-reference/payments/objects/transaction-update)
+- [transaction (queries)](/api-reference/payments/queries/transaction)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

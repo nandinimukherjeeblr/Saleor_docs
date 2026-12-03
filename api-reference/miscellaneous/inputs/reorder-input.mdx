@@ -1,0 +1,51 @@
+---
+title: ReorderInput Input Type
+seo:
+  title: ReorderInput Input Type
+  description: ReorderInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/reorder-input
+sidebar:
+  label: ReorderInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+```graphql
+input ReorderInput {
+  id: ID!
+  sortOrder: Int
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the item to move.
+### sortOrder [#sort-order]
+
+**`sortOrder`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The new relative sorting position of the item (from -inf to +inf). 1 moves the item one position forward, -1 moves the item one position backward, 0 leaves the item unchanged.
+
+## Used by
+
+- [attributeReorderValues (mutations)](/api-reference/attributes/mutations/attribute-reorder-values)
+- [channelReorderWarehouses (mutations)](/api-reference/channels/mutations/channel-reorder-warehouses)
+- [pageReorderAttributeValues (mutations)](/api-reference/pages/mutations/page-reorder-attribute-values)
+- [pageTypeReorderAttributes (mutations)](/api-reference/pages/mutations/page-type-reorder-attributes)
+- [productReorderAttributeValues (mutations)](/api-reference/products/mutations/product-reorder-attribute-values)
+- [productTypeReorderAttributes (mutations)](/api-reference/products/mutations/product-type-reorder-attributes)
+- [productVariantReorder (mutations)](/api-reference/products/mutations/product-variant-reorder)
+- [productVariantReorderAttributeValues (mutations)](/api-reference/products/mutations/product-variant-reorder-attribute-values)
+- [customerTypeReorderAttributes (mutations)](/api-reference/users/mutations/customer-type-reorder-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

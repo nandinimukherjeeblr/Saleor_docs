@@ -1,0 +1,49 @@
+---
+title: PluginFilterInput Input Type
+seo:
+  title: PluginFilterInput Input Type
+  description: PluginFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/plugin-filter-input
+sidebar:
+  label: PluginFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PluginFilterInput {
+  statusInChannels: PluginStatusInChannelsInput
+  search: String
+  type: PluginConfigurationType
+}
+```
+
+
+## Fields
+
+### statusInChannels [#status-in-channels]
+
+**`statusInChannels`** · [`PluginStatusInChannelsInput`](/api-reference/miscellaneous/inputs/plugin-status-in-channels-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### type [#type]
+
+**`type`** · [`PluginConfigurationType`](/api-reference/miscellaneous/enums/plugin-configuration-type)
+
+
+
+## Used by
+
+- [plugins (queries)](/api-reference/miscellaneous/queries/plugins)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

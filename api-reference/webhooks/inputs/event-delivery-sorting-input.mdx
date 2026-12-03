@@ -1,0 +1,43 @@
+---
+title: EventDeliverySortingInput Input Type
+seo:
+  title: EventDeliverySortingInput Input Type
+  description: EventDeliverySortingInput Input Type - no description
+slug: api-reference/webhooks/inputs/event-delivery-sorting-input
+sidebar:
+  label: EventDeliverySortingInput
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+```graphql
+input EventDeliverySortingInput {
+  direction: OrderDirection!
+  field: EventDeliverySortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort deliveries.
+### field [#field]
+
+**`field`** · [`EventDeliverySortField!`](/api-reference/webhooks/enums/event-delivery-sort-field)
+
+Sort deliveries by the selected field.
+
+## Used by
+
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

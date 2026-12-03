@@ -1,0 +1,58 @@
+---
+title: eventDeliveryRetry Mutation
+seo:
+  title: eventDeliveryRetry Mutation
+  description: 'Mutation: eventDeliveryRetry Mutation'
+slug: api-reference/webhooks/mutations/event-delivery-retry
+sidebar:
+  label: eventDeliveryRetry
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Retries event delivery. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+eventDeliveryRetry(id: ID!): EventDeliveryRetry
+```
+
+## Returns
+
+[`EventDeliveryRetry`](/api-reference/webhooks/objects/event-delivery-retry)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type EventDeliveryRetry {
+  delivery: EventDelivery
+  errors: [WebhookError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the event delivery to retry.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

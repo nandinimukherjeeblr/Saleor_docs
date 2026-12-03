@@ -1,0 +1,50 @@
+---
+title: AddressFilterInput Input Type
+seo:
+  title: AddressFilterInput Input Type
+  description: 'Input Type: AddressFilterInput Input Type'
+slug: api-reference/users/inputs/address-filter-input
+sidebar:
+  label: AddressFilterInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Filtering options for addresses.
+
+
+
+```graphql
+input AddressFilterInput {
+  phoneNumber: StringFilterInput
+  country: CountryCodeEnumFilterInput
+}
+```
+
+
+## Fields
+
+### phoneNumber [#phone-number]
+
+**`phoneNumber`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+
+### country [#country]
+
+**`country`** · [`CountryCodeEnumFilterInput`](/api-reference/users/inputs/country-code-enum-filter-input)
+
+
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+- [CustomerWhereInput (inputs)](/api-reference/users/inputs/customer-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

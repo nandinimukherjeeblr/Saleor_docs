@@ -1,0 +1,49 @@
+---
+title: MediaInput Input Type
+seo:
+  title: MediaInput Input Type
+  description: MediaInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/media-input
+sidebar:
+  label: MediaInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MediaInput {
+  alt: String
+  image: Upload
+  mediaUrl: String
+}
+```
+
+
+## Fields
+
+### alt [#alt]
+
+**`alt`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Alt text for a product media.
+### image [#image]
+
+**`image`** · [`Upload`](/api-reference/miscellaneous/scalars/upload)
+
+Represents an image file in a multipart request.
+### mediaUrl [#media-url]
+
+**`mediaUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Represents an URL to an external media.
+
+## Used by
+
+- [ProductBulkCreateInput (inputs)](/api-reference/products/inputs/product-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

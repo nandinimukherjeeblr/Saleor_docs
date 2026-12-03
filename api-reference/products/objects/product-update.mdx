@@ -1,0 +1,64 @@
+---
+title: ProductUpdate Object
+seo:
+  title: ProductUpdate Object
+  description: 'Object: ProductUpdate Object'
+slug: api-reference/products/objects/product-update
+sidebar:
+  label: ProductUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates an existing product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+
+## Used by
+
+- [productUpdate (mutations)](/api-reference/products/mutations/product-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

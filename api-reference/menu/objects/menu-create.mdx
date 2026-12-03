@@ -1,0 +1,75 @@
+---
+title: MenuCreate Object
+seo:
+  title: MenuCreate Object
+  description: 'Object: MenuCreate Object'
+slug: api-reference/menu/objects/menu-create
+sidebar:
+  label: MenuCreate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Creates a new Menu. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_CREATED (async): A menu was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type MenuCreate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menu: Menu
+}
+```
+
+
+## Fields
+
+### menuErrors [#menu-errors]
+
+**`menuErrors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+### menu [#menu]
+
+**`menu`** · [`Menu`](/api-reference/menu/objects/menu)
+
+
+
+## Used by
+
+- [menuCreate (mutations)](/api-reference/menu/mutations/menu-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

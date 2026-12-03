@@ -1,0 +1,49 @@
+---
+title: AssignedDateAttribute Object
+seo:
+  title: AssignedDateAttribute Object
+  description: 'Object: AssignedDateAttribute Object'
+slug: api-reference/attributes/objects/assigned-date-attribute
+sidebar:
+  label: AssignedDateAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a date attribute.
+
+
+
+
+
+```graphql
+type AssignedDateAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Date
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+The assigned date value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

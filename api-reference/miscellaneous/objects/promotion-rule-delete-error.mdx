@@ -1,0 +1,49 @@
+---
+title: PromotionRuleDeleteError Object
+seo:
+  title: PromotionRuleDeleteError Object
+  description: PromotionRuleDeleteError Object - no description
+slug: api-reference/miscellaneous/objects/promotion-rule-delete-error
+sidebar:
+  label: PromotionRuleDeleteError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionRuleDeleteError {
+  field: String
+  message: String
+  code: PromotionRuleDeleteErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PromotionRuleDeleteErrorCode!`](/api-reference/miscellaneous/enums/promotion-rule-delete-error-code)
+
+The error code.
+
+## Used by
+
+- [PromotionRuleDelete (objects)](/api-reference/discounts/objects/promotion-rule-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

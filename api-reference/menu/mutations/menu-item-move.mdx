@@ -1,0 +1,76 @@
+---
+title: menuItemMove Mutation
+seo:
+  title: menuItemMove Mutation
+  description: 'Mutation: menuItemMove Mutation'
+slug: api-reference/menu/mutations/menu-item-move
+sidebar:
+  label: menuItemMove
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Moves items of menus. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_ITEM_UPDATED (async): Optionally triggered when sort order or parent changed for menu item.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_ITEM_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+menuItemMove(menu: ID!, moves: [MenuItemMoveInput!]!): MenuItemMove
+```
+
+## Returns
+
+[`MenuItemMove`](/api-reference/menu/objects/menu-item-move)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuItemMove {
+  menu: Menu
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### menu [#menu]
+
+**`menu`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the menu.
+
+### moves [#moves]
+
+**`moves`** · [`[MenuItemMoveInput!]!`](/api-reference/miscellaneous/inputs/menu-item-move-input)
+
+The menu position data.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,44 @@
+---
+title: AppSelfUpdateInput Input Type
+description: Input Type AppSelfUpdateInput in Saleor’s Apps API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: AppSelfUpdateInput Input Type
+slug: api-reference/apps/inputs/app-self-update-input
+sidebar:
+  label: AppSelfUpdateInput
+search:
+  tags:
+    - API reference
+    - Apps
+---
+
+Fields to update on the calling app.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+input AppSelfUpdateInput {
+  deprecationReason: String
+}
+```
+
+
+## Fields
+
+### deprecationReason [#deprecation-reason]
+
+**`deprecationReason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason why the app is deprecated. Setting it marks the app as deprecated in the dashboard; the app itself keeps working as usual. Pass a blank value to clear it. Omit the field or pass `null` to leave it unchanged. Values longer than 2048 characters are truncated.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [appSelfUpdate (mutations)](/api-reference/apps/mutations/app-self-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,70 @@
+---
+title: invoiceRequestDelete Mutation
+seo:
+  title: invoiceRequestDelete Mutation
+  description: 'Mutation: invoiceRequestDelete Mutation'
+slug: api-reference/orders/mutations/invoice-request-delete
+sidebar:
+  label: invoiceRequestDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Requests deletion of an invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- INVOICE_DELETED (async): An invoice was requested to delete.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [INVOICE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+invoiceRequestDelete(id: ID!): InvoiceRequestDelete
+```
+
+## Returns
+
+[`InvoiceRequestDelete`](/api-reference/orders/objects/invoice-request-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type InvoiceRequestDelete {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an invoice to request the deletion.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

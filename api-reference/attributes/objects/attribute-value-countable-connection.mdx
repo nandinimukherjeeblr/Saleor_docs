@@ -1,0 +1,49 @@
+---
+title: AttributeValueCountableConnection Object
+seo:
+  title: AttributeValueCountableConnection Object
+  description: AttributeValueCountableConnection Object - no description
+slug: api-reference/attributes/objects/attribute-value-countable-connection
+sidebar:
+  label: AttributeValueCountableConnection
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeValueCountableConnection {
+  pageInfo: PageInfo!
+  edges: [AttributeValueCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[AttributeValueCountableEdge!]!`](/api-reference/attributes/objects/attribute-value-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

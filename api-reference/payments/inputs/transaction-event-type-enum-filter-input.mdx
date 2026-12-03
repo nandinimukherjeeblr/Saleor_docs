@@ -1,0 +1,43 @@
+---
+title: TransactionEventTypeEnumFilterInput Input Type
+seo:
+  title: TransactionEventTypeEnumFilterInput Input Type
+  description: TransactionEventTypeEnumFilterInput Input Type - no description
+slug: api-reference/payments/inputs/transaction-event-type-enum-filter-input
+sidebar:
+  label: TransactionEventTypeEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TransactionEventTypeEnumFilterInput {
+  eq: TransactionEventTypeEnum
+  oneOf: [TransactionEventTypeEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`TransactionEventTypeEnum`](/api-reference/payments/enums/transaction-event-type-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[TransactionEventTypeEnum!]`](/api-reference/payments/enums/transaction-event-type-enum)
+
+The value included in.
+
+## Used by
+
+- [TransactionEventFilterInput (inputs)](/api-reference/payments/inputs/transaction-event-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

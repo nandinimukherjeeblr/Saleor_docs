@@ -1,0 +1,64 @@
+---
+title: ProductBulkDelete Object
+seo:
+  title: ProductBulkDelete Object
+  description: 'Object: ProductBulkDelete Object'
+slug: api-reference/products/objects/product-bulk-delete
+sidebar:
+  label: ProductBulkDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductBulkDelete {
+  count: Int!
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productBulkDelete (mutations)](/api-reference/products/mutations/product-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

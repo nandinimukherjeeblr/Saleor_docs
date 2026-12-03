@@ -1,0 +1,50 @@
+---
+title: GiftCardCountableConnection Object
+seo:
+  title: GiftCardCountableConnection Object
+  description: GiftCardCountableConnection Object - no description
+slug: api-reference/gift-cards/objects/gift-card-countable-connection
+sidebar:
+  label: GiftCardCountableConnection
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+type GiftCardCountableConnection {
+  pageInfo: PageInfo!
+  edges: [GiftCardCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[GiftCardCountableEdge!]!`](/api-reference/gift-cards/objects/gift-card-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [giftCards (queries)](/api-reference/gift-cards/queries/gift-cards)
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

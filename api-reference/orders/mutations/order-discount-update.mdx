@@ -1,0 +1,65 @@
+---
+title: orderDiscountUpdate Mutation
+seo:
+  title: orderDiscountUpdate Mutation
+  description: 'Mutation: orderDiscountUpdate Mutation'
+slug: api-reference/orders/mutations/order-discount-update
+sidebar:
+  label: orderDiscountUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Update discount for the order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderDiscountUpdate(discountId: ID!, input: OrderDiscountCommonInput!): OrderDiscountUpdate
+```
+
+## Returns
+
+[`OrderDiscountUpdate`](/api-reference/orders/objects/order-discount-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderDiscountUpdate {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### discountId [#discount-id]
+
+**`discountId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a discount to update.
+
+### input [#input]
+
+**`input`** · [`OrderDiscountCommonInput!`](/api-reference/orders/inputs/order-discount-common-input)
+
+Fields required to update a discount for the order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

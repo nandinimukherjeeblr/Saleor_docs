@@ -1,0 +1,118 @@
+---
+title: PromotionRuleCreateInput Input Type
+seo:
+  title: PromotionRuleCreateInput Input Type
+  description: PromotionRuleCreateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/promotion-rule-create-input
+sidebar:
+  label: PromotionRuleCreateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionRuleCreateInput {
+  name: String
+  description: JSON
+  cataloguePredicate: CataloguePredicateInput
+  orderPredicate: OrderPredicateInput
+  rewardValueType: RewardValueTypeEnum
+  rewardValue: PositiveDecimal
+  rewardType: RewardTypeEnum
+  channels: [ID!]
+  gifts: [ID!]
+  promotion: ID!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Promotion rule name.
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Promotion rule description.
+### cataloguePredicate [#catalogue-predicate]
+
+**`cataloguePredicate`** · [`CataloguePredicateInput`](/api-reference/discounts/inputs/catalogue-predicate-input)
+
+Defines the conditions on the catalogue level that must be met for the reward to be applied.
+### orderPredicate [#order-predicate]
+
+**`orderPredicate`** · [`OrderPredicateInput`](/api-reference/discounts/inputs/order-predicate-input)
+
+Defines the conditions on the checkout/draft order level that must be met for the reward to be applied.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### rewardValueType [#reward-value-type]
+
+**`rewardValueType`** · [`RewardValueTypeEnum`](/api-reference/discounts/enums/reward-value-type-enum)
+
+Defines the promotion rule reward value type. Must be provided together with reward value.
+### rewardValue [#reward-value]
+
+**`rewardValue`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Defines the discount value. Required when catalogue predicate is provided.
+### rewardType [#reward-type]
+
+**`rewardType`** · [`RewardTypeEnum`](/api-reference/discounts/enums/reward-type-enum)
+
+Defines the reward type of the promotion rule.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channel ids to which the rule should apply to.
+### gifts [#gifts]
+
+**`gifts`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Product variant IDs available as a gift to choose.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### promotion [#promotion]
+
+**`promotion`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the promotion that rule belongs to.
+
+## Used by
+
+- [promotionRuleCreate (mutations)](/api-reference/discounts/mutations/promotion-rule-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: CustomerBulkUpdateInput Input Type
+seo:
+  title: CustomerBulkUpdateInput Input Type
+  description: CustomerBulkUpdateInput Input Type - no description
+slug: api-reference/users/inputs/customer-bulk-update-input
+sidebar:
+  label: CustomerBulkUpdateInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CustomerBulkUpdateInput {
+  id: ID
+  externalReference: String
+  input: CustomerInput!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a customer to update.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a customer to update.
+### input [#input]
+
+**`input`** · [`CustomerInput!`](/api-reference/users/inputs/customer-input)
+
+Fields required to update a customer.
+
+## Used by
+
+- [customerBulkUpdate (mutations)](/api-reference/users/mutations/customer-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

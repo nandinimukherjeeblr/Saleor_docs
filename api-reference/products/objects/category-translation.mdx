@@ -1,0 +1,116 @@
+---
+title: CategoryTranslation Object
+seo:
+  title: CategoryTranslation Object
+  description: 'Object: CategoryTranslation Object'
+slug: api-reference/products/objects/category-translation
+sidebar:
+  label: CategoryTranslation
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents category translations.
+
+
+
+```graphql
+type CategoryTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  seoTitle: String
+  seoDescription: String
+  slug: String
+  name: String
+  description: JSONString
+  fullDescription: JSONString
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  translatableContent: CategoryTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the category translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO title.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO description.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated category slug.
+
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated category name.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the category.
+
+Rich text format. For reference see https://editorjs.io/
+### fullDescription [#full-description]
+
+**`fullDescription`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated full description of the category. Returns null when unset.
+
+Rich text format. For reference see https://editorjs.io/
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the category.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`CategoryTranslatableContent`](/api-reference/products/objects/category-translatable-content)
+
+Represents the category fields to translate.
+
+## Used by
+
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+- [Category (objects)](/api-reference/products/objects/category)
+- [CategoryTranslatableContent (objects)](/api-reference/products/objects/category-translatable-content)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

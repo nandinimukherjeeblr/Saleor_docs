@@ -1,0 +1,55 @@
+---
+title: GiftCardEventBalance Object
+seo:
+  title: GiftCardEventBalance Object
+  description: GiftCardEventBalance Object - no description
+slug: api-reference/gift-cards/objects/gift-card-event-balance
+sidebar:
+  label: GiftCardEventBalance
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+type GiftCardEventBalance {
+  initialBalance: Money
+  currentBalance: Money!
+  oldInitialBalance: Money
+  oldCurrentBalance: Money
+}
+```
+
+
+## Fields
+
+### initialBalance [#initial-balance]
+
+**`initialBalance`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Initial balance of the gift card.
+### currentBalance [#current-balance]
+
+**`currentBalance`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Current balance of the gift card.
+### oldInitialBalance [#old-initial-balance]
+
+**`oldInitialBalance`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Previous initial balance of the gift card.
+### oldCurrentBalance [#old-current-balance]
+
+**`oldCurrentBalance`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Previous current balance of the gift card.
+
+## Used by
+
+- [GiftCardEvent (objects)](/api-reference/gift-cards/objects/gift-card-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

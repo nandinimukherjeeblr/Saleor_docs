@@ -1,0 +1,49 @@
+---
+title: OrderNoteAddError Object
+seo:
+  title: OrderNoteAddError Object
+  description: OrderNoteAddError Object - no description
+slug: api-reference/orders/objects/order-note-add-error
+sidebar:
+  label: OrderNoteAddError
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderNoteAddError {
+  field: String
+  message: String
+  code: OrderNoteAddErrorCode
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`OrderNoteAddErrorCode`](/api-reference/orders/enums/order-note-add-error-code)
+
+The error code.
+
+## Used by
+
+- [OrderNoteAdd (objects)](/api-reference/orders/objects/order-note-add)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

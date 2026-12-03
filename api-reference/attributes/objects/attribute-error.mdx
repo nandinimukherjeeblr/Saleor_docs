@@ -1,0 +1,57 @@
+---
+title: AttributeError Object
+seo:
+  title: AttributeError Object
+  description: AttributeError Object - no description
+slug: api-reference/attributes/objects/attribute-error
+sidebar:
+  label: AttributeError
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeError {
+  field: String
+  message: String
+  code: AttributeErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AttributeErrorCode!`](/api-reference/attributes/enums/attribute-error-code)
+
+The error code.
+
+## Used by
+
+- [AttributeBulkDelete (objects)](/api-reference/attributes/objects/attribute-bulk-delete)
+- [AttributeCreate (objects)](/api-reference/attributes/objects/attribute-create)
+- [AttributeDelete (objects)](/api-reference/attributes/objects/attribute-delete)
+- [AttributeReorderValues (objects)](/api-reference/attributes/objects/attribute-reorder-values)
+- [AttributeUpdate (objects)](/api-reference/attributes/objects/attribute-update)
+- [AttributeValueBulkDelete (objects)](/api-reference/attributes/objects/attribute-value-bulk-delete)
+- [AttributeValueCreate (objects)](/api-reference/attributes/objects/attribute-value-create)
+- [AttributeValueDelete (objects)](/api-reference/attributes/objects/attribute-value-delete)
+- [AttributeValueUpdate (objects)](/api-reference/attributes/objects/attribute-value-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: productAttributeAssignmentUpdate Mutation
+seo:
+  title: productAttributeAssignmentUpdate Mutation
+  description: 'Mutation: productAttributeAssignmentUpdate Mutation'
+slug: api-reference/products/mutations/product-attribute-assignment-update
+sidebar:
+  label: productAttributeAssignmentUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Update attributes assigned to product variant for given product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productAttributeAssignmentUpdate(operations: [ProductAttributeAssignmentUpdateInput!]!, productTypeId: ID!): ProductAttributeAssignmentUpdate
+```
+
+## Returns
+
+[`ProductAttributeAssignmentUpdate`](/api-reference/products/objects/product-attribute-assignment-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductAttributeAssignmentUpdate {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### operations [#operations]
+
+**`operations`** · [`[ProductAttributeAssignmentUpdateInput!]!`](/api-reference/products/inputs/product-attribute-assignment-update-input)
+
+The operations to perform.
+
+### productTypeId [#product-type-id]
+
+**`productTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product type to assign the attributes into.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,45 @@
+---
+title: FulfillmentUpdateTrackingInput Input Type
+seo:
+  title: FulfillmentUpdateTrackingInput Input Type
+  description: FulfillmentUpdateTrackingInput Input Type - no description
+slug: api-reference/orders/inputs/fulfillment-update-tracking-input
+sidebar:
+  label: FulfillmentUpdateTrackingInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input FulfillmentUpdateTrackingInput {
+  trackingNumber: String
+  notifyCustomer: Boolean = false
+}
+```
+
+
+## Fields
+
+### trackingNumber [#tracking-number]
+
+**`trackingNumber`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Fulfillment tracking number.
+### notifyCustomer [#notify-customer]
+
+**`notifyCustomer`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, send an email notification to the customer.
+
+Default: `false`.
+
+## Used by
+
+- [orderFulfillmentUpdateTracking (mutations)](/api-reference/orders/mutations/order-fulfillment-update-tracking)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

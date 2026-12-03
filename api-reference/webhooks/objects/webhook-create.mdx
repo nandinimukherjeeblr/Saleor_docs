@@ -1,0 +1,64 @@
+---
+title: WebhookCreate Object
+seo:
+  title: WebhookCreate Object
+  description: 'Object: WebhookCreate Object'
+slug: api-reference/webhooks/objects/webhook-create
+sidebar:
+  label: WebhookCreate
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Creates a new webhook subscription. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+type WebhookCreate {
+  webhookErrors: [WebhookError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WebhookError!]!
+  webhook: Webhook
+}
+```
+
+
+## Fields
+
+### webhookErrors [#webhook-errors]
+
+**`webhookErrors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+### webhook [#webhook]
+
+**`webhook`** · [`Webhook`](/api-reference/webhooks/objects/webhook)
+
+
+
+## Used by
+
+- [webhookCreate (mutations)](/api-reference/webhooks/mutations/webhook-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

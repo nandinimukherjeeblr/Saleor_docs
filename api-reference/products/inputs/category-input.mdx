@@ -1,0 +1,104 @@
+---
+title: CategoryInput Input Type
+seo:
+  title: CategoryInput Input Type
+  description: CategoryInput Input Type - no description
+slug: api-reference/products/inputs/category-input
+sidebar:
+  label: CategoryInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CategoryInput {
+  description: JSONString
+  name: String
+  slug: String
+  externalReference: String
+  seo: SeoInput
+  fullDescription: JSONString
+  backgroundImage: Upload
+  backgroundImageAlt: String
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Category description.
+
+Rich text format. For reference see https://editorjs.io/
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Category name.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Category slug.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this category.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### seo [#seo]
+
+**`seo`** · [`SeoInput`](/api-reference/miscellaneous/inputs/seo-input)
+
+Search engine optimization fields.
+### fullDescription [#full-description]
+
+**`fullDescription`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Full description of the category. Pass null to clear it. Omit to preserve the current value on update.
+
+Rich text format. For reference see https://editorjs.io/
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### backgroundImage [#background-image]
+
+**`backgroundImage`** · [`Upload`](/api-reference/miscellaneous/scalars/upload)
+
+Background image file.
+### backgroundImageAlt [#background-image-alt]
+
+**`backgroundImageAlt`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Alt text for a product media.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the category metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the category private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [categoryCreate (mutations)](/api-reference/products/mutations/category-create)
+- [categoryUpdate (mutations)](/api-reference/products/mutations/category-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

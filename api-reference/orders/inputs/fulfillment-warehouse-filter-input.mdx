@@ -1,0 +1,53 @@
+---
+title: FulfillmentWarehouseFilterInput Input Type
+seo:
+  title: FulfillmentWarehouseFilterInput Input Type
+  description: 'Input Type: FulfillmentWarehouseFilterInput Input Type'
+slug: api-reference/orders/inputs/fulfillment-warehouse-filter-input
+sidebar:
+  label: FulfillmentWarehouseFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for fulfillment warehouses.
+
+
+
+```graphql
+input FulfillmentWarehouseFilterInput {
+  id: GlobalIDFilterInput
+  slug: StringFilterInput
+  externalReference: StringFilterInput
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter fulfillments by warehouse ID.
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter fulfillments by warehouse slug.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter fulfillments by warehouse external reference.
+
+## Used by
+
+- [FulfillmentFilterInput (inputs)](/api-reference/orders/inputs/fulfillment-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

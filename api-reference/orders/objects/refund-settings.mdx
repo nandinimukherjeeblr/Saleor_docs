@@ -1,0 +1,45 @@
+---
+title: RefundSettings Object
+seo:
+  title: RefundSettings Object
+  description: 'Object: RefundSettings Object'
+slug: api-reference/orders/objects/refund-settings
+sidebar:
+  label: RefundSettings
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Refund related settings from site settings.
+
+
+
+
+
+```graphql
+type RefundSettings {
+  reasonReferenceType: PageType
+}
+```
+
+
+## Fields
+
+### reasonReferenceType [#reason-reference-type]
+
+**`reasonReferenceType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+Model type used for refund reasons.
+
+## Used by
+
+- [RefundReasonReferenceTypeClear (objects)](/api-reference/orders/objects/refund-reason-reference-type-clear)
+- [RefundSettingsUpdate (objects)](/api-reference/shop/objects/refund-settings-update)
+- [refundSettings (queries)](/api-reference/shop/queries/refund-settings)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

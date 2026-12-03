@@ -1,0 +1,55 @@
+---
+title: tokenVerify Mutation
+seo:
+  title: tokenVerify Mutation
+  description: 'Mutation: tokenVerify Mutation'
+slug: api-reference/authentication/mutations/token-verify
+sidebar:
+  label: tokenVerify
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Verify JWT token.
+
+
+
+```graphql
+tokenVerify(token: String!): VerifyToken
+```
+
+## Returns
+
+[`VerifyToken`](/api-reference/authentication/objects/verify-token)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VerifyToken {
+  user: User
+  isValid: Boolean!
+  payload: GenericScalar
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### token [#token]
+
+**`token`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+JWT token to validate.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

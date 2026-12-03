@@ -1,0 +1,43 @@
+---
+title: PluginCountableEdge Object
+seo:
+  title: PluginCountableEdge Object
+  description: PluginCountableEdge Object - no description
+slug: api-reference/miscellaneous/objects/plugin-countable-edge
+sidebar:
+  label: PluginCountableEdge
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PluginCountableEdge {
+  node: Plugin!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Plugin!`](/api-reference/miscellaneous/objects/plugin)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [PluginCountableConnection (objects)](/api-reference/miscellaneous/objects/plugin-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

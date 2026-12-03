@@ -1,0 +1,69 @@
+---
+title: CataloguePredicateInput Input Type
+seo:
+  title: CataloguePredicateInput Input Type
+  description: CataloguePredicateInput Input Type - no description
+slug: api-reference/discounts/inputs/catalogue-predicate-input
+sidebar:
+  label: CataloguePredicateInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CataloguePredicateInput {
+  variantPredicate: ProductVariantWhereInput
+  productPredicate: ProductWhereInput
+  categoryPredicate: CategoryWhereInput
+  collectionPredicate: CollectionWhereInput
+  AND: [CataloguePredicateInput!]
+  OR: [CataloguePredicateInput!]
+}
+```
+
+
+## Fields
+
+### variantPredicate [#variant-predicate]
+
+**`variantPredicate`** · [`ProductVariantWhereInput`](/api-reference/products/inputs/product-variant-where-input)
+
+Defines the product variant conditions to be met.
+### productPredicate [#product-predicate]
+
+**`productPredicate`** · [`ProductWhereInput`](/api-reference/products/inputs/product-where-input)
+
+Defines the product conditions to be met.
+### categoryPredicate [#category-predicate]
+
+**`categoryPredicate`** · [`CategoryWhereInput`](/api-reference/products/inputs/category-where-input)
+
+Defines the category conditions to be met.
+### collectionPredicate [#collection-predicate]
+
+**`collectionPredicate`** · [`CollectionWhereInput`](/api-reference/products/inputs/collection-where-input)
+
+Defines the collection conditions to be met.
+### AND [#and]
+
+**`AND`** · [`[CataloguePredicateInput!]`](/api-reference/discounts/inputs/catalogue-predicate-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[CataloguePredicateInput!]`](/api-reference/discounts/inputs/catalogue-predicate-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [PromotionRuleInput (inputs)](/api-reference/discounts/inputs/promotion-rule-input)
+- [PromotionRuleCreateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-create-input)
+- [PromotionRuleUpdateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

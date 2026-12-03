@@ -1,0 +1,71 @@
+---
+title: saleChannelListingUpdate Mutation
+seo:
+  title: saleChannelListingUpdate Mutation
+  description: 'Mutation: saleChannelListingUpdate Mutation'
+slug: api-reference/deprecated/discounts/mutations/sale-channel-listing-update
+sidebar:
+  label: saleChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Manage sale's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+:::warning[Deprecated]
+Use `promotionRuleUpdate` mutation instead.
+:::
+
+
+
+
+```graphql
+saleChannelListingUpdate(id: ID!, input: SaleChannelListingInput!): SaleChannelListingUpdate
+```
+
+## Returns
+
+[`SaleChannelListingUpdate`](/api-reference/discounts/objects/sale-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleChannelListingUpdate {
+  sale: Sale
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a sale to update.
+
+### input [#input]
+
+**`input`** · [`SaleChannelListingInput!`](/api-reference/discounts/inputs/sale-channel-listing-input)
+
+Fields required to update sale channel listings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

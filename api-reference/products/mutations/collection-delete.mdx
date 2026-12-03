@@ -1,0 +1,67 @@
+---
+title: collectionDelete Mutation
+seo:
+  title: collectionDelete Mutation
+  description: 'Mutation: collectionDelete Mutation'
+slug: api-reference/products/mutations/collection-delete
+sidebar:
+  label: collectionDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionDelete(externalReference: String, id: ID): CollectionDelete
+```
+
+## Returns
+
+[`CollectionDelete`](/api-reference/products/objects/collection-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionDelete {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a collection to delete.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

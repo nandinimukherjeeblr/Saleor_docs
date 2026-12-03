@@ -1,0 +1,75 @@
+---
+title: VoucherChannelListingUpdate Object
+seo:
+  title: VoucherChannelListingUpdate Object
+  description: 'Object: VoucherChannelListingUpdate Object'
+slug: api-reference/discounts/objects/voucher-channel-listing-update
+sidebar:
+  label: VoucherChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Manage voucher's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type VoucherChannelListingUpdate {
+  voucher: Voucher
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+## Fields
+
+### voucher [#voucher]
+
+**`voucher`** · [`Voucher`](/api-reference/discounts/objects/voucher)
+
+An updated voucher instance.
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+## Used by
+
+- [voucherChannelListingUpdate (mutations)](/api-reference/discounts/mutations/voucher-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

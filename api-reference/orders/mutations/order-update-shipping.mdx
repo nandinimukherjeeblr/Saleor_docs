@@ -1,0 +1,65 @@
+---
+title: orderUpdateShipping Mutation
+seo:
+  title: orderUpdateShipping Mutation
+  description: 'Mutation: orderUpdateShipping Mutation'
+slug: api-reference/orders/mutations/order-update-shipping
+sidebar:
+  label: orderUpdateShipping
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates a shipping method of the order. Requires shipping method ID to update, when null is passed then currently assigned shipping method is removed. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderUpdateShipping(order: ID!, input: OrderUpdateShippingInput!): OrderUpdateShipping
+```
+
+## Returns
+
+[`OrderUpdateShipping`](/api-reference/orders/objects/order-update-shipping)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderUpdateShipping {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### order [#order]
+
+**`order`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to update a shipping method.
+
+### input [#input]
+
+**`input`** · [`OrderUpdateShippingInput!`](/api-reference/orders/inputs/order-update-shipping-input)
+
+Fields required to change shipping method of the order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

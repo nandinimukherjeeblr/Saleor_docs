@@ -1,0 +1,63 @@
+---
+title: StringFilterInput Input Type
+seo:
+  title: StringFilterInput Input Type
+  description: 'Input Type: StringFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/string-filter-input
+sidebar:
+  label: StringFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Define the filtering options for string fields.
+
+
+
+```graphql
+input StringFilterInput {
+  eq: String
+  oneOf: [String!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The value included in.
+
+## Used by
+
+- [AttributeValueWhereInput (inputs)](/api-reference/attributes/inputs/attribute-value-where-input)
+- [AttributeWhereInput (inputs)](/api-reference/attributes/inputs/attribute-where-input)
+- [PromotionWhereInput (inputs)](/api-reference/discounts/inputs/promotion-where-input)
+- [AssignedAttributeValueInput (inputs)](/api-reference/miscellaneous/inputs/assigned-attribute-value-input)
+- [PaymentMethodDetailsCardFilterInput (inputs)](/api-reference/miscellaneous/inputs/payment-method-details-card-filter-input)
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [FulfillmentWarehouseFilterInput (inputs)](/api-reference/orders/inputs/fulfillment-warehouse-filter-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+- [TransactionFilterInput (inputs)](/api-reference/orders/inputs/transaction-filter-input)
+- [PageWhereInput (inputs)](/api-reference/pages/inputs/page-where-input)
+- [TransactionWhereInput (inputs)](/api-reference/payments/inputs/transaction-where-input)
+- [ProductVariantWhereInput (inputs)](/api-reference/products/inputs/product-variant-where-input)
+- [ProductWhereInput (inputs)](/api-reference/products/inputs/product-where-input)
+- [AddressFilterInput (inputs)](/api-reference/users/inputs/address-filter-input)
+- [CustomerTypeWhereInput (inputs)](/api-reference/users/inputs/customer-type-where-input)
+- [CustomerWhereInput (inputs)](/api-reference/users/inputs/customer-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

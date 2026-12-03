@@ -1,0 +1,106 @@
+---
+title: OrderDiscount Object
+seo:
+  title: OrderDiscount Object
+  description: 'Object: OrderDiscount Object'
+slug: api-reference/discounts/objects/order-discount
+sidebar:
+  label: OrderDiscount
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Contains all details related to the applied discount to the order.
+
+
+
+```graphql
+type OrderDiscount implements Node {
+  id: ID!
+  type: OrderDiscountType!
+  name: String
+  translatedName: String
+  valueType: DiscountValueTypeEnum!
+  value: PositiveDecimal!
+  reason: String
+  amount: Money! @deprecated(reason: "Use `total` instead.")
+  total: Money!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of discount applied.
+### type [#type]
+
+**`type`** · [`OrderDiscountType!`](/api-reference/discounts/enums/order-discount-type)
+
+The type of applied discount: Sale, Voucher or Manual.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of applied discount.
+### translatedName [#translated-name]
+
+**`translatedName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated name of the applied discount.
+### valueType [#value-type]
+
+**`valueType`** · [`DiscountValueTypeEnum!`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Type of the discount: fixed or percent
+### value [#value]
+
+**`value`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the discount. Can store fixed value or percent value
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Explanation for the applied discount.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+### amount [#amount]
+
+**`amount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Returns amount of discount.
+
+:::warning[Deprecated]
+Use `total` instead.
+:::
+
+### total [#total]
+
+**`total`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The amount of discount applied to the order.
+
+
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

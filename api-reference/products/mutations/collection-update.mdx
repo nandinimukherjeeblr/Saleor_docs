@@ -1,0 +1,73 @@
+---
+title: collectionUpdate Mutation
+seo:
+  title: collectionUpdate Mutation
+  description: 'Mutation: collectionUpdate Mutation'
+slug: api-reference/products/mutations/collection-update
+sidebar:
+  label: collectionUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionUpdate(externalReference: String, id: ID, input: CollectionInput!): CollectionUpdate
+```
+
+## Returns
+
+[`CollectionUpdate`](/api-reference/products/objects/collection-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionUpdate {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a collection to update.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection to update.
+
+### input [#input]
+
+**`input`** · [`CollectionInput!`](/api-reference/products/inputs/collection-input)
+
+Fields required to update a collection.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: PluginSortingInput Input Type
+seo:
+  title: PluginSortingInput Input Type
+  description: PluginSortingInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/plugin-sorting-input
+sidebar:
+  label: PluginSortingInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PluginSortingInput {
+  direction: OrderDirection!
+  field: PluginSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort plugins.
+### field [#field]
+
+**`field`** · [`PluginSortField!`](/api-reference/miscellaneous/enums/plugin-sort-field)
+
+Sort plugins by the selected field.
+
+## Used by
+
+- [plugins (queries)](/api-reference/miscellaneous/queries/plugins)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: OrderVoid Object
+seo:
+  title: OrderVoid Object
+  description: 'Object: OrderVoid Object'
+slug: api-reference/orders/objects/order-void
+sidebar:
+  label: OrderVoid
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-08-10'
+---
+
+Void an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderVoid {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+A voided order.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderVoid (mutations)](/api-reference/deprecated/orders/mutations/order-void)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

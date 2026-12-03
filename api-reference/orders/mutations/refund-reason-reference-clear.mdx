@@ -1,0 +1,52 @@
+---
+title: refundReasonReferenceClear Mutation
+seo:
+  title: refundReasonReferenceClear Mutation
+  description: 'Mutation: refundReasonReferenceClear Mutation'
+slug: api-reference/orders/mutations/refund-reason-reference-clear
+sidebar:
+  label: refundReasonReferenceClear
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+refundReasonReferenceClear: RefundReasonReferenceTypeClear
+```
+
+## Returns
+
+[`RefundReasonReferenceTypeClear`](/api-reference/orders/objects/refund-reason-reference-type-clear)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type RefundReasonReferenceTypeClear {
+  refundSettings: RefundSettings!
+  refundSettingsErrors: [RefundReasonReferenceTypeClearError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [RefundReasonReferenceTypeClearError!]!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

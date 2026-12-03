@@ -1,0 +1,100 @@
+---
+title: AccountError Object
+seo:
+  title: AccountError Object
+  description: 'Object: AccountError Object'
+slug: api-reference/users/objects/account-error
+sidebar:
+  label: AccountError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Represents errors in account mutations.
+
+
+
+```graphql
+type AccountError {
+  field: String
+  message: String
+  code: AccountErrorCode!
+  addressType: AddressTypeEnum
+  attributes: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AccountErrorCode!`](/api-reference/users/enums/account-error-code)
+
+The error code.
+### addressType [#address-type]
+
+**`addressType`** · [`AddressTypeEnum`](/api-reference/miscellaneous/enums/address-type-enum)
+
+A type of address that causes the error.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [CreateToken (objects)](/api-reference/authentication/objects/create-token)
+- [DeactivateAllUserTokens (objects)](/api-reference/authentication/objects/deactivate-all-user-tokens)
+- [ExternalAuthenticationUrl (objects)](/api-reference/authentication/objects/external-authentication-url)
+- [ExternalLogout (objects)](/api-reference/authentication/objects/external-logout)
+- [ExternalObtainAccessTokens (objects)](/api-reference/authentication/objects/external-obtain-access-tokens)
+- [ExternalRefresh (objects)](/api-reference/authentication/objects/external-refresh)
+- [ExternalVerify (objects)](/api-reference/authentication/objects/external-verify)
+- [RefreshToken (objects)](/api-reference/authentication/objects/refresh-token)
+- [VerifyToken (objects)](/api-reference/authentication/objects/verify-token)
+- [AccountAddressCreate (objects)](/api-reference/users/objects/account-address-create)
+- [AccountAddressDelete (objects)](/api-reference/users/objects/account-address-delete)
+- [AccountAddressUpdate (objects)](/api-reference/users/objects/account-address-update)
+- [AccountDelete (objects)](/api-reference/users/objects/account-delete)
+- [AccountRegister (objects)](/api-reference/users/objects/account-register)
+- [AccountRequestDeletion (objects)](/api-reference/users/objects/account-request-deletion)
+- [AccountSetDefaultAddress (objects)](/api-reference/users/objects/account-set-default-address)
+- [AccountUpdate (objects)](/api-reference/users/objects/account-update)
+- [AddressCreate (objects)](/api-reference/users/objects/address-create)
+- [AddressDelete (objects)](/api-reference/users/objects/address-delete)
+- [AddressSetDefault (objects)](/api-reference/users/objects/address-set-default)
+- [AddressUpdate (objects)](/api-reference/users/objects/address-update)
+- [ConfirmAccount (objects)](/api-reference/users/objects/confirm-account)
+- [ConfirmEmailChange (objects)](/api-reference/users/objects/confirm-email-change)
+- [CustomerBulkDelete (objects)](/api-reference/users/objects/customer-bulk-delete)
+- [CustomerCreate (objects)](/api-reference/users/objects/customer-create)
+- [CustomerDelete (objects)](/api-reference/users/objects/customer-delete)
+- [CustomerUpdate (objects)](/api-reference/users/objects/customer-update)
+- [PasswordChange (objects)](/api-reference/users/objects/password-change)
+- [RequestEmailChange (objects)](/api-reference/users/objects/request-email-change)
+- [RequestPasswordReset (objects)](/api-reference/users/objects/request-password-reset)
+- [SetPassword (objects)](/api-reference/users/objects/set-password)
+- [UserAvatarDelete (objects)](/api-reference/users/objects/user-avatar-delete)
+- [UserAvatarUpdate (objects)](/api-reference/users/objects/user-avatar-update)
+- [UserBulkSetActive (objects)](/api-reference/users/objects/user-bulk-set-active)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

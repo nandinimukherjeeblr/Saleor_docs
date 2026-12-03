@@ -1,0 +1,59 @@
+---
+title: pageTypeCreate Mutation
+seo:
+  title: pageTypeCreate Mutation
+  description: 'Mutation: pageTypeCreate Mutation'
+slug: api-reference/pages/mutations/page-type-create
+sidebar:
+  label: pageTypeCreate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Creates a new page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+pageTypeCreate(input: PageTypeCreateInput!): PageTypeCreate
+```
+
+## Returns
+
+[`PageTypeCreate`](/api-reference/pages/objects/page-type-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageTypeCreate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`PageTypeCreateInput!`](/api-reference/pages/inputs/page-type-create-input)
+
+Fields required to create page type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

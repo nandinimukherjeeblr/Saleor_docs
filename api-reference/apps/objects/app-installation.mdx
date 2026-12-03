@@ -1,0 +1,90 @@
+---
+title: AppInstallation Object
+seo:
+  title: AppInstallation Object
+  description: 'Object: AppInstallation Object'
+slug: api-reference/apps/objects/app-installation
+sidebar:
+  label: AppInstallation
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Represents ongoing installation of app.
+
+
+
+```graphql
+type AppInstallation implements Node & Job {
+  id: ID!
+  status: JobStatusEnum!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  message: String
+  appName: String!
+  manifestUrl: String!
+  brand: AppBrand
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`Job`](/api-reference/miscellaneous/interfaces/job)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the app installation.
+### status [#status]
+
+**`status`** · [`JobStatusEnum!`](/api-reference/miscellaneous/enums/job-status-enum)
+
+Job status.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Created date time of job in ISO 8601 format.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date time of job last update in ISO 8601 format.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Job message.
+### appName [#app-name]
+
+**`appName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the app installation.
+### manifestUrl [#manifest-url]
+
+**`manifestUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The URL address of manifest for the app installation.
+### brand [#brand]
+
+**`brand`** · [`AppBrand`](/api-reference/apps/objects/app-brand)
+
+App's brand data.
+
+## Used by
+
+- [AppDeleteFailedInstallation (objects)](/api-reference/apps/objects/app-delete-failed-installation)
+- [AppInstall (objects)](/api-reference/apps/objects/app-install)
+- [AppRetryInstall (objects)](/api-reference/apps/objects/app-retry-install)
+- [appsInstallations (queries)](/api-reference/apps/queries/apps-installations)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

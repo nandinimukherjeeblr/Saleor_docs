@@ -1,0 +1,104 @@
+---
+title: ObjectWithMetadata Interface
+seo:
+  title: ObjectWithMetadata Interface
+  description: ObjectWithMetadata Interface - no description
+slug: api-reference/miscellaneous/interfaces/object-with-metadata
+sidebar:
+  label: ObjectWithMetadata
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+```graphql
+interface ObjectWithMetadata {
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`App`](/api-reference/apps/objects/app), [`User`](/api-reference/users/objects/user), [`Attribute`](/api-reference/attributes/objects/attribute), [`ProductType`](/api-reference/products/objects/product-type), [`Product`](/api-reference/products/objects/product), [`Category`](/api-reference/products/objects/category), [`ProductVariant`](/api-reference/products/objects/product-variant), [`Channel`](/api-reference/channels/objects/channel), [`Warehouse`](/api-reference/products/objects/warehouse), [`Address`](/api-reference/users/objects/address), [`ShippingZone`](/api-reference/shipping/objects/shipping-zone), [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type), [`TaxClass`](/api-reference/taxes/objects/tax-class), [`ShippingMethod`](/api-reference/shipping/objects/shipping-method), [`TaxConfiguration`](/api-reference/taxes/objects/tax-configuration), [`ProductMedia`](/api-reference/products/objects/product-media), [`Collection`](/api-reference/products/objects/collection), [`PageType`](/api-reference/pages/objects/page-type), [`Checkout`](/api-reference/checkout/objects/checkout), [`Voucher`](/api-reference/discounts/objects/voucher), [`GiftCard`](/api-reference/gift-cards/objects/gift-card), [`CheckoutLine`](/api-reference/checkout/objects/checkout-line), [`TransactionItem`](/api-reference/payments/objects/transaction-item), [`Order`](/api-reference/orders/objects/order), [`Fulfillment`](/api-reference/orders/objects/fulfillment), [`OrderLine`](/api-reference/orders/objects/order-line), [`Page`](/api-reference/pages/objects/page), [`Invoice`](/api-reference/orders/objects/invoice), [`Payment`](/api-reference/payments/objects/payment), [`CustomerType`](/api-reference/users/objects/customer-type), [`MenuItem`](/api-reference/menu/objects/menu-item), [`Menu`](/api-reference/menu/objects/menu), [`Sale`](/api-reference/discounts/objects/sale), [`Shop`](/api-reference/miscellaneous/objects/shop), [`Promotion`](/api-reference/discounts/objects/promotion)
+
+## Fields
+
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#object-with-metadata-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#object-with-metadata-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#object-with-metadata-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#object-with-metadata-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [DeleteMetadata (objects)](/api-reference/miscellaneous/objects/delete-metadata)
+- [DeletePrivateMetadata (objects)](/api-reference/miscellaneous/objects/delete-private-metadata)
+- [UpdateMetadata (objects)](/api-reference/miscellaneous/objects/update-metadata)
+- [UpdatePrivateMetadata (objects)](/api-reference/miscellaneous/objects/update-private-metadata)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

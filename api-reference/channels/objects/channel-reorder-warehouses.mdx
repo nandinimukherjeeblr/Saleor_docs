@@ -1,0 +1,53 @@
+---
+title: ChannelReorderWarehouses Object
+seo:
+  title: ChannelReorderWarehouses Object
+  description: 'Object: ChannelReorderWarehouses Object'
+slug: api-reference/channels/objects/channel-reorder-warehouses
+sidebar:
+  label: ChannelReorderWarehouses
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Reorder the warehouses of a channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+
+
+```graphql
+type ChannelReorderWarehouses {
+  channel: Channel
+  errors: [ChannelError!]!
+}
+```
+
+
+## Fields
+
+### channel [#channel]
+
+**`channel`** · [`Channel`](/api-reference/channels/objects/channel)
+
+Channel within the warehouses are reordered.
+### errors [#errors]
+
+**`errors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+
+## Used by
+
+- [channelReorderWarehouses (mutations)](/api-reference/channels/mutations/channel-reorder-warehouses)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

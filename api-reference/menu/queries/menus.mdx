@@ -1,0 +1,91 @@
+---
+title: menus Query
+seo:
+  title: menus Query
+  description: 'Query: menus Query'
+slug: api-reference/menu/queries/menus
+sidebar:
+  label: menus
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+List of the storefront's menus.
+
+
+
+```graphql
+menus(channel: String, sortBy: MenuSortingInput, filter: MenuFilterInput, before: String, after: String, first: Int, last: Int): MenuCountableConnection
+```
+
+## Returns
+
+[`MenuCountableConnection`](/api-reference/menu/objects/menu-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuCountableConnection {
+  pageInfo: PageInfo!
+  edges: [MenuCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`MenuSortingInput`](/api-reference/miscellaneous/inputs/menu-sorting-input)
+
+Sort menus.
+
+### filter [#filter]
+
+**`filter`** · [`MenuFilterInput`](/api-reference/miscellaneous/inputs/menu-filter-input)
+
+Filtering options for menus.
+
+`slug`: Use `slugs` instead.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

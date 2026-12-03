@@ -1,0 +1,76 @@
+---
+title: SaleUpdate Object
+seo:
+  title: SaleUpdate Object
+  description: 'Object: SaleUpdate Object'
+slug: api-reference/discounts/objects/sale-update
+sidebar:
+  label: SaleUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Updates a sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_UPDATED (async): A sale was updated.
+- SALE_TOGGLE (async): Optionally triggered when a sale is started or stopped.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_UPDATED, SALE_TOGGLE], syncEvents: [])
+```
+
+
+
+```graphql
+type SaleUpdate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  sale: Sale
+}
+```
+
+
+## Fields
+
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+### sale [#sale]
+
+**`sale`** · [`Sale`](/api-reference/discounts/objects/sale)
+
+
+
+## Used by
+
+- [saleUpdate (mutations)](/api-reference/deprecated/discounts/mutations/sale-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

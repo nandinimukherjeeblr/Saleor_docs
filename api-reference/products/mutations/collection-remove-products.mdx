@@ -1,0 +1,65 @@
+---
+title: collectionRemoveProducts Mutation
+seo:
+  title: collectionRemoveProducts Mutation
+  description: 'Mutation: collectionRemoveProducts Mutation'
+slug: api-reference/products/mutations/collection-remove-products
+sidebar:
+  label: collectionRemoveProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Remove products from a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionRemoveProducts(collectionId: ID!, products: [ID!]!): CollectionRemoveProducts
+```
+
+## Returns
+
+[`CollectionRemoveProducts`](/api-reference/products/objects/collection-remove-products)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionRemoveProducts {
+  collection: Collection
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### collectionId [#collection-id]
+
+**`collectionId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection.
+
+### products [#products]
+
+**`products`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of product IDs.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

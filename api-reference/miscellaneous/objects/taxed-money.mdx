@@ -1,0 +1,67 @@
+---
+title: TaxedMoney Object
+seo:
+  title: TaxedMoney Object
+  description: 'Object: TaxedMoney Object'
+slug: api-reference/miscellaneous/objects/taxed-money
+sidebar:
+  label: TaxedMoney
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a monetary value with taxes. In cases where taxes were not applied, net and gross values will be equal.
+
+
+
+```graphql
+type TaxedMoney {
+  currency: String!
+  gross: Money!
+  net: Money!
+  tax: Money!
+}
+```
+
+
+## Fields
+
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency code.
+### gross [#gross]
+
+**`gross`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Amount of money including taxes.
+### net [#net]
+
+**`net`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Amount of money without taxes.
+### tax [#tax]
+
+**`tax`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Amount of taxes.
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [CheckoutLine (objects)](/api-reference/checkout/objects/checkout-line)
+- [ordersTotal (queries)](/api-reference/deprecated/orders/queries/orders-total)
+- [TaxedMoneyRange (objects)](/api-reference/miscellaneous/objects/taxed-money-range)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderLine (objects)](/api-reference/orders/objects/order-line)
+- [ProductPricingInfo (objects)](/api-reference/products/objects/product-pricing-info)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [VariantPricingInfo (objects)](/api-reference/products/objects/variant-pricing-info)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

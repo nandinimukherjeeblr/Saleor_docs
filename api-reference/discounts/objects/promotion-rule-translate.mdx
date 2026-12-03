@@ -1,0 +1,53 @@
+---
+title: PromotionRuleTranslate Object
+seo:
+  title: PromotionRuleTranslate Object
+  description: 'Object: PromotionRuleTranslate Object'
+slug: api-reference/discounts/objects/promotion-rule-translate
+sidebar:
+  label: PromotionRuleTranslate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a promotion rule. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type PromotionRuleTranslate {
+  errors: [TranslationError!]!
+  promotionRule: PromotionRule
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### promotionRule [#promotion-rule]
+
+**`promotionRule`** · [`PromotionRule`](/api-reference/discounts/objects/promotion-rule)
+
+
+
+## Used by
+
+- [promotionRuleTranslate (mutations)](/api-reference/discounts/mutations/promotion-rule-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

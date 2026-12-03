@@ -1,0 +1,49 @@
+---
+title: PromotionCountableConnection Object
+seo:
+  title: PromotionCountableConnection Object
+  description: PromotionCountableConnection Object - no description
+slug: api-reference/discounts/objects/promotion-countable-connection
+sidebar:
+  label: PromotionCountableConnection
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PromotionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[PromotionCountableEdge!]!`](/api-reference/discounts/objects/promotion-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [promotions (queries)](/api-reference/discounts/queries/promotions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

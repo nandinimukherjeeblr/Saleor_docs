@@ -1,0 +1,59 @@
+---
+title: shopAddressUpdate Mutation
+seo:
+  title: shopAddressUpdate Mutation
+  description: 'Mutation: shopAddressUpdate Mutation'
+slug: api-reference/shop/mutations/shop-address-update
+sidebar:
+  label: shopAddressUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Update the shop's address. If the `null` value is passed, the currently selected address will be deleted. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+shopAddressUpdate(input: AddressInput): ShopAddressUpdate
+```
+
+## Returns
+
+[`ShopAddressUpdate`](/api-reference/shop/objects/shop-address-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShopAddressUpdate {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Fields required to update shop address.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

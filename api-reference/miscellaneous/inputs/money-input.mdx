@@ -1,0 +1,45 @@
+---
+title: MoneyInput Input Type
+seo:
+  title: MoneyInput Input Type
+  description: MoneyInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/money-input
+sidebar:
+  label: MoneyInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MoneyInput {
+  currency: String!
+  amount: PositiveDecimal!
+}
+```
+
+
+## Fields
+
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency code.
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Amount of money.
+
+## Used by
+
+- [CardInput (inputs)](/api-reference/miscellaneous/inputs/card-input)
+- [TransactionCreateInput (inputs)](/api-reference/payments/inputs/transaction-create-input)
+- [TransactionUpdateInput (inputs)](/api-reference/payments/inputs/transaction-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

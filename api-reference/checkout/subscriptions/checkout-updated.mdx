@@ -1,0 +1,64 @@
+---
+title: checkoutUpdated Subscription
+seo:
+  title: checkoutUpdated Subscription
+  description: 'Subscription: checkoutUpdated Subscription'
+slug: api-reference/checkout/subscriptions/checkout-updated
+sidebar:
+  label: checkoutUpdated
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Event sent when checkout is updated.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+checkoutUpdated(channels: [String!]): CheckoutUpdated
+```
+
+## Returns
+
+[`CheckoutUpdated`](/api-reference/checkout/objects/checkout-updated)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  checkout: Checkout
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

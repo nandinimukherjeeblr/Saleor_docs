@@ -1,0 +1,59 @@
+---
+title: staffNotificationRecipientDelete Mutation
+seo:
+  title: staffNotificationRecipientDelete Mutation
+  description: 'Mutation: staffNotificationRecipientDelete Mutation'
+slug: api-reference/users/mutations/staff-notification-recipient-delete
+sidebar:
+  label: staffNotificationRecipientDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes staff notification recipient. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+staffNotificationRecipientDelete(id: ID!): StaffNotificationRecipientDelete
+```
+
+## Returns
+
+[`StaffNotificationRecipientDelete`](/api-reference/users/objects/staff-notification-recipient-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StaffNotificationRecipientDelete {
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+  staffNotificationRecipient: StaffNotificationRecipient
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a staff notification recipient to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

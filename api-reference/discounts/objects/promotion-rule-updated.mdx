@@ -1,0 +1,65 @@
+---
+title: PromotionRuleUpdated Object
+seo:
+  title: PromotionRuleUpdated Object
+  description: 'Object: PromotionRuleUpdated Object'
+slug: api-reference/discounts/objects/promotion-rule-updated
+sidebar:
+  label: PromotionRuleUpdated
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Event sent when new promotion rule is updated.
+
+
+
+```graphql
+type PromotionRuleUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  promotionRule: PromotionRule
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### promotionRule [#promotion-rule]
+
+**`promotionRule`** · [`PromotionRule`](/api-reference/discounts/objects/promotion-rule)
+
+The promotion rule the event relates to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

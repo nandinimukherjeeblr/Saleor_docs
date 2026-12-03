@@ -1,0 +1,64 @@
+---
+title: WarehouseShippingZoneUnassign Object
+seo:
+  title: WarehouseShippingZoneUnassign Object
+  description: 'Object: WarehouseShippingZoneUnassign Object'
+slug: api-reference/products/objects/warehouse-shipping-zone-unassign
+sidebar:
+  label: WarehouseShippingZoneUnassign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Remove shipping zone from given warehouse. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type WarehouseShippingZoneUnassign {
+  warehouseErrors: [WarehouseError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WarehouseError!]!
+  warehouse: Warehouse
+}
+```
+
+
+## Fields
+
+### warehouseErrors [#warehouse-errors]
+
+**`warehouseErrors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse`](/api-reference/products/objects/warehouse)
+
+
+
+## Used by
+
+- [unassignWarehouseShippingZone (mutations)](/api-reference/products/mutations/unassign-warehouse-shipping-zone)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

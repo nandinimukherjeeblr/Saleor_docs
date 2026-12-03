@@ -1,0 +1,64 @@
+---
+title: PageTypeReorderAttributes Object
+seo:
+  title: PageTypeReorderAttributes Object
+  description: 'Object: PageTypeReorderAttributes Object'
+slug: api-reference/pages/objects/page-type-reorder-attributes
+sidebar:
+  label: PageTypeReorderAttributes
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Reorder the attributes of a page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type PageTypeReorderAttributes {
+  pageType: PageType
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+## Fields
+
+### pageType [#page-type]
+
+**`pageType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+Page type from which attributes are reordered.
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+## Used by
+
+- [pageTypeReorderAttributes (mutations)](/api-reference/pages/mutations/page-type-reorder-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

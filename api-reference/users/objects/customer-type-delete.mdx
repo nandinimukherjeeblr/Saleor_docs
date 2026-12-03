@@ -1,0 +1,66 @@
+---
+title: CustomerTypeDelete Object
+seo:
+  title: CustomerTypeDelete Object
+  description: 'Object: CustomerTypeDelete Object'
+slug: api-reference/users/objects/customer-type-delete
+sidebar:
+  label: CustomerTypeDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Deletes a customer type. Users of the deleted customer type are reassigned to the default customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_DELETED (async): A customer type was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerTypeDelete {
+  errors: [CustomerTypeDeleteError!]!
+  customerType: CustomerType
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[CustomerTypeDeleteError!]!`](/api-reference/users/objects/customer-type-delete-error)
+
+
+### customerType [#customer-type]
+
+**`customerType`** · [`CustomerType`](/api-reference/users/objects/customer-type)
+
+
+
+## Used by
+
+- [customerTypeDelete (mutations)](/api-reference/users/mutations/customer-type-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

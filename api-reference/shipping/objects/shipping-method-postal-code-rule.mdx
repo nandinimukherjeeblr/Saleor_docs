@@ -1,0 +1,63 @@
+---
+title: ShippingMethodPostalCodeRule Object
+seo:
+  title: ShippingMethodPostalCodeRule Object
+  description: 'Object: ShippingMethodPostalCodeRule Object'
+slug: api-reference/shipping/objects/shipping-method-postal-code-rule
+sidebar:
+  label: ShippingMethodPostalCodeRule
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Represents shipping method postal code rule.
+
+
+
+```graphql
+type ShippingMethodPostalCodeRule implements Node {
+  id: ID!
+  start: String
+  end: String
+  inclusionType: PostalCodeRuleInclusionTypeEnum
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### start [#start]
+
+**`start`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Start address range.
+### end [#end]
+
+**`end`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+End address range.
+### inclusionType [#inclusion-type]
+
+**`inclusionType`** · [`PostalCodeRuleInclusionTypeEnum`](/api-reference/shipping/enums/postal-code-rule-inclusion-type-enum)
+
+Inclusion type of the postal code rule.
+
+## Used by
+
+- [ShippingMethodType (objects)](/api-reference/shipping/objects/shipping-method-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

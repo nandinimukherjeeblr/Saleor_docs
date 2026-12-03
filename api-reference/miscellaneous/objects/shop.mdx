@@ -1,0 +1,551 @@
+---
+title: Shop Object
+seo:
+  title: Shop Object
+  description: 'Object: Shop Object'
+slug: api-reference/miscellaneous/objects/shop
+sidebar:
+  label: Shop
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Represents a shop resource containing general shop data and configuration.
+
+
+
+```graphql
+type Shop implements ObjectWithMetadata {
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  id: ID!
+  availablePaymentGateways(currency: String @deprecated(reason: "Use `channel` argument instead."), channel: String): [PaymentGateway!]! @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  availableExternalAuthentications: [ExternalAuthentication!]!
+  availableShippingMethods(channel: String!, address: AddressInput): [ShippingMethod!]
+  channelCurrencies: [String!]!
+  countries(languageCode: LanguageCodeEnum @deprecated, filter: CountryFilterInput): [CountryDisplay!]!
+  defaultCountry: CountryDisplay
+  defaultMailSenderName: String
+  defaultMailSenderAddress: String
+  description: String
+  domain: Domain!
+  languages: [LanguageDisplay!]!
+  name: String!
+  permissions: [Permission!]!
+  phonePrefixes: [String!]!
+  headerText: String
+  fulfillmentAutoApprove: Boolean!
+  fulfillmentAllowUnpaid: Boolean!
+  trackInventoryByDefault: Boolean
+  allowStorefrontTraffic: Boolean!
+  defaultWeightUnit: WeightUnitsEnum
+  translation(languageCode: LanguageCodeEnum!): ShopTranslation
+  reserveStockDurationAnonymousUser: Int
+  reserveStockDurationAuthenticatedUser: Int
+  limitQuantityPerCheckout: Int
+  companyAddress: Address
+  customerSetPasswordUrl: String
+  staffNotificationRecipients: [StaffNotificationRecipient!]
+  enableAccountConfirmationByEmail: Boolean
+  allowLoginWithoutConfirmation: Boolean
+  limits: LimitInfo! @deprecated
+  announcements: [Announcement!]!
+  version: String!
+  schemaVersion: String!
+  availableTaxApps: [App!]!
+  preserveAllAddressFields: Boolean!
+  passwordLoginMode: PasswordLoginModeEnum!
+  includeTaxesInPrices: Boolean! @deprecated(reason: "Use `Channel.taxConfiguration.pricesEnteredWithTax` to determine whether prices are entered with tax.")
+  displayGrossPrices: Boolean! @deprecated(reason: "Use `Channel.taxConfiguration` to determine whether to display gross or net prices.")
+  chargeTaxesOnShipping: Boolean! @deprecated(reason: "Use `ShippingMethodType.taxClass` to determine whether taxes are calculated for shipping methods; if a tax class is set, the taxes will be calculated, otherwise no tax rate will be applied.")
+  useLegacyShippingZoneStockAvailability: Boolean!
+  accountConfirmMergeMode: AccountConfirmModeEnum!
+  useLegacyUpdateWebhookEmission: Boolean @deprecated
+}
+```
+
+
+## Interfaces
+
+[`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shop-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shop-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shop-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shop-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the shop.
+### availablePaymentGateways [#available-payment-gateways]
+
+**`availablePaymentGateways`** · [`[PaymentGateway!]!`](/api-reference/payments/objects/payment-gateway)
+
+List of available payment gateways.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+#### currency [#shop-available-payment-gateways-currency]
+
+**`currency`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A currency for which gateways will be returned.
+
+:::warning[Deprecated]
+Use `channel` argument instead.
+:::
+
+
+#### channel [#shop-available-payment-gateways-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+### availableExternalAuthentications [#available-external-authentications]
+
+**`availableExternalAuthentications`** · [`[ExternalAuthentication!]!`](/api-reference/authentication/objects/external-authentication)
+
+List of available external authentications.
+### availableShippingMethods [#available-shipping-methods]
+
+**`availableShippingMethods`** · [`[ShippingMethod!]`](/api-reference/shipping/objects/shipping-method)
+
+Shipping methods that are available for the shop.
+
+#### channel [#shop-available-shipping-methods-channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+#### address [#shop-available-shipping-methods-address]
+
+**`address`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Address for which available shipping methods should be returned.
+### channelCurrencies [#channel-currencies]
+
+**`channelCurrencies`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+List of all currencies supported by shop's channels.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+### countries [#countries]
+
+**`countries`** · [`[CountryDisplay!]!`](/api-reference/miscellaneous/objects/country-display)
+
+List of countries available in the shop.
+
+#### languageCode [#shop-countries-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+#### filter [#shop-countries-filter]
+
+**`filter`** · [`CountryFilterInput`](/api-reference/miscellaneous/inputs/country-filter-input)
+
+Filtering options for countries
+### defaultCountry [#default-country]
+
+**`defaultCountry`** · [`CountryDisplay`](/api-reference/miscellaneous/objects/country-display)
+
+Shop's default country.
+### defaultMailSenderName [#default-mail-sender-name]
+
+**`defaultMailSenderName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Default shop's email sender's name.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### defaultMailSenderAddress [#default-mail-sender-address]
+
+**`defaultMailSenderAddress`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Default shop's email sender's address.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Shop's description.
+### domain [#domain]
+
+**`domain`** · [`Domain!`](/api-reference/miscellaneous/objects/domain)
+
+Shop's domain data.
+### languages [#languages]
+
+**`languages`** · [`[LanguageDisplay!]!`](/api-reference/miscellaneous/objects/language-display)
+
+List of the shops's supported languages.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Shop's name.
+### permissions [#permissions]
+
+**`permissions`** · [`[Permission!]!`](/api-reference/authentication/objects/permission)
+
+List of available permissions.
+### phonePrefixes [#phone-prefixes]
+
+**`phonePrefixes`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+List of possible phone prefixes.
+### headerText [#header-text]
+
+**`headerText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Header text.
+### fulfillmentAutoApprove [#fulfillment-auto-approve]
+
+**`fulfillmentAutoApprove`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Automatically approve all new fulfillments.
+### fulfillmentAllowUnpaid [#fulfillment-allow-unpaid]
+
+**`fulfillmentAllowUnpaid`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Allow to approve fulfillments which are unpaid.
+### trackInventoryByDefault [#track-inventory-by-default]
+
+**`trackInventoryByDefault`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+This field is used as a default value for `ProductVariant.trackInventory`.
+### allowStorefrontTraffic [#allow-storefront-traffic]
+
+**`allowStorefrontTraffic`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether the GraphQL API accepts storefront requests (anonymous requests and authenticated non-staff customers). When disabled, only apps and staff users may call the API directly; all other requests are rejected with an HTTP 401 and the `STOREFRONT_TRAFFIC_NOT_ALLOWED` error code.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### defaultWeightUnit [#default-weight-unit]
+
+**`defaultWeightUnit`** · [`WeightUnitsEnum`](/api-reference/miscellaneous/enums/weight-units-enum)
+
+Default weight unit.
+### translation [#translation]
+
+**`translation`** · [`ShopTranslation`](/api-reference/shop/objects/shop-translation)
+
+Returns translated shop fields for the given language code.
+
+#### languageCode [#shop-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for shop.
+### reserveStockDurationAnonymousUser [#reserve-stock-duration-anonymous-user]
+
+**`reserveStockDurationAnonymousUser`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of minutes stock will be reserved for anonymous checkout or null when stock reservation is disabled.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### reserveStockDurationAuthenticatedUser [#reserve-stock-duration-authenticated-user]
+
+**`reserveStockDurationAuthenticatedUser`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of minutes stock will be reserved for authenticated checkout or null when stock reservation is disabled.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### limitQuantityPerCheckout [#limit-quantity-per-checkout]
+
+**`limitQuantityPerCheckout`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of maximum line quantity in single checkout (per single checkout line).
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### companyAddress [#company-address]
+
+**`companyAddress`** · [`Address`](/api-reference/users/objects/address)
+
+Company address.
+### customerSetPasswordUrl [#customer-set-password-url]
+
+**`customerSetPasswordUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of a view where customers can set their password.
+### staffNotificationRecipients [#staff-notification-recipients]
+
+**`staffNotificationRecipients`** · [`[StaffNotificationRecipient!]`](/api-reference/miscellaneous/objects/staff-notification-recipient)
+
+List of staff notification recipients.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### enableAccountConfirmationByEmail [#enable-account-confirmation-by-email]
+
+**`enableAccountConfirmationByEmail`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if account confirmation by email is enabled.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### allowLoginWithoutConfirmation [#allow-login-without-confirmation]
+
+**`allowLoginWithoutConfirmation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if user can login without confirmation when `enableAccountConfirmation` is enabled.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### limits [#limits]
+
+**`limits`** · [`LimitInfo!`](/api-reference/miscellaneous/objects/limit-info)
+
+Resource limitations and current usage if any set for a shop
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### announcements [#announcements]
+
+**`announcements`** · [`[Announcement!]!`](/api-reference/miscellaneous/objects/announcement)
+
+List of announcements for this shop.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+### version [#version]
+
+**`version`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Saleor API version.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+### schemaVersion [#schema-version]
+
+**`schemaVersion`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Minor Saleor API version.
+### availableTaxApps [#available-tax-apps]
+
+**`availableTaxApps`** · [`[App!]!`](/api-reference/apps/objects/app)
+
+List of tax apps that can be assigned to the channel. The list will be calculated by Saleor based on the apps that are subscribed to webhooks related to tax calculations: CHECKOUT_CALCULATE_TAXES
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,MANAGE_APPS" />
+
+
+### preserveAllAddressFields [#preserve-all-address-fields]
+
+**`preserveAllAddressFields`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+### passwordLoginMode [#password-login-mode]
+
+**`passwordLoginMode`** · [`PasswordLoginModeEnum!`](/api-reference/authentication/enums/password-login-mode-enum)
+
+Controls whether password-based authentication is allowed.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### includeTaxesInPrices [#include-taxes-in-prices]
+
+**`includeTaxesInPrices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Include taxes in prices.
+
+:::warning[Deprecated]
+Use `Channel.taxConfiguration.pricesEnteredWithTax` to determine whether prices are entered with tax.
+:::
+
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Display prices with tax in store.
+
+:::warning[Deprecated]
+Use `Channel.taxConfiguration` to determine whether to display gross or net prices.
+:::
+
+### chargeTaxesOnShipping [#charge-taxes-on-shipping]
+
+**`chargeTaxesOnShipping`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Charge taxes on shipping.
+
+:::warning[Deprecated]
+Use `ShippingMethodType.taxClass` to determine whether taxes are calculated for shipping methods; if a tax class is set, the taxes will be calculated, otherwise no tax rate will be applied.
+:::
+
+### useLegacyShippingZoneStockAvailability [#use-legacy-shipping-zone-stock-availability]
+
+**`useLegacyShippingZoneStockAvailability`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, stock availability is filtered by shipping zones and the destination address (legacy behavior). When disabled, stock availability is determined only by the direct warehouse-channel link, ignoring shipping zones.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### accountConfirmMergeMode [#account-confirm-merge-mode]
+
+**`accountConfirmMergeMode`** · [`AccountConfirmModeEnum!`](/api-reference/authentication/enums/account-confirm-mode-enum)
+
+Controls the method used for merging existing orders and giftcards when password-based authentication is used. Learn more at https://docs.saleor.io/upgrade-guides/core/migrate-account-merging
+### useLegacyUpdateWebhookEmission [#use-legacy-update-webhook-emission]
+
+**`useLegacyUpdateWebhookEmission`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent.
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+## Used by
+
+- [ShopMetadataUpdated (objects)](/api-reference/miscellaneous/objects/shop-metadata-updated)
+- [shop (queries)](/api-reference/miscellaneous/queries/shop)
+- [ShopAddressUpdate (objects)](/api-reference/shop/objects/shop-address-update)
+- [ShopDomainUpdate (objects)](/api-reference/shop/objects/shop-domain-update)
+- [ShopFetchTaxRates (objects)](/api-reference/shop/objects/shop-fetch-tax-rates)
+- [ShopSettingsTranslate (objects)](/api-reference/shop/objects/shop-settings-translate)
+- [ShopSettingsUpdate (objects)](/api-reference/shop/objects/shop-settings-update)
+- [AccountChangeEmailRequested (objects)](/api-reference/users/objects/account-change-email-requested)
+- [AccountConfirmationRequested (objects)](/api-reference/users/objects/account-confirmation-requested)
+- [AccountConfirmed (objects)](/api-reference/users/objects/account-confirmed)
+- [AccountDeleteRequested (objects)](/api-reference/users/objects/account-delete-requested)
+- [AccountDeleted (objects)](/api-reference/users/objects/account-deleted)
+- [AccountEmailChanged (objects)](/api-reference/users/objects/account-email-changed)
+- [AccountSetPasswordRequested (objects)](/api-reference/users/objects/account-set-password-requested)
+- [StaffSetPasswordRequested (objects)](/api-reference/users/objects/staff-set-password-requested)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,61 @@
+---
+title: OrderGrantRefundUpdateError Object
+seo:
+  title: OrderGrantRefundUpdateError Object
+  description: OrderGrantRefundUpdateError Object - no description
+slug: api-reference/orders/objects/order-grant-refund-update-error
+sidebar:
+  label: OrderGrantRefundUpdateError
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderGrantRefundUpdateError {
+  field: String
+  message: String
+  code: OrderGrantRefundUpdateErrorCode!
+  addLines: [OrderGrantRefundUpdateLineError!]
+  removeLines: [OrderGrantRefundUpdateLineError!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`OrderGrantRefundUpdateErrorCode!`](/api-reference/orders/enums/order-grant-refund-update-error-code)
+
+The error code.
+### addLines [#add-lines]
+
+**`addLines`** · [`[OrderGrantRefundUpdateLineError!]`](/api-reference/miscellaneous/objects/order-grant-refund-update-line-error)
+
+List of lines to add which cause the error.
+### removeLines [#remove-lines]
+
+**`removeLines`** · [`[OrderGrantRefundUpdateLineError!]`](/api-reference/miscellaneous/objects/order-grant-refund-update-line-error)
+
+List of lines to remove which cause the error.
+
+## Used by
+
+- [OrderGrantRefundUpdate (objects)](/api-reference/orders/objects/order-grant-refund-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

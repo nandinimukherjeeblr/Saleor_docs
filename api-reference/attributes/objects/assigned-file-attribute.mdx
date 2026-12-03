@@ -1,0 +1,49 @@
+---
+title: AssignedFileAttribute Object
+seo:
+  title: AssignedFileAttribute Object
+  description: 'Object: AssignedFileAttribute Object'
+slug: api-reference/attributes/objects/assigned-file-attribute
+sidebar:
+  label: AssignedFileAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents file attribute.
+
+
+
+
+
+```graphql
+type AssignedFileAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: File
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`File`](/api-reference/miscellaneous/objects/file)
+
+The assigned file.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

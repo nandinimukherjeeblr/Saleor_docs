@@ -1,0 +1,81 @@
+---
+title: OrderChargeStatusEnum Enum
+seo:
+  title: OrderChargeStatusEnum Enum
+  description: 'Enum: OrderChargeStatusEnum Enum'
+slug: api-reference/orders/enums/order-charge-status-enum
+sidebar:
+  label: OrderChargeStatusEnum
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Determine the current charge status for the order.
+
+    An order is considered overcharged when the sum of the
+    transactionItem's charge amounts exceeds the value of
+    `order.total` - `order.totalGrantedRefund`.
+    If the sum of the transactionItem's charge amounts equals
+    `order.total` - `order.totalGrantedRefund`, we consider the order to be fully
+    charged.
+    If the sum of the transactionItem's charge amounts covers a part of the
+    `order.total` - `order.totalGrantedRefund`, we treat the order as partially charged.
+
+    NONE - the funds are not charged.
+    PARTIAL - the funds that are charged don't cover the
+    `order.total`-`order.totalGrantedRefund`
+    FULL - the funds that are charged fully cover the
+    `order.total`-`order.totalGrantedRefund`
+    OVERCHARGED - the charged funds are bigger than the
+    `order.total`-`order.totalGrantedRefund`
+
+
+
+```graphql
+enum OrderChargeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+  OVERCHARGED
+}
+```
+
+
+## Values
+
+### NONE [#none]
+
+`NONE`
+
+
+
+### PARTIAL [#partial]
+
+`PARTIAL`
+
+
+
+### FULL [#full]
+
+`FULL`
+
+
+
+### OVERCHARGED [#overcharged]
+
+`OVERCHARGED`
+
+
+
+## Used by
+
+- [OrderChargeStatusEnumFilterInput (inputs)](/api-reference/orders/inputs/order-charge-status-enum-filter-input)
+- [OrderFilterInput (inputs)](/api-reference/orders/inputs/order-filter-input)
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

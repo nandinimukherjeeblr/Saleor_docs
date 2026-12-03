@@ -1,0 +1,77 @@
+---
+title: StoredPaymentMethodDeleteRequested Object
+seo:
+  title: StoredPaymentMethodDeleteRequested Object
+  description: 'Object: StoredPaymentMethodDeleteRequested Object'
+slug: api-reference/payments/objects/stored-payment-method-delete-requested
+sidebar:
+  label: StoredPaymentMethodDeleteRequested
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Event sent when user requests to delete a payment method.
+
+
+
+```graphql
+type StoredPaymentMethodDeleteRequested implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  user: User!
+  paymentMethodId: String!
+  channel: Channel!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### user [#user]
+
+**`user`** · [`User!`](/api-reference/users/objects/user)
+
+The user for which the app should proceed with payment method delete request.
+### paymentMethodId [#payment-method-id]
+
+**`paymentMethodId`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The ID of the payment method that should be deleted by the payment gateway.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+Channel related to the requested delete action.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

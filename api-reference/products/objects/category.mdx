@@ -1,0 +1,379 @@
+---
+title: Category Object
+seo:
+  title: Category Object
+  description: 'Object: Category Object'
+slug: api-reference/products/objects/category
+sidebar:
+  label: Category
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents a single category of products. Categories allow to organize products in a tree-hierarchies which can be used for navigation in the storefront.
+
+
+
+```graphql
+type Category implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  seoTitle: String
+  seoDescription: String
+  name: String!
+  description: JSONString
+  fullDescription: JSONString
+  slug: String!
+  externalReference: String
+  parent: Category
+  level: Int!
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  updatedAt: DateTime!
+  ancestors(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  products(filter: ProductFilterInput @deprecated(reason: "Use `where` filter instead."), where: ProductWhereInput, sortBy: ProductOrder, search: String, channel: String, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  children(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  backgroundImage(size: Int, sizeRounding: ThumbnailSizeRoundingEnum = NEAREST, format: ThumbnailFormatEnum = ORIGINAL): Image
+  translation(languageCode: LanguageCodeEnum!): CategoryTranslation
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the category.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#category-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#category-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#category-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#category-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO title of category.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO description of category.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of category
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the category.
+
+Rich text format. For reference see https://editorjs.io/
+### fullDescription [#full-description]
+
+**`fullDescription`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Full description of the category. Returns null when unset.
+
+Rich text format. For reference see https://editorjs.io/
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the category.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this category.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### parent [#parent]
+
+**`parent`** · [`Category`](/api-reference/products/objects/category)
+
+Parent category.
+### level [#level]
+
+**`level`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Level of the category.
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the category.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the category was last updated.
+### ancestors [#ancestors]
+
+**`ancestors`** · [`CategoryCountableConnection`](/api-reference/products/objects/category-countable-connection)
+
+List of ancestors of the category.
+
+#### before [#category-ancestors-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#category-ancestors-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#category-ancestors-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#category-ancestors-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### products [#products]
+
+**`products`** · [`ProductCountableConnection`](/api-reference/products/objects/product-countable-connection)
+
+List of products in the category. 
+
+<Permissions label="Requires the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+
+#### filter [#category-products-filter]
+
+**`filter`** · [`ProductFilterInput`](/api-reference/products/inputs/product-filter-input)
+
+Filtering options for products.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+#### where [#category-products-where]
+
+**`where`** · [`ProductWhereInput`](/api-reference/products/inputs/product-where-input)
+
+Where filtering options for products.
+
+#### sortBy [#category-products-sort-by]
+
+**`sortBy`** · [`ProductOrder`](/api-reference/products/inputs/product-order)
+
+Sort products.
+
+#### search [#category-products-search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search products.
+
+#### channel [#category-products-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+#### before [#category-products-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#category-products-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#category-products-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#category-products-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### children [#children]
+
+**`children`** · [`CategoryCountableConnection`](/api-reference/products/objects/category-countable-connection)
+
+List of children of the category.
+
+#### before [#category-children-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#category-children-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#category-children-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#category-children-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### backgroundImage [#background-image]
+
+**`backgroundImage`** · [`Image`](/api-reference/miscellaneous/objects/image)
+
+Background image of the category.
+
+#### size [#category-background-image-size]
+
+**`size`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Desired longest side the image in pixels. Defaults to 4096. Images are never cropped. Pass 0 to retrieve the original size (not recommended). Thumbnails are generated only in the available sizes: 32, 64, 128, 256, 512, 1024, 2048, 4096; `sizeRounding` determines which one is used.
+
+#### sizeRounding [#category-background-image-size-rounding]
+
+**`sizeRounding`** · [`ThumbnailSizeRoundingEnum`](/api-reference/miscellaneous/enums/thumbnail-size-rounding-enum)
+
+Determines how the requested size is matched to an available thumbnail size.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+Default: `NEAREST`.
+
+#### format [#category-background-image-format]
+
+**`format`** · [`ThumbnailFormatEnum`](/api-reference/miscellaneous/enums/thumbnail-format-enum)
+
+The format of the image. When not provided, format of the original image will be used.
+
+Default: `ORIGINAL`.
+### translation [#translation]
+
+**`translation`** · [`CategoryTranslation`](/api-reference/products/objects/category-translation)
+
+Returns translated category fields for the given language code.
+
+#### languageCode [#category-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for category.
+
+## Used by
+
+- [AssignedMultiCategoryReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-category-reference-attribute)
+- [AssignedSingleCategoryReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-category-reference-attribute)
+- [MenuItem (objects)](/api-reference/menu/objects/menu-item)
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [CategoryCountableEdge (objects)](/api-reference/products/objects/category-countable-edge)
+- [CategoryCreate (objects)](/api-reference/products/objects/category-create)
+- [CategoryCreated (objects)](/api-reference/products/objects/category-created)
+- [CategoryDelete (objects)](/api-reference/products/objects/category-delete)
+- [CategoryDeleted (objects)](/api-reference/products/objects/category-deleted)
+- [CategoryTranslatableContent (objects)](/api-reference/products/objects/category-translatable-content)
+- [CategoryTranslate (objects)](/api-reference/products/objects/category-translate)
+- [CategoryUpdate (objects)](/api-reference/products/objects/category-update)
+- [CategoryUpdated (objects)](/api-reference/products/objects/category-updated)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductCreated (objects)](/api-reference/products/objects/product-created)
+- [ProductDeleted (objects)](/api-reference/products/objects/product-deleted)
+- [ProductMetadataUpdated (objects)](/api-reference/products/objects/product-metadata-updated)
+- [ProductUpdated (objects)](/api-reference/products/objects/product-updated)
+- [category (queries)](/api-reference/products/queries/category)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,53 @@
+---
+title: CheckoutCreateFromOrder Object
+seo:
+  title: CheckoutCreateFromOrder Object
+  description: 'Object: CheckoutCreateFromOrder Object'
+slug: api-reference/checkout/objects/checkout-create-from-order
+sidebar:
+  label: CheckoutCreateFromOrder
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Creates a new checkout from existing order.
+
+
+
+```graphql
+type CheckoutCreateFromOrder {
+  unavailableVariants: [CheckoutCreateFromOrderUnavailableVariant!]
+  checkout: Checkout
+  errors: [CheckoutCreateFromOrderError!]!
+}
+```
+
+
+## Fields
+
+### unavailableVariants [#unavailable-variants]
+
+**`unavailableVariants`** · [`[CheckoutCreateFromOrderUnavailableVariant!]`](/api-reference/checkout/objects/checkout-create-from-order-unavailable-variant)
+
+Variants that were not attached to the checkout.
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+Created checkout.
+### errors [#errors]
+
+**`errors`** · [`[CheckoutCreateFromOrderError!]!`](/api-reference/checkout/objects/checkout-create-from-order-error)
+
+
+
+## Used by
+
+- [checkoutCreateFromOrder (mutations)](/api-reference/checkout/mutations/checkout-create-from-order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

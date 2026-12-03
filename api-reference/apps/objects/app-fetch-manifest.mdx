@@ -1,0 +1,64 @@
+---
+title: AppFetchManifest Object
+seo:
+  title: AppFetchManifest Object
+  description: 'Object: AppFetchManifest Object'
+slug: api-reference/apps/objects/app-fetch-manifest
+sidebar:
+  label: AppFetchManifest
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Fetch and validate manifest. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+type AppFetchManifest {
+  manifest: Manifest
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+}
+```
+
+
+## Fields
+
+### manifest [#manifest]
+
+**`manifest`** · [`Manifest`](/api-reference/apps/objects/manifest)
+
+The validated manifest.
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+## Used by
+
+- [appFetchManifest (mutations)](/api-reference/apps/mutations/app-fetch-manifest)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

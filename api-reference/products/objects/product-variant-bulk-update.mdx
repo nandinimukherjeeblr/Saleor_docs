@@ -1,0 +1,59 @@
+---
+title: ProductVariantBulkUpdate Object
+seo:
+  title: ProductVariantBulkUpdate Object
+  description: 'Object: ProductVariantBulkUpdate Object'
+slug: api-reference/products/objects/product-variant-bulk-update
+sidebar:
+  label: ProductVariantBulkUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates multiple product variants. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantBulkUpdate {
+  count: Int!
+  results: [ProductVariantBulkResult!]!
+  errors: [ProductVariantBulkError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were updated.
+### results [#results]
+
+**`results`** · [`[ProductVariantBulkResult!]!`](/api-reference/products/objects/product-variant-bulk-result)
+
+List of the updated variants.
+### errors [#errors]
+
+**`errors`** · [`[ProductVariantBulkError!]!`](/api-reference/products/objects/product-variant-bulk-error)
+
+
+
+## Used by
+
+- [productVariantBulkUpdate (mutations)](/api-reference/products/mutations/product-variant-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

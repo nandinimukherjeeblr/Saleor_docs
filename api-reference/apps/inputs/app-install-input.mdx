@@ -1,0 +1,57 @@
+---
+title: AppInstallInput Input Type
+seo:
+  title: AppInstallInput Input Type
+  description: AppInstallInput Input Type - no description
+slug: api-reference/apps/inputs/app-install-input
+sidebar:
+  label: AppInstallInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppInstallInput {
+  appName: String!
+  manifestUrl: String!
+  activateAfterInstallation: Boolean = true
+  permissions: [PermissionEnum!]
+}
+```
+
+
+## Fields
+
+### appName [#app-name]
+
+**`appName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the app to install.
+### manifestUrl [#manifest-url]
+
+**`manifestUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+URL to app's manifest in JSON format.
+### activateAfterInstallation [#activate-after-installation]
+
+**`activateAfterInstallation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if app will be set active or not.
+
+Default: `true`.
+### permissions [#permissions]
+
+**`permissions`** · [`[PermissionEnum!]`](/api-reference/users/enums/permission-enum)
+
+List of permission code names to assign to this app.
+
+## Used by
+
+- [appInstall (mutations)](/api-reference/apps/mutations/app-install)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

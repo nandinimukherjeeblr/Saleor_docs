@@ -1,0 +1,54 @@
+---
+title: CollectionSortingInput Input Type
+seo:
+  title: CollectionSortingInput Input Type
+  description: CollectionSortingInput Input Type - no description
+slug: api-reference/products/inputs/collection-sorting-input
+sidebar:
+  label: CollectionSortingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CollectionSortingInput {
+  direction: OrderDirection!
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+  field: CollectionSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort collections.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel in which to sort the data.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+### field [#field]
+
+**`field`** · [`CollectionSortField!`](/api-reference/products/enums/collection-sort-field)
+
+Sort collections by the selected field.
+
+## Used by
+
+- [collections (queries)](/api-reference/products/queries/collections)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

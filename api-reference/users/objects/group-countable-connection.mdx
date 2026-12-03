@@ -1,0 +1,49 @@
+---
+title: GroupCountableConnection Object
+seo:
+  title: GroupCountableConnection Object
+  description: GroupCountableConnection Object - no description
+slug: api-reference/users/objects/group-countable-connection
+sidebar:
+  label: GroupCountableConnection
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+type GroupCountableConnection {
+  pageInfo: PageInfo!
+  edges: [GroupCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[GroupCountableEdge!]!`](/api-reference/users/objects/group-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [permissionGroups (queries)](/api-reference/users/queries/permission-groups)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

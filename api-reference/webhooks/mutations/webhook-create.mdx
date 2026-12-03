@@ -1,0 +1,59 @@
+---
+title: webhookCreate Mutation
+seo:
+  title: webhookCreate Mutation
+  description: 'Mutation: webhookCreate Mutation'
+slug: api-reference/webhooks/mutations/webhook-create
+sidebar:
+  label: webhookCreate
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Creates a new webhook subscription. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+webhookCreate(input: WebhookCreateInput!): WebhookCreate
+```
+
+## Returns
+
+[`WebhookCreate`](/api-reference/webhooks/objects/webhook-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WebhookCreate {
+  webhookErrors: [WebhookError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WebhookError!]!
+  webhook: Webhook
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`WebhookCreateInput!`](/api-reference/webhooks/inputs/webhook-create-input)
+
+Fields required to create a webhook.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

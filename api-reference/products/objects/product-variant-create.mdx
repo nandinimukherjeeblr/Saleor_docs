@@ -1,0 +1,64 @@
+---
+title: ProductVariantCreate Object
+seo:
+  title: ProductVariantCreate Object
+  description: 'Object: ProductVariantCreate Object'
+slug: api-reference/products/objects/product-variant-create
+sidebar:
+  label: ProductVariantCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new variant for a product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productVariant: ProductVariant
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+
+
+## Used by
+
+- [productVariantCreate (mutations)](/api-reference/products/mutations/product-variant-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

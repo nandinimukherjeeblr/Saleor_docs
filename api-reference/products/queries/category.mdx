@@ -1,0 +1,95 @@
+---
+title: category Query
+seo:
+  title: category Query
+  description: 'Query: category Query'
+slug: api-reference/products/queries/category
+sidebar:
+  label: category
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Look up a category by ID, slug or external reference. If slugLanguageCode is provided, category will be fetched by slug translation.
+
+
+
+```graphql
+category(id: ID, slug: String, slugLanguageCode: LanguageCodeEnum, externalReference: String): Category
+```
+
+## Returns
+
+[`Category`](/api-reference/products/objects/category)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Category implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  seoTitle: String
+  seoDescription: String
+  name: String!
+  description: JSONString
+  fullDescription: JSONString
+  slug: String!
+  externalReference: String
+  parent: Category
+  level: Int!
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  updatedAt: DateTime!
+  ancestors(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  products(filter: ProductFilterInput @deprecated(reason: "Use `where` filter instead."), where: ProductWhereInput, sortBy: ProductOrder, search: String, channel: String, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  children(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  backgroundImage(size: Int, sizeRounding: ThumbnailSizeRoundingEnum = NEAREST, format: ThumbnailFormatEnum = ORIGINAL): Image
+  translation(languageCode: LanguageCodeEnum!): CategoryTranslation
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the category.
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the category
+
+### slugLanguageCode [#slug-language-code]
+
+**`slugLanguageCode`** · [`LanguageCodeEnum`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Language code of the category slug, omit to use primary slug.
+
+
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the category.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

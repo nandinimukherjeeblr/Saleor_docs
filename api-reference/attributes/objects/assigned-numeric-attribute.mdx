@@ -1,0 +1,49 @@
+---
+title: AssignedNumericAttribute Object
+seo:
+  title: AssignedNumericAttribute Object
+  description: 'Object: AssignedNumericAttribute Object'
+slug: api-reference/attributes/objects/assigned-numeric-attribute
+sidebar:
+  label: AssignedNumericAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a numeric value of an attribute.
+
+
+
+
+
+```graphql
+type AssignedNumericAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Float
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+The assigned numeric value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,70 @@
+---
+title: VerifyToken Object
+seo:
+  title: VerifyToken Object
+  description: 'Object: VerifyToken Object'
+slug: api-reference/authentication/objects/verify-token
+sidebar:
+  label: VerifyToken
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Verify JWT token.
+
+
+
+```graphql
+type VerifyToken {
+  user: User
+  isValid: Boolean!
+  payload: GenericScalar
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+User assigned to token.
+### isValid [#is-valid]
+
+**`isValid`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if token is valid or not.
+### payload [#payload]
+
+**`payload`** · [`GenericScalar`](/api-reference/miscellaneous/scalars/generic-scalar)
+
+JWT payload.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [tokenVerify (mutations)](/api-reference/authentication/mutations/token-verify)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

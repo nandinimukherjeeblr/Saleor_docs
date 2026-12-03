@@ -1,0 +1,70 @@
+---
+title: voucherBulkDelete Mutation
+seo:
+  title: voucherBulkDelete Mutation
+  description: 'Mutation: voucherBulkDelete Mutation'
+slug: api-reference/discounts/mutations/voucher-bulk-delete
+sidebar:
+  label: voucherBulkDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes vouchers. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_DELETED (async): A voucher was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherBulkDelete(ids: [ID!]!): VoucherBulkDelete
+```
+
+## Returns
+
+[`VoucherBulkDelete`](/api-reference/discounts/objects/voucher-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherBulkDelete {
+  count: Int!
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of voucher IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

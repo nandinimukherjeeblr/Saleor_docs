@@ -1,0 +1,70 @@
+---
+title: OrderLinesCreate Object
+seo:
+  title: OrderLinesCreate Object
+  description: 'Object: OrderLinesCreate Object'
+slug: api-reference/orders/objects/order-lines-create
+sidebar:
+  label: OrderLinesCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates order lines for an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderLinesCreate {
+  order: Order
+  orderLines: [OrderLine!]
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Related order.
+### orderLines [#order-lines]
+
+**`orderLines`** · [`[OrderLine!]`](/api-reference/orders/objects/order-line)
+
+List of added order lines.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderLinesCreate (mutations)](/api-reference/orders/mutations/order-lines-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

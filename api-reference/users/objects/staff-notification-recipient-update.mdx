@@ -1,0 +1,64 @@
+---
+title: StaffNotificationRecipientUpdate Object
+seo:
+  title: StaffNotificationRecipientUpdate Object
+  description: 'Object: StaffNotificationRecipientUpdate Object'
+slug: api-reference/users/objects/staff-notification-recipient-update
+sidebar:
+  label: StaffNotificationRecipientUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Updates a staff notification recipient. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type StaffNotificationRecipientUpdate {
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+  staffNotificationRecipient: StaffNotificationRecipient
+}
+```
+
+
+## Fields
+
+### shopErrors [#shop-errors]
+
+**`shopErrors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+### staffNotificationRecipient [#staff-notification-recipient]
+
+**`staffNotificationRecipient`** · [`StaffNotificationRecipient`](/api-reference/miscellaneous/objects/staff-notification-recipient)
+
+
+
+## Used by
+
+- [staffNotificationRecipientUpdate (mutations)](/api-reference/users/mutations/staff-notification-recipient-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

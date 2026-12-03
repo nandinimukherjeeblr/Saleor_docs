@@ -1,0 +1,60 @@
+---
+title: PaymentGatewayInitializeTokenizationResult Enum
+seo:
+  title: PaymentGatewayInitializeTokenizationResult Enum
+  description: 'Enum: PaymentGatewayInitializeTokenizationResult Enum'
+slug: api-reference/payments/enums/payment-gateway-initialize-tokenization-result
+sidebar:
+  label: PaymentGatewayInitializeTokenizationResult
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Result of initialize payment gateway for tokenization of payment method.
+
+    The result of initialize payment gateway for tokenization of payment method.
+    SUCCESSFULLY_INITIALIZED - The payment gateway was successfully initialized.
+    FAILED_TO_INITIALIZE - The payment gateway was not initialized.
+    FAILED_TO_DELIVER - The request to initialize payment gateway was not delivered.
+
+
+
+```graphql
+enum PaymentGatewayInitializeTokenizationResult {
+  SUCCESSFULLY_INITIALIZED
+  FAILED_TO_INITIALIZE
+  FAILED_TO_DELIVER
+}
+```
+
+
+## Values
+
+### SUCCESSFULLY_INITIALIZED [#successfully-initialized]
+
+`SUCCESSFULLY_INITIALIZED`
+
+
+
+### FAILED_TO_INITIALIZE [#failed-to-initialize]
+
+`FAILED_TO_INITIALIZE`
+
+
+
+### FAILED_TO_DELIVER [#failed-to-deliver]
+
+`FAILED_TO_DELIVER`
+
+
+
+## Used by
+
+- [PaymentGatewayInitializeTokenization (objects)](/api-reference/payments/objects/payment-gateway-initialize-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

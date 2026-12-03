@@ -1,0 +1,55 @@
+---
+title: CustomerTypeAssignAttributesError Object
+seo:
+  title: CustomerTypeAssignAttributesError Object
+  description: CustomerTypeAssignAttributesError Object - no description
+slug: api-reference/users/objects/customer-type-assign-attributes-error
+sidebar:
+  label: CustomerTypeAssignAttributesError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeAssignAttributesError {
+  field: String
+  message: String
+  code: CustomerTypeAssignAttributesErrorCode!
+  attributes: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CustomerTypeAssignAttributesErrorCode!`](/api-reference/users/enums/customer-type-assign-attributes-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+
+## Used by
+
+- [CustomerTypeAssignAttributes (objects)](/api-reference/users/objects/customer-type-assign-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

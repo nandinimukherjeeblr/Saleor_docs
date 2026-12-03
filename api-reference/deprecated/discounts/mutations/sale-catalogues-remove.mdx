@@ -1,0 +1,82 @@
+---
+title: saleCataloguesRemove Mutation
+seo:
+  title: saleCataloguesRemove Mutation
+  description: 'Mutation: saleCataloguesRemove Mutation'
+slug: api-reference/deprecated/discounts/mutations/sale-catalogues-remove
+sidebar:
+  label: saleCataloguesRemove
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Removes products, categories, collections from a sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_UPDATED (async): A sale was updated.
+
+:::warning[Deprecated]
+Use `promotionRuleUpdate` and `promotionRuleDelete` mutations instead.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+saleCataloguesRemove(id: ID!, input: CatalogueInput!): SaleRemoveCatalogues
+```
+
+## Returns
+
+[`SaleRemoveCatalogues`](/api-reference/discounts/objects/sale-remove-catalogues)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleRemoveCatalogues {
+  sale: Sale
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a sale.
+
+### input [#input]
+
+**`input`** · [`CatalogueInput!`](/api-reference/discounts/inputs/catalogue-input)
+
+Fields required to modify catalogue IDs of sale.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

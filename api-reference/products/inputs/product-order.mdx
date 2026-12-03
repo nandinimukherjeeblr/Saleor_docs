@@ -1,0 +1,63 @@
+---
+title: ProductOrder Input Type
+seo:
+  title: ProductOrder Input Type
+  description: ProductOrder Input Type - no description
+slug: api-reference/products/inputs/product-order
+sidebar:
+  label: ProductOrder
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductOrder {
+  direction: OrderDirection!
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+  attributeId: ID
+  field: ProductOrderField
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort products.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel in which to sort the data.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+### attributeId [#attribute-id]
+
+**`attributeId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Sort product by the selected attribute's values.
+Note: this doesn't take translations into account yet.
+### field [#field]
+
+**`field`** · [`ProductOrderField`](/api-reference/products/enums/product-order-field)
+
+Sort products by the selected field.
+
+## Used by
+
+- [Category (objects)](/api-reference/products/objects/category)
+- [Collection (objects)](/api-reference/products/objects/collection)
+- [products (queries)](/api-reference/products/queries/products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,67 @@
+---
+title: ProductVariantFilterInput Input Type
+seo:
+  title: ProductVariantFilterInput Input Type
+  description: ProductVariantFilterInput Input Type - no description
+slug: api-reference/products/inputs/product-variant-filter-input
+sidebar:
+  label: ProductVariantFilterInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+```graphql
+input ProductVariantFilterInput {
+  search: String
+  sku: [String!]
+  metadata: [MetadataFilter!]
+  isPreorder: Boolean @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  updatedAt: DateTimeRangeInput
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### sku [#sku]
+
+**`sku`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### isPreorder [#is-preorder]
+
+**`isPreorder`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by variants that are currently in preorder.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+
+## Used by
+
+- [Product (objects)](/api-reference/products/objects/product)
+- [productVariants (queries)](/api-reference/products/queries/product-variants)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

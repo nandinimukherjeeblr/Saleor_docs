@@ -1,0 +1,49 @@
+---
+title: PromotionUpdateError Object
+seo:
+  title: PromotionUpdateError Object
+  description: PromotionUpdateError Object - no description
+slug: api-reference/miscellaneous/objects/promotion-update-error
+sidebar:
+  label: PromotionUpdateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionUpdateError {
+  field: String
+  message: String
+  code: PromotionUpdateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PromotionUpdateErrorCode!`](/api-reference/miscellaneous/enums/promotion-update-error-code)
+
+The error code.
+
+## Used by
+
+- [PromotionUpdate (objects)](/api-reference/discounts/objects/promotion-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

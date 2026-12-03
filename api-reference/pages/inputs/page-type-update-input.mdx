@@ -1,0 +1,55 @@
+---
+title: PageTypeUpdateInput Input Type
+seo:
+  title: PageTypeUpdateInput Input Type
+  description: PageTypeUpdateInput Input Type - no description
+slug: api-reference/pages/inputs/page-type-update-input
+sidebar:
+  label: PageTypeUpdateInput
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageTypeUpdateInput {
+  name: String
+  slug: String
+  addAttributes: [ID!]
+  removeAttributes: [ID!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the page type.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Page type slug.
+### addAttributes [#add-attributes]
+
+**`addAttributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute IDs to be assigned to the page type.
+### removeAttributes [#remove-attributes]
+
+**`removeAttributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute IDs to be unassigned from the page type.
+
+## Used by
+
+- [pageTypeUpdate (mutations)](/api-reference/pages/mutations/page-type-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

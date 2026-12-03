@@ -1,0 +1,81 @@
+---
+title: ProductVariantStocksCreate Object
+seo:
+  title: ProductVariantStocksCreate Object
+  description: 'Object: ProductVariantStocksCreate Object'
+slug: api-reference/products/objects/product-variant-stocks-create
+sidebar:
+  label: ProductVariantStocksCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Creates stocks for product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- PRODUCT_VARIANT_BACK_IN_STOCK (async): A product variant stock is created in a warehouse.
+- PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL (async): A product variant is back in stock in a channel (non click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT (async): A product variant is back in stock in a channel (click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_BACK_IN_STOCK, PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL, PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT], syncEvents: [])
+```
+
+
+
+```graphql
+type ProductVariantStocksCreate {
+  productVariant: ProductVariant
+  bulkStockErrors: [BulkStockError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [BulkStockError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Updated product variant.
+### bulkStockErrors [#bulk-stock-errors]
+
+**`bulkStockErrors`** · [`[BulkStockError!]!`](/api-reference/products/objects/bulk-stock-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[BulkStockError!]!`](/api-reference/products/objects/bulk-stock-error)
+
+
+
+## Used by
+
+- [productVariantStocksCreate (mutations)](/api-reference/products/mutations/product-variant-stocks-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

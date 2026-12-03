@@ -1,0 +1,71 @@
+---
+title: invoiceSendNotification Mutation
+seo:
+  title: invoiceSendNotification Mutation
+  description: 'Mutation: invoiceSendNotification Mutation'
+slug: api-reference/orders/mutations/invoice-send-notification
+sidebar:
+  label: invoiceSendNotification
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Send an invoice notification to the customer. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- INVOICE_SENT (async): A notification for invoice send
+- NOTIFY_USER (async): A notification for invoice send
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [INVOICE_SENT, NOTIFY_USER], syncEvents: [])
+```
+
+
+
+```graphql
+invoiceSendNotification(id: ID!): InvoiceSendNotification
+```
+
+## Returns
+
+[`InvoiceSendNotification`](/api-reference/orders/objects/invoice-send-notification)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type InvoiceSendNotification {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an invoice to be sent.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

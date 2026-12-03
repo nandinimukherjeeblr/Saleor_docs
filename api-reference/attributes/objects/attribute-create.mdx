@@ -1,0 +1,69 @@
+---
+title: AttributeCreate Object
+seo:
+  title: AttributeCreate Object
+  description: 'Object: AttributeCreate Object'
+slug: api-reference/attributes/objects/attribute-create
+sidebar:
+  label: AttributeCreate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates an attribute.
+
+Triggers the following webhook events:
+- ATTRIBUTE_CREATED (async): An attribute was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AttributeCreate {
+  attribute: Attribute
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+}
+```
+
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute`](/api-reference/attributes/objects/attribute)
+
+The created attribute.
+### attributeErrors [#attribute-errors]
+
+**`attributeErrors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+## Used by
+
+- [attributeCreate (mutations)](/api-reference/attributes/mutations/attribute-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

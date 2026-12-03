@@ -1,0 +1,429 @@
+---
+title: Attribute Object
+seo:
+  title: Attribute Object
+  description: 'Object: Attribute Object'
+slug: api-reference/attributes/objects/attribute
+sidebar:
+  label: Attribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-24'
+---
+
+Custom attribute of a product. Attributes can be assigned to products and variants at the product type level.
+
+
+
+```graphql
+type Attribute implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  inputType: AttributeInputTypeEnum
+  entityType: AttributeEntityTypeEnum
+  referenceTypes(limit: PositiveInt = 100): [ReferenceType!]
+  name: String!
+  slug: String!
+  type: AttributeTypeEnum!
+  unit: MeasurementUnitsEnum
+  choices(sortBy: AttributeChoicesSortingInput, filter: AttributeValueFilterInput @deprecated(reason: "Use `where` filter instead."), where: AttributeValueWhereInput, search: String, before: String, after: String, first: Int, last: Int): AttributeValueCountableConnection
+  valueRequired: Boolean!
+  visibleInStorefront: Boolean!
+  filterableInStorefront: Boolean! @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  filterableInDashboard: Boolean! @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.")
+  availableInGrid: Boolean! @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  storefrontSearchPosition: Int! @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  translation(languageCode: LanguageCodeEnum!): AttributeTranslation
+  withChoices: Boolean!
+  productTypes(before: String, after: String, first: Int, last: Int): ProductTypeCountableConnection!
+  productVariantTypes(before: String, after: String, first: Int, last: Int): ProductTypeCountableConnection!
+  externalReference: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the attribute.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#attribute-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#attribute-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#attribute-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#attribute-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### inputType [#input-type]
+
+**`inputType`** · [`AttributeInputTypeEnum`](/api-reference/attributes/enums/attribute-input-type-enum)
+
+The input type to use for entering attribute values in the dashboard.
+### entityType [#entity-type]
+
+**`entityType`** · [`AttributeEntityTypeEnum`](/api-reference/attributes/enums/attribute-entity-type-enum)
+
+The entity type which can be used as a reference.
+### referenceTypes [#reference-types]
+
+**`referenceTypes`** · [`[ReferenceType!]`](/api-reference/miscellaneous/unions/reference-type)
+
+The reference types (product or page type) that are used to narrow down the choices of reference objects.
+
+
+
+#### limit [#attribute-reference-types-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of objects to return. Value must be greater than 0. Default is 100.
+
+Default: `100`.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of an attribute displayed in the interface.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Internal representation of an attribute name.
+### type [#type]
+
+**`type`** · [`AttributeTypeEnum!`](/api-reference/attributes/enums/attribute-type-enum)
+
+The attribute type.
+### unit [#unit]
+
+**`unit`** · [`MeasurementUnitsEnum`](/api-reference/miscellaneous/enums/measurement-units-enum)
+
+The unit of attribute values.
+### choices [#choices]
+
+**`choices`** · [`AttributeValueCountableConnection`](/api-reference/attributes/objects/attribute-value-countable-connection)
+
+A list of predefined attribute choices available for selection. Available only for attributes with predefined choices.
+
+#### sortBy [#attribute-choices-sort-by]
+
+**`sortBy`** · [`AttributeChoicesSortingInput`](/api-reference/attributes/inputs/attribute-choices-sorting-input)
+
+Sort attribute choices.
+
+#### filter [#attribute-choices-filter]
+
+**`filter`** · [`AttributeValueFilterInput`](/api-reference/attributes/inputs/attribute-value-filter-input)
+
+Filtering options for attribute choices.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+#### where [#attribute-choices-where]
+
+**`where`** · [`AttributeValueWhereInput`](/api-reference/attributes/inputs/attribute-value-where-input)
+
+Where filtering options for attribute choices.
+
+
+
+#### search [#attribute-choices-search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search attribute choices.
+
+
+
+#### before [#attribute-choices-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#attribute-choices-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#attribute-choices-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#attribute-choices-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### valueRequired [#value-required]
+
+**`valueRequired`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute requires values to be passed or not. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+### visibleInStorefront [#visible-in-storefront]
+
+**`visibleInStorefront`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute should be visible or not in storefront. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+### filterableInStorefront [#filterable-in-storefront]
+
+**`filterableInStorefront`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be filtered in storefront. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### filterableInDashboard [#filterable-in-dashboard]
+
+**`filterableInDashboard`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be filtered in dashboard. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
+:::
+
+### availableInGrid [#available-in-grid]
+
+**`availableInGrid`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be displayed in the admin product list. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### storefrontSearchPosition [#storefront-search-position]
+
+**`storefrontSearchPosition`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The position of the attribute in the storefront navigation (0 by default). 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES,MANAGE_PRODUCTS,MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### translation [#translation]
+
+**`translation`** · [`AttributeTranslation`](/api-reference/attributes/objects/attribute-translation)
+
+Returns translated attribute fields for the given language code.
+
+#### languageCode [#attribute-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for attribute.
+### withChoices [#with-choices]
+
+**`withChoices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Flag indicating that attribute has predefined choices.
+### productTypes [#product-types]
+
+**`productTypes`** · [`ProductTypeCountableConnection!`](/api-reference/products/objects/product-type-countable-connection)
+
+A list of product types that use this attribute as a product attribute.
+
+#### before [#attribute-product-types-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#attribute-product-types-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#attribute-product-types-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#attribute-product-types-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### productVariantTypes [#product-variant-types]
+
+**`productVariantTypes`** · [`ProductTypeCountableConnection!`](/api-reference/products/objects/product-type-countable-connection)
+
+A list of product types that use this attribute as a product variant attribute.
+
+#### before [#attribute-product-variant-types-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#attribute-product-variant-types-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#attribute-product-variant-types-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#attribute-product-variant-types-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this attribute.
+
+## Used by
+
+- [AssignedAttribute (interfaces)](/api-reference/attributes/interfaces/assigned-attribute)
+- [AssignedBooleanAttribute (objects)](/api-reference/attributes/objects/assigned-boolean-attribute)
+- [AssignedDateAttribute (objects)](/api-reference/attributes/objects/assigned-date-attribute)
+- [AssignedDateTimeAttribute (objects)](/api-reference/attributes/objects/assigned-date-time-attribute)
+- [AssignedFileAttribute (objects)](/api-reference/attributes/objects/assigned-file-attribute)
+- [AssignedMultiCategoryReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-category-reference-attribute)
+- [AssignedMultiChoiceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-choice-attribute)
+- [AssignedMultiCollectionReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-collection-reference-attribute)
+- [AssignedMultiPageReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-page-reference-attribute)
+- [AssignedMultiProductReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-product-reference-attribute)
+- [AssignedMultiProductVariantReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-product-variant-reference-attribute)
+- [AssignedNumericAttribute (objects)](/api-reference/attributes/objects/assigned-numeric-attribute)
+- [AssignedPlainTextAttribute (objects)](/api-reference/attributes/objects/assigned-plain-text-attribute)
+- [AssignedSingleCategoryReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-category-reference-attribute)
+- [AssignedSingleChoiceAttribute (objects)](/api-reference/attributes/objects/assigned-single-choice-attribute)
+- [AssignedSingleCollectionReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-collection-reference-attribute)
+- [AssignedSinglePageReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-page-reference-attribute)
+- [AssignedSingleProductReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-product-reference-attribute)
+- [AssignedSingleProductVariantReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-product-variant-reference-attribute)
+- [AssignedSwatchAttribute (objects)](/api-reference/attributes/objects/assigned-swatch-attribute)
+- [AssignedTextAttribute (objects)](/api-reference/attributes/objects/assigned-text-attribute)
+- [AssignedVariantAttribute (objects)](/api-reference/attributes/objects/assigned-variant-attribute)
+- [AttributeBulkCreateResult (objects)](/api-reference/attributes/objects/attribute-bulk-create-result)
+- [AttributeBulkUpdateResult (objects)](/api-reference/attributes/objects/attribute-bulk-update-result)
+- [AttributeCountableEdge (objects)](/api-reference/attributes/objects/attribute-countable-edge)
+- [AttributeCreate (objects)](/api-reference/attributes/objects/attribute-create)
+- [AttributeCreated (objects)](/api-reference/attributes/objects/attribute-created)
+- [AttributeDelete (objects)](/api-reference/attributes/objects/attribute-delete)
+- [AttributeDeleted (objects)](/api-reference/attributes/objects/attribute-deleted)
+- [AttributeReorderValues (objects)](/api-reference/attributes/objects/attribute-reorder-values)
+- [AttributeTranslatableContent (objects)](/api-reference/attributes/objects/attribute-translatable-content)
+- [AttributeTranslate (objects)](/api-reference/attributes/objects/attribute-translate)
+- [AttributeUpdate (objects)](/api-reference/attributes/objects/attribute-update)
+- [AttributeUpdated (objects)](/api-reference/attributes/objects/attribute-updated)
+- [AttributeValueCreate (objects)](/api-reference/attributes/objects/attribute-value-create)
+- [AttributeValueDelete (objects)](/api-reference/attributes/objects/attribute-value-delete)
+- [AttributeValueUpdate (objects)](/api-reference/attributes/objects/attribute-value-update)
+- [SelectedAttribute (objects)](/api-reference/attributes/objects/selected-attribute)
+- [attribute (queries)](/api-reference/attributes/queries/attribute)
+- [PageType (objects)](/api-reference/pages/objects/page-type)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+- [CustomerType (objects)](/api-reference/users/objects/customer-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

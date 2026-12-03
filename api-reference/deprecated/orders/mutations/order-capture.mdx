@@ -1,0 +1,71 @@
+---
+title: orderCapture Mutation
+seo:
+  title: orderCapture Mutation
+  description: 'Mutation: orderCapture Mutation'
+slug: api-reference/deprecated/orders/mutations/order-capture
+sidebar:
+  label: orderCapture
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Capture an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+orderCapture(amount: PositiveDecimal!, id: ID!): OrderCapture
+```
+
+## Returns
+
+[`OrderCapture`](/api-reference/orders/objects/order-capture)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderCapture {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Amount of money to capture.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to capture.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

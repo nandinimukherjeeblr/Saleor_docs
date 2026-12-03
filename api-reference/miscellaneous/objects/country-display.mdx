@@ -1,0 +1,61 @@
+---
+title: CountryDisplay Object
+seo:
+  title: CountryDisplay Object
+  description: CountryDisplay Object - no description
+slug: api-reference/miscellaneous/objects/country-display
+sidebar:
+  label: CountryDisplay
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CountryDisplay {
+  code: String!
+  country: String!
+  vat: VAT @deprecated(reason: "Always returns `null`. Use `TaxClassCountryRate` type to manage tax rates per country.")
+}
+```
+
+
+## Fields
+
+### code [#code]
+
+**`code`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Country code.
+### country [#country]
+
+**`country`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Country name.
+### vat [#vat]
+
+**`vat`** · [`VAT`](/api-reference/taxes/objects/vat)
+
+Country tax.
+
+:::warning[Deprecated]
+Always returns `null`. Use `TaxClassCountryRate` type to manage tax rates per country.
+:::
+
+
+## Used by
+
+- [Channel (objects)](/api-reference/channels/objects/channel)
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [ShippingZone (objects)](/api-reference/shipping/objects/shipping-zone)
+- [TaxClassCountryRate (objects)](/api-reference/taxes/objects/tax-class-country-rate)
+- [TaxConfigurationPerCountry (objects)](/api-reference/taxes/objects/tax-configuration-per-country)
+- [TaxCountryConfiguration (objects)](/api-reference/taxes/objects/tax-country-configuration)
+- [Address (objects)](/api-reference/users/objects/address)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

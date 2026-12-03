@@ -1,0 +1,43 @@
+---
+title: ProductBulkTranslateResult Object
+seo:
+  title: ProductBulkTranslateResult Object
+  description: ProductBulkTranslateResult Object - no description
+slug: api-reference/products/objects/product-bulk-translate-result
+sidebar:
+  label: ProductBulkTranslateResult
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductBulkTranslateResult {
+  translation: ProductTranslation
+  errors: [ProductBulkTranslateError!]
+}
+```
+
+
+## Fields
+
+### translation [#translation]
+
+**`translation`** · [`ProductTranslation`](/api-reference/products/objects/product-translation)
+
+Product translation data.
+### errors [#errors]
+
+**`errors`** · [`[ProductBulkTranslateError!]`](/api-reference/miscellaneous/objects/product-bulk-translate-error)
+
+List of errors occurred on translation attempt.
+
+## Used by
+
+- [ProductBulkTranslate (objects)](/api-reference/products/objects/product-bulk-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

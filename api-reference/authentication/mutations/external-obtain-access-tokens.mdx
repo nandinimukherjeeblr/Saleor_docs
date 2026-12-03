@@ -1,0 +1,62 @@
+---
+title: externalObtainAccessTokens Mutation
+seo:
+  title: externalObtainAccessTokens Mutation
+  description: 'Mutation: externalObtainAccessTokens Mutation'
+slug: api-reference/authentication/mutations/external-obtain-access-tokens
+sidebar:
+  label: externalObtainAccessTokens
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Obtain external access tokens for user by custom plugin.
+
+
+
+```graphql
+externalObtainAccessTokens(input: JSONString!, pluginId: String!): ExternalObtainAccessTokens
+```
+
+## Returns
+
+[`ExternalObtainAccessTokens`](/api-reference/authentication/objects/external-obtain-access-tokens)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExternalObtainAccessTokens {
+  token: String
+  refreshToken: String
+  csrfToken: String
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`JSONString!`](/api-reference/miscellaneous/scalars/jsonstring)
+
+The data required by plugin to create authentication data.
+
+### pluginId [#plugin-id]
+
+**`pluginId`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The ID of the authentication plugin.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

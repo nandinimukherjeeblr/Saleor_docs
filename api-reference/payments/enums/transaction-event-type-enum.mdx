@@ -1,0 +1,185 @@
+---
+title: TransactionEventTypeEnum Enum
+seo:
+  title: TransactionEventTypeEnum Enum
+  description: 'Enum: TransactionEventTypeEnum Enum'
+slug: api-reference/payments/enums/transaction-event-type-enum
+sidebar:
+  label: TransactionEventTypeEnum
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Represents possible event types.
+
+
+    The following types are possible:
+    AUTHORIZATION_SUCCESS - represents success authorization.
+    AUTHORIZATION_FAILURE - represents failure authorization.
+    AUTHORIZATION_ADJUSTMENT - represents authorization adjustment.
+    AUTHORIZATION_REQUEST - represents authorization request.
+    AUTHORIZATION_ACTION_REQUIRED - represents authorization that needs
+    additional actions from the customer.
+    CHARGE_ACTION_REQUIRED - represents charge that needs
+    additional actions from the customer.
+    CHARGE_SUCCESS - represents success charge.
+    CHARGE_FAILURE - represents failure charge.
+    CHARGE_BACK - represents chargeback.
+    CHARGE_REQUEST - represents charge request.
+    REFUND_SUCCESS - represents success refund.
+    REFUND_FAILURE - represents failure refund.
+    REFUND_REVERSE - represents reverse refund.
+    REFUND_REQUEST - represents refund request.
+    CANCEL_SUCCESS - represents success cancel.
+    CANCEL_FAILURE - represents failure cancel.
+    CANCEL_REQUEST - represents cancel request.
+    INFO - represents info event.
+
+
+
+```graphql
+enum TransactionEventTypeEnum {
+  AUTHORIZATION_SUCCESS
+  AUTHORIZATION_FAILURE
+  AUTHORIZATION_ADJUSTMENT
+  AUTHORIZATION_REQUEST
+  AUTHORIZATION_ACTION_REQUIRED
+  CHARGE_ACTION_REQUIRED
+  CHARGE_SUCCESS
+  CHARGE_FAILURE
+  CHARGE_BACK
+  CHARGE_REQUEST
+  REFUND_SUCCESS
+  REFUND_FAILURE
+  REFUND_REVERSE
+  REFUND_REQUEST
+  CANCEL_SUCCESS
+  CANCEL_FAILURE
+  CANCEL_REQUEST
+  INFO
+}
+```
+
+
+## Values
+
+### AUTHORIZATION_SUCCESS [#authorization-success]
+
+`AUTHORIZATION_SUCCESS`
+
+
+
+### AUTHORIZATION_FAILURE [#authorization-failure]
+
+`AUTHORIZATION_FAILURE`
+
+
+
+### AUTHORIZATION_ADJUSTMENT [#authorization-adjustment]
+
+`AUTHORIZATION_ADJUSTMENT`
+
+
+
+### AUTHORIZATION_REQUEST [#authorization-request]
+
+`AUTHORIZATION_REQUEST`
+
+
+
+### AUTHORIZATION_ACTION_REQUIRED [#authorization-action-required]
+
+`AUTHORIZATION_ACTION_REQUIRED`
+
+
+
+### CHARGE_ACTION_REQUIRED [#charge-action-required]
+
+`CHARGE_ACTION_REQUIRED`
+
+
+
+### CHARGE_SUCCESS [#charge-success]
+
+`CHARGE_SUCCESS`
+
+
+
+### CHARGE_FAILURE [#charge-failure]
+
+`CHARGE_FAILURE`
+
+
+
+### CHARGE_BACK [#charge-back]
+
+`CHARGE_BACK`
+
+
+
+### CHARGE_REQUEST [#charge-request]
+
+`CHARGE_REQUEST`
+
+
+
+### REFUND_SUCCESS [#refund-success]
+
+`REFUND_SUCCESS`
+
+
+
+### REFUND_FAILURE [#refund-failure]
+
+`REFUND_FAILURE`
+
+
+
+### REFUND_REVERSE [#refund-reverse]
+
+`REFUND_REVERSE`
+
+
+
+### REFUND_REQUEST [#refund-request]
+
+`REFUND_REQUEST`
+
+
+
+### CANCEL_SUCCESS [#cancel-success]
+
+`CANCEL_SUCCESS`
+
+
+
+### CANCEL_FAILURE [#cancel-failure]
+
+`CANCEL_FAILURE`
+
+
+
+### CANCEL_REQUEST [#cancel-request]
+
+`CANCEL_REQUEST`
+
+
+
+### INFO [#info]
+
+`INFO`
+
+
+
+## Used by
+
+- [TransactionEventTypeEnumFilterInput (inputs)](/api-reference/payments/inputs/transaction-event-type-enum-filter-input)
+- [transactionEventReport (mutations)](/api-reference/payments/mutations/transaction-event-report)
+- [TransactionEvent (objects)](/api-reference/payments/objects/transaction-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

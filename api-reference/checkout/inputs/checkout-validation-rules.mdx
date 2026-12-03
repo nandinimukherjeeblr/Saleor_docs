@@ -1,0 +1,43 @@
+---
+title: CheckoutValidationRules Input Type
+seo:
+  title: CheckoutValidationRules Input Type
+  description: CheckoutValidationRules Input Type - no description
+slug: api-reference/checkout/inputs/checkout-validation-rules
+sidebar:
+  label: CheckoutValidationRules
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CheckoutValidationRules {
+  shippingAddress: CheckoutAddressValidationRules
+  billingAddress: CheckoutAddressValidationRules
+}
+```
+
+
+## Fields
+
+### shippingAddress [#shipping-address]
+
+**`shippingAddress`** · [`CheckoutAddressValidationRules`](/api-reference/checkout/inputs/checkout-address-validation-rules)
+
+The validation rules that can be applied to provided shipping address data.
+### billingAddress [#billing-address]
+
+**`billingAddress`** · [`CheckoutAddressValidationRules`](/api-reference/checkout/inputs/checkout-address-validation-rules)
+
+The validation rules that can be applied to provided billing address data.
+
+## Used by
+
+- [CheckoutCreateInput (inputs)](/api-reference/checkout/inputs/checkout-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

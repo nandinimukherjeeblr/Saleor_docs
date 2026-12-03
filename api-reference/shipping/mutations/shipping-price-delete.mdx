@@ -1,0 +1,60 @@
+---
+title: shippingPriceDelete Mutation
+seo:
+  title: shippingPriceDelete Mutation
+  description: 'Mutation: shippingPriceDelete Mutation'
+slug: api-reference/shipping/mutations/shipping-price-delete
+sidebar:
+  label: shippingPriceDelete
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Deletes a shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingPriceDelete(id: ID!): ShippingPriceDelete
+```
+
+## Returns
+
+[`ShippingPriceDelete`](/api-reference/shipping/objects/shipping-price-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingPriceDelete {
+  shippingMethod: ShippingMethodType
+  shippingZone: ShippingZone
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a shipping price to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

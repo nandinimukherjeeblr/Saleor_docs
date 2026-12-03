@@ -1,0 +1,65 @@
+---
+title: pageAttributeUnassign Mutation
+seo:
+  title: pageAttributeUnassign Mutation
+  description: 'Mutation: pageAttributeUnassign Mutation'
+slug: api-reference/pages/mutations/page-attribute-unassign
+sidebar:
+  label: pageAttributeUnassign
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Unassign attributes from a given page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+pageAttributeUnassign(attributeIds: [ID!]!, pageTypeId: ID!): PageAttributeUnassign
+```
+
+## Returns
+
+[`PageAttributeUnassign`](/api-reference/pages/objects/page-attribute-unassign)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageAttributeUnassign {
+  pageType: PageType
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributeIds [#attribute-ids]
+
+**`attributeIds`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+The IDs of the attributes to unassign.
+
+### pageTypeId [#page-type-id]
+
+**`pageTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the page type from which the attributes should be unassign.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

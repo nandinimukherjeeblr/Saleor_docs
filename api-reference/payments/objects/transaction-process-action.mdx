@@ -1,0 +1,50 @@
+---
+title: TransactionProcessAction Object
+seo:
+  title: TransactionProcessAction Object
+  description: TransactionProcessAction Object - no description
+slug: api-reference/payments/objects/transaction-process-action
+sidebar:
+  label: TransactionProcessAction
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionProcessAction {
+  amount: PositiveDecimal!
+  currency: String!
+  actionType: TransactionFlowStrategyEnum!
+}
+```
+
+
+## Fields
+
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Transaction amount to process.
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency of the amount.
+### actionType [#action-type]
+
+**`actionType`** · [`TransactionFlowStrategyEnum!`](/api-reference/payments/enums/transaction-flow-strategy-enum)
+
+
+
+## Used by
+
+- [TransactionInitializeSession (objects)](/api-reference/payments/objects/transaction-initialize-session)
+- [TransactionProcessSession (objects)](/api-reference/payments/objects/transaction-process-session)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

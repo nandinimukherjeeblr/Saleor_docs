@@ -1,0 +1,119 @@
+---
+title: App Manifests
+slug: developer/extending/apps/architecture/manifest
+sidebar:
+  label: App Manifest
+seo:
+  title: App Manifests
+  description: Manifest Format
+lastModified: "2026-10-19"
+---
+
+## Manifest Format
+
+The App Manifest is a JSON payload that describes the application metadata, its permissions, and webhook subscriptions.
+
+See [`Manifest`](/api-reference/apps/objects/manifest) Object for reference.
+
+Example of a manifest:
+
+```json
+{
+  "id": "example.app.wonderful",
+  "version": "1.0.0",
+  "requiredSaleorVersion": "^3.22",
+  "name": "My Wonderful App",
+  "author": "My Wonderful Company",
+  "about": "My Wonderful App is a wonderful App for Saleor.",
+
+  "permissions": ["MANAGE_USERS", "MANAGE_STAFF"],
+
+  "appUrl": "http://localhost:3001/app",
+  "configurationUrl": "htpp://localhost:3001/configuration",
+  "tokenTargetUrl": "http://localhost:3001/register",
+
+  "dataPrivacy": "Lorem ipsum",
+  "dataPrivacyUrl": "http://localhost:3001/app-data-privacy",
+  "homepageUrl": "http://localhost:3001/homepage",
+  "supportUrl": "http://localhost:3001/support",
+  "brand": {
+    "logo": {
+      "default": "http://localhost:3001/default-logo.png"
+    }
+  },
+  "extensions": [
+    {
+      "label": "Create with Sample app",
+      "identifier": "product-create-popup",
+      "mount": "PRODUCT_OVERVIEW_CREATE",
+      "target": "POPUP",
+      "permissions": ["MANAGE_PRODUCTS"],
+      "url": "https://example.com/extension/"
+    },
+    {
+      "label": "Create with App and redirect",
+      "identifier": "product-create-redirect",
+      "mount": "PRODUCT_OVERVIEW_CREATE",
+      "target": "APP_PAGE",
+      "permissions": ["MANAGE_PRODUCTS"],
+      "url": "/extension/redirect"
+    }
+  ],
+  "webhooks": [
+    {
+      "name": "Order created",
+      "identifier": "order-created",
+      "asyncEvents": ["ORDER_CREATED"],
+      "query": "subscription { event { ... on OrderCreated { order { id }}}}",
+      "targetUrl": "https://example.com/api/webhooks/order-created",
+      "isActive": false
+    },
+    {
+      "name": "Multiple order's events",
+      "identifier": "order-events",
+      "asyncEvents": ["ORDER_CREATED", "ORDER_FULLY_PAID"],
+      "query": "subscription { event { ... on OrderCreated { order { id }} ... on OrderFullyPaid { order { id }}}}",
+      "targetUrl": "https://example.com/api/webhooks/order-event",
+      "isActive": true
+    }
+  ]
+}
+```
+
+:::tip
+`extensions[].identifier` (Saleor 3.23.19 and newer) and `webhooks[].identifier` (3.23.23 and newer) give each entry a stable, app-defined name. Both are optional, but **declaring them is recommended for every extension and webhook** — they are the only handle your app fully controls. The alternatives are the Saleor-assigned ID, which is not known until install time, and `label` / `name`, which are display strings that a staff user can change in the Dashboard.
+
+Some operations work only on entries that declare one:
+
+- The App Bridge [`OpenPopup`](/developer/extending/apps/developing-apps/app-sdk/app-bridge#opening-a-popup-extension) action addresses the target `POPUP` extension by its `identifier`, so a widget cannot open a popup that has none.
+- [`webhookUpdate`](/api-reference/webhooks/mutations/webhook-update) and [`webhookDelete`](/api-reference/webhooks/mutations/webhook-delete) accept `identifier` in place of `id` (3.23.27 and newer), which is what lets a [migration script](/developer/extending/apps/updating-app-webhooks) address a webhook without looking its ID up first.
+
+Identifiers must be unique per app and are limited to 256 characters. See [Extension identifier](/developer/extending/apps/extending-dashboard-with-apps#extension-identifier) and [Webhook identifier](/developer/extending/webhooks/creating#webhook-identifier).
+:::
+
+:::info
+From Saleor 3.23.23, each webhook can declare an optional `identifier` — an app-defined string (max 256 characters, unique per app) that lets the app reference one of its webhooks without storing its Saleor ID. It is exposed on the [`Webhook`](/api-reference/webhooks/objects/webhook) type and typed in `@saleor/app-sdk` 1.13+ as `WebhookManifest.identifier`.
+
+:::
+
+:::info
+From Saleor 3.23.41, each webhook can declare an optional `payloadGeneration` field with the value `DEFERRED` (default) or `IMMEDIATE`. It controls whether the payload of a [deferred asynchronous event](/developer/extending/webhooks/asynchronous-events#payload-generation) is built by a background task or in the request that triggered the event. Webhooks created by an installation on an older Saleor version keep `DEFERRED`. A manifest change does not update webhooks that are already installed, see [How to update app webhooks](/developer/extending/apps/updating-app-webhooks).
+
+:::
+
+:::info
+The `tokenTargetUrl` field is optional. When omitted, Saleor will not send the auth token to the app during installation.
+This is useful for apps that don't need to consume the Saleor protected API, such as static apps that only serve an iframe in the Dashboard.
+:::
+
+Apps can be installed via manifest using [`appFetchManifest`](/api-reference/apps/mutations/app-fetch-manifest) mutation.
+
+## Typings
+
+App Manifest is typed in TypeScript in [@saleor/app-sdk](https://github.com/saleor/app-sdk/blob/abe1b50b997a3314a4bb0311adc06f9db77a4145/src/types.ts#L238) package.
+
+Use it with
+
+```
+import { AppManifest } from '@saleor/app-sdk/types'
+```

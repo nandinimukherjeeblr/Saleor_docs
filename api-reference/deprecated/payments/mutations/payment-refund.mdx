@@ -1,0 +1,71 @@
+---
+title: paymentRefund Mutation
+seo:
+  title: paymentRefund Mutation
+  description: 'Mutation: paymentRefund Mutation'
+slug: api-reference/deprecated/payments/mutations/payment-refund
+sidebar:
+  label: paymentRefund
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Refunds the captured payment amount. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+paymentRefund(amount: PositiveDecimal, paymentId: ID!): PaymentRefund
+```
+
+## Returns
+
+[`PaymentRefund`](/api-reference/payments/objects/payment-refund)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentRefund {
+  payment: Payment
+  paymentErrors: [PaymentError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PaymentError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Transaction amount.
+
+### paymentId [#payment-id]
+
+**`paymentId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Payment ID.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

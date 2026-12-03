@@ -1,0 +1,74 @@
+---
+title: ChannelListingUpdateInput Input Type
+seo:
+  title: ChannelListingUpdateInput Input Type
+  description: ChannelListingUpdateInput Input Type - no description
+slug: api-reference/products/inputs/channel-listing-update-input
+sidebar:
+  label: ChannelListingUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+```graphql
+input ChannelListingUpdateInput {
+  channelListing: ID!
+  price: PositiveDecimal
+  costPrice: PositiveDecimal
+  priorPrice: PositiveDecimal
+  preorderThreshold: Int @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  isAvailableForPurchase: Boolean
+}
+```
+
+
+## Fields
+
+### channelListing [#channel-listing]
+
+**`channelListing`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel listing.
+### price [#price]
+
+**`price`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Price of the particular variant in channel.
+### costPrice [#cost-price]
+
+**`costPrice`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Cost price of the variant in channel.
+### priorPrice [#prior-price]
+
+**`priorPrice`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Price of the variant before discount.
+### preorderThreshold [#preorder-threshold]
+
+**`preorderThreshold`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The threshold for preorder variant in channel.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### isAvailableForPurchase [#is-available-for-purchase]
+
+**`isAvailableForPurchase`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether the variant can be bought in this channel. When omitted, the current value is kept.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [ProductVariantChannelListingUpdateInput (inputs)](/api-reference/products/inputs/product-variant-channel-listing-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

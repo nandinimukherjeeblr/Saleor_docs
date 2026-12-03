@@ -1,0 +1,65 @@
+---
+title: GiftCardUpdated Object
+seo:
+  title: GiftCardUpdated Object
+  description: 'Object: GiftCardUpdated Object'
+slug: api-reference/gift-cards/objects/gift-card-updated
+sidebar:
+  label: GiftCardUpdated
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Event sent when gift card is updated.
+
+
+
+```graphql
+type GiftCardUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  giftCard: GiftCard
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### giftCard [#gift-card]
+
+**`giftCard`** · [`GiftCard`](/api-reference/gift-cards/objects/gift-card)
+
+The gift card the event relates to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,51 @@
+---
+title: webhookEventsInfo Directive
+seo:
+  title: webhookEventsInfo Directive
+  description: 'Directive: webhookEventsInfo Directive'
+slug: api-reference/miscellaneous/directives/webhook-events-info
+sidebar:
+  label: webhookEventsInfo
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Webhook events triggered by a specific location.
+
+
+
+```graphql
+"""Webhook events triggered by a specific location."""
+directive @webhookEventsInfo(
+  """List of asynchronous webhook events triggered by a specific location."""
+  asyncEvents: [WebhookEventTypeAsyncEnum!]!
+  """List of synchronous webhook events triggered by a specific location."""
+  syncEvents: [WebhookEventTypeSyncEnum!]!
+) on FIELD | FIELD_DEFINITION | INPUT_OBJECT | OBJECT
+```
+
+
+## Locations
+
+`FIELD`, `FIELD_DEFINITION`, `INPUT_OBJECT`, `OBJECT`
+
+## Arguments
+
+### asyncEvents [#async-events]
+
+**`asyncEvents`** · [`[WebhookEventTypeAsyncEnum!]!`](/api-reference/webhooks/enums/webhook-event-type-async-enum)
+
+List of asynchronous webhook events triggered by a specific location.
+
+### syncEvents [#sync-events]
+
+**`syncEvents`** · [`[WebhookEventTypeSyncEnum!]!`](/api-reference/webhooks/enums/webhook-event-type-sync-enum)
+
+List of synchronous webhook events triggered by a specific location.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

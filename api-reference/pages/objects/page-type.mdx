@@ -1,0 +1,213 @@
+---
+title: PageType Object
+seo:
+  title: PageType Object
+  description: 'Object: PageType Object'
+slug: api-reference/pages/objects/page-type
+sidebar:
+  label: PageType
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-08-10'
+---
+
+Represents a type of page. It defines what attributes are available to pages of this type.
+
+
+
+```graphql
+type PageType implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  slug: String!
+  attributes: [Attribute!]
+  availableAttributes(filter: AttributeFilterInput @deprecated(reason: "Use `where` filter instead."), where: AttributeWhereInput, search: String, before: String, after: String, first: Int, last: Int): AttributeCountableConnection
+  hasPages: Boolean
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the page type.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#page-type-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#page-type-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#page-type-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#page-type-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the page type.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the page type.
+### attributes [#attributes]
+
+**`attributes`** · [`[Attribute!]`](/api-reference/attributes/objects/attribute)
+
+Page attributes of that page type.
+### availableAttributes [#available-attributes]
+
+**`availableAttributes`** · [`AttributeCountableConnection`](/api-reference/attributes/objects/attribute-countable-connection)
+
+Attributes that can be assigned to the page type.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+#### filter [#page-type-available-attributes-filter]
+
+**`filter`** · [`AttributeFilterInput`](/api-reference/attributes/inputs/attribute-filter-input)
+
+Filtering options for attributes.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+#### where [#page-type-available-attributes-where]
+
+**`where`** · [`AttributeWhereInput`](/api-reference/attributes/inputs/attribute-where-input)
+
+Where filtering options for attributes.
+
+#### search [#page-type-available-attributes-search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search attributes.
+
+#### before [#page-type-available-attributes-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#page-type-available-attributes-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#page-type-available-attributes-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#page-type-available-attributes-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### hasPages [#has-pages]
+
+**`hasPages`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether page type has pages assigned.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES,MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+## Used by
+
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [ReferenceType (unions)](/api-reference/miscellaneous/unions/reference-type)
+- [RefundSettings (objects)](/api-reference/orders/objects/refund-settings)
+- [ReturnSettings (objects)](/api-reference/orders/objects/return-settings)
+- [Page (objects)](/api-reference/pages/objects/page)
+- [PageAttributeAssign (objects)](/api-reference/pages/objects/page-attribute-assign)
+- [PageAttributeUnassign (objects)](/api-reference/pages/objects/page-attribute-unassign)
+- [PageTypeCountableEdge (objects)](/api-reference/pages/objects/page-type-countable-edge)
+- [PageTypeCreate (objects)](/api-reference/pages/objects/page-type-create)
+- [PageTypeCreated (objects)](/api-reference/pages/objects/page-type-created)
+- [PageTypeDelete (objects)](/api-reference/pages/objects/page-type-delete)
+- [PageTypeDeleted (objects)](/api-reference/pages/objects/page-type-deleted)
+- [PageTypeReorderAttributes (objects)](/api-reference/pages/objects/page-type-reorder-attributes)
+- [PageTypeUpdate (objects)](/api-reference/pages/objects/page-type-update)
+- [PageTypeUpdated (objects)](/api-reference/pages/objects/page-type-updated)
+- [pageType (queries)](/api-reference/pages/queries/page-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

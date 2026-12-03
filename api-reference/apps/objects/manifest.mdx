@@ -1,0 +1,161 @@
+---
+title: Manifest Object
+seo:
+  title: Manifest Object
+  description: 'Object: Manifest Object'
+slug: api-reference/apps/objects/manifest
+sidebar:
+  label: Manifest
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+The manifest definition.
+
+
+
+```graphql
+type Manifest {
+  identifier: String!
+  version: String!
+  name: String!
+  about: String
+  permissions: [Permission!]
+  appUrl: String
+  configurationUrl: String @deprecated(reason: "Use `appUrl` instead.")
+  tokenTargetUrl: String
+  dataPrivacy: String @deprecated(reason: "Use `dataPrivacyUrl` instead.")
+  dataPrivacyUrl: String
+  deprecationReason: String
+  homepageUrl: String
+  supportUrl: String
+  extensions: [AppManifestExtension!]!
+  webhooks: [AppManifestWebhook!]!
+  audience: String
+  requiredSaleorVersion: AppManifestRequiredSaleorVersion
+  author: String
+  brand: AppManifestBrand
+}
+```
+
+
+## Fields
+
+### identifier [#identifier]
+
+**`identifier`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the manifest for the app.
+### version [#version]
+
+**`version`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The version of the manifest for the app.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the manifest for the app .
+### about [#about]
+
+**`about`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the app displayed in the dashboard.
+### permissions [#permissions]
+
+**`permissions`** · [`[Permission!]`](/api-reference/authentication/objects/permission)
+
+The array permissions required for the app.
+### appUrl [#app-url]
+
+**`appUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+App website rendered in the dashboard.
+### configurationUrl [#configuration-url]
+
+**`configurationUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL to iframe with the configuration for the app.
+
+:::warning[Deprecated]
+Use `appUrl` instead.
+:::
+
+### tokenTargetUrl [#token-target-url]
+
+**`tokenTargetUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Endpoint used during process of app installation, [see installing an app.](https://docs.saleor.io/developer/extending/apps/installing-apps#installing-an-app)
+### dataPrivacy [#data-privacy]
+
+**`dataPrivacy`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the data privacy defined for this app.
+
+:::warning[Deprecated]
+Use `dataPrivacyUrl` instead.
+:::
+
+### dataPrivacyUrl [#data-privacy-url]
+
+**`dataPrivacyUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL to the full privacy policy.
+### deprecationReason [#deprecation-reason]
+
+**`deprecationReason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason why the app is deprecated, declared in the manifest. Null when the app is not deprecated. A deprecated app can still be installed and works as usual, but usually means it should not be used anymore.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### homepageUrl [#homepage-url]
+
+**`homepageUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External URL to the app homepage.
+### supportUrl [#support-url]
+
+**`supportUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External URL to the page where app users can find support.
+### extensions [#extensions]
+
+**`extensions`** · [`[AppManifestExtension!]!`](/api-reference/apps/objects/app-manifest-extension)
+
+List of extensions that will be mounted in Saleor's dashboard. For details, please [see the extension section.](https://docs.saleor.io/developer/extending/apps/extending-dashboard-with-apps#key-concepts)
+### webhooks [#webhooks]
+
+**`webhooks`** · [`[AppManifestWebhook!]!`](/api-reference/apps/objects/app-manifest-webhook)
+
+List of the app's webhooks.
+### audience [#audience]
+
+**`audience`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The audience that will be included in all JWT tokens for the app.
+### requiredSaleorVersion [#required-saleor-version]
+
+**`requiredSaleorVersion`** · [`AppManifestRequiredSaleorVersion`](/api-reference/apps/objects/app-manifest-required-saleor-version)
+
+Determines the app's required Saleor version as semver range.
+### author [#author]
+
+**`author`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The App's author name.
+### brand [#brand]
+
+**`brand`** · [`AppManifestBrand`](/api-reference/apps/objects/app-manifest-brand)
+
+App's brand data.
+
+## Used by
+
+- [AppFetchManifest (objects)](/api-reference/apps/objects/app-fetch-manifest)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

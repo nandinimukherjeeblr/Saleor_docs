@@ -1,0 +1,80 @@
+---
+title: orderFulfill Mutation
+seo:
+  title: orderFulfill Mutation
+  description: 'Mutation: orderFulfill Mutation'
+slug: api-reference/orders/mutations/order-fulfill
+sidebar:
+  label: orderFulfill
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates new fulfillments for an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_CREATED (async): A new fulfillment is created.
+- ORDER_FULFILLED (async): Order is fulfilled.
+- FULFILLMENT_TRACKING_NUMBER_UPDATED (async): Sent when fulfillment tracking number is updated.
+- FULFILLMENT_APPROVED (async): A fulfillment is approved.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_CREATED, ORDER_FULFILLED, FULFILLMENT_TRACKING_NUMBER_UPDATED, FULFILLMENT_APPROVED], syncEvents: [])
+```
+
+
+
+```graphql
+orderFulfill(input: OrderFulfillInput!, order: ID): OrderFulfill
+```
+
+## Returns
+
+[`OrderFulfill`](/api-reference/orders/objects/order-fulfill)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderFulfill {
+  fulfillments: [Fulfillment!]
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`OrderFulfillInput!`](/api-reference/orders/inputs/order-fulfill-input)
+
+Fields required to create a fulfillment.
+
+### order [#order]
+
+**`order`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to be fulfilled.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

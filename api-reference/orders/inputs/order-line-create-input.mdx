@@ -1,0 +1,58 @@
+---
+title: OrderLineCreateInput Input Type
+seo:
+  title: OrderLineCreateInput Input Type
+  description: OrderLineCreateInput Input Type - no description
+slug: api-reference/orders/inputs/order-line-create-input
+sidebar:
+  label: OrderLineCreateInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderLineCreateInput {
+  quantity: Int!
+  variantId: ID!
+  forceNewLine: Boolean = false
+  price: PositiveDecimal
+}
+```
+
+
+## Fields
+
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of variant items ordered.
+### variantId [#variant-id]
+
+**`variantId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Product variant ID.
+### forceNewLine [#force-new-line]
+
+**`forceNewLine`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Flag that allow force splitting the same variant into multiple lines by skipping the matching logic.
+
+Default: `false`.
+### price [#price]
+
+**`price`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Custom price of the item.When the line with the same variant will be provided multiple times, the last price will be used.
+
+## Used by
+
+- [DraftOrderCreateInput (inputs)](/api-reference/orders/inputs/draft-order-create-input)
+- [orderLinesCreate (mutations)](/api-reference/orders/mutations/order-lines-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

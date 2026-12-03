@@ -1,0 +1,75 @@
+---
+title: StaffUpdate Object
+seo:
+  title: StaffUpdate Object
+  description: 'Object: StaffUpdate Object'
+slug: api-reference/users/objects/staff-update
+sidebar:
+  label: StaffUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Updates an existing staff user. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- STAFF_UPDATED (async): A staff account was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [STAFF_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type StaffUpdate {
+  staffErrors: [StaffError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StaffError!]!
+  user: User
+}
+```
+
+
+## Fields
+
+### staffErrors [#staff-errors]
+
+**`staffErrors`** · [`[StaffError!]!`](/api-reference/users/objects/staff-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[StaffError!]!`](/api-reference/users/objects/staff-error)
+
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+
+
+## Used by
+
+- [staffUpdate (mutations)](/api-reference/users/mutations/staff-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

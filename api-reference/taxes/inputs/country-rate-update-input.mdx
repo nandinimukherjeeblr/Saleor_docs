@@ -1,0 +1,43 @@
+---
+title: CountryRateUpdateInput Input Type
+seo:
+  title: CountryRateUpdateInput Input Type
+  description: CountryRateUpdateInput Input Type - no description
+slug: api-reference/taxes/inputs/country-rate-update-input
+sidebar:
+  label: CountryRateUpdateInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CountryRateUpdateInput {
+  countryCode: CountryCode!
+  rate: Float
+}
+```
+
+
+## Fields
+
+### countryCode [#country-code]
+
+**`countryCode`** · [`CountryCode!`](/api-reference/miscellaneous/enums/country-code)
+
+Country in which this rate applies.
+### rate [#rate]
+
+**`rate`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Tax rate value provided as percentage. Example: provide `23` to represent `23%` tax rate. Provide `null` to remove the particular rate.
+
+## Used by
+
+- [TaxClassUpdateInput (inputs)](/api-reference/taxes/inputs/tax-class-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

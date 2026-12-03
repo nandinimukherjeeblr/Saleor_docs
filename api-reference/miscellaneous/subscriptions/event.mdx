@@ -1,0 +1,46 @@
+---
+title: event Subscription
+seo:
+  title: event Subscription
+  description: 'Subscription: event Subscription'
+slug: api-reference/miscellaneous/subscriptions/event
+sidebar:
+  label: event
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Look up subscription event.
+
+
+
+```graphql
+event: Event
+```
+
+## Returns
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+interface Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

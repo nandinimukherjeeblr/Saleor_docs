@@ -1,0 +1,107 @@
+---
+title: EventDelivery Object
+seo:
+  title: EventDelivery Object
+  description: 'Object: EventDelivery Object'
+slug: api-reference/miscellaneous/objects/event-delivery
+sidebar:
+  label: EventDelivery
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Event delivery.
+
+
+
+```graphql
+type EventDelivery implements Node {
+  id: ID!
+  createdAt: DateTime!
+  status: EventDeliveryStatusEnum!
+  eventType: WebhookEventTypeEnum!
+  attempts(sortBy: EventDeliveryAttemptSortingInput, before: String, after: String, first: Int, last: Int): EventDeliveryAttemptCountableConnection
+  payload: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of an event delivery.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Creation time of an event delivery.
+### status [#status]
+
+**`status`** · [`EventDeliveryStatusEnum!`](/api-reference/webhooks/enums/event-delivery-status-enum)
+
+Event delivery status.
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookEventTypeEnum!`](/api-reference/webhooks/enums/webhook-event-type-enum)
+
+Webhook event type.
+### attempts [#attempts]
+
+**`attempts`** · [`EventDeliveryAttemptCountableConnection`](/api-reference/miscellaneous/objects/event-delivery-attempt-countable-connection)
+
+Event delivery attempts.
+
+#### sortBy [#event-delivery-attempts-sort-by]
+
+**`sortBy`** · [`EventDeliveryAttemptSortingInput`](/api-reference/webhooks/inputs/event-delivery-attempt-sorting-input)
+
+Event delivery sorter
+
+#### before [#event-delivery-attempts-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#event-delivery-attempts-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#event-delivery-attempts-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#event-delivery-attempts-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### payload [#payload]
+
+**`payload`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Event payload.
+
+## Used by
+
+- [EventDeliveryCountableEdge (objects)](/api-reference/miscellaneous/objects/event-delivery-countable-edge)
+- [EventDeliveryRetry (objects)](/api-reference/webhooks/objects/event-delivery-retry)
+- [WebhookTrigger (objects)](/api-reference/webhooks/objects/webhook-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

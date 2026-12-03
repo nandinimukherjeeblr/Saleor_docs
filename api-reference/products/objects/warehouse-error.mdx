@@ -1,0 +1,59 @@
+---
+title: WarehouseError Object
+seo:
+  title: WarehouseError Object
+  description: WarehouseError Object - no description
+slug: api-reference/products/objects/warehouse-error
+sidebar:
+  label: WarehouseError
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type WarehouseError {
+  field: String
+  message: String
+  code: WarehouseErrorCode!
+  shippingZones: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`WarehouseErrorCode!`](/api-reference/products/enums/warehouse-error-code)
+
+The error code.
+### shippingZones [#shipping-zones]
+
+**`shippingZones`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zones IDs which causes the error.
+
+## Used by
+
+- [WarehouseCreate (objects)](/api-reference/products/objects/warehouse-create)
+- [WarehouseDelete (objects)](/api-reference/products/objects/warehouse-delete)
+- [WarehouseShippingZoneAssign (objects)](/api-reference/products/objects/warehouse-shipping-zone-assign)
+- [WarehouseShippingZoneUnassign (objects)](/api-reference/products/objects/warehouse-shipping-zone-unassign)
+- [WarehouseUpdate (objects)](/api-reference/products/objects/warehouse-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

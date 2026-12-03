@@ -1,0 +1,53 @@
+---
+title: Domain Object
+seo:
+  title: Domain Object
+  description: 'Object: Domain Object'
+slug: api-reference/miscellaneous/objects/domain
+sidebar:
+  label: Domain
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents API domain.
+
+
+
+```graphql
+type Domain {
+  host: String!
+  sslEnabled: Boolean!
+  url: String!
+}
+```
+
+
+## Fields
+
+### host [#host]
+
+**`host`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The host name of the domain.
+### sslEnabled [#ssl-enabled]
+
+**`sslEnabled`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Inform if SSL is enabled.
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The absolute URL of the API.
+
+## Used by
+
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

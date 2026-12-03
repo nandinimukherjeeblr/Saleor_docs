@@ -1,0 +1,78 @@
+---
+title: attributeUpdate Mutation
+seo:
+  title: attributeUpdate Mutation
+  description: 'Mutation: attributeUpdate Mutation'
+slug: api-reference/attributes/mutations/attribute-update
+sidebar:
+  label: attributeUpdate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Updates attribute.
+
+Requires one of the following permissions, depending on the attribute type: MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES for `PRODUCT_TYPE` attributes, MANAGE_PAGE_TYPES_AND_ATTRIBUTES for `PAGE_TYPE` attributes, MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES for `CUSTOMER_TYPE` attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_UPDATED (async): An attribute was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+attributeUpdate(externalReference: String, id: ID, input: AttributeUpdateInput!): AttributeUpdate
+```
+
+## Returns
+
+[`AttributeUpdate`](/api-reference/attributes/objects/attribute-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeUpdate {
+  attribute: Attribute
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of an attribute to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of an attribute to update.
+
+### input [#input]
+
+**`input`** · [`AttributeUpdateInput!`](/api-reference/attributes/inputs/attribute-update-input)
+
+Fields required to update an attribute.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

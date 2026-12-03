@@ -1,0 +1,111 @@
+---
+title: OrderError Object
+seo:
+  title: OrderError Object
+  description: OrderError Object - no description
+slug: api-reference/orders/objects/order-error
+sidebar:
+  label: OrderError
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderError {
+  field: String
+  message: String
+  code: OrderErrorCode!
+  warehouse: ID
+  orderLines: [ID!]
+  variants: [ID!]
+  addressType: AddressTypeEnum
+  promoCodeDetails: PromoCodeRejectionDetails
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`OrderErrorCode!`](/api-reference/orders/enums/order-error-code)
+
+The error code.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Warehouse ID which causes the error.
+### orderLines [#order-lines]
+
+**`orderLines`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of order line IDs that cause the error.
+### variants [#variants]
+
+**`variants`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of product variants that are associated with the error
+### addressType [#address-type]
+
+**`addressType`** · [`AddressTypeEnum`](/api-reference/miscellaneous/enums/address-type-enum)
+
+A type of address that causes the error.
+### promoCodeDetails [#promo-code-details]
+
+**`promoCodeDetails`** · [`PromoCodeRejectionDetails`](/api-reference/checkout/objects/promo-code-rejection-details)
+
+Details of the promo code that caused the error. Null when the error is not a promo code rejection.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [DraftOrderBulkDelete (objects)](/api-reference/orders/objects/draft-order-bulk-delete)
+- [DraftOrderComplete (objects)](/api-reference/orders/objects/draft-order-complete)
+- [DraftOrderCreate (objects)](/api-reference/orders/objects/draft-order-create)
+- [DraftOrderDelete (objects)](/api-reference/orders/objects/draft-order-delete)
+- [DraftOrderLinesBulkDelete (objects)](/api-reference/orders/objects/draft-order-lines-bulk-delete)
+- [DraftOrderUpdate (objects)](/api-reference/orders/objects/draft-order-update)
+- [FulfillmentApprove (objects)](/api-reference/orders/objects/fulfillment-approve)
+- [FulfillmentCancel (objects)](/api-reference/orders/objects/fulfillment-cancel)
+- [FulfillmentRefundProducts (objects)](/api-reference/orders/objects/fulfillment-refund-products)
+- [FulfillmentReturnProducts (objects)](/api-reference/orders/objects/fulfillment-return-products)
+- [FulfillmentUpdateTracking (objects)](/api-reference/orders/objects/fulfillment-update-tracking)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderAddNote (objects)](/api-reference/orders/objects/order-add-note)
+- [OrderBulkCancel (objects)](/api-reference/orders/objects/order-bulk-cancel)
+- [OrderCancel (objects)](/api-reference/orders/objects/order-cancel)
+- [OrderCapture (objects)](/api-reference/orders/objects/order-capture)
+- [OrderConfirm (objects)](/api-reference/orders/objects/order-confirm)
+- [OrderDiscountAdd (objects)](/api-reference/orders/objects/order-discount-add)
+- [OrderDiscountDelete (objects)](/api-reference/orders/objects/order-discount-delete)
+- [OrderDiscountUpdate (objects)](/api-reference/orders/objects/order-discount-update)
+- [OrderFulfill (objects)](/api-reference/orders/objects/order-fulfill)
+- [OrderLineDelete (objects)](/api-reference/orders/objects/order-line-delete)
+- [OrderLineDiscountRemove (objects)](/api-reference/orders/objects/order-line-discount-remove)
+- [OrderLineDiscountUpdate (objects)](/api-reference/orders/objects/order-line-discount-update)
+- [OrderLineUpdate (objects)](/api-reference/orders/objects/order-line-update)
+- [OrderLinesCreate (objects)](/api-reference/orders/objects/order-lines-create)
+- [OrderMarkAsPaid (objects)](/api-reference/orders/objects/order-mark-as-paid)
+- [OrderRefund (objects)](/api-reference/orders/objects/order-refund)
+- [OrderUpdate (objects)](/api-reference/orders/objects/order-update)
+- [OrderUpdateShipping (objects)](/api-reference/orders/objects/order-update-shipping)
+- [OrderVoid (objects)](/api-reference/orders/objects/order-void)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

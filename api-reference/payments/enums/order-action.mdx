@@ -1,0 +1,74 @@
+---
+title: OrderAction Enum
+seo:
+  title: OrderAction Enum
+  description: OrderAction Enum - no description
+slug: api-reference/payments/enums/order-action
+sidebar:
+  label: OrderAction
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-08-10'
+---
+
+```graphql
+enum OrderAction {
+  CAPTURE @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  MARK_AS_PAID
+  REFUND @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  VOID @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+}
+```
+
+
+## Values
+
+### CAPTURE [#capture]
+
+`CAPTURE`
+
+Represents the capture action.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### MARK_AS_PAID [#mark-as-paid]
+
+`MARK_AS_PAID`
+
+Represents a mark-as-paid action.
+
+### REFUND [#refund]
+
+`REFUND`
+
+Represents a refund action.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### VOID [#void]
+
+`VOID`
+
+Represents a void action.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+- [Payment (objects)](/api-reference/payments/objects/payment)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

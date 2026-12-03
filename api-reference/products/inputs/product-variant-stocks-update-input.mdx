@@ -1,0 +1,49 @@
+---
+title: ProductVariantStocksUpdateInput Input Type
+seo:
+  title: ProductVariantStocksUpdateInput Input Type
+  description: ProductVariantStocksUpdateInput Input Type - no description
+slug: api-reference/products/inputs/product-variant-stocks-update-input
+sidebar:
+  label: ProductVariantStocksUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductVariantStocksUpdateInput {
+  create: [StockInput!]
+  update: [StockUpdateInput!]
+  remove: [ID!]
+}
+```
+
+
+## Fields
+
+### create [#create]
+
+**`create`** · [`[StockInput!]`](/api-reference/products/inputs/stock-input)
+
+List of warehouses to create stocks.
+### update [#update]
+
+**`update`** · [`[StockUpdateInput!]`](/api-reference/products/inputs/stock-update-input)
+
+List of stocks to update.
+### remove [#remove]
+
+**`remove`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of stocks to remove.
+
+## Used by
+
+- [ProductVariantBulkUpdateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,44 @@
+---
+title: ProductVariantSortingInput Input Type
+seo:
+  title: ProductVariantSortingInput Input Type
+  description: ProductVariantSortingInput Input Type - no description
+slug: api-reference/products/inputs/product-variant-sorting-input
+sidebar:
+  label: ProductVariantSortingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductVariantSortingInput {
+  direction: OrderDirection!
+  field: ProductVariantSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort productVariants.
+### field [#field]
+
+**`field`** · [`ProductVariantSortField!`](/api-reference/products/enums/product-variant-sort-field)
+
+Sort productVariants by the selected field.
+
+## Used by
+
+- [Product (objects)](/api-reference/products/objects/product)
+- [productVariants (queries)](/api-reference/products/queries/product-variants)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,234 @@
+---
+title: WebhookEventTypeSyncEnum Enum
+seo:
+  title: WebhookEventTypeSyncEnum Enum
+  description: 'Enum: WebhookEventTypeSyncEnum Enum'
+slug: api-reference/webhooks/enums/webhook-event-type-sync-enum
+sidebar:
+  label: WebhookEventTypeSyncEnum
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-08-10'
+---
+
+Enum determining type of webhook.
+
+
+
+```graphql
+enum WebhookEventTypeSyncEnum {
+  PAYMENT_LIST_GATEWAYS @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_AUTHORIZE @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_CAPTURE @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_REFUND @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_VOID @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_CONFIRM @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_PROCESS @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  CHECKOUT_CALCULATE_TAXES
+  ORDER_CALCULATE_TAXES
+  TRANSACTION_CHARGE_REQUESTED
+  TRANSACTION_REFUND_REQUESTED
+  TRANSACTION_CANCELATION_REQUESTED
+  SHIPPING_LIST_METHODS_FOR_CHECKOUT
+  CHECKOUT_FILTER_SHIPPING_METHODS
+  ORDER_FILTER_SHIPPING_METHODS
+  PAYMENT_GATEWAY_INITIALIZE_SESSION
+  TRANSACTION_INITIALIZE_SESSION
+  TRANSACTION_PROCESS_SESSION
+  LIST_STORED_PAYMENT_METHODS
+  STORED_PAYMENT_METHOD_DELETE_REQUESTED
+  PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION
+  PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION
+  PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION
+}
+```
+
+
+## Values
+
+### PAYMENT_LIST_GATEWAYS [#payment-list-gateways]
+
+`PAYMENT_LIST_GATEWAYS`
+
+Listing available payment gateways.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_AUTHORIZE [#payment-authorize]
+
+`PAYMENT_AUTHORIZE`
+
+Authorize payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_CAPTURE [#payment-capture]
+
+`PAYMENT_CAPTURE`
+
+Capture payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_REFUND [#payment-refund]
+
+`PAYMENT_REFUND`
+
+Refund payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_VOID [#payment-void]
+
+`PAYMENT_VOID`
+
+Void payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_CONFIRM [#payment-confirm]
+
+`PAYMENT_CONFIRM`
+
+Confirm payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_PROCESS [#payment-process]
+
+`PAYMENT_PROCESS`
+
+Process payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### CHECKOUT_CALCULATE_TAXES [#checkout-calculate-taxes]
+
+`CHECKOUT_CALCULATE_TAXES`
+
+Event called for checkout tax calculation.
+
+### ORDER_CALCULATE_TAXES [#order-calculate-taxes]
+
+`ORDER_CALCULATE_TAXES`
+
+Event called for order tax calculation.
+
+### TRANSACTION_CHARGE_REQUESTED [#transaction-charge-requested]
+
+`TRANSACTION_CHARGE_REQUESTED`
+
+Event called when charge has been requested for transaction.
+
+### TRANSACTION_REFUND_REQUESTED [#transaction-refund-requested]
+
+`TRANSACTION_REFUND_REQUESTED`
+
+Event called when refund has been requested for transaction.
+
+### TRANSACTION_CANCELATION_REQUESTED [#transaction-cancelation-requested]
+
+`TRANSACTION_CANCELATION_REQUESTED`
+
+Event called when cancel has been requested for transaction.
+
+### SHIPPING_LIST_METHODS_FOR_CHECKOUT [#shipping-list-methods-for-checkout]
+
+`SHIPPING_LIST_METHODS_FOR_CHECKOUT`
+
+Fetch external shipping methods for checkout.
+
+### CHECKOUT_FILTER_SHIPPING_METHODS [#checkout-filter-shipping-methods]
+
+`CHECKOUT_FILTER_SHIPPING_METHODS`
+
+Filter shipping methods for checkout.
+
+### ORDER_FILTER_SHIPPING_METHODS [#order-filter-shipping-methods]
+
+`ORDER_FILTER_SHIPPING_METHODS`
+
+Filter shipping methods for order.
+
+### PAYMENT_GATEWAY_INITIALIZE_SESSION [#payment-gateway-initialize-session]
+
+`PAYMENT_GATEWAY_INITIALIZE_SESSION`
+
+
+
+### TRANSACTION_INITIALIZE_SESSION [#transaction-initialize-session]
+
+`TRANSACTION_INITIALIZE_SESSION`
+
+
+
+### TRANSACTION_PROCESS_SESSION [#transaction-process-session]
+
+`TRANSACTION_PROCESS_SESSION`
+
+
+
+### LIST_STORED_PAYMENT_METHODS [#list-stored-payment-methods]
+
+`LIST_STORED_PAYMENT_METHODS`
+
+
+
+### STORED_PAYMENT_METHOD_DELETE_REQUESTED [#stored-payment-method-delete-requested]
+
+`STORED_PAYMENT_METHOD_DELETE_REQUESTED`
+
+
+
+### PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION [#payment-gateway-initialize-tokenization-session]
+
+`PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION`
+
+
+
+### PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION [#payment-method-initialize-tokenization-session]
+
+`PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION`
+
+
+
+### PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION [#payment-method-process-tokenization-session]
+
+`PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION`
+
+
+
+## Used by
+
+- [AppManifestWebhook (objects)](/api-reference/apps/objects/app-manifest-webhook)
+- [webhookEventsInfo (directives)](/api-reference/miscellaneous/directives/webhook-events-info)
+- [WebhookCreateInput (inputs)](/api-reference/webhooks/inputs/webhook-create-input)
+- [WebhookUpdateInput (inputs)](/api-reference/webhooks/inputs/webhook-update-input)
+- [WebhookEventSync (objects)](/api-reference/webhooks/objects/webhook-event-sync)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

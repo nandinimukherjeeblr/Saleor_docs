@@ -1,0 +1,59 @@
+---
+title: collectionBulkDelete Mutation
+seo:
+  title: collectionBulkDelete Mutation
+  description: 'Mutation: collectionBulkDelete Mutation'
+slug: api-reference/products/mutations/collection-bulk-delete
+sidebar:
+  label: collectionBulkDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes collections. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionBulkDelete(ids: [ID!]!): CollectionBulkDelete
+```
+
+## Returns
+
+[`CollectionBulkDelete`](/api-reference/products/objects/collection-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionBulkDelete {
+  count: Int!
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of collection IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

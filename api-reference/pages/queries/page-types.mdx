@@ -1,0 +1,83 @@
+---
+title: pageTypes Query
+seo:
+  title: pageTypes Query
+  description: 'Query: pageTypes Query'
+slug: api-reference/pages/queries/page-types
+sidebar:
+  label: pageTypes
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+List of the page types.
+
+
+
+```graphql
+pageTypes(sortBy: PageTypeSortingInput, filter: PageTypeFilterInput, before: String, after: String, first: Int, last: Int): PageTypeCountableConnection
+```
+
+## Returns
+
+[`PageTypeCountableConnection`](/api-reference/pages/objects/page-type-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageTypeCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PageTypeCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`PageTypeSortingInput`](/api-reference/pages/inputs/page-type-sorting-input)
+
+Sort page types.
+
+### filter [#filter]
+
+**`filter`** · [`PageTypeFilterInput`](/api-reference/pages/inputs/page-type-filter-input)
+
+Filtering options for page types.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

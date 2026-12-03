@@ -1,0 +1,78 @@
+---
+title: CustomerCreate Object
+seo:
+  title: CustomerCreate Object
+  description: 'Object: CustomerCreate Object'
+slug: api-reference/users/objects/customer-create
+sidebar:
+  label: CustomerCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates a new customer. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_CREATED (async): A new customer account was created.
+- CUSTOMER_METADATA_UPDATED (async): Optionally called when customer's metadata was updated.
+- NOTIFY_USER (async): A notification for setting the password.
+- ACCOUNT_SET_PASSWORD_REQUESTED (async): Setting a new password for the account is requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_CREATED, CUSTOMER_METADATA_UPDATED, NOTIFY_USER, ACCOUNT_SET_PASSWORD_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerCreate {
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  user: User
+}
+```
+
+
+## Fields
+
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+
+
+## Used by
+
+- [customerCreate (mutations)](/api-reference/users/mutations/customer-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

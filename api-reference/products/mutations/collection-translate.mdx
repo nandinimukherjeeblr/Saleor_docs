@@ -1,0 +1,71 @@
+---
+title: collectionTranslate Mutation
+seo:
+  title: collectionTranslate Mutation
+  description: 'Mutation: collectionTranslate Mutation'
+slug: api-reference/products/mutations/collection-translate
+sidebar:
+  label: collectionTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+collectionTranslate(id: ID!, input: TranslationInput!, languageCode: LanguageCodeEnum!): CollectionTranslate
+```
+
+## Returns
+
+[`CollectionTranslate`](/api-reference/products/objects/collection-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  collection: Collection
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Collection ID or CollectionTranslatableContent ID.
+
+### input [#input]
+
+**`input`** · [`TranslationInput!`](/api-reference/miscellaneous/inputs/translation-input)
+
+Fields required to update collection translations.
+
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Translation language code.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

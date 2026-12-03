@@ -1,0 +1,39 @@
+---
+title: include Directive
+seo:
+  title: include Directive
+  description: 'Directive: include Directive'
+slug: api-reference/miscellaneous/directives/include
+sidebar:
+  label: include
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Directs the executor to include this field or fragment only when the `if` argument is true.
+
+
+
+```graphql
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+```
+
+
+## Locations
+
+`FIELD`, `FRAGMENT_SPREAD`, `INLINE_FRAGMENT`
+
+## Arguments
+
+### if [#if]
+
+**`if`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Included when true.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

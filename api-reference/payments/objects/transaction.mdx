@@ -1,0 +1,100 @@
+---
+title: Transaction Object
+seo:
+  title: Transaction Object
+  description: 'Object: Transaction Object'
+slug: api-reference/payments/objects/transaction
+sidebar:
+  label: Transaction
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-08-10'
+---
+
+An object representing a single payment.
+
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+
+
+
+```graphql
+type Transaction implements Node {
+  id: ID!
+  created: DateTime!
+  payment: Payment!
+  token: String!
+  kind: TransactionKind!
+  isSuccess: Boolean!
+  error: String
+  gatewayResponse: JSONString! @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  amount: Money
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the transaction.
+### created [#created]
+
+**`created`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which transaction was created.
+### payment [#payment]
+
+**`payment`** · [`Payment!`](/api-reference/payments/objects/payment)
+
+Determines the payment associated with a transaction.
+### token [#token]
+
+**`token`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Unique token associated with a transaction.
+### kind [#kind]
+
+**`kind`** · [`TransactionKind!`](/api-reference/payments/enums/transaction-kind)
+
+Determines the type of transaction.
+### isSuccess [#is-success]
+
+**`isSuccess`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if the transaction was successful.
+### error [#error]
+
+**`error`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Error associated with transaction, if any.
+### gatewayResponse [#gateway-response]
+
+**`gatewayResponse`** · [`JSONString!`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Response returned by payment gateway.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+### amount [#amount]
+
+**`amount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Total amount of the transaction.
+
+## Used by
+
+- [Payment (objects)](/api-reference/payments/objects/payment)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

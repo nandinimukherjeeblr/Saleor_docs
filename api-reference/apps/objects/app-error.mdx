@@ -1,0 +1,67 @@
+---
+title: AppError Object
+seo:
+  title: AppError Object
+  description: AppError Object - no description
+slug: api-reference/apps/objects/app-error
+sidebar:
+  label: AppError
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppError {
+  field: String
+  message: String
+  code: AppErrorCode!
+  permissions: [PermissionEnum!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AppErrorCode!`](/api-reference/apps/enums/app-error-code)
+
+The error code.
+### permissions [#permissions]
+
+**`permissions`** · [`[PermissionEnum!]`](/api-reference/users/enums/permission-enum)
+
+List of permissions which causes the error.
+
+## Used by
+
+- [AppActivate (objects)](/api-reference/apps/objects/app-activate)
+- [AppCreate (objects)](/api-reference/apps/objects/app-create)
+- [AppDeactivate (objects)](/api-reference/apps/objects/app-deactivate)
+- [AppDelete (objects)](/api-reference/apps/objects/app-delete)
+- [AppDeleteFailedInstallation (objects)](/api-reference/apps/objects/app-delete-failed-installation)
+- [AppFetchManifest (objects)](/api-reference/apps/objects/app-fetch-manifest)
+- [AppInstall (objects)](/api-reference/apps/objects/app-install)
+- [AppReenableSyncWebhooks (objects)](/api-reference/apps/objects/app-reenable-sync-webhooks)
+- [AppRetryInstall (objects)](/api-reference/apps/objects/app-retry-install)
+- [AppTokenCreate (objects)](/api-reference/apps/objects/app-token-create)
+- [AppTokenDelete (objects)](/api-reference/apps/objects/app-token-delete)
+- [AppTokenVerify (objects)](/api-reference/apps/objects/app-token-verify)
+- [AppUpdate (objects)](/api-reference/apps/objects/app-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

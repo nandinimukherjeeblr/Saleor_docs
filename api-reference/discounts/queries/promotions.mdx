@@ -1,0 +1,89 @@
+---
+title: promotions Query
+seo:
+  title: promotions Query
+  description: 'Query: promotions Query'
+slug: api-reference/discounts/queries/promotions
+sidebar:
+  label: promotions
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+List of the promotions.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+
+
+```graphql
+promotions(where: PromotionWhereInput, sortBy: PromotionSortingInput, before: String, after: String, first: Int, last: Int): PromotionCountableConnection
+```
+
+## Returns
+
+[`PromotionCountableConnection`](/api-reference/discounts/objects/promotion-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PromotionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PromotionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### where [#where]
+
+**`where`** · [`PromotionWhereInput`](/api-reference/discounts/inputs/promotion-where-input)
+
+Where filtering options for promotions.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`PromotionSortingInput`](/api-reference/discounts/inputs/promotion-sorting-input)
+
+Sort promotions.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,57 @@
+---
+title: OrderFulfillInput Input Type
+seo:
+  title: OrderFulfillInput Input Type
+  description: OrderFulfillInput Input Type - no description
+slug: api-reference/orders/inputs/order-fulfill-input
+sidebar:
+  label: OrderFulfillInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderFulfillInput {
+  lines: [OrderFulfillLineInput!]!
+  notifyCustomer: Boolean
+  allowStockToBeExceeded: Boolean = false
+  trackingNumber: String
+}
+```
+
+
+## Fields
+
+### lines [#lines]
+
+**`lines`** · [`[OrderFulfillLineInput!]!`](/api-reference/orders/inputs/order-fulfill-line-input)
+
+List of items informing how to fulfill the order.
+### notifyCustomer [#notify-customer]
+
+**`notifyCustomer`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, send an email notification to the customer.
+### allowStockToBeExceeded [#allow-stock-to-be-exceeded]
+
+**`allowStockToBeExceeded`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, then allow proceed fulfillment when stock is exceeded.
+
+Default: `false`.
+### trackingNumber [#tracking-number]
+
+**`trackingNumber`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Fulfillment tracking number.
+
+## Used by
+
+- [orderFulfill (mutations)](/api-reference/orders/mutations/order-fulfill)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

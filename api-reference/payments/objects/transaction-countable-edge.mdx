@@ -1,0 +1,43 @@
+---
+title: TransactionCountableEdge Object
+seo:
+  title: TransactionCountableEdge Object
+  description: TransactionCountableEdge Object - no description
+slug: api-reference/payments/objects/transaction-countable-edge
+sidebar:
+  label: TransactionCountableEdge
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionCountableEdge {
+  node: TransactionItem!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`TransactionItem!`](/api-reference/payments/objects/transaction-item)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [TransactionCountableConnection (objects)](/api-reference/payments/objects/transaction-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

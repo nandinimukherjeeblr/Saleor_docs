@@ -1,0 +1,61 @@
+---
+title: updateMetadata Mutation
+seo:
+  title: updateMetadata Mutation
+  description: 'Mutation: updateMetadata Mutation'
+slug: api-reference/miscellaneous/mutations/update-metadata
+sidebar:
+  label: updateMetadata
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Updates metadata of an object.Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+
+
+```graphql
+updateMetadata(id: ID!, input: [MetadataInput!]!): UpdateMetadata
+```
+
+## Returns
+
+[`UpdateMetadata`](/api-reference/miscellaneous/objects/update-metadata)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UpdateMetadata {
+  metadataErrors: [MetadataError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MetadataError!]!
+  item: ObjectWithMetadata
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID or token (for Order and Checkout) of an object to update.
+
+### input [#input]
+
+**`input`** · [`[MetadataInput!]!`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the object's metadata.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

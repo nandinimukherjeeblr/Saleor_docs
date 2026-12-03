@@ -1,0 +1,60 @@
+---
+title: refundSettingsUpdate Mutation
+seo:
+  title: refundSettingsUpdate Mutation
+  description: 'Mutation: refundSettingsUpdate Mutation'
+slug: api-reference/shop/mutations/refund-settings-update
+sidebar:
+  label: refundSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Update refund settings across all channels.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+refundSettingsUpdate(input: RefundSettingsUpdateInput!): RefundSettingsUpdate
+```
+
+## Returns
+
+[`RefundSettingsUpdate`](/api-reference/shop/objects/refund-settings-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type RefundSettingsUpdate {
+  refundSettings: RefundSettings
+  refundSettingsErrors: [RefundSettingsUpdateError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [RefundSettingsUpdateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`RefundSettingsUpdateInput!`](/api-reference/shop/inputs/refund-settings-update-input)
+
+Fields required to update refund settings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

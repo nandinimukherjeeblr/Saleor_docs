@@ -1,0 +1,77 @@
+---
+title: checkoutLines Query
+seo:
+  title: checkoutLines Query
+  description: 'Query: checkoutLines Query'
+slug: api-reference/checkout/queries/checkout-lines
+sidebar:
+  label: checkoutLines
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+List of checkout lines. The query will not initiate any external requests, including fetching external shipping methods, filtering available shipping methods, or performing external tax calculations.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHECKOUTS" />
+
+
+
+
+
+```graphql
+checkoutLines(before: String, after: String, first: Int, last: Int): CheckoutLineCountableConnection
+```
+
+## Returns
+
+[`CheckoutLineCountableConnection`](/api-reference/checkout/objects/checkout-line-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutLineCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CheckoutLineCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,110 @@
+---
+title: customers Query
+seo:
+  title: customers Query
+  description: 'Query: customers Query'
+slug: api-reference/users/queries/customers
+sidebar:
+  label: customers
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+List of the shop's customers. This list includes all users who registered through the accountRegister mutation. Additionally, staff users who have placed an order using their account will also appear in this list.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS,MANAGE_USERS" />
+
+
+
+
+
+```graphql
+customers(filter: CustomerFilterInput, where: CustomerWhereInput, sortBy: UserSortingInput, search: String, before: String, after: String, first: Int, last: Int): UserCountableConnection
+```
+
+## Returns
+
+[`UserCountableConnection`](/api-reference/users/objects/user-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UserCountableConnection {
+  pageInfo: PageInfo!
+  edges: [UserCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`CustomerFilterInput`](/api-reference/users/inputs/customer-filter-input)
+
+Filtering options for customers.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+### where [#where]
+
+**`where`** · [`CustomerWhereInput`](/api-reference/users/inputs/customer-where-input)
+
+Where filtering options for customers.
+
+
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`UserSortingInput`](/api-reference/users/inputs/user-sorting-input)
+
+Sort customers.
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search customers.
+
+
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

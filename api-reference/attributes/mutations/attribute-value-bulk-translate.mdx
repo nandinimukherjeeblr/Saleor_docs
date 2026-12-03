@@ -1,0 +1,65 @@
+---
+title: attributeValueBulkTranslate Mutation
+seo:
+  title: attributeValueBulkTranslate Mutation
+  description: 'Mutation: attributeValueBulkTranslate Mutation'
+slug: api-reference/attributes/mutations/attribute-value-bulk-translate
+sidebar:
+  label: attributeValueBulkTranslate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for attribute values. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+attributeValueBulkTranslate(errorPolicy: ErrorPolicyEnum, translations: [AttributeValueBulkTranslateInput!]!): AttributeValueBulkTranslate
+```
+
+## Returns
+
+[`AttributeValueBulkTranslate`](/api-reference/attributes/objects/attribute-value-bulk-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeValueBulkTranslate {
+  count: Int!
+  results: [AttributeValueBulkTranslateResult!]!
+  errors: [AttributeValueBulkTranslateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### translations [#translations]
+
+**`translations`** · [`[AttributeValueBulkTranslateInput!]!`](/api-reference/attributes/inputs/attribute-value-bulk-translate-input)
+
+List of attribute values translations.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

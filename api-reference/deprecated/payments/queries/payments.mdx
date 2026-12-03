@@ -1,0 +1,89 @@
+---
+title: payments Query
+seo:
+  title: payments Query
+  description: 'Query: payments Query'
+slug: api-reference/deprecated/payments/queries/payments
+sidebar:
+  label: payments
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+List of payments.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+payments(filter: PaymentFilterInput, before: String, after: String, first: Int, last: Int): PaymentCountableConnection
+```
+
+## Returns
+
+[`PaymentCountableConnection`](/api-reference/payments/objects/payment-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PaymentCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`PaymentFilterInput`](/api-reference/payments/inputs/payment-filter-input)
+
+Filtering options for payments.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

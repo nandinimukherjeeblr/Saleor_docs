@@ -1,0 +1,43 @@
+---
+title: ProductBulkResult Object
+seo:
+  title: ProductBulkResult Object
+  description: ProductBulkResult Object - no description
+slug: api-reference/products/objects/product-bulk-result
+sidebar:
+  label: ProductBulkResult
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductBulkResult {
+  product: Product
+  errors: [ProductBulkCreateError!]
+}
+```
+
+
+## Fields
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+Product data.
+### errors [#errors]
+
+**`errors`** · [`[ProductBulkCreateError!]`](/api-reference/products/objects/product-bulk-create-error)
+
+List of errors occurred on create attempt.
+
+## Used by
+
+- [ProductBulkCreate (objects)](/api-reference/products/objects/product-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

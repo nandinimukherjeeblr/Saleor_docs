@@ -1,0 +1,43 @@
+---
+title: AppSortingInput Input Type
+seo:
+  title: AppSortingInput Input Type
+  description: AppSortingInput Input Type - no description
+slug: api-reference/apps/inputs/app-sorting-input
+sidebar:
+  label: AppSortingInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppSortingInput {
+  direction: OrderDirection!
+  field: AppSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort apps.
+### field [#field]
+
+**`field`** · [`AppSortField!`](/api-reference/apps/enums/app-sort-field)
+
+Sort apps by the selected field.
+
+## Used by
+
+- [apps (queries)](/api-reference/apps/queries/apps)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

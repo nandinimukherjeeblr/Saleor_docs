@@ -1,0 +1,43 @@
+---
+title: MenuCountableEdge Object
+seo:
+  title: MenuCountableEdge Object
+  description: MenuCountableEdge Object - no description
+slug: api-reference/menu/objects/menu-countable-edge
+sidebar:
+  label: MenuCountableEdge
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+```graphql
+type MenuCountableEdge {
+  node: Menu!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Menu!`](/api-reference/menu/objects/menu)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [MenuCountableConnection (objects)](/api-reference/menu/objects/menu-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

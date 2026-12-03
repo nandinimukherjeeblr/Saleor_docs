@@ -1,0 +1,43 @@
+---
+title: ShippingMethodChannelListingInput Input Type
+seo:
+  title: ShippingMethodChannelListingInput Input Type
+  description: ShippingMethodChannelListingInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-method-channel-listing-input
+sidebar:
+  label: ShippingMethodChannelListingInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingMethodChannelListingInput {
+  addChannels: [ShippingMethodChannelListingAddInput!]
+  removeChannels: [ID!]
+}
+```
+
+
+## Fields
+
+### addChannels [#add-channels]
+
+**`addChannels`** · [`[ShippingMethodChannelListingAddInput!]`](/api-reference/shipping/inputs/shipping-method-channel-listing-add-input)
+
+List of channels to which the shipping method should be assigned.
+### removeChannels [#remove-channels]
+
+**`removeChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels from which the shipping method should be unassigned.
+
+## Used by
+
+- [shippingMethodChannelListingUpdate (mutations)](/api-reference/shipping/mutations/shipping-method-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

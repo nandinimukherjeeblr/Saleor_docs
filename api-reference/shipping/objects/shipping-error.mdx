@@ -1,0 +1,71 @@
+---
+title: ShippingError Object
+seo:
+  title: ShippingError Object
+  description: ShippingError Object - no description
+slug: api-reference/shipping/objects/shipping-error
+sidebar:
+  label: ShippingError
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ShippingError {
+  field: String
+  message: String
+  code: ShippingErrorCode!
+  warehouses: [ID!]
+  channels: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ShippingErrorCode!`](/api-reference/shipping/enums/shipping-error-code)
+
+The error code.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouse IDs which causes the error.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels IDs which causes the error.
+
+## Used by
+
+- [ShippingMethodChannelListingUpdate (objects)](/api-reference/shipping/objects/shipping-method-channel-listing-update)
+- [ShippingPriceBulkDelete (objects)](/api-reference/shipping/objects/shipping-price-bulk-delete)
+- [ShippingPriceCreate (objects)](/api-reference/shipping/objects/shipping-price-create)
+- [ShippingPriceDelete (objects)](/api-reference/shipping/objects/shipping-price-delete)
+- [ShippingPriceExcludeProducts (objects)](/api-reference/shipping/objects/shipping-price-exclude-products)
+- [ShippingPriceRemoveProductFromExclude (objects)](/api-reference/shipping/objects/shipping-price-remove-product-from-exclude)
+- [ShippingPriceUpdate (objects)](/api-reference/shipping/objects/shipping-price-update)
+- [ShippingZoneBulkDelete (objects)](/api-reference/shipping/objects/shipping-zone-bulk-delete)
+- [ShippingZoneCreate (objects)](/api-reference/shipping/objects/shipping-zone-create)
+- [ShippingZoneDelete (objects)](/api-reference/shipping/objects/shipping-zone-delete)
+- [ShippingZoneUpdate (objects)](/api-reference/shipping/objects/shipping-zone-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

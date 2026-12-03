@@ -1,0 +1,80 @@
+---
+title: channelUpdate Mutation
+seo:
+  title: channelUpdate Mutation
+  description: 'Mutation: channelUpdate Mutation'
+slug: api-reference/channels/mutations/channel-update
+sidebar:
+  label: channelUpdate
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Update a channel.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+Requires one of the following permissions when updating only `orderSettings` field: `MANAGE_CHANNELS`, `MANAGE_ORDERS`.
+Requires one of the following permissions when updating only `checkoutSettings` field: `MANAGE_CHANNELS`, `MANAGE_CHECKOUTS`.
+Requires one of the following permissions when updating only `paymentSettings` field: `MANAGE_CHANNELS`, `HANDLE_PAYMENTS`.
+
+Triggers the following webhook events:
+- CHANNEL_UPDATED (async): A channel was updated.
+- CHANNEL_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_UPDATED, CHANNEL_METADATA_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+channelUpdate(id: ID!, input: ChannelUpdateInput!): ChannelUpdate
+```
+
+## Returns
+
+[`ChannelUpdate`](/api-reference/channels/objects/channel-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ChannelUpdate {
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+  channel: Channel
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel to update.
+
+### input [#input]
+
+**`input`** · [`ChannelUpdateInput!`](/api-reference/channels/inputs/channel-update-input)
+
+Fields required to update a channel.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

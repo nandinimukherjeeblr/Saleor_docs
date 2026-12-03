@@ -1,0 +1,58 @@
+---
+title: DeactivateAllUserTokens Object
+seo:
+  title: DeactivateAllUserTokens Object
+  description: 'Object: DeactivateAllUserTokens Object'
+slug: api-reference/authentication/objects/deactivate-all-user-tokens
+sidebar:
+  label: DeactivateAllUserTokens
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Deactivate all JWT tokens of the currently authenticated user. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+
+
+```graphql
+type DeactivateAllUserTokens {
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [tokensDeactivateAll (mutations)](/api-reference/authentication/mutations/tokens-deactivate-all)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

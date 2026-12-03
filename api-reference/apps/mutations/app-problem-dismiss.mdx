@@ -1,0 +1,58 @@
+---
+title: appProblemDismiss Mutation
+seo:
+  title: appProblemDismiss Mutation
+  description: 'Mutation: appProblemDismiss Mutation'
+slug: api-reference/apps/mutations/app-problem-dismiss
+sidebar:
+  label: appProblemDismiss
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Dismiss problems for an app.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+appProblemDismiss(input: AppProblemDismissInput!): AppProblemDismiss
+```
+
+## Returns
+
+[`AppProblemDismiss`](/api-reference/apps/objects/app-problem-dismiss)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppProblemDismiss {
+  errors: [AppProblemDismissError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AppProblemDismissInput!`](/api-reference/apps/inputs/app-problem-dismiss-input)
+
+Input for dismissing app problems.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

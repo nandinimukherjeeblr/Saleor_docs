@@ -1,0 +1,63 @@
+---
+title: orderSettings Query
+seo:
+  title: orderSettings Query
+  description: 'Query: orderSettings Query'
+slug: api-reference/deprecated/orders/queries/order-settings
+sidebar:
+  label: orderSettings
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Order related settings from site settings. Returns `orderSettings` for the first `channel` in alphabetical order.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+Use the `channel` query to fetch the `orderSettings` field instead.
+:::
+
+
+
+
+```graphql
+orderSettings: OrderSettings
+```
+
+## Returns
+
+[`OrderSettings`](/api-reference/miscellaneous/objects/order-settings)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderSettings {
+  automaticallyConfirmAllNewOrders: Boolean!
+  automaticallyFulfillNonShippableGiftCard: Boolean!
+  expireOrdersAfter: Minute
+  markAsPaidStrategy: MarkAsPaidStrategyEnum!
+  deleteExpiredOrdersAfter: Day!
+  allowUnpaidOrders: Boolean!
+  includeDraftOrderInVoucherUsage: Boolean!
+  draftOrderLinePriceFreezePeriod: Hour
+  useLegacyLineDiscountPropagation: Boolean!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

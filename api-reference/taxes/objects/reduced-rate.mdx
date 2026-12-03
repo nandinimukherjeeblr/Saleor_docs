@@ -1,0 +1,47 @@
+---
+title: ReducedRate Object
+seo:
+  title: ReducedRate Object
+  description: 'Object: ReducedRate Object'
+slug: api-reference/taxes/objects/reduced-rate
+sidebar:
+  label: ReducedRate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Represents a reduced VAT rate for a particular type of goods.
+
+
+
+```graphql
+type ReducedRate {
+  rate: Float!
+  rateType: String!
+}
+```
+
+
+## Fields
+
+### rate [#rate]
+
+**`rate`** · [`Float!`](/api-reference/miscellaneous/scalars/float)
+
+Reduced VAT rate in percent.
+### rateType [#rate-type]
+
+**`rateType`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A type of goods.
+
+## Used by
+
+- [VAT (objects)](/api-reference/taxes/objects/vat)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

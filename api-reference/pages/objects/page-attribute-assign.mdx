@@ -1,0 +1,64 @@
+---
+title: PageAttributeAssign Object
+seo:
+  title: PageAttributeAssign Object
+  description: 'Object: PageAttributeAssign Object'
+slug: api-reference/pages/objects/page-attribute-assign
+sidebar:
+  label: PageAttributeAssign
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Assign attributes to a given page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type PageAttributeAssign {
+  pageType: PageType
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+## Fields
+
+### pageType [#page-type]
+
+**`pageType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+The updated page type.
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+## Used by
+
+- [pageAttributeAssign (mutations)](/api-reference/pages/mutations/page-attribute-assign)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

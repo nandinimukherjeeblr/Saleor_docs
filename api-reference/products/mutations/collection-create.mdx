@@ -1,0 +1,59 @@
+---
+title: collectionCreate Mutation
+seo:
+  title: collectionCreate Mutation
+  description: 'Mutation: collectionCreate Mutation'
+slug: api-reference/products/mutations/collection-create
+sidebar:
+  label: collectionCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionCreate(input: CollectionCreateInput!): CollectionCreate
+```
+
+## Returns
+
+[`CollectionCreate`](/api-reference/products/objects/collection-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionCreate {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`CollectionCreateInput!`](/api-reference/products/inputs/collection-create-input)
+
+Fields required to create a collection.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

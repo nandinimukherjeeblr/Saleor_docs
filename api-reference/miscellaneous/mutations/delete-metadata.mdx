@@ -1,0 +1,59 @@
+---
+title: deleteMetadata Mutation
+seo:
+  title: deleteMetadata Mutation
+  description: 'Mutation: deleteMetadata Mutation'
+slug: api-reference/miscellaneous/mutations/delete-metadata
+sidebar:
+  label: deleteMetadata
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Delete metadata of an object. To use it, you need to have access to the modified object.
+
+
+
+```graphql
+deleteMetadata(id: ID!, keys: [String!]!): DeleteMetadata
+```
+
+## Returns
+
+[`DeleteMetadata`](/api-reference/miscellaneous/objects/delete-metadata)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type DeleteMetadata {
+  metadataErrors: [MetadataError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MetadataError!]!
+  item: ObjectWithMetadata
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID or token (for Order and Checkout) of an object to update.
+
+### keys [#keys]
+
+**`keys`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+Metadata keys to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

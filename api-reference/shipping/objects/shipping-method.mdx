@@ -1,0 +1,228 @@
+---
+title: ShippingMethod Object
+seo:
+  title: ShippingMethod Object
+  description: 'Object: ShippingMethod Object'
+slug: api-reference/shipping/objects/shipping-method
+sidebar:
+  label: ShippingMethod
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Shipping methods that can be used as means of shipping for orders and checkouts.
+
+
+
+```graphql
+type ShippingMethod implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  type: ShippingMethodTypeEnum @deprecated
+  name: String!
+  description: JSONString
+  maximumDeliveryDays: Int
+  minimumDeliveryDays: Int
+  maximumOrderWeight: Weight @deprecated
+  minimumOrderWeight: Weight @deprecated
+  translation(languageCode: LanguageCodeEnum!): ShippingMethodTranslation
+  price: Money!
+  maximumOrderPrice: Money @deprecated
+  minimumOrderPrice: Money @deprecated
+  active: Boolean!
+  message: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Unique ID of ShippingMethod available for Order.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shipping-method-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shipping-method-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shipping-method-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shipping-method-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### type [#type]
+
+**`type`** · [`ShippingMethodTypeEnum`](/api-reference/shipping/enums/shipping-method-type-enum)
+
+Type of the shipping method.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Shipping method name.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Shipping method description.
+
+Rich text format. For reference see https://editorjs.io/
+### maximumDeliveryDays [#maximum-delivery-days]
+
+**`maximumDeliveryDays`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Maximum delivery days for this shipping method.
+### minimumDeliveryDays [#minimum-delivery-days]
+
+**`minimumDeliveryDays`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Minimum delivery days for this shipping method.
+### maximumOrderWeight [#maximum-order-weight]
+
+**`maximumOrderWeight`** · [`Weight`](/api-reference/miscellaneous/objects/weight)
+
+Maximum order weight for this shipping method.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### minimumOrderWeight [#minimum-order-weight]
+
+**`minimumOrderWeight`** · [`Weight`](/api-reference/miscellaneous/objects/weight)
+
+Minimum order weight for this shipping method.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### translation [#translation]
+
+**`translation`** · [`ShippingMethodTranslation`](/api-reference/shipping/objects/shipping-method-translation)
+
+Returns translated shipping method fields for the given language code.
+
+#### languageCode [#shipping-method-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for shipping method.
+### price [#price]
+
+**`price`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The price of selected shipping method.
+### maximumOrderPrice [#maximum-order-price]
+
+**`maximumOrderPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Maximum order price for this shipping method.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### minimumOrderPrice [#minimum-order-price]
+
+**`minimumOrderPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Minimal order price for this shipping method.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### active [#active]
+
+**`active`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Describes if this shipping method is active and can be selected.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Message connected to this shipping method.
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [CheckoutFilterShippingMethods (objects)](/api-reference/checkout/objects/checkout-filter-shipping-methods)
+- [ShippingListMethodsForCheckout (objects)](/api-reference/checkout/objects/shipping-list-methods-for-checkout)
+- [Delivery (objects)](/api-reference/miscellaneous/objects/delivery)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [DeliveryMethod (unions)](/api-reference/miscellaneous/unions/delivery-method)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderFilterShippingMethods (objects)](/api-reference/orders/objects/order-filter-shipping-methods)
+- [ShippingMethodsPerCountry (objects)](/api-reference/shipping/objects/shipping-methods-per-country)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

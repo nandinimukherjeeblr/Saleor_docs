@@ -1,0 +1,76 @@
+---
+title: RequestEmailChange Object
+seo:
+  title: RequestEmailChange Object
+  description: 'Object: RequestEmailChange Object'
+slug: api-reference/users/objects/request-email-change
+sidebar:
+  label: RequestEmailChange
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Request email change of the logged in user. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for account email change.
+- ACCOUNT_CHANGE_EMAIL_REQUESTED (async): An account email change was requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, ACCOUNT_CHANGE_EMAIL_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type RequestEmailChange {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user instance.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [requestEmailChange (mutations)](/api-reference/users/mutations/request-email-change)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

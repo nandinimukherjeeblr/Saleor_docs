@@ -1,0 +1,49 @@
+---
+title: AppProblemCreateError Object
+seo:
+  title: AppProblemCreateError Object
+  description: AppProblemCreateError Object - no description
+slug: api-reference/miscellaneous/objects/app-problem-create-error
+sidebar:
+  label: AppProblemCreateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppProblemCreateError {
+  field: String
+  message: String
+  code: AppProblemCreateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AppProblemCreateErrorCode!`](/api-reference/miscellaneous/enums/app-problem-create-error-code)
+
+The error code.
+
+## Used by
+
+- [AppProblemCreate (objects)](/api-reference/apps/objects/app-problem-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

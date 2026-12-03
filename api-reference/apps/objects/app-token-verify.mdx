@@ -1,0 +1,58 @@
+---
+title: AppTokenVerify Object
+seo:
+  title: AppTokenVerify Object
+  description: 'Object: AppTokenVerify Object'
+slug: api-reference/apps/objects/app-token-verify
+sidebar:
+  label: AppTokenVerify
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Verify provided app token.
+
+
+
+```graphql
+type AppTokenVerify {
+  valid: Boolean!
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+}
+```
+
+
+## Fields
+
+### valid [#valid]
+
+**`valid`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if token is valid or not.
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+## Used by
+
+- [appTokenVerify (mutations)](/api-reference/apps/mutations/app-token-verify)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

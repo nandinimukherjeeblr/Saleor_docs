@@ -1,0 +1,64 @@
+---
+title: ProductTypeDelete Object
+seo:
+  title: ProductTypeDelete Object
+  description: 'Object: ProductTypeDelete Object'
+slug: api-reference/products/objects/product-type-delete
+sidebar:
+  label: ProductTypeDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type ProductTypeDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productType: ProductType
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### productType [#product-type]
+
+**`productType`** · [`ProductType`](/api-reference/products/objects/product-type)
+
+
+
+## Used by
+
+- [productTypeDelete (mutations)](/api-reference/products/mutations/product-type-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

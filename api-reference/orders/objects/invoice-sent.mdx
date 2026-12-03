@@ -1,0 +1,71 @@
+---
+title: InvoiceSent Object
+seo:
+  title: InvoiceSent Object
+  description: 'Object: InvoiceSent Object'
+slug: api-reference/orders/objects/invoice-sent
+sidebar:
+  label: InvoiceSent
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Event sent when invoice is sent.
+
+
+
+```graphql
+type InvoiceSent implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  invoice: Invoice
+  order: Order
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### invoice [#invoice]
+
+**`invoice`** · [`Invoice`](/api-reference/orders/objects/invoice)
+
+The invoice the event relates to.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order related to the invoice.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

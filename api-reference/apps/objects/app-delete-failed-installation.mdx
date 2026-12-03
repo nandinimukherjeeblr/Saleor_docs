@@ -1,0 +1,64 @@
+---
+title: AppDeleteFailedInstallation Object
+seo:
+  title: AppDeleteFailedInstallation Object
+  description: 'Object: AppDeleteFailedInstallation Object'
+slug: api-reference/apps/objects/app-delete-failed-installation
+sidebar:
+  label: AppDeleteFailedInstallation
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Deletes failed installation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+type AppDeleteFailedInstallation {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appInstallation: AppInstallation
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### appInstallation [#app-installation]
+
+**`appInstallation`** · [`AppInstallation`](/api-reference/apps/objects/app-installation)
+
+
+
+## Used by
+
+- [appDeleteFailedInstallation (mutations)](/api-reference/apps/mutations/app-delete-failed-installation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,52 @@
+---
+title: AttributeValueTranslationInput Input Type
+seo:
+  title: AttributeValueTranslationInput Input Type
+  description: AttributeValueTranslationInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/attribute-value-translation-input
+sidebar:
+  label: AttributeValueTranslationInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeValueTranslationInput {
+  name: String
+  richText: JSONString
+  plainText: String
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### richText [#rich-text]
+
+**`richText`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated text.
+
+Rich text format. For reference see https://editorjs.io/
+### plainText [#plain-text]
+
+**`plainText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated text.
+
+## Used by
+
+- [AttributeValueBulkTranslateInput (inputs)](/api-reference/attributes/inputs/attribute-value-bulk-translate-input)
+- [attributeValueTranslate (mutations)](/api-reference/attributes/mutations/attribute-value-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

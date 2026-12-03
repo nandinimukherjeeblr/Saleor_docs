@@ -1,0 +1,55 @@
+---
+title: ProductCountableConnection Object
+seo:
+  title: ProductCountableConnection Object
+  description: ProductCountableConnection Object - no description
+slug: api-reference/products/objects/product-countable-connection
+sidebar:
+  label: ProductCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ProductCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[ProductCountableEdge!]!`](/api-reference/products/objects/product-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [Category (objects)](/api-reference/products/objects/category)
+- [Collection (objects)](/api-reference/products/objects/collection)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+- [products (queries)](/api-reference/products/queries/products)
+- [ShippingMethodType (objects)](/api-reference/shipping/objects/shipping-method-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

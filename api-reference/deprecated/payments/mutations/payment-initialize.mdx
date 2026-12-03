@@ -1,0 +1,71 @@
+---
+title: paymentInitialize Mutation
+seo:
+  title: paymentInitialize Mutation
+  description: 'Mutation: paymentInitialize Mutation'
+slug: api-reference/deprecated/payments/mutations/payment-initialize
+sidebar:
+  label: paymentInitialize
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Initializes payment process when it is required by gateway.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+paymentInitialize(channel: String, gateway: String!, paymentData: JSONString): PaymentInitialize
+```
+
+## Returns
+
+[`PaymentInitialize`](/api-reference/payments/objects/payment-initialize)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentInitialize {
+  initializedPayment: PaymentInitialized
+  paymentErrors: [PaymentError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PaymentError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### gateway [#gateway]
+
+**`gateway`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A gateway name used to initialize the payment.
+
+### paymentData [#payment-data]
+
+**`paymentData`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Client-side generated data required to initialize the payment.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

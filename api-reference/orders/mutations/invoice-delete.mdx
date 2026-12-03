@@ -1,0 +1,59 @@
+---
+title: invoiceDelete Mutation
+seo:
+  title: invoiceDelete Mutation
+  description: 'Mutation: invoiceDelete Mutation'
+slug: api-reference/orders/mutations/invoice-delete
+sidebar:
+  label: invoiceDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Deletes an invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+invoiceDelete(id: ID!): InvoiceDelete
+```
+
+## Returns
+
+[`InvoiceDelete`](/api-reference/orders/objects/invoice-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type InvoiceDelete {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an invoice to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

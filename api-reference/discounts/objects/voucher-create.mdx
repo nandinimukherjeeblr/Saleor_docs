@@ -1,0 +1,76 @@
+---
+title: VoucherCreate Object
+seo:
+  title: VoucherCreate Object
+  description: 'Object: VoucherCreate Object'
+slug: api-reference/discounts/objects/voucher-create
+sidebar:
+  label: VoucherCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates a new voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_CREATED (async): A voucher was created.
+- VOUCHER_CODES_CREATED (async): A voucher codes were created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_CREATED, VOUCHER_CODES_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type VoucherCreate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  voucher: Voucher
+}
+```
+
+
+## Fields
+
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+### voucher [#voucher]
+
+**`voucher`** · [`Voucher`](/api-reference/discounts/objects/voucher)
+
+
+
+## Used by
+
+- [voucherCreate (mutations)](/api-reference/discounts/mutations/voucher-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

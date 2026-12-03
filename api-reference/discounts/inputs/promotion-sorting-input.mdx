@@ -1,0 +1,43 @@
+---
+title: PromotionSortingInput Input Type
+seo:
+  title: PromotionSortingInput Input Type
+  description: PromotionSortingInput Input Type - no description
+slug: api-reference/discounts/inputs/promotion-sorting-input
+sidebar:
+  label: PromotionSortingInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionSortingInput {
+  direction: OrderDirection!
+  field: PromotionSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort promotions.
+### field [#field]
+
+**`field`** · [`PromotionSortField!`](/api-reference/discounts/enums/promotion-sort-field)
+
+Sort promotions by the selected field.
+
+## Used by
+
+- [promotions (queries)](/api-reference/discounts/queries/promotions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,70 @@
+---
+title: OrderLineDelete Object
+seo:
+  title: OrderLineDelete Object
+  description: 'Object: OrderLineDelete Object'
+slug: api-reference/orders/objects/order-line-delete
+sidebar:
+  label: OrderLineDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Deletes an order line from an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderLineDelete {
+  order: Order
+  orderLine: OrderLine
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+A related order.
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine`](/api-reference/orders/objects/order-line)
+
+An order line that was deleted.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderLineDelete (mutations)](/api-reference/orders/mutations/order-line-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

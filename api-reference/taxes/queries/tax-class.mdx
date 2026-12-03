@@ -1,0 +1,65 @@
+---
+title: taxClass Query
+seo:
+  title: taxClass Query
+  description: 'Query: taxClass Query'
+slug: api-reference/taxes/queries/tax-class
+sidebar:
+  label: taxClass
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Look up a tax class.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+taxClass(id: ID!): TaxClass
+```
+
+## Returns
+
+[`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxClass implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  countries: [TaxClassCountryRate!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a tax class.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

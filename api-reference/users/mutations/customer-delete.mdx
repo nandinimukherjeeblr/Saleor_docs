@@ -1,0 +1,76 @@
+---
+title: customerDelete Mutation
+seo:
+  title: customerDelete Mutation
+  description: 'Mutation: customerDelete Mutation'
+slug: api-reference/users/mutations/customer-delete
+sidebar:
+  label: customerDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes a customer. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_DELETED (async): A customer account was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+customerDelete(externalReference: String, id: ID): CustomerDelete
+```
+
+## Returns
+
+[`CustomerDelete`](/api-reference/users/objects/customer-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerDelete {
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  user: User
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a customer to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a customer to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

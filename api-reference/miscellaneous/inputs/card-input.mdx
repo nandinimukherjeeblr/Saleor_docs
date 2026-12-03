@@ -1,0 +1,55 @@
+---
+title: CardInput Input Type
+seo:
+  title: CardInput Input Type
+  description: 'Input Type: CardInput Input Type'
+slug: api-reference/miscellaneous/inputs/card-input
+sidebar:
+  label: CardInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Card data used to check a payment balance.
+
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+
+
+
+```graphql
+input CardInput {
+  code: String!
+  cvc: String
+  money: MoneyInput!
+}
+```
+
+
+## Fields
+
+### code [#code]
+
+**`code`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Payment method nonce, a token returned by the appropriate provider's SDK.
+### cvc [#cvc]
+
+**`cvc`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Card security code.
+### money [#money]
+
+**`money`** · [`MoneyInput!`](/api-reference/miscellaneous/inputs/money-input)
+
+Information about currency and amount.
+
+## Used by
+
+- [PaymentCheckBalanceInput (inputs)](/api-reference/payments/inputs/payment-check-balance-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

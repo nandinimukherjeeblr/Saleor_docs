@@ -1,0 +1,83 @@
+---
+title: giftCardTags Query
+seo:
+  title: giftCardTags Query
+  description: 'Query: giftCardTags Query'
+slug: api-reference/gift-cards/queries/gift-card-tags
+sidebar:
+  label: giftCardTags
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+List of gift card tags.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+
+
+```graphql
+giftCardTags(filter: GiftCardTagFilterInput, before: String, after: String, first: Int, last: Int): GiftCardTagCountableConnection
+```
+
+## Returns
+
+[`GiftCardTagCountableConnection`](/api-reference/gift-cards/objects/gift-card-tag-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardTagCountableConnection {
+  pageInfo: PageInfo!
+  edges: [GiftCardTagCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`GiftCardTagFilterInput`](/api-reference/gift-cards/inputs/gift-card-tag-filter-input)
+
+Filtering options for gift card tags.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

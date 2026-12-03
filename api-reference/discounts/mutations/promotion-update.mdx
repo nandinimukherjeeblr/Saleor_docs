@@ -1,0 +1,85 @@
+---
+title: promotionUpdate Mutation
+seo:
+  title: promotionUpdate Mutation
+  description: 'Mutation: promotionUpdate Mutation'
+slug: api-reference/discounts/mutations/promotion-update
+sidebar:
+  label: promotionUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Updates an existing promotion. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_UPDATED (async): A promotion was updated.
+- PROMOTION_STARTED (async): Optionally called if promotion was started.
+- PROMOTION_ENDED (async): Optionally called if promotion was ended.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_UPDATED, PROMOTION_STARTED, PROMOTION_ENDED], syncEvents: [])
+```
+
+
+
+```graphql
+promotionUpdate(externalReference: String, id: ID, input: PromotionUpdateInput!): PromotionUpdate
+```
+
+## Returns
+
+[`PromotionUpdate`](/api-reference/discounts/objects/promotion-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PromotionUpdate {
+  errors: [PromotionUpdateError!]!
+  promotion: Promotion
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a promotion to update.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the promotion to update.
+
+### input [#input]
+
+**`input`** · [`PromotionUpdateInput!`](/api-reference/miscellaneous/inputs/promotion-update-input)
+
+Fields required to update a promotion.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

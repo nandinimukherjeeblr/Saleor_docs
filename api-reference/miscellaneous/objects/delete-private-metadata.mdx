@@ -1,0 +1,58 @@
+---
+title: DeletePrivateMetadata Object
+seo:
+  title: DeletePrivateMetadata Object
+  description: 'Object: DeletePrivateMetadata Object'
+slug: api-reference/miscellaneous/objects/delete-private-metadata
+sidebar:
+  label: DeletePrivateMetadata
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Delete object's private metadata. To use it, you need to be an authenticated staff user or an app and have access to the modified object.
+
+
+
+```graphql
+type DeletePrivateMetadata {
+  metadataErrors: [MetadataError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MetadataError!]!
+  item: ObjectWithMetadata
+}
+```
+
+
+## Fields
+
+### metadataErrors [#metadata-errors]
+
+**`metadataErrors`** · [`[MetadataError!]!`](/api-reference/miscellaneous/objects/metadata-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MetadataError!]!`](/api-reference/miscellaneous/objects/metadata-error)
+
+
+### item [#item]
+
+**`item`** · [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+
+
+## Used by
+
+- [deletePrivateMetadata (mutations)](/api-reference/miscellaneous/mutations/delete-private-metadata)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

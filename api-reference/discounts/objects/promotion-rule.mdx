@@ -1,0 +1,196 @@
+---
+title: PromotionRule Object
+seo:
+  title: PromotionRule Object
+  description: 'Object: PromotionRule Object'
+slug: api-reference/discounts/objects/promotion-rule
+sidebar:
+  label: PromotionRule
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents the promotion rule that specifies the conditions that must be met to apply the promotion discount.
+
+
+
+```graphql
+type PromotionRule implements Node {
+  id: ID!
+  name: String
+  description: JSON
+  promotion: Promotion
+  channels: [Channel!]
+  rewardValue: PositiveDecimal
+  rewardValueType: RewardValueTypeEnum
+  predicateType: PromotionTypeEnum
+  cataloguePredicate: JSON
+  orderPredicate: JSON
+  rewardType: RewardTypeEnum
+  translation(languageCode: LanguageCodeEnum!): PromotionRuleTranslation
+  giftIds: [ID!]
+  giftsLimit: Int
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the promotion rule.
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Description of the promotion rule.
+### promotion [#promotion]
+
+**`promotion`** · [`Promotion`](/api-reference/discounts/objects/promotion)
+
+Promotion to which the rule belongs.
+### channels [#channels]
+
+**`channels`** · [`[Channel!]`](/api-reference/channels/objects/channel)
+
+List of channels where the rule applies.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### rewardValue [#reward-value]
+
+**`rewardValue`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+The reward value of the promotion rule. Defines the discount value applied when the rule conditions are met.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### rewardValueType [#reward-value-type]
+
+**`rewardValueType`** · [`RewardValueTypeEnum`](/api-reference/discounts/enums/reward-value-type-enum)
+
+The type of reward value of the promotion rule.
+### predicateType [#predicate-type]
+
+**`predicateType`** · [`PromotionTypeEnum`](/api-reference/discounts/enums/promotion-type-enum)
+
+The type of the predicate that must be met to apply the reward.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### cataloguePredicate [#catalogue-predicate]
+
+**`cataloguePredicate`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The catalogue predicate that must be met to apply the rule reward.
+### orderPredicate [#order-predicate]
+
+**`orderPredicate`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The checkout/order predicate that must be met to apply the rule reward.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### rewardType [#reward-type]
+
+**`rewardType`** · [`RewardTypeEnum`](/api-reference/discounts/enums/reward-type-enum)
+
+The reward type of the promotion rule.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### translation [#translation]
+
+**`translation`** · [`PromotionRuleTranslation`](/api-reference/discounts/objects/promotion-rule-translation)
+
+Returns translated promotion rule fields for the given language code.
+
+#### languageCode [#promotion-rule-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for promotion rule.
+### giftIds [#gift-ids]
+
+**`giftIds`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Product variant IDs available as a gift to choose.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### giftsLimit [#gifts-limit]
+
+**`giftsLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Defines the maximum number of gifts to choose from the gifts list.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+## Used by
+
+- [Promotion (objects)](/api-reference/discounts/objects/promotion)
+- [PromotionRuleCreate (objects)](/api-reference/discounts/objects/promotion-rule-create)
+- [PromotionRuleCreated (objects)](/api-reference/discounts/objects/promotion-rule-created)
+- [PromotionRuleDelete (objects)](/api-reference/discounts/objects/promotion-rule-delete)
+- [PromotionRuleDeleted (objects)](/api-reference/discounts/objects/promotion-rule-deleted)
+- [PromotionRuleTranslate (objects)](/api-reference/discounts/objects/promotion-rule-translate)
+- [PromotionRuleUpdate (objects)](/api-reference/discounts/objects/promotion-rule-update)
+- [PromotionRuleUpdated (objects)](/api-reference/discounts/objects/promotion-rule-updated)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

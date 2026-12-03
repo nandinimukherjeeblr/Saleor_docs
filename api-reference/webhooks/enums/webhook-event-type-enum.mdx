@@ -1,0 +1,1341 @@
+---
+title: WebhookEventTypeEnum Enum
+seo:
+  title: WebhookEventTypeEnum Enum
+  description: 'Enum: WebhookEventTypeEnum Enum'
+slug: api-reference/webhooks/enums/webhook-event-type-enum
+sidebar:
+  label: WebhookEventTypeEnum
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-08-19'
+---
+
+Enum determining type of webhook.
+
+
+
+```graphql
+enum WebhookEventTypeEnum {
+  ANY_EVENTS @deprecated
+  ACCOUNT_CONFIRMATION_REQUESTED
+  ACCOUNT_CHANGE_EMAIL_REQUESTED
+  ACCOUNT_EMAIL_CHANGED
+  ACCOUNT_SET_PASSWORD_REQUESTED
+  ACCOUNT_CONFIRMED
+  ACCOUNT_DELETE_REQUESTED
+  ACCOUNT_DELETED
+  ADDRESS_CREATED
+  ADDRESS_UPDATED
+  ADDRESS_DELETED
+  APP_INSTALLED
+  APP_UPDATED
+  APP_DELETED
+  APP_STATUS_CHANGED
+  ATTRIBUTE_CREATED
+  ATTRIBUTE_UPDATED
+  ATTRIBUTE_DELETED
+  ATTRIBUTE_VALUE_CREATED
+  ATTRIBUTE_VALUE_UPDATED
+  ATTRIBUTE_VALUE_DELETED
+  CATEGORY_CREATED
+  CATEGORY_UPDATED
+  CATEGORY_DELETED
+  CHANNEL_CREATED
+  CHANNEL_UPDATED
+  CHANNEL_DELETED
+  CHANNEL_STATUS_CHANGED
+  CHANNEL_METADATA_UPDATED
+  GIFT_CARD_CREATED
+  GIFT_CARD_UPDATED
+  GIFT_CARD_DELETED
+  GIFT_CARD_SENT
+  GIFT_CARD_STATUS_CHANGED
+  GIFT_CARD_METADATA_UPDATED
+  GIFT_CARD_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  MENU_CREATED
+  MENU_UPDATED
+  MENU_DELETED
+  MENU_ITEM_CREATED
+  MENU_ITEM_UPDATED
+  MENU_ITEM_DELETED
+  ORDER_CREATED
+  ORDER_CONFIRMED
+  ORDER_PAID
+  ORDER_FULLY_PAID
+  ORDER_REFUNDED
+  ORDER_FULLY_REFUNDED
+  ORDER_UPDATED
+  ORDER_CANCELLED
+  ORDER_EXPIRED
+  ORDER_FULFILLED
+  ORDER_METADATA_UPDATED
+  ORDER_BULK_CREATED
+  FULFILLMENT_CREATED
+  FULFILLMENT_CANCELED
+  FULFILLMENT_APPROVED
+  FULFILLMENT_METADATA_UPDATED
+  FULFILLMENT_TRACKING_NUMBER_UPDATED
+  DRAFT_ORDER_CREATED
+  DRAFT_ORDER_UPDATED
+  DRAFT_ORDER_DELETED
+  SALE_CREATED
+  SALE_UPDATED
+  SALE_DELETED
+  SALE_TOGGLE
+  PROMOTION_CREATED
+  PROMOTION_UPDATED
+  PROMOTION_DELETED
+  PROMOTION_STARTED
+  PROMOTION_ENDED
+  PROMOTION_RULE_CREATED
+  PROMOTION_RULE_UPDATED
+  PROMOTION_RULE_DELETED
+  INVOICE_REQUESTED
+  INVOICE_DELETED
+  INVOICE_SENT
+  CUSTOMER_CREATED
+  CUSTOMER_UPDATED
+  CUSTOMER_DELETED
+  CUSTOMER_METADATA_UPDATED
+  CUSTOMER_TYPE_CREATED
+  CUSTOMER_TYPE_UPDATED
+  CUSTOMER_TYPE_DELETED
+  COLLECTION_CREATED
+  COLLECTION_UPDATED
+  COLLECTION_DELETED
+  COLLECTION_METADATA_UPDATED
+  PRODUCT_CREATED
+  PRODUCT_UPDATED
+  PRODUCT_DELETED
+  PRODUCT_METADATA_UPDATED
+  PRODUCT_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  PRODUCT_MEDIA_CREATED
+  PRODUCT_MEDIA_UPDATED
+  PRODUCT_MEDIA_DELETED
+  PRODUCT_VARIANT_CREATED
+  PRODUCT_VARIANT_UPDATED
+  PRODUCT_VARIANT_DELETED
+  PRODUCT_VARIANT_METADATA_UPDATED
+  PRODUCT_VARIANT_OUT_OF_STOCK
+  PRODUCT_VARIANT_BACK_IN_STOCK
+  PRODUCT_VARIANT_STOCK_UPDATED
+  PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL
+  PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL
+  PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT
+  PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT
+  PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED
+  CHECKOUT_CREATED
+  CHECKOUT_UPDATED
+  CHECKOUT_FULLY_AUTHORIZED
+  CHECKOUT_FULLY_PAID
+  CHECKOUT_METADATA_UPDATED
+  NOTIFY_USER @deprecated(reason: "See the docs for more details about migrating from NOTIFY_USER to other events: https://docs.saleor.io/upgrade-guides/core/3-16-to-3-17#migrating-from-notify_user")
+  PAGE_CREATED
+  PAGE_UPDATED
+  PAGE_DELETED
+  PAGE_TYPE_CREATED
+  PAGE_TYPE_UPDATED
+  PAGE_TYPE_DELETED
+  PERMISSION_GROUP_CREATED
+  PERMISSION_GROUP_UPDATED
+  PERMISSION_GROUP_DELETED
+  SHIPPING_PRICE_CREATED
+  SHIPPING_PRICE_UPDATED
+  SHIPPING_PRICE_DELETED
+  SHIPPING_ZONE_CREATED
+  SHIPPING_ZONE_UPDATED
+  SHIPPING_ZONE_DELETED
+  SHIPPING_ZONE_METADATA_UPDATED
+  STAFF_CREATED
+  STAFF_UPDATED
+  STAFF_DELETED
+  STAFF_SET_PASSWORD_REQUESTED
+  TRANSACTION_ITEM_METADATA_UPDATED
+  TRANSLATION_CREATED
+  TRANSLATION_UPDATED
+  WAREHOUSE_CREATED
+  WAREHOUSE_UPDATED
+  WAREHOUSE_DELETED
+  WAREHOUSE_METADATA_UPDATED
+  VOUCHER_CREATED
+  VOUCHER_UPDATED
+  VOUCHER_DELETED
+  VOUCHER_CODES_CREATED
+  VOUCHER_CODES_DELETED
+  VOUCHER_METADATA_UPDATED
+  VOUCHER_CODE_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  OBSERVABILITY @deprecated(reason: "The observability feature is no longer supported. This event will be removed in Saleor 3.24.")
+  THUMBNAIL_CREATED
+  SHOP_METADATA_UPDATED
+  PAYMENT_LIST_GATEWAYS @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_AUTHORIZE @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_CAPTURE @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_REFUND @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_VOID @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_CONFIRM @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  PAYMENT_PROCESS @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  CHECKOUT_CALCULATE_TAXES
+  ORDER_CALCULATE_TAXES
+  TRANSACTION_CHARGE_REQUESTED
+  TRANSACTION_REFUND_REQUESTED
+  TRANSACTION_CANCELATION_REQUESTED
+  SHIPPING_LIST_METHODS_FOR_CHECKOUT
+  CHECKOUT_FILTER_SHIPPING_METHODS
+  ORDER_FILTER_SHIPPING_METHODS
+  PAYMENT_GATEWAY_INITIALIZE_SESSION
+  TRANSACTION_INITIALIZE_SESSION
+  TRANSACTION_PROCESS_SESSION
+  LIST_STORED_PAYMENT_METHODS
+  STORED_PAYMENT_METHOD_DELETE_REQUESTED
+  PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION
+  PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION
+  PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION
+}
+```
+
+
+## Values
+
+### ANY_EVENTS [#any-events]
+
+`ANY_EVENTS`
+
+All the events.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+### ACCOUNT_CONFIRMATION_REQUESTED [#account-confirmation-requested]
+
+`ACCOUNT_CONFIRMATION_REQUESTED`
+
+An account confirmation is requested.
+
+### ACCOUNT_CHANGE_EMAIL_REQUESTED [#account-change-email-requested]
+
+`ACCOUNT_CHANGE_EMAIL_REQUESTED`
+
+An account email change is requested.
+
+### ACCOUNT_EMAIL_CHANGED [#account-email-changed]
+
+`ACCOUNT_EMAIL_CHANGED`
+
+An account email was changed
+
+### ACCOUNT_SET_PASSWORD_REQUESTED [#account-set-password-requested]
+
+`ACCOUNT_SET_PASSWORD_REQUESTED`
+
+Setting a new password for the account is requested.
+
+### ACCOUNT_CONFIRMED [#account-confirmed]
+
+`ACCOUNT_CONFIRMED`
+
+An account is confirmed.
+
+### ACCOUNT_DELETE_REQUESTED [#account-delete-requested]
+
+`ACCOUNT_DELETE_REQUESTED`
+
+An account delete is requested.
+
+### ACCOUNT_DELETED [#account-deleted]
+
+`ACCOUNT_DELETED`
+
+An account is deleted.
+
+### ADDRESS_CREATED [#address-created]
+
+`ADDRESS_CREATED`
+
+A new address created.
+
+### ADDRESS_UPDATED [#address-updated]
+
+`ADDRESS_UPDATED`
+
+An address updated.
+
+### ADDRESS_DELETED [#address-deleted]
+
+`ADDRESS_DELETED`
+
+An address deleted.
+
+### APP_INSTALLED [#app-installed]
+
+`APP_INSTALLED`
+
+A new app installed.
+
+### APP_UPDATED [#app-updated]
+
+`APP_UPDATED`
+
+An app updated.
+
+### APP_DELETED [#app-deleted]
+
+`APP_DELETED`
+
+An app deleted.
+
+### APP_STATUS_CHANGED [#app-status-changed]
+
+`APP_STATUS_CHANGED`
+
+An app status is changed.
+
+### ATTRIBUTE_CREATED [#attribute-created]
+
+`ATTRIBUTE_CREATED`
+
+A new attribute is created.
+
+### ATTRIBUTE_UPDATED [#attribute-updated]
+
+`ATTRIBUTE_UPDATED`
+
+An attribute is updated.
+
+### ATTRIBUTE_DELETED [#attribute-deleted]
+
+`ATTRIBUTE_DELETED`
+
+An attribute is deleted.
+
+### ATTRIBUTE_VALUE_CREATED [#attribute-value-created]
+
+`ATTRIBUTE_VALUE_CREATED`
+
+A new attribute value is created.
+
+### ATTRIBUTE_VALUE_UPDATED [#attribute-value-updated]
+
+`ATTRIBUTE_VALUE_UPDATED`
+
+An attribute value is updated.
+
+### ATTRIBUTE_VALUE_DELETED [#attribute-value-deleted]
+
+`ATTRIBUTE_VALUE_DELETED`
+
+An attribute value is deleted.
+
+### CATEGORY_CREATED [#category-created]
+
+`CATEGORY_CREATED`
+
+A new category created.
+
+### CATEGORY_UPDATED [#category-updated]
+
+`CATEGORY_UPDATED`
+
+A category is updated.
+
+### CATEGORY_DELETED [#category-deleted]
+
+`CATEGORY_DELETED`
+
+A category is deleted.
+
+### CHANNEL_CREATED [#channel-created]
+
+`CHANNEL_CREATED`
+
+A new channel created.
+
+### CHANNEL_UPDATED [#channel-updated]
+
+`CHANNEL_UPDATED`
+
+A channel is updated.
+
+### CHANNEL_DELETED [#channel-deleted]
+
+`CHANNEL_DELETED`
+
+A channel is deleted.
+
+### CHANNEL_STATUS_CHANGED [#channel-status-changed]
+
+`CHANNEL_STATUS_CHANGED`
+
+A channel status is changed.
+
+### CHANNEL_METADATA_UPDATED [#channel-metadata-updated]
+
+`CHANNEL_METADATA_UPDATED`
+
+A channel metadata is updated.
+
+### GIFT_CARD_CREATED [#gift-card-created]
+
+`GIFT_CARD_CREATED`
+
+A new gift card created.
+
+### GIFT_CARD_UPDATED [#gift-card-updated]
+
+`GIFT_CARD_UPDATED`
+
+A gift card is updated.
+
+### GIFT_CARD_DELETED [#gift-card-deleted]
+
+`GIFT_CARD_DELETED`
+
+A gift card is deleted.
+
+### GIFT_CARD_SENT [#gift-card-sent]
+
+`GIFT_CARD_SENT`
+
+A gift card has been sent.
+
+### GIFT_CARD_STATUS_CHANGED [#gift-card-status-changed]
+
+`GIFT_CARD_STATUS_CHANGED`
+
+A gift card status is changed.
+
+### GIFT_CARD_METADATA_UPDATED [#gift-card-metadata-updated]
+
+`GIFT_CARD_METADATA_UPDATED`
+
+A gift card metadata is updated.
+
+### GIFT_CARD_EXPORT_COMPLETED [#gift-card-export-completed]
+
+`GIFT_CARD_EXPORT_COMPLETED`
+
+A gift card export is completed.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### MENU_CREATED [#menu-created]
+
+`MENU_CREATED`
+
+A new menu created.
+
+### MENU_UPDATED [#menu-updated]
+
+`MENU_UPDATED`
+
+A menu is updated.
+
+### MENU_DELETED [#menu-deleted]
+
+`MENU_DELETED`
+
+A menu is deleted.
+
+### MENU_ITEM_CREATED [#menu-item-created]
+
+`MENU_ITEM_CREATED`
+
+A new menu item created.
+
+### MENU_ITEM_UPDATED [#menu-item-updated]
+
+`MENU_ITEM_UPDATED`
+
+A menu item is updated.
+
+### MENU_ITEM_DELETED [#menu-item-deleted]
+
+`MENU_ITEM_DELETED`
+
+A menu item is deleted.
+
+### ORDER_CREATED [#order-created]
+
+`ORDER_CREATED`
+
+A new order is placed.
+
+### ORDER_CONFIRMED [#order-confirmed]
+
+`ORDER_CONFIRMED`
+
+An order is confirmed (status change unconfirmed -&gt; unfulfilled) by a staff user using the OrderConfirm mutation. It also triggers when the user completes the checkout and the shop setting `automatically_confirm_all_new_orders` is enabled.
+
+### ORDER_PAID [#order-paid]
+
+`ORDER_PAID`
+
+Payment has been made. The order may be partially or fully paid.
+
+### ORDER_FULLY_PAID [#order-fully-paid]
+
+`ORDER_FULLY_PAID`
+
+Payment is made and an order is fully paid.
+
+### ORDER_REFUNDED [#order-refunded]
+
+`ORDER_REFUNDED`
+
+The order received a refund. The order may be partially or fully refunded.
+
+### ORDER_FULLY_REFUNDED [#order-fully-refunded]
+
+`ORDER_FULLY_REFUNDED`
+
+The order is fully refunded.
+
+### ORDER_UPDATED [#order-updated]
+
+`ORDER_UPDATED`
+
+An order is updated; triggered for all changes related to an order; covers all other order webhooks, except for ORDER_CREATED.
+
+### ORDER_CANCELLED [#order-cancelled]
+
+`ORDER_CANCELLED`
+
+An order is cancelled.
+
+### ORDER_EXPIRED [#order-expired]
+
+`ORDER_EXPIRED`
+
+An order is expired.
+
+### ORDER_FULFILLED [#order-fulfilled]
+
+`ORDER_FULFILLED`
+
+An order is fulfilled.
+
+### ORDER_METADATA_UPDATED [#order-metadata-updated]
+
+`ORDER_METADATA_UPDATED`
+
+An order metadata is updated.
+
+### ORDER_BULK_CREATED [#order-bulk-created]
+
+`ORDER_BULK_CREATED`
+
+Orders are imported.
+
+### FULFILLMENT_CREATED [#fulfillment-created]
+
+`FULFILLMENT_CREATED`
+
+A new fulfillment is created.
+
+### FULFILLMENT_CANCELED [#fulfillment-canceled]
+
+`FULFILLMENT_CANCELED`
+
+A fulfillment is cancelled.
+
+### FULFILLMENT_APPROVED [#fulfillment-approved]
+
+`FULFILLMENT_APPROVED`
+
+A fulfillment is approved.
+
+### FULFILLMENT_METADATA_UPDATED [#fulfillment-metadata-updated]
+
+`FULFILLMENT_METADATA_UPDATED`
+
+A fulfillment metadata is updated.
+
+### FULFILLMENT_TRACKING_NUMBER_UPDATED [#fulfillment-tracking-number-updated]
+
+`FULFILLMENT_TRACKING_NUMBER_UPDATED`
+
+
+
+### DRAFT_ORDER_CREATED [#draft-order-created]
+
+`DRAFT_ORDER_CREATED`
+
+A draft order is created.
+
+### DRAFT_ORDER_UPDATED [#draft-order-updated]
+
+`DRAFT_ORDER_UPDATED`
+
+A draft order is updated.
+
+### DRAFT_ORDER_DELETED [#draft-order-deleted]
+
+`DRAFT_ORDER_DELETED`
+
+A draft order is deleted.
+
+### SALE_CREATED [#sale-created]
+
+`SALE_CREATED`
+
+A sale is created.
+
+### SALE_UPDATED [#sale-updated]
+
+`SALE_UPDATED`
+
+A sale is updated.
+
+### SALE_DELETED [#sale-deleted]
+
+`SALE_DELETED`
+
+A sale is deleted.
+
+### SALE_TOGGLE [#sale-toggle]
+
+`SALE_TOGGLE`
+
+A sale is activated or deactivated.
+
+### PROMOTION_CREATED [#promotion-created]
+
+`PROMOTION_CREATED`
+
+A promotion is created.
+
+### PROMOTION_UPDATED [#promotion-updated]
+
+`PROMOTION_UPDATED`
+
+A promotion is updated.
+
+### PROMOTION_DELETED [#promotion-deleted]
+
+`PROMOTION_DELETED`
+
+A promotion is deleted.
+
+### PROMOTION_STARTED [#promotion-started]
+
+`PROMOTION_STARTED`
+
+A promotion is activated.
+
+### PROMOTION_ENDED [#promotion-ended]
+
+`PROMOTION_ENDED`
+
+A promotion is deactivated.
+
+### PROMOTION_RULE_CREATED [#promotion-rule-created]
+
+`PROMOTION_RULE_CREATED`
+
+A promotion rule is created.
+
+### PROMOTION_RULE_UPDATED [#promotion-rule-updated]
+
+`PROMOTION_RULE_UPDATED`
+
+A promotion rule is updated.
+
+### PROMOTION_RULE_DELETED [#promotion-rule-deleted]
+
+`PROMOTION_RULE_DELETED`
+
+A promotion rule is deleted.
+
+### INVOICE_REQUESTED [#invoice-requested]
+
+`INVOICE_REQUESTED`
+
+An invoice for order requested.
+
+### INVOICE_DELETED [#invoice-deleted]
+
+`INVOICE_DELETED`
+
+An invoice is deleted.
+
+### INVOICE_SENT [#invoice-sent]
+
+`INVOICE_SENT`
+
+Invoice has been sent.
+
+### CUSTOMER_CREATED [#customer-created]
+
+`CUSTOMER_CREATED`
+
+A new customer account is created.
+
+### CUSTOMER_UPDATED [#customer-updated]
+
+`CUSTOMER_UPDATED`
+
+A customer account is updated.
+
+### CUSTOMER_DELETED [#customer-deleted]
+
+`CUSTOMER_DELETED`
+
+A customer account is deleted.
+
+### CUSTOMER_METADATA_UPDATED [#customer-metadata-updated]
+
+`CUSTOMER_METADATA_UPDATED`
+
+A customer account metadata is updated.
+
+### CUSTOMER_TYPE_CREATED [#customer-type-created]
+
+`CUSTOMER_TYPE_CREATED`
+
+A new customer type is created.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### CUSTOMER_TYPE_UPDATED [#customer-type-updated]
+
+`CUSTOMER_TYPE_UPDATED`
+
+A customer type is updated.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### CUSTOMER_TYPE_DELETED [#customer-type-deleted]
+
+`CUSTOMER_TYPE_DELETED`
+
+A customer type is deleted.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### COLLECTION_CREATED [#collection-created]
+
+`COLLECTION_CREATED`
+
+A new collection is created.
+
+### COLLECTION_UPDATED [#collection-updated]
+
+`COLLECTION_UPDATED`
+
+A collection is updated.
+
+### COLLECTION_DELETED [#collection-deleted]
+
+`COLLECTION_DELETED`
+
+A collection is deleted.
+
+### COLLECTION_METADATA_UPDATED [#collection-metadata-updated]
+
+`COLLECTION_METADATA_UPDATED`
+
+A collection metadata is updated.
+
+### PRODUCT_CREATED [#product-created]
+
+`PRODUCT_CREATED`
+
+A new product is created.
+
+### PRODUCT_UPDATED [#product-updated]
+
+`PRODUCT_UPDATED`
+
+A product is updated.
+
+### PRODUCT_DELETED [#product-deleted]
+
+`PRODUCT_DELETED`
+
+A product is deleted.
+
+### PRODUCT_METADATA_UPDATED [#product-metadata-updated]
+
+`PRODUCT_METADATA_UPDATED`
+
+A product metadata is updated.
+
+### PRODUCT_EXPORT_COMPLETED [#product-export-completed]
+
+`PRODUCT_EXPORT_COMPLETED`
+
+A product export is completed.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### PRODUCT_MEDIA_CREATED [#product-media-created]
+
+`PRODUCT_MEDIA_CREATED`
+
+A new product media is created.
+
+### PRODUCT_MEDIA_UPDATED [#product-media-updated]
+
+`PRODUCT_MEDIA_UPDATED`
+
+A product media is updated.
+
+### PRODUCT_MEDIA_DELETED [#product-media-deleted]
+
+`PRODUCT_MEDIA_DELETED`
+
+A product media is deleted.
+
+### PRODUCT_VARIANT_CREATED [#product-variant-created]
+
+`PRODUCT_VARIANT_CREATED`
+
+A new product variant is created.
+
+### PRODUCT_VARIANT_UPDATED [#product-variant-updated]
+
+`PRODUCT_VARIANT_UPDATED`
+
+A product variant is updated.
+
+### PRODUCT_VARIANT_DELETED [#product-variant-deleted]
+
+`PRODUCT_VARIANT_DELETED`
+
+A product variant is deleted. Warning: this event will not be executed when parent product has been deleted. Check PRODUCT_DELETED.
+
+### PRODUCT_VARIANT_METADATA_UPDATED [#product-variant-metadata-updated]
+
+`PRODUCT_VARIANT_METADATA_UPDATED`
+
+A product variant metadata is updated.
+
+### PRODUCT_VARIANT_OUT_OF_STOCK [#product-variant-out-of-stock]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK`
+
+A product variant is out of stock.
+
+### PRODUCT_VARIANT_BACK_IN_STOCK [#product-variant-back-in-stock]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK`
+
+A product variant is back in stock.
+
+### PRODUCT_VARIANT_STOCK_UPDATED [#product-variant-stock-updated]
+
+`PRODUCT_VARIANT_STOCK_UPDATED`
+
+A product variant stock is updated
+
+### PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL [#product-variant-out-of-stock-in-channel]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL`
+
+A product variant becomes out of stock across all non click-and-collect warehouses in a channel. 
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+### PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL [#product-variant-back-in-stock-in-channel]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL`
+
+A product variant becomes available again across non click-and-collect warehouses in a channel. 
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+### PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT [#product-variant-out-of-stock-for-click-and-collect]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT`
+
+A product variant becomes out of stock across all click-and-collect warehouses in a channel. 
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+### PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT [#product-variant-back-in-stock-for-click-and-collect]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT`
+
+A product variant becomes available again across click-and-collect warehouses in a channel. 
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+### PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED [#product-variant-discounted-price-updated]
+
+`PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED`
+
+
+
+### CHECKOUT_CREATED [#checkout-created]
+
+`CHECKOUT_CREATED`
+
+A new checkout is created.
+
+### CHECKOUT_UPDATED [#checkout-updated]
+
+`CHECKOUT_UPDATED`
+
+A checkout is updated. It also triggers all updates related to the checkout.
+
+### CHECKOUT_FULLY_AUTHORIZED [#checkout-fully-authorized]
+
+`CHECKOUT_FULLY_AUTHORIZED`
+
+A checkout was fully authorized (its `authorizeStatus` is `FULL`).
+
+This event is emitted only for checkouts whose payments are processed through the Transaction API.
+
+### CHECKOUT_FULLY_PAID [#checkout-fully-paid]
+
+`CHECKOUT_FULLY_PAID`
+
+A checkout was fully paid (its `chargeStatus` is `FULL` or `OVERCHARGED`). This event is not sent if payments are only authorized but not fully charged.
+
+This event is emitted only for checkouts whose payments are processed through the Transaction API.
+
+### CHECKOUT_METADATA_UPDATED [#checkout-metadata-updated]
+
+`CHECKOUT_METADATA_UPDATED`
+
+A checkout metadata is updated.
+
+### NOTIFY_USER [#notify-user]
+
+`NOTIFY_USER`
+
+User notification triggered.
+
+:::warning[Deprecated]
+See the docs for more details about migrating from NOTIFY_USER to other events: https://docs.saleor.io/upgrade-guides/core/3-16-to-3-17#migrating-from-notify_user
+:::
+
+
+### PAGE_CREATED [#page-created]
+
+`PAGE_CREATED`
+
+A new page is created.
+
+### PAGE_UPDATED [#page-updated]
+
+`PAGE_UPDATED`
+
+A page is updated.
+
+### PAGE_DELETED [#page-deleted]
+
+`PAGE_DELETED`
+
+A page is deleted.
+
+### PAGE_TYPE_CREATED [#page-type-created]
+
+`PAGE_TYPE_CREATED`
+
+A new page type is created.
+
+### PAGE_TYPE_UPDATED [#page-type-updated]
+
+`PAGE_TYPE_UPDATED`
+
+A page type is updated.
+
+### PAGE_TYPE_DELETED [#page-type-deleted]
+
+`PAGE_TYPE_DELETED`
+
+A page type is deleted.
+
+### PERMISSION_GROUP_CREATED [#permission-group-created]
+
+`PERMISSION_GROUP_CREATED`
+
+A new permission group is created.
+
+### PERMISSION_GROUP_UPDATED [#permission-group-updated]
+
+`PERMISSION_GROUP_UPDATED`
+
+A permission group is updated.
+
+### PERMISSION_GROUP_DELETED [#permission-group-deleted]
+
+`PERMISSION_GROUP_DELETED`
+
+A permission group is deleted.
+
+### SHIPPING_PRICE_CREATED [#shipping-price-created]
+
+`SHIPPING_PRICE_CREATED`
+
+A new shipping price is created.
+
+### SHIPPING_PRICE_UPDATED [#shipping-price-updated]
+
+`SHIPPING_PRICE_UPDATED`
+
+A shipping price is updated.
+
+### SHIPPING_PRICE_DELETED [#shipping-price-deleted]
+
+`SHIPPING_PRICE_DELETED`
+
+A shipping price is deleted.
+
+### SHIPPING_ZONE_CREATED [#shipping-zone-created]
+
+`SHIPPING_ZONE_CREATED`
+
+A new shipping zone is created.
+
+### SHIPPING_ZONE_UPDATED [#shipping-zone-updated]
+
+`SHIPPING_ZONE_UPDATED`
+
+A shipping zone is updated.
+
+### SHIPPING_ZONE_DELETED [#shipping-zone-deleted]
+
+`SHIPPING_ZONE_DELETED`
+
+A shipping zone is deleted.
+
+### SHIPPING_ZONE_METADATA_UPDATED [#shipping-zone-metadata-updated]
+
+`SHIPPING_ZONE_METADATA_UPDATED`
+
+A shipping zone metadata is updated.
+
+### STAFF_CREATED [#staff-created]
+
+`STAFF_CREATED`
+
+A new staff user is created.
+
+### STAFF_UPDATED [#staff-updated]
+
+`STAFF_UPDATED`
+
+A staff user is updated.
+
+### STAFF_DELETED [#staff-deleted]
+
+`STAFF_DELETED`
+
+A staff user is deleted.
+
+### STAFF_SET_PASSWORD_REQUESTED [#staff-set-password-requested]
+
+`STAFF_SET_PASSWORD_REQUESTED`
+
+Setting a new password for the staff account is requested.
+
+### TRANSACTION_ITEM_METADATA_UPDATED [#transaction-item-metadata-updated]
+
+`TRANSACTION_ITEM_METADATA_UPDATED`
+
+Transaction item metadata is updated.
+
+### TRANSLATION_CREATED [#translation-created]
+
+`TRANSLATION_CREATED`
+
+A new translation is created.
+
+### TRANSLATION_UPDATED [#translation-updated]
+
+`TRANSLATION_UPDATED`
+
+A translation is updated.
+
+### WAREHOUSE_CREATED [#warehouse-created]
+
+`WAREHOUSE_CREATED`
+
+A new warehouse created.
+
+### WAREHOUSE_UPDATED [#warehouse-updated]
+
+`WAREHOUSE_UPDATED`
+
+A warehouse is updated.
+
+### WAREHOUSE_DELETED [#warehouse-deleted]
+
+`WAREHOUSE_DELETED`
+
+A warehouse is deleted.
+
+### WAREHOUSE_METADATA_UPDATED [#warehouse-metadata-updated]
+
+`WAREHOUSE_METADATA_UPDATED`
+
+A warehouse metadata is updated.
+
+### VOUCHER_CREATED [#voucher-created]
+
+`VOUCHER_CREATED`
+
+A new voucher created.
+
+### VOUCHER_UPDATED [#voucher-updated]
+
+`VOUCHER_UPDATED`
+
+A voucher is updated.
+
+### VOUCHER_DELETED [#voucher-deleted]
+
+`VOUCHER_DELETED`
+
+A voucher is deleted.
+
+### VOUCHER_CODES_CREATED [#voucher-codes-created]
+
+`VOUCHER_CODES_CREATED`
+
+
+
+### VOUCHER_CODES_DELETED [#voucher-codes-deleted]
+
+`VOUCHER_CODES_DELETED`
+
+
+
+### VOUCHER_METADATA_UPDATED [#voucher-metadata-updated]
+
+`VOUCHER_METADATA_UPDATED`
+
+A voucher metadata is updated.
+
+### VOUCHER_CODE_EXPORT_COMPLETED [#voucher-code-export-completed]
+
+`VOUCHER_CODE_EXPORT_COMPLETED`
+
+A voucher code export is completed.
+
+
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### OBSERVABILITY [#observability]
+
+`OBSERVABILITY`
+
+An observability event is created.
+
+:::warning[Deprecated]
+The observability feature is no longer supported. This event will be removed in Saleor 3.24.
+:::
+
+
+### THUMBNAIL_CREATED [#thumbnail-created]
+
+`THUMBNAIL_CREATED`
+
+A thumbnail is created.
+
+### SHOP_METADATA_UPDATED [#shop-metadata-updated]
+
+`SHOP_METADATA_UPDATED`
+
+Shop metadata is updated.
+
+### PAYMENT_LIST_GATEWAYS [#payment-list-gateways]
+
+`PAYMENT_LIST_GATEWAYS`
+
+Listing available payment gateways.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_AUTHORIZE [#payment-authorize]
+
+`PAYMENT_AUTHORIZE`
+
+Authorize payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_CAPTURE [#payment-capture]
+
+`PAYMENT_CAPTURE`
+
+Capture payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_REFUND [#payment-refund]
+
+`PAYMENT_REFUND`
+
+Refund payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_VOID [#payment-void]
+
+`PAYMENT_VOID`
+
+Void payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_CONFIRM [#payment-confirm]
+
+`PAYMENT_CONFIRM`
+
+Confirm payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### PAYMENT_PROCESS [#payment-process]
+
+`PAYMENT_PROCESS`
+
+Process payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### CHECKOUT_CALCULATE_TAXES [#checkout-calculate-taxes]
+
+`CHECKOUT_CALCULATE_TAXES`
+
+Event called for checkout tax calculation.
+
+### ORDER_CALCULATE_TAXES [#order-calculate-taxes]
+
+`ORDER_CALCULATE_TAXES`
+
+Event called for order tax calculation.
+
+### TRANSACTION_CHARGE_REQUESTED [#transaction-charge-requested]
+
+`TRANSACTION_CHARGE_REQUESTED`
+
+Event called when charge has been requested for transaction.
+
+### TRANSACTION_REFUND_REQUESTED [#transaction-refund-requested]
+
+`TRANSACTION_REFUND_REQUESTED`
+
+Event called when refund has been requested for transaction.
+
+### TRANSACTION_CANCELATION_REQUESTED [#transaction-cancelation-requested]
+
+`TRANSACTION_CANCELATION_REQUESTED`
+
+Event called when cancel has been requested for transaction.
+
+### SHIPPING_LIST_METHODS_FOR_CHECKOUT [#shipping-list-methods-for-checkout]
+
+`SHIPPING_LIST_METHODS_FOR_CHECKOUT`
+
+Fetch external shipping methods for checkout.
+
+### CHECKOUT_FILTER_SHIPPING_METHODS [#checkout-filter-shipping-methods]
+
+`CHECKOUT_FILTER_SHIPPING_METHODS`
+
+Filter shipping methods for checkout.
+
+### ORDER_FILTER_SHIPPING_METHODS [#order-filter-shipping-methods]
+
+`ORDER_FILTER_SHIPPING_METHODS`
+
+Filter shipping methods for order.
+
+### PAYMENT_GATEWAY_INITIALIZE_SESSION [#payment-gateway-initialize-session]
+
+`PAYMENT_GATEWAY_INITIALIZE_SESSION`
+
+
+
+### TRANSACTION_INITIALIZE_SESSION [#transaction-initialize-session]
+
+`TRANSACTION_INITIALIZE_SESSION`
+
+
+
+### TRANSACTION_PROCESS_SESSION [#transaction-process-session]
+
+`TRANSACTION_PROCESS_SESSION`
+
+
+
+### LIST_STORED_PAYMENT_METHODS [#list-stored-payment-methods]
+
+`LIST_STORED_PAYMENT_METHODS`
+
+
+
+### STORED_PAYMENT_METHOD_DELETE_REQUESTED [#stored-payment-method-delete-requested]
+
+`STORED_PAYMENT_METHOD_DELETE_REQUESTED`
+
+
+
+### PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION [#payment-gateway-initialize-tokenization-session]
+
+`PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION`
+
+
+
+### PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION [#payment-method-initialize-tokenization-session]
+
+`PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION`
+
+
+
+### PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION [#payment-method-process-tokenization-session]
+
+`PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION`
+
+
+
+## Used by
+
+- [EventDeliveryFilterInput (inputs)](/api-reference/miscellaneous/inputs/event-delivery-filter-input)
+- [EventDelivery (objects)](/api-reference/miscellaneous/objects/event-delivery)
+- [WebhookCreateInput (inputs)](/api-reference/webhooks/inputs/webhook-create-input)
+- [WebhookUpdateInput (inputs)](/api-reference/webhooks/inputs/webhook-update-input)
+- [WebhookEvent (objects)](/api-reference/webhooks/objects/webhook-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

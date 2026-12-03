@@ -1,0 +1,66 @@
+---
+title: ReturnReasonReferenceTypeClear Object
+seo:
+  title: ReturnReasonReferenceTypeClear Object
+  description: 'Object: ReturnReasonReferenceTypeClear Object'
+slug: api-reference/orders/objects/return-reason-reference-type-clear
+sidebar:
+  label: ReturnReasonReferenceTypeClear
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-08-10'
+---
+
+Updates ReturnSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to return mutations is no longer accepted and will raise error.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+type ReturnReasonReferenceTypeClear {
+  returnSettings: ReturnSettings
+  returnSettingsErrors: [ReturnReasonReferenceTypeClearError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ReturnReasonReferenceTypeClearError!]!
+}
+```
+
+
+## Fields
+
+### returnSettings [#return-settings]
+
+**`returnSettings`** · [`ReturnSettings`](/api-reference/orders/objects/return-settings)
+
+Return settings.
+### returnSettingsErrors [#return-settings-errors]
+
+**`returnSettingsErrors`** · [`[ReturnReasonReferenceTypeClearError!]!`](/api-reference/shop/objects/return-reason-reference-type-clear-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ReturnReasonReferenceTypeClearError!]!`](/api-reference/shop/objects/return-reason-reference-type-clear-error)
+
+
+
+## Used by
+
+- [returnReasonReferenceClear (mutations)](/api-reference/orders/mutations/return-reason-reference-clear)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,56 @@
+---
+title: appsInstallations Query
+seo:
+  title: appsInstallations Query
+  description: 'Query: appsInstallations Query'
+slug: api-reference/apps/queries/apps-installations
+sidebar:
+  label: appsInstallations
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+List of all apps installations
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+appsInstallations: [AppInstallation!]!
+```
+
+## Returns
+
+[`[AppInstallation!]!`](/api-reference/apps/objects/app-installation)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppInstallation implements Node & Job {
+  id: ID!
+  status: JobStatusEnum!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  message: String
+  appName: String!
+  manifestUrl: String!
+  brand: AppBrand
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

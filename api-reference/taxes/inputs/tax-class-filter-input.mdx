@@ -1,0 +1,49 @@
+---
+title: TaxClassFilterInput Input Type
+seo:
+  title: TaxClassFilterInput Input Type
+  description: TaxClassFilterInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-class-filter-input
+sidebar:
+  label: TaxClassFilterInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxClassFilterInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  countries: [CountryCode!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### countries [#countries]
+
+**`countries`** · [`[CountryCode!]`](/api-reference/miscellaneous/enums/country-code)
+
+
+
+## Used by
+
+- [taxClasses (queries)](/api-reference/taxes/queries/tax-classes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

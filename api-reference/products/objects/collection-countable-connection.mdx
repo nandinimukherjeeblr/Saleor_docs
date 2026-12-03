@@ -1,0 +1,55 @@
+---
+title: CollectionCountableConnection Object
+seo:
+  title: CollectionCountableConnection Object
+  description: 'Object: CollectionCountableConnection Object'
+slug: api-reference/products/objects/collection-countable-connection
+sidebar:
+  label: CollectionCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents a connection to a list of collections.
+
+
+
+```graphql
+type CollectionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CollectionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[CollectionCountableEdge!]!`](/api-reference/products/objects/collection-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [collections (queries)](/api-reference/products/queries/collections)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,38 @@
+---
+title: Decimal Scalar
+seo:
+  title: Decimal Scalar
+  description: 'Scalar: Decimal Scalar'
+slug: api-reference/miscellaneous/scalars/decimal
+sidebar:
+  label: Decimal
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Custom Decimal implementation.
+
+Returns Decimal as a float in the API,
+parses float to the Decimal on the way back.
+
+
+
+```graphql
+scalar Decimal
+```
+
+
+## Used by
+
+- [giftCardBalanceAdjust (mutations)](/api-reference/gift-cards/mutations/gift-card-balance-adjust)
+- [DecimalFilterInput (inputs)](/api-reference/miscellaneous/inputs/decimal-filter-input)
+- [DecimalRangeInput (inputs)](/api-reference/miscellaneous/inputs/decimal-range-input)
+- [OrderGrantRefundCreateInput (inputs)](/api-reference/orders/inputs/order-grant-refund-create-input)
+- [OrderGrantRefundUpdateInput (inputs)](/api-reference/orders/inputs/order-grant-refund-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

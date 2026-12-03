@@ -1,0 +1,53 @@
+---
+title: TaxClassDelete Object
+seo:
+  title: TaxClassDelete Object
+  description: 'Object: TaxClassDelete Object'
+slug: api-reference/taxes/objects/tax-class-delete
+sidebar:
+  label: TaxClassDelete
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Deletes a tax class. After deleting the tax class any products, product types or shipping methods using it are updated to use the default tax class. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxClassDelete {
+  errors: [TaxClassDeleteError!]!
+  taxClass: TaxClass
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TaxClassDeleteError!]!`](/api-reference/taxes/objects/tax-class-delete-error)
+
+
+### taxClass [#tax-class]
+
+**`taxClass`** · [`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+
+
+## Used by
+
+- [taxClassDelete (mutations)](/api-reference/taxes/mutations/tax-class-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

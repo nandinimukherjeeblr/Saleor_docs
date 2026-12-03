@@ -1,0 +1,47 @@
+---
+title: ContainsFilterInput Input Type
+seo:
+  title: ContainsFilterInput Input Type
+  description: 'Input Type: ContainsFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/contains-filter-input
+sidebar:
+  label: ContainsFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for fields that can contain multiple values.
+
+
+
+```graphql
+input ContainsFilterInput {
+  containsAny: [String!]
+  containsAll: [String!]
+}
+```
+
+
+## Fields
+
+### containsAny [#contains-any]
+
+**`containsAny`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The field contains at least one of the specified values.
+### containsAll [#contains-all]
+
+**`containsAll`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The field contains all of the specified values.
+
+## Used by
+
+- [AssignedAttributeReferenceInput (inputs)](/api-reference/miscellaneous/inputs/assigned-attribute-reference-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

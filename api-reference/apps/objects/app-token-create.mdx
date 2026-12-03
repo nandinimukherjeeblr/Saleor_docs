@@ -1,0 +1,70 @@
+---
+title: AppTokenCreate Object
+seo:
+  title: AppTokenCreate Object
+  description: 'Object: AppTokenCreate Object'
+slug: api-reference/apps/objects/app-token-create
+sidebar:
+  label: AppTokenCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Creates a new token. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+type AppTokenCreate {
+  authToken: String
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appToken: AppToken
+}
+```
+
+
+## Fields
+
+### authToken [#auth-token]
+
+**`authToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The newly created authentication token.
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### appToken [#app-token]
+
+**`appToken`** · [`AppToken`](/api-reference/apps/objects/app-token)
+
+
+
+## Used by
+
+- [appTokenCreate (mutations)](/api-reference/apps/mutations/app-token-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

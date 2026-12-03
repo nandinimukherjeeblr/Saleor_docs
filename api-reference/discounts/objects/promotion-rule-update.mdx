@@ -1,0 +1,64 @@
+---
+title: PromotionRuleUpdate Object
+seo:
+  title: PromotionRuleUpdate Object
+  description: 'Object: PromotionRuleUpdate Object'
+slug: api-reference/discounts/objects/promotion-rule-update
+sidebar:
+  label: PromotionRuleUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Updates an existing promotion rule. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_RULE_UPDATED (async): A promotion rule was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_RULE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type PromotionRuleUpdate {
+  errors: [PromotionRuleUpdateError!]!
+  promotionRule: PromotionRule
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[PromotionRuleUpdateError!]!`](/api-reference/miscellaneous/objects/promotion-rule-update-error)
+
+
+### promotionRule [#promotion-rule]
+
+**`promotionRule`** · [`PromotionRule`](/api-reference/discounts/objects/promotion-rule)
+
+
+
+## Used by
+
+- [promotionRuleUpdate (mutations)](/api-reference/discounts/mutations/promotion-rule-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

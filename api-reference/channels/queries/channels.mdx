@@ -1,0 +1,69 @@
+---
+title: channels Query
+seo:
+  title: channels Query
+  description: 'Query: channels Query'
+slug: api-reference/channels/queries/channels
+sidebar:
+  label: channels
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+List of all channels.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+channels: [Channel!]
+```
+
+## Returns
+
+[`[Channel!]`](/api-reference/channels/objects/channel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Channel implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  slug: String!
+  name: String!
+  isActive: Boolean!
+  currencyCode: String!
+  hasOrders: Boolean!
+  defaultCountry: CountryDisplay!
+  warehouses: [Warehouse!]!
+  countries: [CountryDisplay!]
+  availableShippingMethodsPerCountry(countries: [CountryCode!]): [ShippingMethodsPerCountry!]
+  stockSettings: StockSettings!
+  orderSettings: OrderSettings!
+  checkoutSettings: CheckoutSettings!
+  paymentSettings: PaymentSettings!
+  taxConfiguration: TaxConfiguration!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

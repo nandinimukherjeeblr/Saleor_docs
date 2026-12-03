@@ -1,0 +1,81 @@
+---
+title: SaleSortField Enum
+seo:
+  title: SaleSortField Enum
+  description: SaleSortField Enum - no description
+slug: api-reference/discounts/enums/sale-sort-field
+sidebar:
+  label: SaleSortField
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum SaleSortField {
+  NAME
+  START_DATE
+  END_DATE
+  VALUE
+  TYPE
+  CREATED_AT
+  LAST_MODIFIED_AT
+}
+```
+
+
+## Values
+
+### NAME [#name]
+
+`NAME`
+
+Sort sales by name.
+
+### START_DATE [#start-date]
+
+`START_DATE`
+
+Sort sales by start date.
+
+### END_DATE [#end-date]
+
+`END_DATE`
+
+Sort sales by end date.
+
+### VALUE [#value]
+
+`VALUE`
+
+Sort sales by value.
+
+This option requires a channel filter to work as the values can vary between channels.
+
+### TYPE [#type]
+
+`TYPE`
+
+Sort sales by type.
+
+### CREATED_AT [#created-at]
+
+`CREATED_AT`
+
+Sort sales by creation date.
+
+### LAST_MODIFIED_AT [#last-modified-at]
+
+`LAST_MODIFIED_AT`
+
+Sort sales by last modification date.
+
+## Used by
+
+- [SaleSortingInput (inputs)](/api-reference/discounts/inputs/sale-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

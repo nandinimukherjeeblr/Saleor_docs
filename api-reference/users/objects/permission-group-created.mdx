@@ -1,0 +1,65 @@
+---
+title: PermissionGroupCreated Object
+seo:
+  title: PermissionGroupCreated Object
+  description: 'Object: PermissionGroupCreated Object'
+slug: api-reference/users/objects/permission-group-created
+sidebar:
+  label: PermissionGroupCreated
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Event sent when new permission group is created.
+
+
+
+```graphql
+type PermissionGroupCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  permissionGroup: Group
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### permissionGroup [#permission-group]
+
+**`permissionGroup`** · [`Group`](/api-reference/users/objects/group)
+
+The permission group the event relates to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

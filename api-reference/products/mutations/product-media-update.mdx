@@ -1,0 +1,66 @@
+---
+title: productMediaUpdate Mutation
+seo:
+  title: productMediaUpdate Mutation
+  description: 'Mutation: productMediaUpdate Mutation'
+slug: api-reference/products/mutations/product-media-update
+sidebar:
+  label: productMediaUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates a product media. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productMediaUpdate(id: ID!, input: ProductMediaUpdateInput!): ProductMediaUpdate
+```
+
+## Returns
+
+[`ProductMediaUpdate`](/api-reference/products/objects/product-media-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductMediaUpdate {
+  product: Product
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product media to update.
+
+### input [#input]
+
+**`input`** · [`ProductMediaUpdateInput!`](/api-reference/products/inputs/product-media-update-input)
+
+Fields required to update a product media.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

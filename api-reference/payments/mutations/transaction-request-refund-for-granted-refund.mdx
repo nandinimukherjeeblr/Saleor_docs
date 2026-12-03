@@ -1,0 +1,70 @@
+---
+title: transactionRequestRefundForGrantedRefund Mutation
+seo:
+  title: transactionRequestRefundForGrantedRefund Mutation
+  description: 'Mutation: transactionRequestRefundForGrantedRefund Mutation'
+slug: api-reference/payments/mutations/transaction-request-refund-for-granted-refund
+sidebar:
+  label: transactionRequestRefundForGrantedRefund
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Request a refund for payment transaction based on granted refund. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="HANDLE_PAYMENTS" />
+
+
+
+
+
+```graphql
+transactionRequestRefundForGrantedRefund(grantedRefundId: ID!, id: ID, token: UUID): TransactionRequestRefundForGrantedRefund
+```
+
+## Returns
+
+[`TransactionRequestRefundForGrantedRefund`](/api-reference/payments/objects/transaction-request-refund-for-granted-refund)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TransactionRequestRefundForGrantedRefund {
+  transaction: TransactionItem
+  errors: [TransactionRequestRefundForGrantedRefundError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### grantedRefundId [#granted-refund-id]
+
+**`grantedRefundId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the granted refund.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the transaction. One of field id or token is required, if `transactionItem` is not already assigned to the `orderGrantedRefund`. If `transactionItem` is already assigned to the grantedRefund the field will be ignored.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+The token of the transaction. One of field id or token is required, if `transactionItem` is not already assigned to the `orderGrantedRefund`. If `transactionItem` is already assigned to the grantedRefund the field will be ignored.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

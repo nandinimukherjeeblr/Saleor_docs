@@ -1,0 +1,64 @@
+---
+title: PageTypeUpdate Object
+seo:
+  title: PageTypeUpdate Object
+  description: 'Object: PageTypeUpdate Object'
+slug: api-reference/pages/objects/page-type-update
+sidebar:
+  label: PageTypeUpdate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Updates page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type PageTypeUpdate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### pageType [#page-type]
+
+**`pageType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+
+
+## Used by
+
+- [pageTypeUpdate (mutations)](/api-reference/pages/mutations/page-type-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

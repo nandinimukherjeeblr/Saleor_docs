@@ -1,0 +1,70 @@
+---
+title: saleBulkDelete Mutation
+seo:
+  title: saleBulkDelete Mutation
+  description: 'Mutation: saleBulkDelete Mutation'
+slug: api-reference/discounts/mutations/sale-bulk-delete
+sidebar:
+  label: saleBulkDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes sales. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_DELETED (async): A sale was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+saleBulkDelete(ids: [ID!]!): SaleBulkDelete
+```
+
+## Returns
+
+[`SaleBulkDelete`](/api-reference/discounts/objects/sale-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SaleBulkDelete {
+  count: Int!
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of sale IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: ExternalNotificationTriggerInput Input Type
+seo:
+  title: ExternalNotificationTriggerInput Input Type
+  description: ExternalNotificationTriggerInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/external-notification-trigger-input
+sidebar:
+  label: ExternalNotificationTriggerInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExternalNotificationTriggerInput {
+  ids: [ID!]!
+  extraPayload: JSONString
+  externalEventType: String!
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+The list of customers or orders node IDs that will be serialized and included in the notification payload.
+### extraPayload [#extra-payload]
+
+**`extraPayload`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Additional payload that will be merged with the one based on the business object ID.
+### externalEventType [#external-event-type]
+
+**`externalEventType`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+External event type. This field is passed to a plugin as an event type.
+
+## Used by
+
+- [externalNotificationTrigger (mutations)](/api-reference/deprecated/miscellaneous/mutations/external-notification-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,137 @@
+---
+title: Menu Object
+seo:
+  title: Menu Object
+  description: 'Object: Menu Object'
+slug: api-reference/menu/objects/menu
+sidebar:
+  label: Menu
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Represents a single menu - an object that is used to help navigate through the store.
+
+
+
+```graphql
+type Menu implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  slug: String!
+  items: [MenuItem!]
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the menu.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#menu-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#menu-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#menu-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#menu-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the menu.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the menu.
+### items [#items]
+
+**`items`** · [`[MenuItem!]`](/api-reference/menu/objects/menu-item)
+
+Menu items associated with this menu.
+
+## Used by
+
+- [AssignNavigation (objects)](/api-reference/menu/objects/assign-navigation)
+- [MenuCountableEdge (objects)](/api-reference/menu/objects/menu-countable-edge)
+- [MenuCreate (objects)](/api-reference/menu/objects/menu-create)
+- [MenuCreated (objects)](/api-reference/menu/objects/menu-created)
+- [MenuDelete (objects)](/api-reference/menu/objects/menu-delete)
+- [MenuDeleted (objects)](/api-reference/menu/objects/menu-deleted)
+- [MenuItem (objects)](/api-reference/menu/objects/menu-item)
+- [MenuItemMove (objects)](/api-reference/menu/objects/menu-item-move)
+- [MenuUpdate (objects)](/api-reference/menu/objects/menu-update)
+- [MenuUpdated (objects)](/api-reference/menu/objects/menu-updated)
+- [menu (queries)](/api-reference/menu/queries/menu)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

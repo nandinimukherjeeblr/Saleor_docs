@@ -1,0 +1,65 @@
+---
+title: assignNavigation Mutation
+seo:
+  title: assignNavigation Mutation
+  description: 'Mutation: assignNavigation Mutation'
+slug: api-reference/menu/mutations/assign-navigation
+sidebar:
+  label: assignNavigation
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Assigns storefront's navigation menus. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS,MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+assignNavigation(menu: ID, navigationType: NavigationType!): AssignNavigation
+```
+
+## Returns
+
+[`AssignNavigation`](/api-reference/menu/objects/assign-navigation)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AssignNavigation {
+  menu: Menu
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### menu [#menu]
+
+**`menu`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the menu.
+
+### navigationType [#navigation-type]
+
+**`navigationType`** · [`NavigationType!`](/api-reference/miscellaneous/enums/navigation-type)
+
+Type of the navigation bar to assign the menu to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

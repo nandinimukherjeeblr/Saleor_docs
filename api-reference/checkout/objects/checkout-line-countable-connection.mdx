@@ -1,0 +1,49 @@
+---
+title: CheckoutLineCountableConnection Object
+seo:
+  title: CheckoutLineCountableConnection Object
+  description: CheckoutLineCountableConnection Object - no description
+slug: api-reference/checkout/objects/checkout-line-countable-connection
+sidebar:
+  label: CheckoutLineCountableConnection
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CheckoutLineCountableConnection {
+  pageInfo: PageInfo!
+  edges: [CheckoutLineCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[CheckoutLineCountableEdge!]!`](/api-reference/checkout/objects/checkout-line-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [checkoutLines (queries)](/api-reference/checkout/queries/checkout-lines)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

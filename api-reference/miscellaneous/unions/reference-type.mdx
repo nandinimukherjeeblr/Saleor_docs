@@ -1,0 +1,38 @@
+---
+title: ReferenceType Union
+seo:
+  title: ReferenceType Union
+  description: 'Union: ReferenceType Union'
+slug: api-reference/miscellaneous/unions/reference-type
+sidebar:
+  label: ReferenceType
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+The reference types (product or page type) that are used to narrow down the choices of reference objects.
+ProductType applicable for reference attribute with `PRODUCT` or `PRODUCT_VARIANT` entity type.
+PageType applicable for reference attribute with `PAGE` entity type.
+
+
+
+```graphql
+union ReferenceType = ProductType | PageType
+```
+
+
+## Members
+
+- [`ProductType`](/api-reference/products/objects/product-type)
+- [`PageType`](/api-reference/pages/objects/page-type)
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

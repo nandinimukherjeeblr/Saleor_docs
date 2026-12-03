@@ -1,0 +1,42 @@
+---
+title: InvoiceFilterInput Input Type
+seo:
+  title: InvoiceFilterInput Input Type
+  description: 'Input Type: InvoiceFilterInput Input Type'
+slug: api-reference/orders/inputs/invoice-filter-input
+sidebar:
+  label: InvoiceFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for invoices.
+
+
+
+```graphql
+input InvoiceFilterInput {
+  createdAt: DateTimeRangeInput
+}
+```
+
+
+## Fields
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter invoices by creation date.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

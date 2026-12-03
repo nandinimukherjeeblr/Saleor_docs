@@ -1,0 +1,67 @@
+---
+title: PromotionRuleUpdateError Object
+seo:
+  title: PromotionRuleUpdateError Object
+  description: PromotionRuleUpdateError Object - no description
+slug: api-reference/miscellaneous/objects/promotion-rule-update-error
+sidebar:
+  label: PromotionRuleUpdateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionRuleUpdateError {
+  field: String
+  message: String
+  code: PromotionRuleUpdateErrorCode!
+  channels: [ID!]
+  giftsLimit: Int
+  giftsLimitExceedBy: Int
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PromotionRuleUpdateErrorCode!`](/api-reference/miscellaneous/enums/promotion-rule-update-error-code)
+
+The error code.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channel IDs which causes the error.
+### giftsLimit [#gifts-limit]
+
+**`giftsLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Limit of gifts assigned to promotion rule.
+### giftsLimitExceedBy [#gifts-limit-exceed-by]
+
+**`giftsLimitExceedBy`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Number of gifts defined for this promotion rule exceeding the limit.
+
+## Used by
+
+- [PromotionRuleUpdate (objects)](/api-reference/discounts/objects/promotion-rule-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

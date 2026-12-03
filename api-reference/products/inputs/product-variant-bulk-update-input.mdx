@@ -1,0 +1,122 @@
+---
+title: ProductVariantBulkUpdateInput Input Type
+seo:
+  title: ProductVariantBulkUpdateInput Input Type
+  description: 'Input Type: ProductVariantBulkUpdateInput Input Type'
+slug: api-reference/products/inputs/product-variant-bulk-update-input
+sidebar:
+  label: ProductVariantBulkUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+Input fields to update product variants.
+
+
+
+```graphql
+input ProductVariantBulkUpdateInput {
+  attributes: [BulkAttributeValueInput!]
+  sku: String
+  name: String
+  trackInventory: Boolean
+  weight: WeightScalar
+  preorder: PreorderSettingsInput @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  quantityLimitPerCustomer: Int
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  externalReference: String
+  stocks: ProductVariantStocksUpdateInput
+  channelListings: ProductVariantChannelListingUpdateInput
+  id: ID!
+}
+```
+
+
+## Fields
+
+### attributes [#attributes]
+
+**`attributes`** · [`[BulkAttributeValueInput!]`](/api-reference/products/inputs/bulk-attribute-value-input)
+
+List of attributes specific to this variant.
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Stock keeping unit.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Variant name.
+### trackInventory [#track-inventory]
+
+**`trackInventory`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if the inventory of this variant should be tracked. If false, the quantity won't change when customers buy this item. If the field is not provided, `Shop.trackInventoryByDefault` will be used.
+### weight [#weight]
+
+**`weight`** · [`WeightScalar`](/api-reference/miscellaneous/scalars/weight-scalar)
+
+Weight of the Product Variant.
+### preorder [#preorder]
+
+**`preorder`** · [`PreorderSettingsInput`](/api-reference/products/inputs/preorder-settings-input)
+
+Determines if variant is in preorder.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### quantityLimitPerCustomer [#quantity-limit-per-customer]
+
+**`quantityLimitPerCustomer`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Determines maximum quantity of `ProductVariant`,that can be bought in a single checkout.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the product variant metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the product variant private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this product variant.
+### stocks [#stocks]
+
+**`stocks`** · [`ProductVariantStocksUpdateInput`](/api-reference/products/inputs/product-variant-stocks-update-input)
+
+Stocks input.
+### channelListings [#channel-listings]
+
+**`channelListings`** · [`ProductVariantChannelListingUpdateInput`](/api-reference/products/inputs/product-variant-channel-listing-update-input)
+
+Channel listings input.
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product variant to update.
+
+## Used by
+
+- [productVariantBulkUpdate (mutations)](/api-reference/products/mutations/product-variant-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

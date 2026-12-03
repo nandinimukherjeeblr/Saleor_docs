@@ -1,0 +1,64 @@
+---
+title: ProductTranslate Object
+seo:
+  title: ProductTranslate Object
+  description: 'Object: ProductTranslate Object'
+slug: api-reference/products/objects/product-translate
+sidebar:
+  label: ProductTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type ProductTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  product: Product
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+
+## Used by
+
+- [productTranslate (mutations)](/api-reference/products/mutations/product-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

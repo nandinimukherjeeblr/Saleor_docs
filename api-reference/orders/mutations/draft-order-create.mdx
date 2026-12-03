@@ -1,0 +1,59 @@
+---
+title: draftOrderCreate Mutation
+seo:
+  title: draftOrderCreate Mutation
+  description: 'Mutation: draftOrderCreate Mutation'
+slug: api-reference/orders/mutations/draft-order-create
+sidebar:
+  label: draftOrderCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates a new draft order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+draftOrderCreate(input: DraftOrderCreateInput!): DraftOrderCreate
+```
+
+## Returns
+
+[`DraftOrderCreate`](/api-reference/orders/objects/draft-order-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type DraftOrderCreate {
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`DraftOrderCreateInput!`](/api-reference/orders/inputs/draft-order-create-input)
+
+Fields required to create an order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

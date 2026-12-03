@@ -1,0 +1,43 @@
+---
+title: EventDeliveryAttemptSortingInput Input Type
+seo:
+  title: EventDeliveryAttemptSortingInput Input Type
+  description: EventDeliveryAttemptSortingInput Input Type - no description
+slug: api-reference/webhooks/inputs/event-delivery-attempt-sorting-input
+sidebar:
+  label: EventDeliveryAttemptSortingInput
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+```graphql
+input EventDeliveryAttemptSortingInput {
+  direction: OrderDirection!
+  field: EventDeliveryAttemptSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort attempts.
+### field [#field]
+
+**`field`** · [`EventDeliveryAttemptSortField!`](/api-reference/webhooks/enums/event-delivery-attempt-sort-field)
+
+Sort attempts by the selected field.
+
+## Used by
+
+- [EventDelivery (objects)](/api-reference/miscellaneous/objects/event-delivery)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

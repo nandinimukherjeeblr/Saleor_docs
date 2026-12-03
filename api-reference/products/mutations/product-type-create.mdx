@@ -1,0 +1,59 @@
+---
+title: productTypeCreate Mutation
+seo:
+  title: productTypeCreate Mutation
+  description: 'Mutation: productTypeCreate Mutation'
+slug: api-reference/products/mutations/product-type-create
+sidebar:
+  label: productTypeCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productTypeCreate(input: ProductTypeInput!): ProductTypeCreate
+```
+
+## Returns
+
+[`ProductTypeCreate`](/api-reference/products/objects/product-type-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductTypeCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productType: ProductType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ProductTypeInput!`](/api-reference/products/inputs/product-type-input)
+
+Fields required to create a product type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

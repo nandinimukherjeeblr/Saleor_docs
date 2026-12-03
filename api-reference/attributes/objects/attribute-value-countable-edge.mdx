@@ -1,0 +1,43 @@
+---
+title: AttributeValueCountableEdge Object
+seo:
+  title: AttributeValueCountableEdge Object
+  description: AttributeValueCountableEdge Object - no description
+slug: api-reference/attributes/objects/attribute-value-countable-edge
+sidebar:
+  label: AttributeValueCountableEdge
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeValueCountableEdge {
+  node: AttributeValue!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`AttributeValue!`](/api-reference/attributes/objects/attribute-value)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [AttributeValueCountableConnection (objects)](/api-reference/attributes/objects/attribute-value-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

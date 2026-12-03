@@ -1,0 +1,75 @@
+---
+title: AppDeactivate Object
+seo:
+  title: AppDeactivate Object
+  description: 'Object: AppDeactivate Object'
+slug: api-reference/apps/objects/app-deactivate
+sidebar:
+  label: AppDeactivate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Deactivate the app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_STATUS_CHANGED (async): An app was deactivated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+type AppDeactivate {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### app [#app]
+
+**`app`** · [`App`](/api-reference/apps/objects/app)
+
+
+
+## Used by
+
+- [appDeactivate (mutations)](/api-reference/apps/mutations/app-deactivate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

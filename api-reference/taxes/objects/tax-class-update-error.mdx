@@ -1,0 +1,55 @@
+---
+title: TaxClassUpdateError Object
+seo:
+  title: TaxClassUpdateError Object
+  description: TaxClassUpdateError Object - no description
+slug: api-reference/taxes/objects/tax-class-update-error
+sidebar:
+  label: TaxClassUpdateError
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxClassUpdateError {
+  field: String
+  message: String
+  code: TaxClassUpdateErrorCode!
+  countryCodes: [String!]!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TaxClassUpdateErrorCode!`](/api-reference/taxes/enums/tax-class-update-error-code)
+
+The error code.
+### countryCodes [#country-codes]
+
+**`countryCodes`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+List of country codes for which the configuration is invalid.
+
+## Used by
+
+- [TaxClassUpdate (objects)](/api-reference/taxes/objects/tax-class-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

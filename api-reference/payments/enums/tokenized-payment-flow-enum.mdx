@@ -1,0 +1,47 @@
+---
+title: TokenizedPaymentFlowEnum Enum
+seo:
+  title: TokenizedPaymentFlowEnum Enum
+  description: 'Enum: TokenizedPaymentFlowEnum Enum'
+slug: api-reference/payments/enums/tokenized-payment-flow-enum
+sidebar:
+  label: TokenizedPaymentFlowEnum
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Represents possible tokenized payment flows that can be used to process payment.
+
+    The following flows are possible:
+    INTERACTIVE - Payment method can be used for 1 click checkout - it's prefilled in
+    checkout form (might require additional authentication from user)
+
+
+
+```graphql
+enum TokenizedPaymentFlowEnum {
+  INTERACTIVE
+}
+```
+
+
+## Values
+
+### INTERACTIVE [#interactive]
+
+`INTERACTIVE`
+
+
+
+## Used by
+
+- [paymentMethodInitializeTokenization (mutations)](/api-reference/payments/mutations/payment-method-initialize-tokenization)
+- [PaymentMethodInitializeTokenizationSession (objects)](/api-reference/payments/objects/payment-method-initialize-tokenization-session)
+- [StoredPaymentMethod (objects)](/api-reference/payments/objects/stored-payment-method)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

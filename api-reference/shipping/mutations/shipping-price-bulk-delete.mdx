@@ -1,0 +1,59 @@
+---
+title: shippingPriceBulkDelete Mutation
+seo:
+  title: shippingPriceBulkDelete Mutation
+  description: 'Mutation: shippingPriceBulkDelete Mutation'
+slug: api-reference/shipping/mutations/shipping-price-bulk-delete
+sidebar:
+  label: shippingPriceBulkDelete
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Deletes shipping prices. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingPriceBulkDelete(ids: [ID!]!): ShippingPriceBulkDelete
+```
+
+## Returns
+
+[`ShippingPriceBulkDelete`](/api-reference/shipping/objects/shipping-price-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingPriceBulkDelete {
+  count: Int!
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping price IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

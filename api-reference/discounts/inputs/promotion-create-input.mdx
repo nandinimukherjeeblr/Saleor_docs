@@ -1,0 +1,77 @@
+---
+title: PromotionCreateInput Input Type
+seo:
+  title: PromotionCreateInput Input Type
+  description: PromotionCreateInput Input Type - no description
+slug: api-reference/discounts/inputs/promotion-create-input
+sidebar:
+  label: PromotionCreateInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionCreateInput {
+  description: JSON
+  startDate: DateTime
+  endDate: DateTime
+  externalReference: String
+  name: String!
+  type: PromotionTypeEnum!
+  rules: [PromotionRuleInput!]
+}
+```
+
+
+## Fields
+
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Promotion description.
+### startDate [#start-date]
+
+**`startDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The start date of the promotion in ISO 8601 format.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The end date of the promotion in ISO 8601 format.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this promotion.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Promotion name.
+### type [#type]
+
+**`type`** · [`PromotionTypeEnum!`](/api-reference/discounts/enums/promotion-type-enum)
+
+Defines the promotion type. Implicate the required promotion rules predicate type and whether the promotion rules will give the catalogue or order discount. 
+
+
+### rules [#rules]
+
+**`rules`** · [`[PromotionRuleInput!]`](/api-reference/discounts/inputs/promotion-rule-input)
+
+List of promotion rules.
+
+## Used by
+
+- [promotionCreate (mutations)](/api-reference/discounts/mutations/promotion-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

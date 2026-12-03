@@ -1,0 +1,64 @@
+---
+title: StoredPaymentMethodRequestDelete Object
+seo:
+  title: StoredPaymentMethodRequestDelete Object
+  description: 'Object: StoredPaymentMethodRequestDelete Object'
+slug: api-reference/payments/objects/stored-payment-method-request-delete
+sidebar:
+  label: StoredPaymentMethodRequestDelete
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Request to delete a stored payment method on payment provider side. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- STORED_PAYMENT_METHOD_DELETE_REQUESTED (sync): The customer requested to delete a payment method.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [STORED_PAYMENT_METHOD_DELETE_REQUESTED])
+```
+
+
+
+```graphql
+type StoredPaymentMethodRequestDelete {
+  result: StoredPaymentMethodRequestDeleteResult!
+  errors: [PaymentMethodRequestDeleteError!]!
+}
+```
+
+
+## Fields
+
+### result [#result]
+
+**`result`** · [`StoredPaymentMethodRequestDeleteResult!`](/api-reference/payments/enums/stored-payment-method-request-delete-result)
+
+The result of deleting a stored payment method.
+### errors [#errors]
+
+**`errors`** · [`[PaymentMethodRequestDeleteError!]!`](/api-reference/payments/objects/payment-method-request-delete-error)
+
+
+
+## Used by
+
+- [storedPaymentMethodRequestDelete (mutations)](/api-reference/payments/mutations/stored-payment-method-request-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

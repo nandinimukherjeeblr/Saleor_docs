@@ -1,0 +1,63 @@
+---
+title: CheckoutSortField Enum
+seo:
+  title: CheckoutSortField Enum
+  description: CheckoutSortField Enum - no description
+slug: api-reference/checkout/enums/checkout-sort-field
+sidebar:
+  label: CheckoutSortField
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+```graphql
+enum CheckoutSortField {
+  CREATION_DATE
+  CUSTOMER
+  PAYMENT @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  RANK
+}
+```
+
+
+## Values
+
+### CREATION_DATE [#creation-date]
+
+`CREATION_DATE`
+
+Sort checkouts by creation date.
+
+### CUSTOMER [#customer]
+
+`CUSTOMER`
+
+Sort checkouts by customer.
+
+### PAYMENT [#payment]
+
+`PAYMENT`
+
+Sort checkouts by payment.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+### RANK [#rank]
+
+`RANK`
+
+Sort checkouts by rank. Note: This option is available only with the `search` filter.
+
+## Used by
+
+- [CheckoutSortingInput (inputs)](/api-reference/checkout/inputs/checkout-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

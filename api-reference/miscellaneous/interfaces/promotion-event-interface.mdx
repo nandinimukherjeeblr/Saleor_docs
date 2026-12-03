@@ -1,0 +1,63 @@
+---
+title: PromotionEventInterface Interface
+seo:
+  title: PromotionEventInterface Interface
+  description: PromotionEventInterface Interface - no description
+slug: api-reference/miscellaneous/interfaces/promotion-event-interface
+sidebar:
+  label: PromotionEventInterface
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+interface PromotionEventInterface {
+  id: ID!
+  date: DateTime!
+  type: PromotionEventsEnum!
+  createdBy: UserOrApp
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`PromotionCreatedEvent`](/api-reference/discounts/objects/promotion-created-event), [`PromotionUpdatedEvent`](/api-reference/discounts/objects/promotion-updated-event), [`PromotionStartedEvent`](/api-reference/discounts/objects/promotion-started-event), [`PromotionEndedEvent`](/api-reference/discounts/objects/promotion-ended-event), [`PromotionRuleCreatedEvent`](/api-reference/discounts/objects/promotion-rule-created-event), [`PromotionRuleUpdatedEvent`](/api-reference/discounts/objects/promotion-rule-updated-event), [`PromotionRuleDeletedEvent`](/api-reference/discounts/objects/promotion-rule-deleted-event)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### date [#date]
+
+**`date`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when event happened.
+### type [#type]
+
+**`type`** · [`PromotionEventsEnum!`](/api-reference/discounts/enums/promotion-events-enum)
+
+Promotion event type.
+### createdBy [#created-by]
+
+**`createdBy`** · [`UserOrApp`](/api-reference/miscellaneous/unions/user-or-app)
+
+User or App that created the promotion event. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF,MANAGE_APPS,OWNER" />
+
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

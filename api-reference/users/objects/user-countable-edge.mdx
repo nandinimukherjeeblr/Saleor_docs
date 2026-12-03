@@ -1,0 +1,43 @@
+---
+title: UserCountableEdge Object
+seo:
+  title: UserCountableEdge Object
+  description: UserCountableEdge Object - no description
+slug: api-reference/users/objects/user-countable-edge
+sidebar:
+  label: UserCountableEdge
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+type UserCountableEdge {
+  node: User!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`User!`](/api-reference/users/objects/user)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [UserCountableConnection (objects)](/api-reference/users/objects/user-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

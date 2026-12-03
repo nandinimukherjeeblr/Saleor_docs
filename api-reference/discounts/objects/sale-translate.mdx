@@ -1,0 +1,64 @@
+---
+title: SaleTranslate Object
+seo:
+  title: SaleTranslate Object
+  description: 'Object: SaleTranslate Object'
+slug: api-reference/discounts/objects/sale-translate
+sidebar:
+  label: SaleTranslate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type SaleTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  sale: Sale
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### sale [#sale]
+
+**`sale`** · [`Sale`](/api-reference/discounts/objects/sale)
+
+
+
+## Used by
+
+- [saleTranslate (mutations)](/api-reference/deprecated/discounts/mutations/sale-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

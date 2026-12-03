@@ -1,0 +1,64 @@
+---
+title: CollectionAddProducts Object
+seo:
+  title: CollectionAddProducts Object
+  description: 'Object: CollectionAddProducts Object'
+slug: api-reference/products/objects/collection-add-products
+sidebar:
+  label: CollectionAddProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Adds products to a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionAddProducts {
+  collection: Collection
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+## Fields
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+Collection to which products will be added.
+### collectionErrors [#collection-errors]
+
+**`collectionErrors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+## Used by
+
+- [collectionAddProducts (mutations)](/api-reference/products/mutations/collection-add-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

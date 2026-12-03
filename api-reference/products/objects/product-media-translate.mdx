@@ -1,0 +1,54 @@
+---
+title: ProductMediaTranslate Object
+description: Object ProductMediaTranslate in Saleor’s Products API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: ProductMediaTranslate Object
+slug: api-reference/products/objects/product-media-translate
+sidebar:
+  label: ProductMediaTranslate
+search:
+  tags:
+    - API reference
+    - Products
+---
+
+Creates or updates a product media translation.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type ProductMediaTranslate {
+  errors: [ProductMediaTranslateError!]!
+  productMedia: ProductMedia
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[ProductMediaTranslateError!]!`](/api-reference/products/objects/product-media-translate-error)
+
+
+### productMedia [#product-media]
+
+**`productMedia`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+
+
+## Used by
+
+- [productMediaTranslate (mutations)](/api-reference/products/mutations/product-media-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

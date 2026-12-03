@@ -1,0 +1,77 @@
+---
+title: PaymentGatewayInitializeSession Object
+seo:
+  title: PaymentGatewayInitializeSession Object
+  description: 'Object: PaymentGatewayInitializeSession Object'
+slug: api-reference/payments/objects/payment-gateway-initialize-session
+sidebar:
+  label: PaymentGatewayInitializeSession
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Event sent when user wants to initialize the payment gateway.
+
+
+
+```graphql
+type PaymentGatewayInitializeSession implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  sourceObject: OrderOrCheckout!
+  data: JSON
+  amount: PositiveDecimal
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### sourceObject [#source-object]
+
+**`sourceObject`** · [`OrderOrCheckout!`](/api-reference/miscellaneous/unions/order-or-checkout)
+
+Checkout or order
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Payment gateway data in JSON format, received from storefront.
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Amount requested for initializing the payment gateway.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,47 @@
+---
+title: WebhookEventAsync Object
+seo:
+  title: WebhookEventAsync Object
+  description: 'Object: WebhookEventAsync Object'
+slug: api-reference/webhooks/objects/webhook-event-async
+sidebar:
+  label: WebhookEventAsync
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Asynchronous webhook event.
+
+
+
+```graphql
+type WebhookEventAsync {
+  name: String!
+  eventType: WebhookEventTypeAsyncEnum!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Display name of the event.
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookEventTypeAsyncEnum!`](/api-reference/webhooks/enums/webhook-event-type-async-enum)
+
+Internal name of the event type.
+
+## Used by
+
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

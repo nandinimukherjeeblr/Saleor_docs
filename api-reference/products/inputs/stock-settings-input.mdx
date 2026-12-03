@@ -1,0 +1,38 @@
+---
+title: StockSettingsInput Input Type
+seo:
+  title: StockSettingsInput Input Type
+  description: StockSettingsInput Input Type - no description
+slug: api-reference/products/inputs/stock-settings-input
+sidebar:
+  label: StockSettingsInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StockSettingsInput {
+  allocationStrategy: AllocationStrategyEnum!
+}
+```
+
+
+## Fields
+
+### allocationStrategy [#allocation-strategy]
+
+**`allocationStrategy`** · [`AllocationStrategyEnum!`](/api-reference/products/enums/allocation-strategy-enum)
+
+Allocation strategy options. Strategy defines the preference of warehouses for allocations and reservations.
+
+## Used by
+
+- [ChannelCreateInput (inputs)](/api-reference/channels/inputs/channel-create-input)
+- [ChannelUpdateInput (inputs)](/api-reference/channels/inputs/channel-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: ProductMediaBulkDelete Object
+seo:
+  title: ProductMediaBulkDelete Object
+  description: 'Object: ProductMediaBulkDelete Object'
+slug: api-reference/products/objects/product-media-bulk-delete
+sidebar:
+  label: ProductMediaBulkDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes product media. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductMediaBulkDelete {
+  count: Int!
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productMediaBulkDelete (mutations)](/api-reference/products/mutations/product-media-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

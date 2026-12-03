@@ -1,0 +1,81 @@
+---
+title: FulfillmentApprove Object
+seo:
+  title: FulfillmentApprove Object
+  description: 'Object: FulfillmentApprove Object'
+slug: api-reference/orders/objects/fulfillment-approve
+sidebar:
+  label: FulfillmentApprove
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Approve existing fulfillment. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_APPROVED (async): Fulfillment is approved.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_APPROVED], syncEvents: [])
+```
+
+
+
+```graphql
+type FulfillmentApprove {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### fulfillment [#fulfillment]
+
+**`fulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+An approved fulfillment.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which fulfillment was approved.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfillmentApprove (mutations)](/api-reference/orders/mutations/order-fulfillment-approve)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

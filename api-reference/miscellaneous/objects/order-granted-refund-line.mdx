@@ -1,0 +1,67 @@
+---
+title: OrderGrantedRefundLine Object
+seo:
+  title: OrderGrantedRefundLine Object
+  description: 'Object: OrderGrantedRefundLine Object'
+slug: api-reference/miscellaneous/objects/order-granted-refund-line
+sidebar:
+  label: OrderGrantedRefundLine
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Represents granted refund line.
+
+
+
+```graphql
+type OrderGrantedRefundLine {
+  id: ID!
+  quantity: Int!
+  orderLine: OrderLine!
+  reason: String
+  reasonReference: Page
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of items to refund.
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine!`](/api-reference/orders/objects/order-line)
+
+Line of the order associated with this granted refund.
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason for refunding the line.
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`Page`](/api-reference/pages/objects/page)
+
+Reason Model (Page) reference for this refund line.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [OrderGrantedRefund (objects)](/api-reference/orders/objects/order-granted-refund)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

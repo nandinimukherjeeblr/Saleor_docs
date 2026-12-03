@@ -1,0 +1,173 @@
+---
+title: VoucherInput Input Type
+seo:
+  title: VoucherInput Input Type
+  description: VoucherInput Input Type - no description
+slug: api-reference/discounts/inputs/voucher-input
+sidebar:
+  label: VoucherInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input VoucherInput {
+  type: VoucherTypeEnum
+  name: String
+  externalReference: String
+  code: String @deprecated(reason: "Use `addCodes` instead.")
+  addCodes: [String!]
+  startDate: DateTime
+  endDate: DateTime
+  discountValueType: DiscountValueTypeEnum
+  products: [ID!]
+  variants: [ID!]
+  collections: [ID!]
+  categories: [ID!]
+  minCheckoutItemsQuantity: Int
+  countries: [String!]
+  applyOncePerOrder: Boolean
+  applyOncePerCustomer: Boolean
+  onlyForStaff: Boolean
+  singleUse: Boolean
+  usageLimit: Int
+}
+```
+
+
+## Fields
+
+### type [#type]
+
+**`type`** · [`VoucherTypeEnum`](/api-reference/discounts/enums/voucher-type-enum)
+
+Voucher type: PRODUCT, CATEGORY SHIPPING or ENTIRE_ORDER.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Voucher name.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this voucher.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### code [#code]
+
+**`code`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Code to use the voucher.
+
+:::warning[Deprecated]
+Use `addCodes` instead.
+:::
+
+### addCodes [#add-codes]
+
+**`addCodes`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of codes to add.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### startDate [#start-date]
+
+**`startDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Start date of the voucher in ISO 8601 format.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+End date of the voucher in ISO 8601 format.
+### discountValueType [#discount-value-type]
+
+**`discountValueType`** · [`DiscountValueTypeEnum`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Choices: fixed or percentage.
+### products [#products]
+
+**`products`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Products discounted by the voucher.
+### variants [#variants]
+
+**`variants`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Variants discounted by the voucher.
+### collections [#collections]
+
+**`collections`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Collections discounted by the voucher.
+### categories [#categories]
+
+**`categories`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Categories discounted by the voucher.
+### minCheckoutItemsQuantity [#min-checkout-items-quantity]
+
+**`minCheckoutItemsQuantity`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Minimal quantity of checkout items required to apply the voucher.
+### countries [#countries]
+
+**`countries`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+Country codes that can be used with the shipping voucher.
+### applyOncePerOrder [#apply-once-per-order]
+
+**`applyOncePerOrder`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Voucher should be applied to the cheapest item or entire order.
+### applyOncePerCustomer [#apply-once-per-customer]
+
+**`applyOncePerCustomer`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Voucher should be applied once per customer.
+### onlyForStaff [#only-for-staff]
+
+**`onlyForStaff`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Voucher can be used only by staff user.
+### singleUse [#single-use]
+
+**`singleUse`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+When set to 'True', each voucher code can be used only once; otherwise, codes can be used multiple times depending on `usageLimit`.
+
+The option can only be changed if none of the voucher codes have been used.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### usageLimit [#usage-limit]
+
+**`usageLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Limit number of times this voucher can be used in total.
+
+## Used by
+
+- [voucherCreate (mutations)](/api-reference/discounts/mutations/voucher-create)
+- [voucherUpdate (mutations)](/api-reference/discounts/mutations/voucher-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

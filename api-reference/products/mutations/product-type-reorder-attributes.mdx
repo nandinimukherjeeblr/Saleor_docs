@@ -1,0 +1,71 @@
+---
+title: productTypeReorderAttributes Mutation
+seo:
+  title: productTypeReorderAttributes Mutation
+  description: 'Mutation: productTypeReorderAttributes Mutation'
+slug: api-reference/products/mutations/product-type-reorder-attributes
+sidebar:
+  label: productTypeReorderAttributes
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder the attributes of a product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productTypeReorderAttributes(moves: [ReorderInput!]!, productTypeId: ID!, type: ProductAttributeType!): ProductTypeReorderAttributes
+```
+
+## Returns
+
+[`ProductTypeReorderAttributes`](/api-reference/products/objects/product-type-reorder-attributes)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductTypeReorderAttributes {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of attribute reordering operations.
+
+### productTypeId [#product-type-id]
+
+**`productTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product type.
+
+### type [#type]
+
+**`type`** · [`ProductAttributeType!`](/api-reference/products/enums/product-attribute-type)
+
+The attribute type to reorder.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

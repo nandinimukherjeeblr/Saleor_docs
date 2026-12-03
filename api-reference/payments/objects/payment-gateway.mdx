@@ -1,0 +1,61 @@
+---
+title: PaymentGateway Object
+seo:
+  title: PaymentGateway Object
+  description: 'Object: PaymentGateway Object'
+slug: api-reference/payments/objects/payment-gateway
+sidebar:
+  label: PaymentGateway
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Available payment gateway backend with configuration necessary to setup client.
+
+
+
+```graphql
+type PaymentGateway {
+  name: String!
+  id: ID!
+  config: [GatewayConfigLine!]!
+  currencies: [String!]!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Payment gateway name.
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Payment gateway ID.
+### config [#config]
+
+**`config`** · [`[GatewayConfigLine!]!`](/api-reference/payments/objects/gateway-config-line)
+
+Payment gateway client configuration.
+### currencies [#currencies]
+
+**`currencies`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+Payment gateway supported currencies.
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [StoredPaymentMethod (objects)](/api-reference/payments/objects/stored-payment-method)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

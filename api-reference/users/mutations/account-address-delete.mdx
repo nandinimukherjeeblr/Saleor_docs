@@ -1,0 +1,69 @@
+---
+title: accountAddressDelete Mutation
+seo:
+  title: accountAddressDelete Mutation
+  description: 'Mutation: accountAddressDelete Mutation'
+slug: api-reference/users/mutations/account-address-delete
+sidebar:
+  label: accountAddressDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes an address of the logged-in user. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS,IS_OWNER" />
+
+
+
+Triggers the following webhook events:
+- ADDRESS_DELETED (async): An address was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ADDRESS_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+accountAddressDelete(id: ID!): AccountAddressDelete
+```
+
+## Returns
+
+[`AccountAddressDelete`](/api-reference/users/objects/account-address-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AccountAddressDelete {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the address to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

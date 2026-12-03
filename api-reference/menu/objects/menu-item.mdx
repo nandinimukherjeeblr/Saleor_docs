@@ -1,0 +1,193 @@
+---
+title: MenuItem Object
+seo:
+  title: MenuItem Object
+  description: 'Object: MenuItem Object'
+slug: api-reference/menu/objects/menu-item
+sidebar:
+  label: MenuItem
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Represents a single item of the related menu. Can store categories, collection or pages.
+
+
+
+```graphql
+type MenuItem implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  menu: Menu!
+  parent: MenuItem
+  category: Category
+  collection: Collection
+  page: Page
+  level: Int!
+  children: [MenuItem!]
+  url: String
+  translation(languageCode: LanguageCodeEnum!): MenuItemTranslation
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the menu item.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#menu-item-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#menu-item-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#menu-item-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#menu-item-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the menu item.
+### menu [#menu]
+
+**`menu`** · [`Menu!`](/api-reference/menu/objects/menu)
+
+Represents the menu to which the menu item belongs.
+### parent [#parent]
+
+**`parent`** · [`MenuItem`](/api-reference/menu/objects/menu-item)
+
+ID of parent menu item. If empty, menu will be top level menu.
+### category [#category]
+
+**`category`** · [`Category`](/api-reference/products/objects/category)
+
+Category associated with the menu item.
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+A collection associated with this menu item. 
+
+<Permissions label="Requires one of the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+### page [#page]
+
+**`page`** · [`Page`](/api-reference/pages/objects/page)
+
+A page associated with this menu item. 
+
+<Permissions label="Requires one of the following permissions to include unpublished items" values="MANAGE_PAGES" />
+
+
+### level [#level]
+
+**`level`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Indicates the position of the menu item within the menu structure.
+### children [#children]
+
+**`children`** · [`[MenuItem!]`](/api-reference/menu/objects/menu-item)
+
+Represents the child items of the current menu item.
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL to the menu item.
+### translation [#translation]
+
+**`translation`** · [`MenuItemTranslation`](/api-reference/menu/objects/menu-item-translation)
+
+Returns translated menu item fields for the given language code.
+
+#### languageCode [#menu-item-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for menu item.
+
+## Used by
+
+- [Menu (objects)](/api-reference/menu/objects/menu)
+- [MenuItemCountableEdge (objects)](/api-reference/menu/objects/menu-item-countable-edge)
+- [MenuItemCreate (objects)](/api-reference/menu/objects/menu-item-create)
+- [MenuItemCreated (objects)](/api-reference/menu/objects/menu-item-created)
+- [MenuItemDelete (objects)](/api-reference/menu/objects/menu-item-delete)
+- [MenuItemDeleted (objects)](/api-reference/menu/objects/menu-item-deleted)
+- [MenuItemTranslatableContent (objects)](/api-reference/menu/objects/menu-item-translatable-content)
+- [MenuItemTranslate (objects)](/api-reference/menu/objects/menu-item-translate)
+- [MenuItemUpdate (objects)](/api-reference/menu/objects/menu-item-update)
+- [MenuItemUpdated (objects)](/api-reference/menu/objects/menu-item-updated)
+- [menuItem (queries)](/api-reference/menu/queries/menu-item)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

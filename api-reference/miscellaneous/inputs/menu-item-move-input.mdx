@@ -1,0 +1,49 @@
+---
+title: MenuItemMoveInput Input Type
+seo:
+  title: MenuItemMoveInput Input Type
+  description: MenuItemMoveInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-item-move-input
+sidebar:
+  label: MenuItemMoveInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuItemMoveInput {
+  itemId: ID!
+  parentId: ID
+  sortOrder: Int
+}
+```
+
+
+## Fields
+
+### itemId [#item-id]
+
+**`itemId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The menu item ID to move.
+### parentId [#parent-id]
+
+**`parentId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the parent menu. If empty, menu will be top level menu.
+### sortOrder [#sort-order]
+
+**`sortOrder`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The new relative sorting position of the item (from -inf to +inf). 1 moves the item one position forward, -1 moves the item one position backward, 0 leaves the item unchanged.
+
+## Used by
+
+- [menuItemMove (mutations)](/api-reference/menu/mutations/menu-item-move)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

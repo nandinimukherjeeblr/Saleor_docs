@@ -1,0 +1,70 @@
+---
+title: VariantMediaAssign Object
+seo:
+  title: VariantMediaAssign Object
+  description: 'Object: VariantMediaAssign Object'
+slug: api-reference/products/objects/variant-media-assign
+sidebar:
+  label: VariantMediaAssign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Assign an media to a product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type VariantMediaAssign {
+  productVariant: ProductVariant
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+
+### media [#media]
+
+**`media`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [variantMediaAssign (mutations)](/api-reference/products/mutations/variant-media-assign)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

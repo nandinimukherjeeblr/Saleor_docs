@@ -1,0 +1,95 @@
+---
+title: giftCards Query
+seo:
+  title: giftCards Query
+  description: 'Query: giftCards Query'
+slug: api-reference/gift-cards/queries/gift-cards
+sidebar:
+  label: giftCards
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+List of gift cards.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+
+
+```graphql
+giftCards(sortBy: GiftCardSortingInput, filter: GiftCardFilterInput, search: String, before: String, after: String, first: Int, last: Int): GiftCardCountableConnection
+```
+
+## Returns
+
+[`GiftCardCountableConnection`](/api-reference/gift-cards/objects/gift-card-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardCountableConnection {
+  pageInfo: PageInfo!
+  edges: [GiftCardCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`GiftCardSortingInput`](/api-reference/gift-cards/inputs/gift-card-sorting-input)
+
+Sort gift cards.
+
+### filter [#filter]
+
+**`filter`** · [`GiftCardFilterInput`](/api-reference/gift-cards/inputs/gift-card-filter-input)
+
+Filtering options for gift cards.
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search gift cards by email and name of user, who created or used the gift card, and by code.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

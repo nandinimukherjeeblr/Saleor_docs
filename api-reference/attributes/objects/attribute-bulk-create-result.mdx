@@ -1,0 +1,43 @@
+---
+title: AttributeBulkCreateResult Object
+seo:
+  title: AttributeBulkCreateResult Object
+  description: AttributeBulkCreateResult Object - no description
+slug: api-reference/attributes/objects/attribute-bulk-create-result
+sidebar:
+  label: AttributeBulkCreateResult
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeBulkCreateResult {
+  attribute: Attribute
+  errors: [AttributeBulkCreateError!]
+}
+```
+
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute`](/api-reference/attributes/objects/attribute)
+
+Attribute data.
+### errors [#errors]
+
+**`errors`** · [`[AttributeBulkCreateError!]`](/api-reference/attributes/objects/attribute-bulk-create-error)
+
+List of errors occurred on create attempt.
+
+## Used by
+
+- [AttributeBulkCreate (objects)](/api-reference/attributes/objects/attribute-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,59 @@
+---
+title: UserPermission Object
+seo:
+  title: UserPermission Object
+  description: 'Object: UserPermission Object'
+slug: api-reference/users/objects/user-permission
+sidebar:
+  label: UserPermission
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Represents user's permissions.
+
+
+
+```graphql
+type UserPermission {
+  code: PermissionEnum!
+  name: String!
+  sourcePermissionGroups(userId: ID!): [Group!]
+}
+```
+
+
+## Fields
+
+### code [#code]
+
+**`code`** · [`PermissionEnum!`](/api-reference/users/enums/permission-enum)
+
+Internal code for permission.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Describe action(s) allowed to do by permission.
+### sourcePermissionGroups [#source-permission-groups]
+
+**`sourcePermissionGroups`** · [`[Group!]`](/api-reference/users/objects/group)
+
+List of user permission groups which contains this permission.
+
+#### userId [#user-permission-source-permission-groups-user-id]
+
+**`userId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of user whose groups should be returned.
+
+## Used by
+
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

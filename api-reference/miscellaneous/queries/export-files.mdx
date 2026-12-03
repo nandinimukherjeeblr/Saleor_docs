@@ -1,0 +1,89 @@
+---
+title: exportFiles Query
+seo:
+  title: exportFiles Query
+  description: 'Query: exportFiles Query'
+slug: api-reference/miscellaneous/queries/export-files
+sidebar:
+  label: exportFiles
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+List of export files.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+exportFiles(filter: ExportFileFilterInput, sortBy: ExportFileSortingInput, before: String, after: String, first: Int, last: Int): ExportFileCountableConnection
+```
+
+## Returns
+
+[`ExportFileCountableConnection`](/api-reference/miscellaneous/objects/export-file-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExportFileCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ExportFileCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`ExportFileFilterInput`](/api-reference/miscellaneous/inputs/export-file-filter-input)
+
+Filtering options for export files.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`ExportFileSortingInput`](/api-reference/miscellaneous/inputs/export-file-sorting-input)
+
+Sort export files.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

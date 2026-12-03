@@ -1,0 +1,73 @@
+---
+title: CustomerTypeWhereInput Input Type
+seo:
+  title: CustomerTypeWhereInput Input Type
+  description: CustomerTypeWhereInput Input Type - no description
+slug: api-reference/users/inputs/customer-type-where-input
+sidebar:
+  label: CustomerTypeWhereInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+input CustomerTypeWhereInput {
+  metadata: MetadataFilterInput
+  ids: [ID!]
+  name: StringFilterInput
+  slug: StringFilterInput
+  isDefault: Boolean
+  AND: [CustomerTypeWhereInput!]
+  OR: [CustomerTypeWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by customer type name.
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by customer type slug.
+### isDefault [#is-default]
+
+**`isDefault`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by whether the customer type is the default one.
+### AND [#and]
+
+**`AND`** · [`[CustomerTypeWhereInput!]`](/api-reference/users/inputs/customer-type-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[CustomerTypeWhereInput!]`](/api-reference/users/inputs/customer-type-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [customerTypes (queries)](/api-reference/users/queries/customer-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

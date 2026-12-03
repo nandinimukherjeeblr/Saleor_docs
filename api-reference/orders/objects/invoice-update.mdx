@@ -1,0 +1,64 @@
+---
+title: InvoiceUpdate Object
+seo:
+  title: InvoiceUpdate Object
+  description: 'Object: InvoiceUpdate Object'
+slug: api-reference/orders/objects/invoice-update
+sidebar:
+  label: InvoiceUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates an invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type InvoiceUpdate {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+## Fields
+
+### invoiceErrors [#invoice-errors]
+
+**`invoiceErrors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+### invoice [#invoice]
+
+**`invoice`** · [`Invoice`](/api-reference/orders/objects/invoice)
+
+
+
+## Used by
+
+- [invoiceUpdate (mutations)](/api-reference/orders/mutations/invoice-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,54 @@
+---
+title: VoucherSortingInput Input Type
+seo:
+  title: VoucherSortingInput Input Type
+  description: VoucherSortingInput Input Type - no description
+slug: api-reference/discounts/inputs/voucher-sorting-input
+sidebar:
+  label: VoucherSortingInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input VoucherSortingInput {
+  direction: OrderDirection!
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+  field: VoucherSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort vouchers.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel in which to sort the data.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+### field [#field]
+
+**`field`** · [`VoucherSortField!`](/api-reference/miscellaneous/enums/voucher-sort-field)
+
+Sort vouchers by the selected field.
+
+## Used by
+
+- [vouchers (queries)](/api-reference/discounts/queries/vouchers)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

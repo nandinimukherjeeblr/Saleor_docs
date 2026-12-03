@@ -1,0 +1,65 @@
+---
+title: ExportGiftCards Object
+seo:
+  title: ExportGiftCards Object
+  description: 'Object: ExportGiftCards Object'
+slug: api-reference/gift-cards/objects/export-gift-cards
+sidebar:
+  label: ExportGiftCards
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Export gift cards to csv file. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for the exported file.
+- GIFT_CARD_EXPORT_COMPLETED (async): A notification for the exported file.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, GIFT_CARD_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+type ExportGiftCards {
+  exportFile: ExportFile
+  errors: [ExportError!]!
+}
+```
+
+
+## Fields
+
+### exportFile [#export-file]
+
+**`exportFile`** · [`ExportFile`](/api-reference/miscellaneous/objects/export-file)
+
+The newly created export file job which is responsible for export data.
+### errors [#errors]
+
+**`errors`** · [`[ExportError!]!`](/api-reference/miscellaneous/objects/export-error)
+
+
+
+## Used by
+
+- [exportGiftCards (mutations)](/api-reference/deprecated/gift-cards/mutations/export-gift-cards)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

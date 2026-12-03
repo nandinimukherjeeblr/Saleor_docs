@@ -1,0 +1,70 @@
+---
+title: FulfillmentCancel Object
+seo:
+  title: FulfillmentCancel Object
+  description: 'Object: FulfillmentCancel Object'
+slug: api-reference/orders/objects/fulfillment-cancel
+sidebar:
+  label: FulfillmentCancel
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Cancels existing fulfillment and optionally restocks items. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type FulfillmentCancel {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### fulfillment [#fulfillment]
+
+**`fulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+A canceled fulfillment.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which fulfillment was cancelled.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfillmentCancel (mutations)](/api-reference/orders/mutations/order-fulfillment-cancel)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

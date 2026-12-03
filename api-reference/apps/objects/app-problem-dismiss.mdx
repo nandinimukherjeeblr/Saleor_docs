@@ -1,0 +1,48 @@
+---
+title: AppProblemDismiss Object
+seo:
+  title: AppProblemDismiss Object
+  description: 'Object: AppProblemDismiss Object'
+slug: api-reference/apps/objects/app-problem-dismiss
+sidebar:
+  label: AppProblemDismiss
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Dismiss problems for an app.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+type AppProblemDismiss {
+  errors: [AppProblemDismissError!]!
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[AppProblemDismissError!]!`](/api-reference/miscellaneous/objects/app-problem-dismiss-error)
+
+
+
+## Used by
+
+- [appProblemDismiss (mutations)](/api-reference/apps/mutations/app-problem-dismiss)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,50 @@
+---
+title: AttributeBulkTranslateError Object
+seo:
+  title: AttributeBulkTranslateError Object
+  description: AttributeBulkTranslateError Object - no description
+slug: api-reference/miscellaneous/objects/attribute-bulk-translate-error
+sidebar:
+  label: AttributeBulkTranslateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeBulkTranslateError {
+  path: String
+  message: String
+  code: AttributeTranslateErrorCode!
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`AttributeTranslateErrorCode!`](/api-reference/attributes/enums/attribute-translate-error-code)
+
+The error code.
+
+## Used by
+
+- [AttributeBulkTranslate (objects)](/api-reference/attributes/objects/attribute-bulk-translate)
+- [AttributeBulkTranslateResult (objects)](/api-reference/attributes/objects/attribute-bulk-translate-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

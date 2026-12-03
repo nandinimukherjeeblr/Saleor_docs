@@ -1,0 +1,43 @@
+---
+title: GiftCardSortingInput Input Type
+seo:
+  title: GiftCardSortingInput Input Type
+  description: GiftCardSortingInput Input Type - no description
+slug: api-reference/gift-cards/inputs/gift-card-sorting-input
+sidebar:
+  label: GiftCardSortingInput
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+input GiftCardSortingInput {
+  direction: OrderDirection!
+  field: GiftCardSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort gift cards.
+### field [#field]
+
+**`field`** · [`GiftCardSortField!`](/api-reference/gift-cards/enums/gift-card-sort-field)
+
+Sort gift cards by the selected field.
+
+## Used by
+
+- [giftCards (queries)](/api-reference/gift-cards/queries/gift-cards)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

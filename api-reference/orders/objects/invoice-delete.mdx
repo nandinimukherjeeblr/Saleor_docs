@@ -1,0 +1,64 @@
+---
+title: InvoiceDelete Object
+seo:
+  title: InvoiceDelete Object
+  description: 'Object: InvoiceDelete Object'
+slug: api-reference/orders/objects/invoice-delete
+sidebar:
+  label: InvoiceDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Deletes an invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type InvoiceDelete {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+## Fields
+
+### invoiceErrors [#invoice-errors]
+
+**`invoiceErrors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[InvoiceError!]!`](/api-reference/orders/objects/invoice-error)
+
+
+### invoice [#invoice]
+
+**`invoice`** · [`Invoice`](/api-reference/orders/objects/invoice)
+
+
+
+## Used by
+
+- [invoiceDelete (mutations)](/api-reference/orders/mutations/invoice-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: productAttributeAssign Mutation
+seo:
+  title: productAttributeAssign Mutation
+  description: 'Mutation: productAttributeAssign Mutation'
+slug: api-reference/products/mutations/product-attribute-assign
+sidebar:
+  label: productAttributeAssign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Assign attributes to a given product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productAttributeAssign(operations: [ProductAttributeAssignInput!]!, productTypeId: ID!): ProductAttributeAssign
+```
+
+## Returns
+
+[`ProductAttributeAssign`](/api-reference/products/objects/product-attribute-assign)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductAttributeAssign {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### operations [#operations]
+
+**`operations`** · [`[ProductAttributeAssignInput!]!`](/api-reference/products/inputs/product-attribute-assign-input)
+
+The operations to perform.
+
+### productTypeId [#product-type-id]
+
+**`productTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product type to assign the attributes into.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

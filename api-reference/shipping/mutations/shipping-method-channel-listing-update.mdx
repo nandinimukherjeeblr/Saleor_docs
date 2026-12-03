@@ -1,0 +1,65 @@
+---
+title: shippingMethodChannelListingUpdate Mutation
+seo:
+  title: shippingMethodChannelListingUpdate Mutation
+  description: 'Mutation: shippingMethodChannelListingUpdate Mutation'
+slug: api-reference/shipping/mutations/shipping-method-channel-listing-update
+sidebar:
+  label: shippingMethodChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Manage shipping method's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingMethodChannelListingUpdate(id: ID!, input: ShippingMethodChannelListingInput!): ShippingMethodChannelListingUpdate
+```
+
+## Returns
+
+[`ShippingMethodChannelListingUpdate`](/api-reference/shipping/objects/shipping-method-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingMethodChannelListingUpdate {
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a shipping method to update.
+
+### input [#input]
+
+**`input`** · [`ShippingMethodChannelListingInput!`](/api-reference/shipping/inputs/shipping-method-channel-listing-input)
+
+Fields required to update shipping method channel listings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

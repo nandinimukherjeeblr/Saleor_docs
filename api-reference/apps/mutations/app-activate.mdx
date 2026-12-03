@@ -1,0 +1,70 @@
+---
+title: appActivate Mutation
+seo:
+  title: appActivate Mutation
+  description: 'Mutation: appActivate Mutation'
+slug: api-reference/apps/mutations/app-activate
+sidebar:
+  label: appActivate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Activate the app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_STATUS_CHANGED (async): An app was activated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+appActivate(id: ID!): AppActivate
+```
+
+## Returns
+
+[`AppActivate`](/api-reference/apps/objects/app-activate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppActivate {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of app to activate.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

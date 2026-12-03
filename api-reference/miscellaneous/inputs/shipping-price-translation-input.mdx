@@ -1,0 +1,45 @@
+---
+title: ShippingPriceTranslationInput Input Type
+seo:
+  title: ShippingPriceTranslationInput Input Type
+  description: ShippingPriceTranslationInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/shipping-price-translation-input
+sidebar:
+  label: ShippingPriceTranslationInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingPriceTranslationInput {
+  name: String
+  description: JSONString
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated shipping method description.
+
+Rich text format. For reference see https://editorjs.io/
+
+## Used by
+
+- [shippingPriceTranslate (mutations)](/api-reference/shipping/mutations/shipping-price-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

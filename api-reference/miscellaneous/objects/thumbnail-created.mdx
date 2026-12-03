@@ -1,0 +1,83 @@
+---
+title: ThumbnailCreated Object
+seo:
+  title: ThumbnailCreated Object
+  description: 'Object: ThumbnailCreated Object'
+slug: api-reference/miscellaneous/objects/thumbnail-created
+sidebar:
+  label: ThumbnailCreated
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Event sent when thumbnail is created.
+
+
+
+```graphql
+type ThumbnailCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  id: ID
+  url: String
+  objectId: ID
+  mediaUrl: String
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Thumbnail id.
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Thumbnail url.
+### objectId [#object-id]
+
+**`objectId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Object the thumbnail refers to.
+### mediaUrl [#media-url]
+
+**`mediaUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Original media url.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

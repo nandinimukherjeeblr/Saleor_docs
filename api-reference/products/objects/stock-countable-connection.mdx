@@ -1,0 +1,50 @@
+---
+title: StockCountableConnection Object
+seo:
+  title: StockCountableConnection Object
+  description: StockCountableConnection Object - no description
+slug: api-reference/products/objects/stock-countable-connection
+sidebar:
+  label: StockCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type StockCountableConnection {
+  pageInfo: PageInfo!
+  edges: [StockCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[StockCountableEdge!]!`](/api-reference/products/objects/stock-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Warehouse (objects)](/api-reference/products/objects/warehouse)
+- [stocks (queries)](/api-reference/products/queries/stocks)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

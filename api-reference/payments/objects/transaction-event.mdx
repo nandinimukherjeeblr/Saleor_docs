@@ -1,0 +1,105 @@
+---
+title: TransactionEvent Object
+seo:
+  title: TransactionEvent Object
+  description: 'Object: TransactionEvent Object'
+slug: api-reference/payments/objects/transaction-event
+sidebar:
+  label: TransactionEvent
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Represents transaction's event.
+
+
+
+```graphql
+type TransactionEvent implements Node {
+  id: ID!
+  createdAt: DateTime!
+  pspReference: String!
+  message: String!
+  reasonReference: Page
+  externalUrl: String!
+  amount: Money!
+  type: TransactionEventTypeEnum
+  createdBy: UserOrApp
+  idempotencyKey: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which a transaction event was created.
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+PSP reference of transaction.
+### message [#message]
+
+**`message`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Message related to the transaction's event.
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`Page`](/api-reference/pages/objects/page)
+
+Reason model of the transaction refund.
+
+
+### externalUrl [#external-url]
+
+**`externalUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The url that will allow to redirect user to payment provider page with transaction details.
+### amount [#amount]
+
+**`amount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The amount related to this event.
+### type [#type]
+
+**`type`** · [`TransactionEventTypeEnum`](/api-reference/payments/enums/transaction-event-type-enum)
+
+The type of action related to this event.
+### createdBy [#created-by]
+
+**`createdBy`** · [`UserOrApp`](/api-reference/miscellaneous/unions/user-or-app)
+
+User or App that created the transaction event.
+### idempotencyKey [#idempotency-key]
+
+**`idempotencyKey`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Idempotency key assigned to the event.
+
+## Used by
+
+- [OrderGrantedRefund (objects)](/api-reference/orders/objects/order-granted-refund)
+- [TransactionEventReport (objects)](/api-reference/payments/objects/transaction-event-report)
+- [TransactionInitialize (objects)](/api-reference/payments/objects/transaction-initialize)
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+- [TransactionProcess (objects)](/api-reference/payments/objects/transaction-process)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

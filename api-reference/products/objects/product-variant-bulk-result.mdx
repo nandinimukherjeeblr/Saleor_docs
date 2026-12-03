@@ -1,0 +1,44 @@
+---
+title: ProductVariantBulkResult Object
+seo:
+  title: ProductVariantBulkResult Object
+  description: ProductVariantBulkResult Object - no description
+slug: api-reference/products/objects/product-variant-bulk-result
+sidebar:
+  label: ProductVariantBulkResult
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductVariantBulkResult {
+  productVariant: ProductVariant
+  errors: [ProductVariantBulkError!]
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Product variant data.
+### errors [#errors]
+
+**`errors`** · [`[ProductVariantBulkError!]`](/api-reference/products/objects/product-variant-bulk-error)
+
+List of errors occurred on create attempt.
+
+## Used by
+
+- [ProductVariantBulkCreate (objects)](/api-reference/products/objects/product-variant-bulk-create)
+- [ProductVariantBulkUpdate (objects)](/api-reference/products/objects/product-variant-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

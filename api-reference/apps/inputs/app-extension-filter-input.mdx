@@ -1,0 +1,47 @@
+---
+title: AppExtensionFilterInput Input Type
+seo:
+  title: AppExtensionFilterInput Input Type
+  description: AppExtensionFilterInput Input Type - no description
+slug: api-reference/apps/inputs/app-extension-filter-input
+sidebar:
+  label: AppExtensionFilterInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppExtensionFilterInput {
+  mountName: [String!]
+  targetName: String
+}
+```
+
+
+## Fields
+
+### mountName [#mount-name]
+
+**`mountName`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+Plain-text mount name (case insensitive)
+
+
+### targetName [#target-name]
+
+**`targetName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Plain-text target name (case insensitive)
+
+
+
+## Used by
+
+- [appExtensions (queries)](/api-reference/apps/queries/app-extensions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

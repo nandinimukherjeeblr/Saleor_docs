@@ -1,0 +1,43 @@
+---
+title: WarehouseSortingInput Input Type
+seo:
+  title: WarehouseSortingInput Input Type
+  description: WarehouseSortingInput Input Type - no description
+slug: api-reference/products/inputs/warehouse-sorting-input
+sidebar:
+  label: WarehouseSortingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input WarehouseSortingInput {
+  direction: OrderDirection!
+  field: WarehouseSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort warehouses.
+### field [#field]
+
+**`field`** · [`WarehouseSortField!`](/api-reference/products/enums/warehouse-sort-field)
+
+Sort warehouses by the selected field.
+
+## Used by
+
+- [warehouses (queries)](/api-reference/products/queries/warehouses)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

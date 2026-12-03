@@ -1,0 +1,64 @@
+---
+title: ProductVariantReorderAttributeValues Object
+seo:
+  title: ProductVariantReorderAttributeValues Object
+  description: 'Object: ProductVariantReorderAttributeValues Object'
+slug: api-reference/products/objects/product-variant-reorder-attribute-values
+sidebar:
+  label: ProductVariantReorderAttributeValues
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder product variant attribute values. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantReorderAttributeValues {
+  productVariant: ProductVariant
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Product variant from which attribute values are reordered.
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productVariantReorderAttributeValues (mutations)](/api-reference/products/mutations/product-variant-reorder-attribute-values)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

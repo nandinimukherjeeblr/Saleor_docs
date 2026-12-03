@@ -1,0 +1,73 @@
+---
+title: PageError Object
+seo:
+  title: PageError Object
+  description: PageError Object - no description
+slug: api-reference/pages/objects/page-error
+sidebar:
+  label: PageError
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PageError {
+  field: String
+  message: String
+  code: PageErrorCode!
+  attributes: [ID!]
+  values: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PageErrorCode!`](/api-reference/pages/enums/page-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+### values [#values]
+
+**`values`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute values IDs which causes the error.
+
+## Used by
+
+- [PageAttributeAssign (objects)](/api-reference/pages/objects/page-attribute-assign)
+- [PageAttributeUnassign (objects)](/api-reference/pages/objects/page-attribute-unassign)
+- [PageBulkDelete (objects)](/api-reference/pages/objects/page-bulk-delete)
+- [PageBulkPublish (objects)](/api-reference/pages/objects/page-bulk-publish)
+- [PageCreate (objects)](/api-reference/pages/objects/page-create)
+- [PageDelete (objects)](/api-reference/pages/objects/page-delete)
+- [PageReorderAttributeValues (objects)](/api-reference/pages/objects/page-reorder-attribute-values)
+- [PageTypeBulkDelete (objects)](/api-reference/pages/objects/page-type-bulk-delete)
+- [PageTypeCreate (objects)](/api-reference/pages/objects/page-type-create)
+- [PageTypeDelete (objects)](/api-reference/pages/objects/page-type-delete)
+- [PageTypeReorderAttributes (objects)](/api-reference/pages/objects/page-type-reorder-attributes)
+- [PageTypeUpdate (objects)](/api-reference/pages/objects/page-type-update)
+- [PageUpdate (objects)](/api-reference/pages/objects/page-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,50 @@
+---
+title: PaymentMethodDetails Interface
+seo:
+  title: PaymentMethodDetails Interface
+  description: 'Interface: PaymentMethodDetails Interface'
+slug: api-reference/miscellaneous/interfaces/payment-method-details
+sidebar:
+  label: PaymentMethodDetails
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a payment method used for a transaction.
+
+
+
+
+
+```graphql
+interface PaymentMethodDetails {
+  name: String!
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`CardPaymentMethodDetails`](/api-reference/miscellaneous/objects/card-payment-method-details), [`GiftCardPaymentMethodDetails`](/api-reference/miscellaneous/objects/gift-card-payment-method-details), [`OtherPaymentMethodDetails`](/api-reference/miscellaneous/objects/other-payment-method-details)
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the payment method.
+
+## Used by
+
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+- [TransactionSummary (objects)](/api-reference/payments/objects/transaction-summary)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

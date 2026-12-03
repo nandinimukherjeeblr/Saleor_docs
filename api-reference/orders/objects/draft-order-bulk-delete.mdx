@@ -1,0 +1,64 @@
+---
+title: DraftOrderBulkDelete Object
+seo:
+  title: DraftOrderBulkDelete Object
+  description: 'Object: DraftOrderBulkDelete Object'
+slug: api-reference/orders/objects/draft-order-bulk-delete
+sidebar:
+  label: DraftOrderBulkDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Deletes draft orders. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type DraftOrderBulkDelete {
+  count: Int!
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [draftOrderBulkDelete (mutations)](/api-reference/orders/mutations/draft-order-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

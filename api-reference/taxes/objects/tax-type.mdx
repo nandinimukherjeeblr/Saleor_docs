@@ -1,0 +1,49 @@
+---
+title: TaxType Object
+seo:
+  title: TaxType Object
+  description: 'Object: TaxType Object'
+slug: api-reference/taxes/objects/tax-type
+sidebar:
+  label: TaxType
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Representation of tax types fetched from tax gateway.
+
+
+
+```graphql
+type TaxType {
+  description: String
+  taxCode: String
+}
+```
+
+
+## Fields
+
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the tax type.
+### taxCode [#tax-code]
+
+**`taxCode`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External tax code used to identify given tax group.
+
+## Used by
+
+- [taxTypes (queries)](/api-reference/deprecated/taxes/queries/tax-types)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,69 @@
+---
+title: giftCardResend Mutation
+seo:
+  title: giftCardResend Mutation
+  description: 'Mutation: giftCardResend Mutation'
+slug: api-reference/gift-cards/mutations/gift-card-resend
+sidebar:
+  label: giftCardResend
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Resend a gift card. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for gift card resend.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER], syncEvents: [])
+```
+
+
+
+```graphql
+giftCardResend(input: GiftCardResendInput!): GiftCardResend
+```
+
+## Returns
+
+[`GiftCardResend`](/api-reference/gift-cards/objects/gift-card-resend)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardResend {
+  giftCard: GiftCard
+  errors: [GiftCardError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`GiftCardResendInput!`](/api-reference/gift-cards/inputs/gift-card-resend-input)
+
+Fields required to resend a gift card.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

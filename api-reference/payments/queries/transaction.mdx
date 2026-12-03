@@ -1,0 +1,92 @@
+---
+title: transaction Query
+seo:
+  title: transaction Query
+  description: 'Query: transaction Query'
+slug: api-reference/payments/queries/transaction
+sidebar:
+  label: transaction
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Look up a transaction by ID.
+
+
+
+<Permissions label="Requires one of the following permissions" values="HANDLE_PAYMENTS,MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+transaction(id: ID, token: UUID): TransactionItem
+```
+
+## Returns
+
+[`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TransactionItem implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  token: UUID!
+  createdAt: DateTime!
+  modifiedAt: DateTime!
+  actions: [TransactionActionEnum!]!
+  authorizedAmount: Money!
+  authorizePendingAmount: Money!
+  refundedAmount: Money!
+  refundPendingAmount: Money!
+  canceledAmount: Money!
+  cancelPendingAmount: Money!
+  chargedAmount: Money!
+  chargePendingAmount: Money!
+  name: String!
+  message: String!
+  pspReference: String!
+  order: Order
+  checkout: Checkout
+  events: [TransactionEvent!]!
+  createdBy: UserOrApp
+  externalUrl: String!
+  paymentMethodDetails: PaymentMethodDetails
+  reason: String
+  reasonReference: Page
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a transaction. Either it or token is required to fetch the transaction data.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+Token of a transaction. Either it or ID is required to fetch the transaction data.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

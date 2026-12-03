@@ -1,0 +1,43 @@
+---
+title: TransactionSortingInput Input Type
+seo:
+  title: TransactionSortingInput Input Type
+  description: TransactionSortingInput Input Type - no description
+slug: api-reference/payments/inputs/transaction-sorting-input
+sidebar:
+  label: TransactionSortingInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TransactionSortingInput {
+  direction: OrderDirection!
+  field: TransactionSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort transactions.
+### field [#field]
+
+**`field`** · [`TransactionSortField!`](/api-reference/payments/enums/transaction-sort-field)
+
+Sort transactions by the selected field.
+
+## Used by
+
+- [transactions (queries)](/api-reference/payments/queries/transactions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

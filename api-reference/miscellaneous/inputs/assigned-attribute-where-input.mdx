@@ -1,0 +1,45 @@
+---
+title: AssignedAttributeWhereInput Input Type
+seo:
+  title: AssignedAttributeWhereInput Input Type
+  description: AssignedAttributeWhereInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/assigned-attribute-where-input
+sidebar:
+  label: AssignedAttributeWhereInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+```graphql
+input AssignedAttributeWhereInput {
+  slug: String
+  value: AssignedAttributeValueInput
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Filter by attribute slug.
+### value [#value]
+
+**`value`** · [`AssignedAttributeValueInput`](/api-reference/miscellaneous/inputs/assigned-attribute-value-input)
+
+Filter by value of the attribute. Only one value input field is allowed. If provided more than one, the error will be raised.
+
+## Used by
+
+- [PageWhereInput (inputs)](/api-reference/pages/inputs/page-where-input)
+- [ProductVariantWhereInput (inputs)](/api-reference/products/inputs/product-variant-where-input)
+- [CustomerWhereInput (inputs)](/api-reference/users/inputs/customer-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,89 @@
+---
+title: plugins Query
+seo:
+  title: plugins Query
+  description: 'Query: plugins Query'
+slug: api-reference/miscellaneous/queries/plugins
+sidebar:
+  label: plugins
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+List of plugins.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PLUGINS" />
+
+
+
+
+
+```graphql
+plugins(filter: PluginFilterInput, sortBy: PluginSortingInput, before: String, after: String, first: Int, last: Int): PluginCountableConnection
+```
+
+## Returns
+
+[`PluginCountableConnection`](/api-reference/miscellaneous/objects/plugin-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PluginCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PluginCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`PluginFilterInput`](/api-reference/miscellaneous/inputs/plugin-filter-input)
+
+Filtering options for plugins.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`PluginSortingInput`](/api-reference/miscellaneous/inputs/plugin-sorting-input)
+
+Sort plugins.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

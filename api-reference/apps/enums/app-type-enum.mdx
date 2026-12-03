@@ -1,0 +1,49 @@
+---
+title: AppTypeEnum Enum
+seo:
+  title: AppTypeEnum Enum
+  description: 'Enum: AppTypeEnum Enum'
+slug: api-reference/apps/enums/app-type-enum
+sidebar:
+  label: AppTypeEnum
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Enum determining type of your App.
+
+
+
+```graphql
+enum AppTypeEnum {
+  LOCAL
+  THIRDPARTY
+}
+```
+
+
+## Values
+
+### LOCAL [#local]
+
+`LOCAL`
+
+Local Saleor App. The app is fully manageable from dashboard. You can change assigned permissions, add webhooks, or authentication token
+
+### THIRDPARTY [#thirdparty]
+
+`THIRDPARTY`
+
+Third party external App. Installation is fully automated. Saleor uses a defined App manifest to gather all required information.
+
+## Used by
+
+- [AppFilterInput (inputs)](/api-reference/apps/inputs/app-filter-input)
+- [App (objects)](/api-reference/apps/objects/app)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: PageTranslate Object
+seo:
+  title: PageTranslate Object
+  description: 'Object: PageTranslate Object'
+slug: api-reference/pages/objects/page-translate
+sidebar:
+  label: PageTranslate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type PageTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  page: PageTranslatableContent
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### page [#page]
+
+**`page`** · [`PageTranslatableContent`](/api-reference/pages/objects/page-translatable-content)
+
+
+
+## Used by
+
+- [pageTranslate (mutations)](/api-reference/pages/mutations/page-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

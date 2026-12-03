@@ -1,0 +1,64 @@
+---
+title: orderCreated Subscription
+seo:
+  title: orderCreated Subscription
+  description: 'Subscription: orderCreated Subscription'
+slug: api-reference/orders/subscriptions/order-created
+sidebar:
+  label: orderCreated
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Event sent when new order is created.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+orderCreated(channels: [String!]): OrderCreated
+```
+
+## Returns
+
+[`OrderCreated`](/api-reference/orders/objects/order-created)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

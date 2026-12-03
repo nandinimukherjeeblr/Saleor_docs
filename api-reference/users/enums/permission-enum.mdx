@@ -1,0 +1,218 @@
+---
+title: PermissionEnum Enum
+seo:
+  title: PermissionEnum Enum
+  description: PermissionEnum Enum - no description
+slug: api-reference/users/enums/permission-enum
+sidebar:
+  label: PermissionEnum
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+enum PermissionEnum {
+  MANAGE_USERS
+  MANAGE_STAFF
+  IMPERSONATE_USER
+  MANAGE_APPS
+  MANAGE_OBSERVABILITY @deprecated(reason: "The observability feature is no longer supported. This permission will be removed in Saleor 3.24.")
+  MANAGE_CHECKOUTS
+  HANDLE_CHECKOUTS
+  HANDLE_TAXES
+  MANAGE_TAXES
+  MANAGE_CHANNELS
+  MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES
+  MANAGE_DISCOUNTS
+  MANAGE_GIFT_CARD
+  MANAGE_MENUS
+  MANAGE_ORDERS
+  MANAGE_ORDERS_IMPORT
+  MANAGE_PAGES
+  MANAGE_PAGE_TYPES_AND_ATTRIBUTES
+  HANDLE_PAYMENTS
+  MANAGE_PLUGINS
+  MANAGE_PRODUCTS
+  MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES
+  MANAGE_SHIPPING
+  MANAGE_SETTINGS
+  MANAGE_TRANSLATIONS
+}
+```
+
+
+## Values
+
+### MANAGE_USERS [#manage-users]
+
+`MANAGE_USERS`
+
+
+
+### MANAGE_STAFF [#manage-staff]
+
+`MANAGE_STAFF`
+
+
+
+### IMPERSONATE_USER [#impersonate-user]
+
+`IMPERSONATE_USER`
+
+
+
+### MANAGE_APPS [#manage-apps]
+
+`MANAGE_APPS`
+
+
+
+### MANAGE_OBSERVABILITY [#manage-observability]
+
+`MANAGE_OBSERVABILITY`
+
+
+
+:::warning[Deprecated]
+The observability feature is no longer supported. This permission will be removed in Saleor 3.24.
+:::
+
+
+### MANAGE_CHECKOUTS [#manage-checkouts]
+
+`MANAGE_CHECKOUTS`
+
+
+
+### HANDLE_CHECKOUTS [#handle-checkouts]
+
+`HANDLE_CHECKOUTS`
+
+
+
+### HANDLE_TAXES [#handle-taxes]
+
+`HANDLE_TAXES`
+
+
+
+### MANAGE_TAXES [#manage-taxes]
+
+`MANAGE_TAXES`
+
+
+
+### MANAGE_CHANNELS [#manage-channels]
+
+`MANAGE_CHANNELS`
+
+
+
+### MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES [#manage-customer-types-and-attributes]
+
+`MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES`
+
+
+
+### MANAGE_DISCOUNTS [#manage-discounts]
+
+`MANAGE_DISCOUNTS`
+
+
+
+### MANAGE_GIFT_CARD [#manage-gift-card]
+
+`MANAGE_GIFT_CARD`
+
+
+
+### MANAGE_MENUS [#manage-menus]
+
+`MANAGE_MENUS`
+
+
+
+### MANAGE_ORDERS [#manage-orders]
+
+`MANAGE_ORDERS`
+
+
+
+### MANAGE_ORDERS_IMPORT [#manage-orders-import]
+
+`MANAGE_ORDERS_IMPORT`
+
+
+
+### MANAGE_PAGES [#manage-pages]
+
+`MANAGE_PAGES`
+
+
+
+### MANAGE_PAGE_TYPES_AND_ATTRIBUTES [#manage-page-types-and-attributes]
+
+`MANAGE_PAGE_TYPES_AND_ATTRIBUTES`
+
+
+
+### HANDLE_PAYMENTS [#handle-payments]
+
+`HANDLE_PAYMENTS`
+
+
+
+### MANAGE_PLUGINS [#manage-plugins]
+
+`MANAGE_PLUGINS`
+
+
+
+### MANAGE_PRODUCTS [#manage-products]
+
+`MANAGE_PRODUCTS`
+
+
+
+### MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES [#manage-product-types-and-attributes]
+
+`MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES`
+
+
+
+### MANAGE_SHIPPING [#manage-shipping]
+
+`MANAGE_SHIPPING`
+
+
+
+### MANAGE_SETTINGS [#manage-settings]
+
+`MANAGE_SETTINGS`
+
+
+
+### MANAGE_TRANSLATIONS [#manage-translations]
+
+`MANAGE_TRANSLATIONS`
+
+
+
+## Used by
+
+- [AppInput (inputs)](/api-reference/apps/inputs/app-input)
+- [AppInstallInput (inputs)](/api-reference/apps/inputs/app-install-input)
+- [AppError (objects)](/api-reference/apps/objects/app-error)
+- [Permission (objects)](/api-reference/authentication/objects/permission)
+- [PermissionGroupCreateInput (inputs)](/api-reference/users/inputs/permission-group-create-input)
+- [PermissionGroupUpdateInput (inputs)](/api-reference/users/inputs/permission-group-update-input)
+- [PermissionGroupError (objects)](/api-reference/users/objects/permission-group-error)
+- [StaffError (objects)](/api-reference/users/objects/staff-error)
+- [UserPermission (objects)](/api-reference/users/objects/user-permission)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

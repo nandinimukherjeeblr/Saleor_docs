@@ -1,0 +1,49 @@
+---
+title: AssignedSingleCollectionReferenceAttribute Object
+seo:
+  title: AssignedSingleCollectionReferenceAttribute Object
+  description: 'Object: AssignedSingleCollectionReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-collection-reference-attribute
+sidebar:
+  label: AssignedSingleCollectionReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents single collection reference attribute.
+
+
+
+
+
+```graphql
+type AssignedSingleCollectionReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Collection
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Collection`](/api-reference/products/objects/collection)
+
+The assigned collection reference.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

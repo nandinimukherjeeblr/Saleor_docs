@@ -1,0 +1,53 @@
+---
+title: VAT Object
+seo:
+  title: VAT Object
+  description: 'Object: VAT Object'
+slug: api-reference/taxes/objects/vat
+sidebar:
+  label: VAT
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Represents a VAT rate for a country.
+
+
+
+```graphql
+type VAT {
+  countryCode: String!
+  standardRate: Float
+  reducedRates: [ReducedRate!]!
+}
+```
+
+
+## Fields
+
+### countryCode [#country-code]
+
+**`countryCode`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Country code.
+### standardRate [#standard-rate]
+
+**`standardRate`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Standard VAT rate in percent.
+### reducedRates [#reduced-rates]
+
+**`reducedRates`** · [`[ReducedRate!]!`](/api-reference/taxes/objects/reduced-rate)
+
+Country's VAT rate exceptions for specific types of goods.
+
+## Used by
+
+- [CountryDisplay (objects)](/api-reference/miscellaneous/objects/country-display)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

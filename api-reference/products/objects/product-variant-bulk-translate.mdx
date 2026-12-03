@@ -1,0 +1,71 @@
+---
+title: ProductVariantBulkTranslate Object
+seo:
+  title: ProductVariantBulkTranslate Object
+  description: 'Object: ProductVariantBulkTranslate Object'
+slug: api-reference/products/objects/product-variant-bulk-translate
+sidebar:
+  label: ProductVariantBulkTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for product variants. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+Triggers the following webhook events:
+- TRANSLATION_CREATED (async): A translation was created.
+- TRANSLATION_UPDATED (async): A translation was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [TRANSLATION_CREATED, TRANSLATION_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type ProductVariantBulkTranslate {
+  count: Int!
+  results: [ProductVariantBulkTranslateResult!]!
+  errors: [ProductVariantBulkTranslateError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many translations were created/updated.
+### results [#results]
+
+**`results`** · [`[ProductVariantBulkTranslateResult!]!`](/api-reference/products/objects/product-variant-bulk-translate-result)
+
+List of the translations.
+### errors [#errors]
+
+**`errors`** · [`[ProductVariantBulkTranslateError!]!`](/api-reference/miscellaneous/objects/product-variant-bulk-translate-error)
+
+
+
+## Used by
+
+- [productVariantBulkTranslate (mutations)](/api-reference/products/mutations/product-variant-bulk-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

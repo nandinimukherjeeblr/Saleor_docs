@@ -1,0 +1,53 @@
+---
+title: CountryCodeEnumFilterInput Input Type
+seo:
+  title: CountryCodeEnumFilterInput Input Type
+  description: 'Input Type: CountryCodeEnumFilterInput Input Type'
+slug: api-reference/users/inputs/country-code-enum-filter-input
+sidebar:
+  label: CountryCodeEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Filter by country code.
+
+
+
+```graphql
+input CountryCodeEnumFilterInput {
+  eq: CountryCode
+  oneOf: [CountryCode!]
+  notOneOf: [CountryCode!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`CountryCode`](/api-reference/miscellaneous/enums/country-code)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[CountryCode!]`](/api-reference/miscellaneous/enums/country-code)
+
+The value included in.
+### notOneOf [#not-one-of]
+
+**`notOneOf`** · [`[CountryCode!]`](/api-reference/miscellaneous/enums/country-code)
+
+The value not included in.
+
+## Used by
+
+- [AddressFilterInput (inputs)](/api-reference/users/inputs/address-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

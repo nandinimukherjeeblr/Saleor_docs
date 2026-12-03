@@ -1,0 +1,43 @@
+---
+title: OrderBulkCreateResult Object
+seo:
+  title: OrderBulkCreateResult Object
+  description: OrderBulkCreateResult Object - no description
+slug: api-reference/orders/objects/order-bulk-create-result
+sidebar:
+  label: OrderBulkCreateResult
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderBulkCreateResult {
+  order: Order
+  errors: [OrderBulkCreateError!]
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order data.
+### errors [#errors]
+
+**`errors`** · [`[OrderBulkCreateError!]`](/api-reference/orders/objects/order-bulk-create-error)
+
+List of errors occurred on create attempt.
+
+## Used by
+
+- [OrderBulkCreate (objects)](/api-reference/orders/objects/order-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

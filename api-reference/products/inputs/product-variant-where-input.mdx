@@ -1,0 +1,77 @@
+---
+title: ProductVariantWhereInput Input Type
+seo:
+  title: ProductVariantWhereInput Input Type
+  description: ProductVariantWhereInput Input Type - no description
+slug: api-reference/products/inputs/product-variant-where-input
+sidebar:
+  label: ProductVariantWhereInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductVariantWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  sku: StringFilterInput
+  updatedAt: DateTimeRangeInput
+  attributes: [AssignedAttributeWhereInput!]
+  AND: [ProductVariantWhereInput!]
+  OR: [ProductVariantWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### sku [#sku]
+
+**`sku`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by product SKU.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by when was the most recent update.
+### attributes [#attributes]
+
+**`attributes`** · [`[AssignedAttributeWhereInput!]`](/api-reference/miscellaneous/inputs/assigned-attribute-where-input)
+
+Filter by attributes associated with the variant.
+
+
+### AND [#and]
+
+**`AND`** · [`[ProductVariantWhereInput!]`](/api-reference/products/inputs/product-variant-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[ProductVariantWhereInput!]`](/api-reference/products/inputs/product-variant-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [CataloguePredicateInput (inputs)](/api-reference/discounts/inputs/catalogue-predicate-input)
+- [Product (objects)](/api-reference/products/objects/product)
+- [productVariants (queries)](/api-reference/products/queries/product-variants)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

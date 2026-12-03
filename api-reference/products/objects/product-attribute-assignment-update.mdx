@@ -1,0 +1,64 @@
+---
+title: ProductAttributeAssignmentUpdate Object
+seo:
+  title: ProductAttributeAssignmentUpdate Object
+  description: 'Object: ProductAttributeAssignmentUpdate Object'
+slug: api-reference/products/objects/product-attribute-assignment-update
+sidebar:
+  label: ProductAttributeAssignmentUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Update attributes assigned to product variant for given product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type ProductAttributeAssignmentUpdate {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productType [#product-type]
+
+**`productType`** · [`ProductType`](/api-reference/products/objects/product-type)
+
+The updated product type.
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productAttributeAssignmentUpdate (mutations)](/api-reference/products/mutations/product-attribute-assignment-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

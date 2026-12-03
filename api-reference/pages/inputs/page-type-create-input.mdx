@@ -1,0 +1,49 @@
+---
+title: PageTypeCreateInput Input Type
+seo:
+  title: PageTypeCreateInput Input Type
+  description: PageTypeCreateInput Input Type - no description
+slug: api-reference/pages/inputs/page-type-create-input
+sidebar:
+  label: PageTypeCreateInput
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageTypeCreateInput {
+  name: String
+  slug: String
+  addAttributes: [ID!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the page type.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Page type slug.
+### addAttributes [#add-attributes]
+
+**`addAttributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute IDs to be assigned to the page type.
+
+## Used by
+
+- [pageTypeCreate (mutations)](/api-reference/pages/mutations/page-type-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,55 @@
+---
+title: TaxCountryConfigurationUpdateError Object
+seo:
+  title: TaxCountryConfigurationUpdateError Object
+  description: TaxCountryConfigurationUpdateError Object - no description
+slug: api-reference/taxes/objects/tax-country-configuration-update-error
+sidebar:
+  label: TaxCountryConfigurationUpdateError
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxCountryConfigurationUpdateError {
+  field: String
+  message: String
+  code: TaxCountryConfigurationUpdateErrorCode!
+  taxClassIds: [String!]!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TaxCountryConfigurationUpdateErrorCode!`](/api-reference/taxes/enums/tax-country-configuration-update-error-code)
+
+The error code.
+### taxClassIds [#tax-class-ids]
+
+**`taxClassIds`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+List of tax class IDs for which the update failed.
+
+## Used by
+
+- [TaxCountryConfigurationUpdate (objects)](/api-reference/taxes/objects/tax-country-configuration-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

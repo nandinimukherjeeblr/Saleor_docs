@@ -1,0 +1,87 @@
+---
+title: CustomerEvent Object
+seo:
+  title: CustomerEvent Object
+  description: 'Object: CustomerEvent Object'
+slug: api-reference/users/objects/customer-event
+sidebar:
+  label: CustomerEvent
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+History log of the customer.
+
+
+
+```graphql
+type CustomerEvent implements Node {
+  id: ID!
+  date: DateTime
+  type: CustomerEventsEnum
+  user: User
+  app: App
+  message: String
+  count: Int
+  order: Order
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the customer event.
+### date [#date]
+
+**`date`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when event happened at in ISO 8601 format.
+### type [#type]
+
+**`type`** · [`CustomerEventsEnum`](/api-reference/users/enums/customer-events-enum)
+
+Customer event type.
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+User who performed the action.
+### app [#app]
+
+**`app`** · [`App`](/api-reference/apps/objects/app)
+
+App that performed the action.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Content of the event.
+### count [#count]
+
+**`count`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Number of objects concerned by the event.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+The concerned order.
+
+## Used by
+
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

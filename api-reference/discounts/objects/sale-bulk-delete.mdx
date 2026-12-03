@@ -1,0 +1,75 @@
+---
+title: SaleBulkDelete Object
+seo:
+  title: SaleBulkDelete Object
+  description: 'Object: SaleBulkDelete Object'
+slug: api-reference/discounts/objects/sale-bulk-delete
+sidebar:
+  label: SaleBulkDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes sales. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_DELETED (async): A sale was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type SaleBulkDelete {
+  count: Int!
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+## Used by
+
+- [saleBulkDelete (mutations)](/api-reference/discounts/mutations/sale-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

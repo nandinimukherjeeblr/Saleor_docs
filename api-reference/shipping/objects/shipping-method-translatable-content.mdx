@@ -1,0 +1,95 @@
+---
+title: ShippingMethodTranslatableContent Object
+seo:
+  title: ShippingMethodTranslatableContent Object
+  description: 'Object: ShippingMethodTranslatableContent Object'
+slug: api-reference/shipping/objects/shipping-method-translatable-content
+sidebar:
+  label: ShippingMethodTranslatableContent
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Represents shipping method's original translatable fields and related translations.
+
+
+
+```graphql
+type ShippingMethodTranslatableContent implements Node {
+  id: ID!
+  shippingMethodId: ID!
+  name: String!
+  description: JSONString
+  translation(languageCode: LanguageCodeEnum!): ShippingMethodTranslation
+  shippingMethod: ShippingMethodType @deprecated(reason: "Get model fields from the root level queries.")
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the shipping method translatable content.
+### shippingMethodId [#shipping-method-id]
+
+**`shippingMethodId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the shipping method to translate.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Shipping method name to translate.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Shipping method description to translate.
+
+Rich text format. For reference see https://editorjs.io/
+### translation [#translation]
+
+**`translation`** · [`ShippingMethodTranslation`](/api-reference/shipping/objects/shipping-method-translation)
+
+Returns translated shipping method fields for the given language code.
+
+#### languageCode [#shipping-method-translatable-content-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for shipping method.
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+Shipping method are the methods you'll use to get customer's orders  to them. They are directly exposed to the customers.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+:::warning[Deprecated]
+Get model fields from the root level queries.
+:::
+
+
+## Used by
+
+- [TranslatableItem (unions)](/api-reference/miscellaneous/unions/translatable-item)
+- [ShippingMethodTranslation (objects)](/api-reference/shipping/objects/shipping-method-translation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

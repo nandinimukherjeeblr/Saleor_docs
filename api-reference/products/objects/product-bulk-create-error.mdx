@@ -1,0 +1,74 @@
+---
+title: ProductBulkCreateError Object
+seo:
+  title: ProductBulkCreateError Object
+  description: ProductBulkCreateError Object - no description
+slug: api-reference/products/objects/product-bulk-create-error
+sidebar:
+  label: ProductBulkCreateError
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductBulkCreateError {
+  path: String
+  message: String
+  code: ProductBulkCreateErrorCode!
+  attributes: [ID!]
+  values: [ID!]
+  warehouses: [ID!]
+  channels: [ID!]
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ProductBulkCreateErrorCode!`](/api-reference/products/enums/product-bulk-create-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+### values [#values]
+
+**`values`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute values IDs which causes the error.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouse IDs which causes the error.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channel IDs which causes the error.
+
+## Used by
+
+- [ProductBulkCreate (objects)](/api-reference/products/objects/product-bulk-create)
+- [ProductBulkResult (objects)](/api-reference/products/objects/product-bulk-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

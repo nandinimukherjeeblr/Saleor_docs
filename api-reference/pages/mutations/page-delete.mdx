@@ -1,0 +1,59 @@
+---
+title: pageDelete Mutation
+seo:
+  title: pageDelete Mutation
+  description: 'Mutation: pageDelete Mutation'
+slug: api-reference/pages/mutations/page-delete
+sidebar:
+  label: pageDelete
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Deletes a page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+pageDelete(id: ID!): PageDelete
+```
+
+## Returns
+
+[`PageDelete`](/api-reference/pages/objects/page-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageDelete {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a page to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

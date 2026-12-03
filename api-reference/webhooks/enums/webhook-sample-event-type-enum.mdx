@@ -1,0 +1,1105 @@
+---
+title: WebhookSampleEventTypeEnum Enum
+seo:
+  title: WebhookSampleEventTypeEnum Enum
+  description: WebhookSampleEventTypeEnum Enum - no description
+slug: api-reference/webhooks/enums/webhook-sample-event-type-enum
+sidebar:
+  label: WebhookSampleEventTypeEnum
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-08-19'
+---
+
+```graphql
+enum WebhookSampleEventTypeEnum {
+  ACCOUNT_CONFIRMATION_REQUESTED
+  ACCOUNT_CHANGE_EMAIL_REQUESTED
+  ACCOUNT_EMAIL_CHANGED
+  ACCOUNT_SET_PASSWORD_REQUESTED
+  ACCOUNT_CONFIRMED
+  ACCOUNT_DELETE_REQUESTED
+  ACCOUNT_DELETED
+  ADDRESS_CREATED
+  ADDRESS_UPDATED
+  ADDRESS_DELETED
+  APP_INSTALLED
+  APP_UPDATED
+  APP_DELETED
+  APP_STATUS_CHANGED
+  ATTRIBUTE_CREATED
+  ATTRIBUTE_UPDATED
+  ATTRIBUTE_DELETED
+  ATTRIBUTE_VALUE_CREATED
+  ATTRIBUTE_VALUE_UPDATED
+  ATTRIBUTE_VALUE_DELETED
+  CATEGORY_CREATED
+  CATEGORY_UPDATED
+  CATEGORY_DELETED
+  CHANNEL_CREATED
+  CHANNEL_UPDATED
+  CHANNEL_DELETED
+  CHANNEL_STATUS_CHANGED
+  CHANNEL_METADATA_UPDATED
+  GIFT_CARD_CREATED
+  GIFT_CARD_UPDATED
+  GIFT_CARD_DELETED
+  GIFT_CARD_SENT
+  GIFT_CARD_STATUS_CHANGED
+  GIFT_CARD_METADATA_UPDATED
+  GIFT_CARD_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  MENU_CREATED
+  MENU_UPDATED
+  MENU_DELETED
+  MENU_ITEM_CREATED
+  MENU_ITEM_UPDATED
+  MENU_ITEM_DELETED
+  ORDER_CREATED
+  ORDER_CONFIRMED
+  ORDER_PAID
+  ORDER_FULLY_PAID
+  ORDER_REFUNDED
+  ORDER_FULLY_REFUNDED
+  ORDER_UPDATED
+  ORDER_CANCELLED
+  ORDER_EXPIRED
+  ORDER_FULFILLED
+  ORDER_METADATA_UPDATED
+  ORDER_BULK_CREATED
+  FULFILLMENT_CREATED
+  FULFILLMENT_CANCELED
+  FULFILLMENT_APPROVED
+  FULFILLMENT_METADATA_UPDATED
+  FULFILLMENT_TRACKING_NUMBER_UPDATED
+  DRAFT_ORDER_CREATED
+  DRAFT_ORDER_UPDATED
+  DRAFT_ORDER_DELETED
+  SALE_CREATED
+  SALE_UPDATED
+  SALE_DELETED
+  SALE_TOGGLE
+  PROMOTION_CREATED
+  PROMOTION_UPDATED
+  PROMOTION_DELETED
+  PROMOTION_STARTED
+  PROMOTION_ENDED
+  PROMOTION_RULE_CREATED
+  PROMOTION_RULE_UPDATED
+  PROMOTION_RULE_DELETED
+  INVOICE_REQUESTED
+  INVOICE_DELETED
+  INVOICE_SENT
+  CUSTOMER_CREATED
+  CUSTOMER_UPDATED
+  CUSTOMER_DELETED
+  CUSTOMER_METADATA_UPDATED
+  CUSTOMER_TYPE_CREATED
+  CUSTOMER_TYPE_UPDATED
+  CUSTOMER_TYPE_DELETED
+  COLLECTION_CREATED
+  COLLECTION_UPDATED
+  COLLECTION_DELETED
+  COLLECTION_METADATA_UPDATED
+  PRODUCT_CREATED
+  PRODUCT_UPDATED
+  PRODUCT_DELETED
+  PRODUCT_METADATA_UPDATED
+  PRODUCT_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  PRODUCT_MEDIA_CREATED
+  PRODUCT_MEDIA_UPDATED
+  PRODUCT_MEDIA_DELETED
+  PRODUCT_VARIANT_CREATED
+  PRODUCT_VARIANT_UPDATED
+  PRODUCT_VARIANT_DELETED
+  PRODUCT_VARIANT_METADATA_UPDATED
+  PRODUCT_VARIANT_OUT_OF_STOCK
+  PRODUCT_VARIANT_BACK_IN_STOCK
+  PRODUCT_VARIANT_STOCK_UPDATED
+  PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL
+  PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL
+  PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT
+  PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT
+  PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED
+  CHECKOUT_CREATED
+  CHECKOUT_UPDATED
+  CHECKOUT_FULLY_AUTHORIZED
+  CHECKOUT_FULLY_PAID
+  CHECKOUT_METADATA_UPDATED
+  NOTIFY_USER @deprecated(reason: "See the docs for more details about migrating from NOTIFY_USER to other events: https://docs.saleor.io/upgrade-guides/core/3-16-to-3-17#migrating-from-notify_user")
+  PAGE_CREATED
+  PAGE_UPDATED
+  PAGE_DELETED
+  PAGE_TYPE_CREATED
+  PAGE_TYPE_UPDATED
+  PAGE_TYPE_DELETED
+  PERMISSION_GROUP_CREATED
+  PERMISSION_GROUP_UPDATED
+  PERMISSION_GROUP_DELETED
+  SHIPPING_PRICE_CREATED
+  SHIPPING_PRICE_UPDATED
+  SHIPPING_PRICE_DELETED
+  SHIPPING_ZONE_CREATED
+  SHIPPING_ZONE_UPDATED
+  SHIPPING_ZONE_DELETED
+  SHIPPING_ZONE_METADATA_UPDATED
+  STAFF_CREATED
+  STAFF_UPDATED
+  STAFF_DELETED
+  STAFF_SET_PASSWORD_REQUESTED
+  TRANSACTION_ITEM_METADATA_UPDATED
+  TRANSLATION_CREATED
+  TRANSLATION_UPDATED
+  WAREHOUSE_CREATED
+  WAREHOUSE_UPDATED
+  WAREHOUSE_DELETED
+  WAREHOUSE_METADATA_UPDATED
+  VOUCHER_CREATED
+  VOUCHER_UPDATED
+  VOUCHER_DELETED
+  VOUCHER_CODES_CREATED
+  VOUCHER_CODES_DELETED
+  VOUCHER_METADATA_UPDATED
+  VOUCHER_CODE_EXPORT_COMPLETED @deprecated(reason: "Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.")
+  OBSERVABILITY @deprecated(reason: "The observability feature is no longer supported. This event will be removed in Saleor 3.24.")
+  THUMBNAIL_CREATED
+  SHOP_METADATA_UPDATED
+}
+```
+
+
+## Values
+
+### ACCOUNT_CONFIRMATION_REQUESTED [#account-confirmation-requested]
+
+`ACCOUNT_CONFIRMATION_REQUESTED`
+
+
+
+### ACCOUNT_CHANGE_EMAIL_REQUESTED [#account-change-email-requested]
+
+`ACCOUNT_CHANGE_EMAIL_REQUESTED`
+
+
+
+### ACCOUNT_EMAIL_CHANGED [#account-email-changed]
+
+`ACCOUNT_EMAIL_CHANGED`
+
+
+
+### ACCOUNT_SET_PASSWORD_REQUESTED [#account-set-password-requested]
+
+`ACCOUNT_SET_PASSWORD_REQUESTED`
+
+
+
+### ACCOUNT_CONFIRMED [#account-confirmed]
+
+`ACCOUNT_CONFIRMED`
+
+
+
+### ACCOUNT_DELETE_REQUESTED [#account-delete-requested]
+
+`ACCOUNT_DELETE_REQUESTED`
+
+
+
+### ACCOUNT_DELETED [#account-deleted]
+
+`ACCOUNT_DELETED`
+
+
+
+### ADDRESS_CREATED [#address-created]
+
+`ADDRESS_CREATED`
+
+
+
+### ADDRESS_UPDATED [#address-updated]
+
+`ADDRESS_UPDATED`
+
+
+
+### ADDRESS_DELETED [#address-deleted]
+
+`ADDRESS_DELETED`
+
+
+
+### APP_INSTALLED [#app-installed]
+
+`APP_INSTALLED`
+
+
+
+### APP_UPDATED [#app-updated]
+
+`APP_UPDATED`
+
+
+
+### APP_DELETED [#app-deleted]
+
+`APP_DELETED`
+
+
+
+### APP_STATUS_CHANGED [#app-status-changed]
+
+`APP_STATUS_CHANGED`
+
+
+
+### ATTRIBUTE_CREATED [#attribute-created]
+
+`ATTRIBUTE_CREATED`
+
+
+
+### ATTRIBUTE_UPDATED [#attribute-updated]
+
+`ATTRIBUTE_UPDATED`
+
+
+
+### ATTRIBUTE_DELETED [#attribute-deleted]
+
+`ATTRIBUTE_DELETED`
+
+
+
+### ATTRIBUTE_VALUE_CREATED [#attribute-value-created]
+
+`ATTRIBUTE_VALUE_CREATED`
+
+
+
+### ATTRIBUTE_VALUE_UPDATED [#attribute-value-updated]
+
+`ATTRIBUTE_VALUE_UPDATED`
+
+
+
+### ATTRIBUTE_VALUE_DELETED [#attribute-value-deleted]
+
+`ATTRIBUTE_VALUE_DELETED`
+
+
+
+### CATEGORY_CREATED [#category-created]
+
+`CATEGORY_CREATED`
+
+
+
+### CATEGORY_UPDATED [#category-updated]
+
+`CATEGORY_UPDATED`
+
+
+
+### CATEGORY_DELETED [#category-deleted]
+
+`CATEGORY_DELETED`
+
+
+
+### CHANNEL_CREATED [#channel-created]
+
+`CHANNEL_CREATED`
+
+
+
+### CHANNEL_UPDATED [#channel-updated]
+
+`CHANNEL_UPDATED`
+
+
+
+### CHANNEL_DELETED [#channel-deleted]
+
+`CHANNEL_DELETED`
+
+
+
+### CHANNEL_STATUS_CHANGED [#channel-status-changed]
+
+`CHANNEL_STATUS_CHANGED`
+
+
+
+### CHANNEL_METADATA_UPDATED [#channel-metadata-updated]
+
+`CHANNEL_METADATA_UPDATED`
+
+
+
+### GIFT_CARD_CREATED [#gift-card-created]
+
+`GIFT_CARD_CREATED`
+
+
+
+### GIFT_CARD_UPDATED [#gift-card-updated]
+
+`GIFT_CARD_UPDATED`
+
+
+
+### GIFT_CARD_DELETED [#gift-card-deleted]
+
+`GIFT_CARD_DELETED`
+
+
+
+### GIFT_CARD_SENT [#gift-card-sent]
+
+`GIFT_CARD_SENT`
+
+
+
+### GIFT_CARD_STATUS_CHANGED [#gift-card-status-changed]
+
+`GIFT_CARD_STATUS_CHANGED`
+
+
+
+### GIFT_CARD_METADATA_UPDATED [#gift-card-metadata-updated]
+
+`GIFT_CARD_METADATA_UPDATED`
+
+
+
+### GIFT_CARD_EXPORT_COMPLETED [#gift-card-export-completed]
+
+`GIFT_CARD_EXPORT_COMPLETED`
+
+
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### MENU_CREATED [#menu-created]
+
+`MENU_CREATED`
+
+
+
+### MENU_UPDATED [#menu-updated]
+
+`MENU_UPDATED`
+
+
+
+### MENU_DELETED [#menu-deleted]
+
+`MENU_DELETED`
+
+
+
+### MENU_ITEM_CREATED [#menu-item-created]
+
+`MENU_ITEM_CREATED`
+
+
+
+### MENU_ITEM_UPDATED [#menu-item-updated]
+
+`MENU_ITEM_UPDATED`
+
+
+
+### MENU_ITEM_DELETED [#menu-item-deleted]
+
+`MENU_ITEM_DELETED`
+
+
+
+### ORDER_CREATED [#order-created]
+
+`ORDER_CREATED`
+
+
+
+### ORDER_CONFIRMED [#order-confirmed]
+
+`ORDER_CONFIRMED`
+
+
+
+### ORDER_PAID [#order-paid]
+
+`ORDER_PAID`
+
+
+
+### ORDER_FULLY_PAID [#order-fully-paid]
+
+`ORDER_FULLY_PAID`
+
+
+
+### ORDER_REFUNDED [#order-refunded]
+
+`ORDER_REFUNDED`
+
+
+
+### ORDER_FULLY_REFUNDED [#order-fully-refunded]
+
+`ORDER_FULLY_REFUNDED`
+
+
+
+### ORDER_UPDATED [#order-updated]
+
+`ORDER_UPDATED`
+
+
+
+### ORDER_CANCELLED [#order-cancelled]
+
+`ORDER_CANCELLED`
+
+
+
+### ORDER_EXPIRED [#order-expired]
+
+`ORDER_EXPIRED`
+
+
+
+### ORDER_FULFILLED [#order-fulfilled]
+
+`ORDER_FULFILLED`
+
+
+
+### ORDER_METADATA_UPDATED [#order-metadata-updated]
+
+`ORDER_METADATA_UPDATED`
+
+
+
+### ORDER_BULK_CREATED [#order-bulk-created]
+
+`ORDER_BULK_CREATED`
+
+
+
+### FULFILLMENT_CREATED [#fulfillment-created]
+
+`FULFILLMENT_CREATED`
+
+
+
+### FULFILLMENT_CANCELED [#fulfillment-canceled]
+
+`FULFILLMENT_CANCELED`
+
+
+
+### FULFILLMENT_APPROVED [#fulfillment-approved]
+
+`FULFILLMENT_APPROVED`
+
+
+
+### FULFILLMENT_METADATA_UPDATED [#fulfillment-metadata-updated]
+
+`FULFILLMENT_METADATA_UPDATED`
+
+
+
+### FULFILLMENT_TRACKING_NUMBER_UPDATED [#fulfillment-tracking-number-updated]
+
+`FULFILLMENT_TRACKING_NUMBER_UPDATED`
+
+
+
+### DRAFT_ORDER_CREATED [#draft-order-created]
+
+`DRAFT_ORDER_CREATED`
+
+
+
+### DRAFT_ORDER_UPDATED [#draft-order-updated]
+
+`DRAFT_ORDER_UPDATED`
+
+
+
+### DRAFT_ORDER_DELETED [#draft-order-deleted]
+
+`DRAFT_ORDER_DELETED`
+
+
+
+### SALE_CREATED [#sale-created]
+
+`SALE_CREATED`
+
+
+
+### SALE_UPDATED [#sale-updated]
+
+`SALE_UPDATED`
+
+
+
+### SALE_DELETED [#sale-deleted]
+
+`SALE_DELETED`
+
+
+
+### SALE_TOGGLE [#sale-toggle]
+
+`SALE_TOGGLE`
+
+
+
+### PROMOTION_CREATED [#promotion-created]
+
+`PROMOTION_CREATED`
+
+
+
+### PROMOTION_UPDATED [#promotion-updated]
+
+`PROMOTION_UPDATED`
+
+
+
+### PROMOTION_DELETED [#promotion-deleted]
+
+`PROMOTION_DELETED`
+
+
+
+### PROMOTION_STARTED [#promotion-started]
+
+`PROMOTION_STARTED`
+
+
+
+### PROMOTION_ENDED [#promotion-ended]
+
+`PROMOTION_ENDED`
+
+
+
+### PROMOTION_RULE_CREATED [#promotion-rule-created]
+
+`PROMOTION_RULE_CREATED`
+
+
+
+### PROMOTION_RULE_UPDATED [#promotion-rule-updated]
+
+`PROMOTION_RULE_UPDATED`
+
+
+
+### PROMOTION_RULE_DELETED [#promotion-rule-deleted]
+
+`PROMOTION_RULE_DELETED`
+
+
+
+### INVOICE_REQUESTED [#invoice-requested]
+
+`INVOICE_REQUESTED`
+
+
+
+### INVOICE_DELETED [#invoice-deleted]
+
+`INVOICE_DELETED`
+
+
+
+### INVOICE_SENT [#invoice-sent]
+
+`INVOICE_SENT`
+
+
+
+### CUSTOMER_CREATED [#customer-created]
+
+`CUSTOMER_CREATED`
+
+
+
+### CUSTOMER_UPDATED [#customer-updated]
+
+`CUSTOMER_UPDATED`
+
+
+
+### CUSTOMER_DELETED [#customer-deleted]
+
+`CUSTOMER_DELETED`
+
+
+
+### CUSTOMER_METADATA_UPDATED [#customer-metadata-updated]
+
+`CUSTOMER_METADATA_UPDATED`
+
+
+
+### CUSTOMER_TYPE_CREATED [#customer-type-created]
+
+`CUSTOMER_TYPE_CREATED`
+
+
+
+### CUSTOMER_TYPE_UPDATED [#customer-type-updated]
+
+`CUSTOMER_TYPE_UPDATED`
+
+
+
+### CUSTOMER_TYPE_DELETED [#customer-type-deleted]
+
+`CUSTOMER_TYPE_DELETED`
+
+
+
+### COLLECTION_CREATED [#collection-created]
+
+`COLLECTION_CREATED`
+
+
+
+### COLLECTION_UPDATED [#collection-updated]
+
+`COLLECTION_UPDATED`
+
+
+
+### COLLECTION_DELETED [#collection-deleted]
+
+`COLLECTION_DELETED`
+
+
+
+### COLLECTION_METADATA_UPDATED [#collection-metadata-updated]
+
+`COLLECTION_METADATA_UPDATED`
+
+
+
+### PRODUCT_CREATED [#product-created]
+
+`PRODUCT_CREATED`
+
+
+
+### PRODUCT_UPDATED [#product-updated]
+
+`PRODUCT_UPDATED`
+
+
+
+### PRODUCT_DELETED [#product-deleted]
+
+`PRODUCT_DELETED`
+
+
+
+### PRODUCT_METADATA_UPDATED [#product-metadata-updated]
+
+`PRODUCT_METADATA_UPDATED`
+
+
+
+### PRODUCT_EXPORT_COMPLETED [#product-export-completed]
+
+`PRODUCT_EXPORT_COMPLETED`
+
+
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### PRODUCT_MEDIA_CREATED [#product-media-created]
+
+`PRODUCT_MEDIA_CREATED`
+
+
+
+### PRODUCT_MEDIA_UPDATED [#product-media-updated]
+
+`PRODUCT_MEDIA_UPDATED`
+
+
+
+### PRODUCT_MEDIA_DELETED [#product-media-deleted]
+
+`PRODUCT_MEDIA_DELETED`
+
+
+
+### PRODUCT_VARIANT_CREATED [#product-variant-created]
+
+`PRODUCT_VARIANT_CREATED`
+
+
+
+### PRODUCT_VARIANT_UPDATED [#product-variant-updated]
+
+`PRODUCT_VARIANT_UPDATED`
+
+
+
+### PRODUCT_VARIANT_DELETED [#product-variant-deleted]
+
+`PRODUCT_VARIANT_DELETED`
+
+
+
+### PRODUCT_VARIANT_METADATA_UPDATED [#product-variant-metadata-updated]
+
+`PRODUCT_VARIANT_METADATA_UPDATED`
+
+
+
+### PRODUCT_VARIANT_OUT_OF_STOCK [#product-variant-out-of-stock]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK`
+
+
+
+### PRODUCT_VARIANT_BACK_IN_STOCK [#product-variant-back-in-stock]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK`
+
+
+
+### PRODUCT_VARIANT_STOCK_UPDATED [#product-variant-stock-updated]
+
+`PRODUCT_VARIANT_STOCK_UPDATED`
+
+
+
+### PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL [#product-variant-out-of-stock-in-channel]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL`
+
+
+
+### PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL [#product-variant-back-in-stock-in-channel]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL`
+
+
+
+### PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT [#product-variant-out-of-stock-for-click-and-collect]
+
+`PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT`
+
+
+
+### PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT [#product-variant-back-in-stock-for-click-and-collect]
+
+`PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT`
+
+
+
+### PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED [#product-variant-discounted-price-updated]
+
+`PRODUCT_VARIANT_DISCOUNTED_PRICE_UPDATED`
+
+
+
+### CHECKOUT_CREATED [#checkout-created]
+
+`CHECKOUT_CREATED`
+
+
+
+### CHECKOUT_UPDATED [#checkout-updated]
+
+`CHECKOUT_UPDATED`
+
+
+
+### CHECKOUT_FULLY_AUTHORIZED [#checkout-fully-authorized]
+
+`CHECKOUT_FULLY_AUTHORIZED`
+
+
+
+### CHECKOUT_FULLY_PAID [#checkout-fully-paid]
+
+`CHECKOUT_FULLY_PAID`
+
+
+
+### CHECKOUT_METADATA_UPDATED [#checkout-metadata-updated]
+
+`CHECKOUT_METADATA_UPDATED`
+
+
+
+### NOTIFY_USER [#notify-user]
+
+`NOTIFY_USER`
+
+
+
+:::warning[Deprecated]
+See the docs for more details about migrating from NOTIFY_USER to other events: https://docs.saleor.io/upgrade-guides/core/3-16-to-3-17#migrating-from-notify_user
+:::
+
+
+### PAGE_CREATED [#page-created]
+
+`PAGE_CREATED`
+
+
+
+### PAGE_UPDATED [#page-updated]
+
+`PAGE_UPDATED`
+
+
+
+### PAGE_DELETED [#page-deleted]
+
+`PAGE_DELETED`
+
+
+
+### PAGE_TYPE_CREATED [#page-type-created]
+
+`PAGE_TYPE_CREATED`
+
+
+
+### PAGE_TYPE_UPDATED [#page-type-updated]
+
+`PAGE_TYPE_UPDATED`
+
+
+
+### PAGE_TYPE_DELETED [#page-type-deleted]
+
+`PAGE_TYPE_DELETED`
+
+
+
+### PERMISSION_GROUP_CREATED [#permission-group-created]
+
+`PERMISSION_GROUP_CREATED`
+
+
+
+### PERMISSION_GROUP_UPDATED [#permission-group-updated]
+
+`PERMISSION_GROUP_UPDATED`
+
+
+
+### PERMISSION_GROUP_DELETED [#permission-group-deleted]
+
+`PERMISSION_GROUP_DELETED`
+
+
+
+### SHIPPING_PRICE_CREATED [#shipping-price-created]
+
+`SHIPPING_PRICE_CREATED`
+
+
+
+### SHIPPING_PRICE_UPDATED [#shipping-price-updated]
+
+`SHIPPING_PRICE_UPDATED`
+
+
+
+### SHIPPING_PRICE_DELETED [#shipping-price-deleted]
+
+`SHIPPING_PRICE_DELETED`
+
+
+
+### SHIPPING_ZONE_CREATED [#shipping-zone-created]
+
+`SHIPPING_ZONE_CREATED`
+
+
+
+### SHIPPING_ZONE_UPDATED [#shipping-zone-updated]
+
+`SHIPPING_ZONE_UPDATED`
+
+
+
+### SHIPPING_ZONE_DELETED [#shipping-zone-deleted]
+
+`SHIPPING_ZONE_DELETED`
+
+
+
+### SHIPPING_ZONE_METADATA_UPDATED [#shipping-zone-metadata-updated]
+
+`SHIPPING_ZONE_METADATA_UPDATED`
+
+
+
+### STAFF_CREATED [#staff-created]
+
+`STAFF_CREATED`
+
+
+
+### STAFF_UPDATED [#staff-updated]
+
+`STAFF_UPDATED`
+
+
+
+### STAFF_DELETED [#staff-deleted]
+
+`STAFF_DELETED`
+
+
+
+### STAFF_SET_PASSWORD_REQUESTED [#staff-set-password-requested]
+
+`STAFF_SET_PASSWORD_REQUESTED`
+
+
+
+### TRANSACTION_ITEM_METADATA_UPDATED [#transaction-item-metadata-updated]
+
+`TRANSACTION_ITEM_METADATA_UPDATED`
+
+
+
+### TRANSLATION_CREATED [#translation-created]
+
+`TRANSLATION_CREATED`
+
+
+
+### TRANSLATION_UPDATED [#translation-updated]
+
+`TRANSLATION_UPDATED`
+
+
+
+### WAREHOUSE_CREATED [#warehouse-created]
+
+`WAREHOUSE_CREATED`
+
+
+
+### WAREHOUSE_UPDATED [#warehouse-updated]
+
+`WAREHOUSE_UPDATED`
+
+
+
+### WAREHOUSE_DELETED [#warehouse-deleted]
+
+`WAREHOUSE_DELETED`
+
+
+
+### WAREHOUSE_METADATA_UPDATED [#warehouse-metadata-updated]
+
+`WAREHOUSE_METADATA_UPDATED`
+
+
+
+### VOUCHER_CREATED [#voucher-created]
+
+`VOUCHER_CREATED`
+
+
+
+### VOUCHER_UPDATED [#voucher-updated]
+
+`VOUCHER_UPDATED`
+
+
+
+### VOUCHER_DELETED [#voucher-deleted]
+
+`VOUCHER_DELETED`
+
+
+
+### VOUCHER_CODES_CREATED [#voucher-codes-created]
+
+`VOUCHER_CODES_CREATED`
+
+
+
+### VOUCHER_CODES_DELETED [#voucher-codes-deleted]
+
+`VOUCHER_CODES_DELETED`
+
+
+
+### VOUCHER_METADATA_UPDATED [#voucher-metadata-updated]
+
+`VOUCHER_METADATA_UPDATED`
+
+
+
+### VOUCHER_CODE_EXPORT_COMPLETED [#voucher-code-export-completed]
+
+`VOUCHER_CODE_EXPORT_COMPLETED`
+
+
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+### OBSERVABILITY [#observability]
+
+`OBSERVABILITY`
+
+
+
+:::warning[Deprecated]
+The observability feature is no longer supported. This event will be removed in Saleor 3.24.
+:::
+
+
+### THUMBNAIL_CREATED [#thumbnail-created]
+
+`THUMBNAIL_CREATED`
+
+
+
+### SHOP_METADATA_UPDATED [#shop-metadata-updated]
+
+`SHOP_METADATA_UPDATED`
+
+
+
+## Used by
+
+- [webhookSamplePayload (queries)](/api-reference/webhooks/queries/webhook-sample-payload)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

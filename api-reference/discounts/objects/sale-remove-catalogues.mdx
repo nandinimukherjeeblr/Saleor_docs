@@ -1,0 +1,75 @@
+---
+title: SaleRemoveCatalogues Object
+seo:
+  title: SaleRemoveCatalogues Object
+  description: 'Object: SaleRemoveCatalogues Object'
+slug: api-reference/discounts/objects/sale-remove-catalogues
+sidebar:
+  label: SaleRemoveCatalogues
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Removes products, categories, collections from a sale. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- SALE_UPDATED (async): A sale was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SALE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type SaleRemoveCatalogues {
+  sale: Sale
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+## Fields
+
+### sale [#sale]
+
+**`sale`** · [`Sale`](/api-reference/discounts/objects/sale)
+
+Sale of which catalogue IDs will be modified.
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+## Used by
+
+- [saleCataloguesRemove (mutations)](/api-reference/deprecated/discounts/mutations/sale-catalogues-remove)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

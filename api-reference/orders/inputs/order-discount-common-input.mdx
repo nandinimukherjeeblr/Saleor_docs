@@ -1,0 +1,52 @@
+---
+title: OrderDiscountCommonInput Input Type
+seo:
+  title: OrderDiscountCommonInput Input Type
+  description: OrderDiscountCommonInput Input Type - no description
+slug: api-reference/orders/inputs/order-discount-common-input
+sidebar:
+  label: OrderDiscountCommonInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderDiscountCommonInput {
+  valueType: DiscountValueTypeEnum!
+  value: PositiveDecimal!
+  reason: String
+}
+```
+
+
+## Fields
+
+### valueType [#value-type]
+
+**`valueType`** · [`DiscountValueTypeEnum!`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Type of the discount: fixed or percent
+### value [#value]
+
+**`value`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the discount. Can store fixed value or percent value
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Explanation for the applied discount.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+- [orderDiscountAdd (mutations)](/api-reference/orders/mutations/order-discount-add)
+- [orderDiscountUpdate (mutations)](/api-reference/orders/mutations/order-discount-update)
+- [orderLineDiscountUpdate (mutations)](/api-reference/orders/mutations/order-line-discount-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

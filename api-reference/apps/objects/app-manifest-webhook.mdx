@@ -1,0 +1,61 @@
+---
+title: AppManifestWebhook Object
+seo:
+  title: AppManifestWebhook Object
+  description: AppManifestWebhook Object - no description
+slug: api-reference/apps/objects/app-manifest-webhook
+sidebar:
+  label: AppManifestWebhook
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppManifestWebhook {
+  name: String!
+  asyncEvents: [WebhookEventTypeAsyncEnum!]
+  syncEvents: [WebhookEventTypeSyncEnum!]
+  query: String!
+  targetUrl: String!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the webhook.
+### asyncEvents [#async-events]
+
+**`asyncEvents`** · [`[WebhookEventTypeAsyncEnum!]`](/api-reference/webhooks/enums/webhook-event-type-async-enum)
+
+The asynchronous events that webhook wants to subscribe.
+### syncEvents [#sync-events]
+
+**`syncEvents`** · [`[WebhookEventTypeSyncEnum!]`](/api-reference/webhooks/enums/webhook-event-type-sync-enum)
+
+The synchronous events that webhook wants to subscribe.
+### query [#query]
+
+**`query`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Subscription query of a webhook
+### targetUrl [#target-url]
+
+**`targetUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The url to receive the payload.
+
+## Used by
+
+- [Manifest (objects)](/api-reference/apps/objects/manifest)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: ExternalNotificationError Object
+seo:
+  title: ExternalNotificationError Object
+  description: ExternalNotificationError Object - no description
+slug: api-reference/miscellaneous/objects/external-notification-error
+sidebar:
+  label: ExternalNotificationError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ExternalNotificationError {
+  field: String
+  message: String
+  code: ExternalNotificationErrorCodes!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ExternalNotificationErrorCodes!`](/api-reference/miscellaneous/enums/external-notification-error-codes)
+
+The error code.
+
+## Used by
+
+- [ExternalNotificationTrigger (objects)](/api-reference/miscellaneous/objects/external-notification-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

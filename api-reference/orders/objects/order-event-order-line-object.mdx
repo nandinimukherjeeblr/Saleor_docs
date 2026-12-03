@@ -1,0 +1,55 @@
+---
+title: OrderEventOrderLineObject Object
+seo:
+  title: OrderEventOrderLineObject Object
+  description: OrderEventOrderLineObject Object - no description
+slug: api-reference/orders/objects/order-event-order-line-object
+sidebar:
+  label: OrderEventOrderLineObject
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderEventOrderLineObject {
+  quantity: Int
+  orderLine: OrderLine
+  itemName: String
+  discount: OrderEventDiscountObject
+}
+```
+
+
+## Fields
+
+### quantity [#quantity]
+
+**`quantity`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The variant quantity.
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine`](/api-reference/orders/objects/order-line)
+
+The order line.
+### itemName [#item-name]
+
+**`itemName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The variant name.
+### discount [#discount]
+
+**`discount`** · [`OrderEventDiscountObject`](/api-reference/orders/objects/order-event-discount-object)
+
+The discount applied to the order line.
+
+## Used by
+
+- [OrderEvent (objects)](/api-reference/orders/objects/order-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

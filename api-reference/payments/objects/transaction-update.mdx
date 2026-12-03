@@ -1,0 +1,49 @@
+---
+title: TransactionUpdate Object
+seo:
+  title: TransactionUpdate Object
+  description: 'Object: TransactionUpdate Object'
+slug: api-reference/payments/objects/transaction-update
+sidebar:
+  label: TransactionUpdate
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Update transaction.
+
+Requires the following permissions: OWNER and HANDLE_PAYMENTS for apps, HANDLE_PAYMENTS for staff users. Staff user cannot update a transaction that is owned by the app.
+
+
+
+```graphql
+type TransactionUpdate {
+  transaction: TransactionItem
+  errors: [TransactionUpdateError!]!
+}
+```
+
+
+## Fields
+
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+
+### errors [#errors]
+
+**`errors`** · [`[TransactionUpdateError!]!`](/api-reference/payments/objects/transaction-update-error)
+
+
+
+## Used by
+
+- [transactionUpdate (mutations)](/api-reference/payments/mutations/transaction-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

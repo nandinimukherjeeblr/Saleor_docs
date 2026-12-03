@@ -1,0 +1,47 @@
+---
+title: ReturnSettings Object
+seo:
+  title: ReturnSettings Object
+  description: 'Object: ReturnSettings Object'
+slug: api-reference/orders/objects/return-settings
+sidebar:
+  label: ReturnSettings
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-08-10'
+---
+
+Return related settings from site settings.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type ReturnSettings {
+  reasonReferenceType: PageType
+}
+```
+
+
+## Fields
+
+### reasonReferenceType [#reason-reference-type]
+
+**`reasonReferenceType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+Model type used for return reasons.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [ReturnReasonReferenceTypeClear (objects)](/api-reference/orders/objects/return-reason-reference-type-clear)
+- [ReturnSettingsUpdate (objects)](/api-reference/shop/objects/return-settings-update)
+- [returnSettings (queries)](/api-reference/shop/queries/return-settings)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

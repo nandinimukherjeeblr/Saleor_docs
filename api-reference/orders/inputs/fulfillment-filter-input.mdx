@@ -1,0 +1,53 @@
+---
+title: FulfillmentFilterInput Input Type
+seo:
+  title: FulfillmentFilterInput Input Type
+  description: 'Input Type: FulfillmentFilterInput Input Type'
+slug: api-reference/orders/inputs/fulfillment-filter-input
+sidebar:
+  label: FulfillmentFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for order fulfillments data.
+
+
+
+```graphql
+input FulfillmentFilterInput {
+  status: FulfillmentStatusEnumFilterInput
+  metadata: MetadataFilterInput
+  warehouse: FulfillmentWarehouseFilterInput
+}
+```
+
+
+## Fields
+
+### status [#status]
+
+**`status`** · [`FulfillmentStatusEnumFilterInput`](/api-reference/orders/inputs/fulfillment-status-enum-filter-input)
+
+Filter by fulfillment status.
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`FulfillmentWarehouseFilterInput`](/api-reference/orders/inputs/fulfillment-warehouse-filter-input)
+
+Filter by fulfillment warehouse.
+
+## Used by
+
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

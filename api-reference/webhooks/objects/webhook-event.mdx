@@ -1,0 +1,48 @@
+---
+title: WebhookEvent Object
+seo:
+  title: WebhookEvent Object
+  description: 'Object: WebhookEvent Object'
+slug: api-reference/webhooks/objects/webhook-event
+sidebar:
+  label: WebhookEvent
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Webhook event.
+
+
+
+```graphql
+type WebhookEvent {
+  name: String!
+  eventType: WebhookEventTypeEnum!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Display name of the event.
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookEventTypeEnum!`](/api-reference/webhooks/enums/webhook-event-type-enum)
+
+Internal name of the event type.
+
+## Used by
+
+- [webhookEvents (queries)](/api-reference/deprecated/webhooks/queries/webhook-events)
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: OrderFulfillStockInput Input Type
+seo:
+  title: OrderFulfillStockInput Input Type
+  description: OrderFulfillStockInput Input Type - no description
+slug: api-reference/orders/inputs/order-fulfill-stock-input
+sidebar:
+  label: OrderFulfillStockInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderFulfillStockInput {
+  quantity: Int!
+  warehouse: ID!
+}
+```
+
+
+## Fields
+
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of line items to be fulfilled from given warehouse.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the warehouse from which the item will be fulfilled.
+
+## Used by
+
+- [OrderFulfillLineInput (inputs)](/api-reference/orders/inputs/order-fulfill-line-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

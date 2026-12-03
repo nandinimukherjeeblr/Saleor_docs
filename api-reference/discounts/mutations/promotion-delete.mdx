@@ -1,0 +1,77 @@
+---
+title: promotionDelete Mutation
+seo:
+  title: promotionDelete Mutation
+  description: 'Mutation: promotionDelete Mutation'
+slug: api-reference/discounts/mutations/promotion-delete
+sidebar:
+  label: promotionDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes a promotion. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_DELETED (async): A promotion was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+promotionDelete(externalReference: String, id: ID): PromotionDelete
+```
+
+## Returns
+
+[`PromotionDelete`](/api-reference/discounts/objects/promotion-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PromotionDelete {
+  errors: [PromotionDeleteError!]!
+  promotion: Promotion
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the promotion to remove.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the promotion to remove.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

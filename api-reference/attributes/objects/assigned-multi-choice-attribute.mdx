@@ -1,0 +1,57 @@
+---
+title: AssignedMultiChoiceAttribute Object
+seo:
+  title: AssignedMultiChoiceAttribute Object
+  description: 'Object: AssignedMultiChoiceAttribute Object'
+slug: api-reference/attributes/objects/assigned-multi-choice-attribute
+sidebar:
+  label: AssignedMultiChoiceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a multi choice attribute.
+
+
+
+
+
+```graphql
+type AssignedMultiChoiceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value(limit: PositiveInt = 100): [AssignedChoiceAttributeValue!]!
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`[AssignedChoiceAttributeValue!]!`](/api-reference/attributes/objects/assigned-choice-attribute-value)
+
+List of assigned choice values.
+
+#### limit [#assigned-multi-choice-attribute-value-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of choices to return. Default is 100.
+
+Default: `100`.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

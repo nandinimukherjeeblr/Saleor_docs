@@ -1,0 +1,107 @@
+---
+title: ProductTranslation Object
+seo:
+  title: ProductTranslation Object
+  description: 'Object: ProductTranslation Object'
+slug: api-reference/products/objects/product-translation
+sidebar:
+  label: ProductTranslation
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents product translations.
+
+
+
+```graphql
+type ProductTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  seoTitle: String
+  seoDescription: String
+  slug: String
+  name: String
+  description: JSONString
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  translatableContent: ProductTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO title.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated SEO description.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated product slug.
+
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated product name.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the product.
+
+Rich text format. For reference see https://editorjs.io/
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the product.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`ProductTranslatableContent`](/api-reference/products/objects/product-translatable-content)
+
+Represents the product fields to translate.
+
+## Used by
+
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductBulkTranslateResult (objects)](/api-reference/products/objects/product-bulk-translate-result)
+- [ProductTranslatableContent (objects)](/api-reference/products/objects/product-translatable-content)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

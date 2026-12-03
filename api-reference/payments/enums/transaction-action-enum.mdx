@@ -1,0 +1,65 @@
+---
+title: TransactionActionEnum Enum
+seo:
+  title: TransactionActionEnum Enum
+  description: 'Enum: TransactionActionEnum Enum'
+slug: api-reference/payments/enums/transaction-action-enum
+sidebar:
+  label: TransactionActionEnum
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Represents possible actions on payment transaction.
+
+    The following actions are possible:
+    CHARGE - Represents the charge action.
+    REFUND - Represents a refund action.
+    CANCEL - Represents a cancel action.
+
+
+
+```graphql
+enum TransactionActionEnum {
+  CHARGE
+  REFUND
+  CANCEL
+}
+```
+
+
+## Values
+
+### CHARGE [#charge]
+
+`CHARGE`
+
+
+
+### REFUND [#refund]
+
+`REFUND`
+
+
+
+### CANCEL [#cancel]
+
+`CANCEL`
+
+
+
+## Used by
+
+- [TransactionCreateInput (inputs)](/api-reference/payments/inputs/transaction-create-input)
+- [TransactionUpdateInput (inputs)](/api-reference/payments/inputs/transaction-update-input)
+- [transactionEventReport (mutations)](/api-reference/payments/mutations/transaction-event-report)
+- [transactionRequestAction (mutations)](/api-reference/payments/mutations/transaction-request-action)
+- [TransactionAction (objects)](/api-reference/payments/objects/transaction-action)
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

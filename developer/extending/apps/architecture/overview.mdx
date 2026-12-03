@@ -1,0 +1,31 @@
+---
+title: Overview
+slug: developer/extending/apps/architecture/overview
+sidebar:
+  label: Overview
+seo:
+  title: Apps Architecture Overview
+  description: App Manifest
+lastModified: "2026-02-23"
+---
+
+## App Manifest
+
+The App manifest is a JSON file that describes the application details, including name and version. It lists the required by the App [permissions](/developer/permissions#app-permissions). Defines App [mounting points in the Dashboard](/developer/extending/apps/extending-dashboard-with-apps) and specify the [Auth Persistence](/developer/extending/apps/architecture/apl).
+
+## App Requirements
+
+Saleor API requires two endpoints to be implemented on the App side - the [Manifest URL](/developer/extending/apps/architecture/app-requirements#manifest-url) and [Register URL](/developer/extending/apps/architecture/app-requirements#register-url).
+
+## Communication with Saleor API
+
+Depending on App needs it can communicate with the Saleor API using events based on webhooks or with Saleor GraphQL API. Check ["Communicating with apps"](/developer/extending/apps/architecture/communication-between-app-and-saleor) for more details.
+
+## Auth Persistence
+
+Saleor Apps communicate with Saleor API using `token` - obtained during App registration process. The [Auth Persistence Layer](/developer/extending/apps/architecture/apl) page describes the ways you can store obtained `token` depending on your App needs.
+
+:::info
+If you're building a single service dedicated only to your shop, check [Webhooks](/developer/extending/webhooks/overview) section of [Extending dashboard](/developer/extending/overview#webhooks) as it may handle all your needs.
+
+:::

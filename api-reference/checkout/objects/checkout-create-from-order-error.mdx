@@ -1,0 +1,49 @@
+---
+title: CheckoutCreateFromOrderError Object
+seo:
+  title: CheckoutCreateFromOrderError Object
+  description: CheckoutCreateFromOrderError Object - no description
+slug: api-reference/checkout/objects/checkout-create-from-order-error
+sidebar:
+  label: CheckoutCreateFromOrderError
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CheckoutCreateFromOrderError {
+  field: String
+  message: String
+  code: CheckoutCreateFromOrderErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CheckoutCreateFromOrderErrorCode!`](/api-reference/checkout/enums/checkout-create-from-order-error-code)
+
+The error code.
+
+## Used by
+
+- [CheckoutCreateFromOrder (objects)](/api-reference/checkout/objects/checkout-create-from-order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

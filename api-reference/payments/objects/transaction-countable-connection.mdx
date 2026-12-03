@@ -1,0 +1,49 @@
+---
+title: TransactionCountableConnection Object
+seo:
+  title: TransactionCountableConnection Object
+  description: TransactionCountableConnection Object - no description
+slug: api-reference/payments/objects/transaction-countable-connection
+sidebar:
+  label: TransactionCountableConnection
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [TransactionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[TransactionCountableEdge!]!`](/api-reference/payments/objects/transaction-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [transactions (queries)](/api-reference/payments/queries/transactions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

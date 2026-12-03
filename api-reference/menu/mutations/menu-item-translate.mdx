@@ -1,0 +1,71 @@
+---
+title: menuItemTranslate Mutation
+seo:
+  title: menuItemTranslate Mutation
+  description: 'Mutation: menuItemTranslate Mutation'
+slug: api-reference/menu/mutations/menu-item-translate
+sidebar:
+  label: menuItemTranslate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a menu item. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+menuItemTranslate(id: ID!, input: NameTranslationInput!, languageCode: LanguageCodeEnum!): MenuItemTranslate
+```
+
+## Returns
+
+[`MenuItemTranslate`](/api-reference/menu/objects/menu-item-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuItemTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  menuItem: MenuItem
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+MenuItem ID or MenuItemTranslatableContent ID.
+
+### input [#input]
+
+**`input`** · [`NameTranslationInput!`](/api-reference/miscellaneous/inputs/name-translation-input)
+
+Fields required to update menu item translations.
+
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Translation language code.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

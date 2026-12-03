@@ -1,0 +1,59 @@
+---
+title: productVariantCreate Mutation
+seo:
+  title: productVariantCreate Mutation
+  description: 'Mutation: productVariantCreate Mutation'
+slug: api-reference/products/mutations/product-variant-create
+sidebar:
+  label: productVariantCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new variant for a product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantCreate(input: ProductVariantCreateInput!): ProductVariantCreate
+```
+
+## Returns
+
+[`ProductVariantCreate`](/api-reference/products/objects/product-variant-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productVariant: ProductVariant
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ProductVariantCreateInput!`](/api-reference/products/inputs/product-variant-create-input)
+
+Fields required to create a product variant.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

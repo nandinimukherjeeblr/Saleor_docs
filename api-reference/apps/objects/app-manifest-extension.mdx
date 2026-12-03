@@ -1,0 +1,81 @@
+---
+title: AppManifestExtension Object
+seo:
+  title: AppManifestExtension Object
+  description: AppManifestExtension Object - no description
+slug: api-reference/apps/objects/app-manifest-extension
+sidebar:
+  label: AppManifestExtension
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-08-10'
+---
+
+```graphql
+type AppManifestExtension {
+  permissions: [Permission!]!
+  label: String!
+  url: String!
+  mountName: String!
+  targetName: String!
+  settings: JSON!
+  identifier: String
+}
+```
+
+
+## Fields
+
+### permissions [#permissions]
+
+**`permissions`** · [`[Permission!]!`](/api-reference/authentication/objects/permission)
+
+List of the app extension's permissions.
+### label [#label]
+
+**`label`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Label of the extension to show in the dashboard.
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+URL of a view where extension's iframe is placed.
+### mountName [#mount-name]
+
+**`mountName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the extension mount point in the dashboard. Value returned in UPPERCASE.
+
+
+### targetName [#target-name]
+
+**`targetName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the extension target in the dashboard. Value returned in UPPERCASE.
+
+
+### settings [#settings]
+
+**`settings`** · [`JSON!`](/api-reference/miscellaneous/scalars/json)
+
+App extension settings.
+
+
+### identifier [#identifier]
+
+**`identifier`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Extension identifier, unique per app. Null when the app does not declare one.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [Manifest (objects)](/api-reference/apps/objects/manifest)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: OrderEventTypeEnumFilterInput Input Type
+seo:
+  title: OrderEventTypeEnumFilterInput Input Type
+  description: OrderEventTypeEnumFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/order-event-type-enum-filter-input
+sidebar:
+  label: OrderEventTypeEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderEventTypeEnumFilterInput {
+  eq: OrderEventsEnum
+  oneOf: [OrderEventsEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`OrderEventsEnum`](/api-reference/orders/enums/order-events-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[OrderEventsEnum!]`](/api-reference/orders/enums/order-events-enum)
+
+The value included in.
+
+## Used by
+
+- [OrderEventFilterInput (inputs)](/api-reference/orders/inputs/order-event-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,74 @@
+---
+title: FulfillmentLine Object
+seo:
+  title: FulfillmentLine Object
+  description: 'Object: FulfillmentLine Object'
+slug: api-reference/orders/objects/fulfillment-line
+sidebar:
+  label: FulfillmentLine
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-08-10'
+---
+
+Represents line of the fulfillment.
+
+
+
+```graphql
+type FulfillmentLine implements Node {
+  id: ID!
+  quantity: Int!
+  orderLine: OrderLine
+  reason: String
+  reasonReference: Page
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the fulfillment line.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of items included in the fulfillment line.
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine`](/api-reference/orders/objects/order-line)
+
+The order line to which the fulfillment line is related.
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason for returning this fulfillment line.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`Page`](/api-reference/pages/objects/page)
+
+Reason Model (Page) reference for this fulfillment line.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [Fulfillment (objects)](/api-reference/orders/objects/fulfillment)
+- [OrderEvent (objects)](/api-reference/orders/objects/order-event)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

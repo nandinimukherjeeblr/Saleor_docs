@@ -1,0 +1,76 @@
+---
+title: menuUpdate Mutation
+seo:
+  title: menuUpdate Mutation
+  description: 'Mutation: menuUpdate Mutation'
+slug: api-reference/menu/mutations/menu-update
+sidebar:
+  label: menuUpdate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Updates a menu. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_UPDATED (async): A menu was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+menuUpdate(id: ID!, input: MenuInput!): MenuUpdate
+```
+
+## Returns
+
+[`MenuUpdate`](/api-reference/menu/objects/menu-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuUpdate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menu: Menu
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a menu to update.
+
+### input [#input]
+
+**`input`** · [`MenuInput!`](/api-reference/miscellaneous/inputs/menu-input)
+
+Fields required to update a menu.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

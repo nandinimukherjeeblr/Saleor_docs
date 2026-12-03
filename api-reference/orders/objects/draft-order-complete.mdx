@@ -1,0 +1,75 @@
+---
+title: DraftOrderComplete Object
+seo:
+  title: DraftOrderComplete Object
+  description: 'Object: DraftOrderComplete Object'
+slug: api-reference/orders/objects/draft-order-complete
+sidebar:
+  label: DraftOrderComplete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Completes creating an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): Optionally triggered when staff notification recipients are configured.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER], syncEvents: [])
+```
+
+
+
+```graphql
+type DraftOrderComplete {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Completed order.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [draftOrderComplete (mutations)](/api-reference/orders/mutations/draft-order-complete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: PromotionRuleEventInterface Interface
+seo:
+  title: PromotionRuleEventInterface Interface
+  description: 'Interface: PromotionRuleEventInterface Interface'
+slug: api-reference/miscellaneous/interfaces/promotion-rule-event-interface
+sidebar:
+  label: PromotionRuleEventInterface
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+History log of the promotion event related to rule.
+
+
+
+```graphql
+interface PromotionRuleEventInterface {
+  ruleId: String
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`PromotionRuleCreatedEvent`](/api-reference/discounts/objects/promotion-rule-created-event), [`PromotionRuleUpdatedEvent`](/api-reference/discounts/objects/promotion-rule-updated-event), [`PromotionRuleDeletedEvent`](/api-reference/discounts/objects/promotion-rule-deleted-event)
+
+## Fields
+
+### ruleId [#rule-id]
+
+**`ruleId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The rule ID associated with the promotion event.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

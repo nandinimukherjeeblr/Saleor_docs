@@ -1,0 +1,71 @@
+---
+title: productVariantBulkUpdate Mutation
+seo:
+  title: productVariantBulkUpdate Mutation
+  description: 'Mutation: productVariantBulkUpdate Mutation'
+slug: api-reference/products/mutations/product-variant-bulk-update
+sidebar:
+  label: productVariantBulkUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates multiple product variants. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantBulkUpdate(errorPolicy: ErrorPolicyEnum, product: ID!, variants: [ProductVariantBulkUpdateInput!]!): ProductVariantBulkUpdate
+```
+
+## Returns
+
+[`ProductVariantBulkUpdate`](/api-reference/products/objects/product-variant-bulk-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantBulkUpdate {
+  count: Int!
+  results: [ProductVariantBulkResult!]!
+  errors: [ProductVariantBulkError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### product [#product]
+
+**`product`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product to update the variants for.
+
+### variants [#variants]
+
+**`variants`** · [`[ProductVariantBulkUpdateInput!]!`](/api-reference/products/inputs/product-variant-bulk-update-input)
+
+Input list of product variants to update.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

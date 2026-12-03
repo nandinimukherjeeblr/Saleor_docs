@@ -1,0 +1,53 @@
+---
+title: TransactionCreate Object
+seo:
+  title: TransactionCreate Object
+  description: 'Object: TransactionCreate Object'
+slug: api-reference/payments/objects/transaction-create
+sidebar:
+  label: TransactionCreate
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Creates transaction for checkout or order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="HANDLE_PAYMENTS" />
+
+
+
+
+
+```graphql
+type TransactionCreate {
+  transaction: TransactionItem
+  errors: [TransactionCreateError!]!
+}
+```
+
+
+## Fields
+
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+
+### errors [#errors]
+
+**`errors`** · [`[TransactionCreateError!]!`](/api-reference/payments/objects/transaction-create-error)
+
+
+
+## Used by
+
+- [transactionCreate (mutations)](/api-reference/payments/mutations/transaction-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

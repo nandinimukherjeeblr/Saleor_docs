@@ -1,0 +1,50 @@
+---
+title: ShippingZoneCountableConnection Object
+seo:
+  title: ShippingZoneCountableConnection Object
+  description: ShippingZoneCountableConnection Object - no description
+slug: api-reference/shipping/objects/shipping-zone-countable-connection
+sidebar:
+  label: ShippingZoneCountableConnection
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ShippingZoneCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ShippingZoneCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[ShippingZoneCountableEdge!]!`](/api-reference/shipping/objects/shipping-zone-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Warehouse (objects)](/api-reference/products/objects/warehouse)
+- [shippingZones (queries)](/api-reference/shipping/queries/shipping-zones)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: ProductTypeEnum Enum
+seo:
+  title: ProductTypeEnum Enum
+  description: ProductTypeEnum Enum - no description
+slug: api-reference/products/enums/product-type-enum
+sidebar:
+  label: ProductTypeEnum
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum ProductTypeEnum {
+  DIGITAL @deprecated(reason: "DIGITAL will removed in Saleor 3.24.0, use metadata or attributes instead.")
+  SHIPPABLE
+}
+```
+
+
+## Values
+
+### DIGITAL [#digital]
+
+`DIGITAL`
+
+
+
+:::warning[Deprecated]
+DIGITAL will removed in Saleor 3.24.0, use metadata or attributes instead.
+:::
+
+
+### SHIPPABLE [#shippable]
+
+`SHIPPABLE`
+
+
+
+## Used by
+
+- [ProductTypeFilterInput (inputs)](/api-reference/products/inputs/product-type-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

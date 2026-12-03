@@ -1,0 +1,38 @@
+---
+title: CheckoutProblem Union
+seo:
+  title: CheckoutProblem Union
+  description: 'Union: CheckoutProblem Union'
+slug: api-reference/miscellaneous/unions/checkout-problem
+sidebar:
+  label: CheckoutProblem
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents an problem in the checkout.
+
+
+
+```graphql
+union CheckoutProblem = CheckoutProblemDeliveryMethodStale | CheckoutProblemDeliveryMethodInvalid | CheckoutLineProblemInsufficientStock | CheckoutLineProblemVariantNotAvailable
+```
+
+
+## Members
+
+- [`CheckoutProblemDeliveryMethodStale`](/api-reference/checkout/objects/checkout-problem-delivery-method-stale)
+- [`CheckoutProblemDeliveryMethodInvalid`](/api-reference/checkout/objects/checkout-problem-delivery-method-invalid)
+- [`CheckoutLineProblemInsufficientStock`](/api-reference/checkout/objects/checkout-line-problem-insufficient-stock)
+- [`CheckoutLineProblemVariantNotAvailable`](/api-reference/checkout/objects/checkout-line-problem-variant-not-available)
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

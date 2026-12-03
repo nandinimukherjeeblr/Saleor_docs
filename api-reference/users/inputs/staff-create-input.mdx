@@ -1,0 +1,93 @@
+---
+title: StaffCreateInput Input Type
+seo:
+  title: StaffCreateInput Input Type
+  description: 'Input Type: StaffCreateInput Input Type'
+slug: api-reference/users/inputs/staff-create-input
+sidebar:
+  label: StaffCreateInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Fields required to create a staff user.
+
+
+
+```graphql
+input StaffCreateInput {
+  firstName: String
+  lastName: String
+  email: String
+  isActive: Boolean
+  note: String
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  addGroups: [ID!]
+  redirectUrl: String
+}
+```
+
+
+## Fields
+
+### firstName [#first-name]
+
+**`firstName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Given name.
+### lastName [#last-name]
+
+**`lastName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Family name.
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The unique email address of the user.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+User account is active.
+### note [#note]
+
+**`note`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A note about the user.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the user metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the user private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### addGroups [#add-groups]
+
+**`addGroups`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of permission group IDs to which user should be assigned.
+### redirectUrl [#redirect-url]
+
+**`redirectUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of a view where users should be redirected to set the password. URL in RFC 1808 format.
+
+## Used by
+
+- [staffCreate (mutations)](/api-reference/users/mutations/staff-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

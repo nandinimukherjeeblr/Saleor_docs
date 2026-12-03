@@ -1,0 +1,73 @@
+---
+title: PromotionTranslation Object
+seo:
+  title: PromotionTranslation Object
+  description: 'Object: PromotionTranslation Object'
+slug: api-reference/discounts/objects/promotion-translation
+sidebar:
+  label: PromotionTranslation
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents promotion translations.
+
+
+
+```graphql
+type PromotionTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String
+  description: JSONString
+  translatableContent: PromotionTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the promotion translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated name of the promotion.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated description of the promotion.
+
+Rich text format. For reference see https://editorjs.io/
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`PromotionTranslatableContent`](/api-reference/discounts/objects/promotion-translatable-content)
+
+Represents the promotion fields to translate.
+
+## Used by
+
+- [Promotion (objects)](/api-reference/discounts/objects/promotion)
+- [PromotionTranslatableContent (objects)](/api-reference/discounts/objects/promotion-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

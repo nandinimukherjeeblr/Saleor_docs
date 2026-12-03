@@ -1,0 +1,43 @@
+---
+title: CheckoutLineCountableEdge Object
+seo:
+  title: CheckoutLineCountableEdge Object
+  description: CheckoutLineCountableEdge Object - no description
+slug: api-reference/checkout/objects/checkout-line-countable-edge
+sidebar:
+  label: CheckoutLineCountableEdge
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CheckoutLineCountableEdge {
+  node: CheckoutLine!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`CheckoutLine!`](/api-reference/checkout/objects/checkout-line)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [CheckoutLineCountableConnection (objects)](/api-reference/checkout/objects/checkout-line-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

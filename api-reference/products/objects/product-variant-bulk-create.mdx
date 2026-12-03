@@ -1,0 +1,76 @@
+---
+title: ProductVariantBulkCreate Object
+seo:
+  title: ProductVariantBulkCreate Object
+  description: 'Object: ProductVariantBulkCreate Object'
+slug: api-reference/products/objects/product-variant-bulk-create
+sidebar:
+  label: ProductVariantBulkCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates product variants for a given product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantBulkCreate {
+  count: Int!
+  productVariants: [ProductVariant!]!
+  results: [ProductVariantBulkResult!]!
+  bulkProductErrors: [BulkProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [BulkProductError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were created.
+### productVariants [#product-variants]
+
+**`productVariants`** · [`[ProductVariant!]!`](/api-reference/products/objects/product-variant)
+
+List of the created variants.
+### results [#results]
+
+**`results`** · [`[ProductVariantBulkResult!]!`](/api-reference/products/objects/product-variant-bulk-result)
+
+List of the created variants.
+### bulkProductErrors [#bulk-product-errors]
+
+**`bulkProductErrors`** · [`[BulkProductError!]!`](/api-reference/products/objects/bulk-product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[BulkProductError!]!`](/api-reference/products/objects/bulk-product-error)
+
+
+
+## Used by
+
+- [productVariantBulkCreate (mutations)](/api-reference/products/mutations/product-variant-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

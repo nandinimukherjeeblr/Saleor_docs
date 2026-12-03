@@ -1,0 +1,64 @@
+---
+title: WebhookDelete Object
+seo:
+  title: WebhookDelete Object
+  description: 'Object: WebhookDelete Object'
+slug: api-reference/webhooks/objects/webhook-delete
+sidebar:
+  label: WebhookDelete
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Deletes a webhook. Before the deletion, the webhook is deactivated to pause any deliveries that are already scheduled. The deletion might fail if delivery is in progress. In such a case, the webhook is not deleted but remains deactivated. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+type WebhookDelete {
+  webhookErrors: [WebhookError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WebhookError!]!
+  webhook: Webhook
+}
+```
+
+
+## Fields
+
+### webhookErrors [#webhook-errors]
+
+**`webhookErrors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+### webhook [#webhook]
+
+**`webhook`** · [`Webhook`](/api-reference/webhooks/objects/webhook)
+
+
+
+## Used by
+
+- [webhookDelete (mutations)](/api-reference/webhooks/mutations/webhook-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

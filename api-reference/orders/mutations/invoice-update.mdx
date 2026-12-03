@@ -1,0 +1,65 @@
+---
+title: invoiceUpdate Mutation
+seo:
+  title: invoiceUpdate Mutation
+  description: 'Mutation: invoiceUpdate Mutation'
+slug: api-reference/orders/mutations/invoice-update
+sidebar:
+  label: invoiceUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates an invoice. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+invoiceUpdate(id: ID!, input: UpdateInvoiceInput!): InvoiceUpdate
+```
+
+## Returns
+
+[`InvoiceUpdate`](/api-reference/orders/objects/invoice-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type InvoiceUpdate {
+  invoiceErrors: [InvoiceError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [InvoiceError!]!
+  invoice: Invoice
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an invoice to update.
+
+### input [#input]
+
+**`input`** · [`UpdateInvoiceInput!`](/api-reference/orders/inputs/update-invoice-input)
+
+Fields to use when updating an invoice.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,79 @@
+---
+title: ProductVariantOutOfStockInChannel Object
+seo:
+  title: ProductVariantOutOfStockInChannel Object
+  description: 'Object: ProductVariantOutOfStockInChannel Object'
+slug: api-reference/products/objects/product-variant-out-of-stock-in-channel
+sidebar:
+  label: ProductVariantOutOfStockInChannel
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Event sent when a product variant becomes out of stock across all non click-and-collect warehouses in a channel.
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type ProductVariantOutOfStockInChannel implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant: ProductVariant!
+  channel: Channel!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant!`](/api-reference/products/objects/product-variant)
+
+The product variant the event relates to.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel the stock availability changed in.
+
+## Used by
+
+- [productVariantOutOfStockInChannel (subscriptions)](/api-reference/products/subscriptions/product-variant-out-of-stock-in-channel)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

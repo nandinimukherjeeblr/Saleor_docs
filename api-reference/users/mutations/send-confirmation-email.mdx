@@ -1,0 +1,75 @@
+---
+title: sendConfirmationEmail Mutation
+seo:
+  title: sendConfirmationEmail Mutation
+  description: 'Mutation: sendConfirmationEmail Mutation'
+slug: api-reference/users/mutations/send-confirmation-email
+sidebar:
+  label: sendConfirmationEmail
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Sends a notification confirmation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for account confirmation.
+- ACCOUNT_CONFIRMATION_REQUESTED (async): An account confirmation was requested. This event is always sent regardless of settings.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, ACCOUNT_CONFIRMATION_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+sendConfirmationEmail(channel: String!, redirectUrl: String!): SendConfirmationEmail
+```
+
+## Returns
+
+[`SendConfirmationEmail`](/api-reference/users/objects/send-confirmation-email)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type SendConfirmationEmail {
+  errors: [SendConfirmationEmailError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel which will be used for notify user.
+
+### redirectUrl [#redirect-url]
+
+**`redirectUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Base of frontend URL that will be needed to create confirmation URL.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

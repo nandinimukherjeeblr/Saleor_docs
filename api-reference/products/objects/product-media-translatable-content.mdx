@@ -1,0 +1,77 @@
+---
+title: ProductMediaTranslatableContent Object
+description: Object ProductMediaTranslatableContent in Saleor’s Products API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: ProductMediaTranslatableContent Object
+slug: api-reference/products/objects/product-media-translatable-content
+sidebar:
+  label: ProductMediaTranslatableContent
+search:
+  tags:
+    - API reference
+    - Products
+---
+
+Represents product media's original translatable fields and related translations.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type ProductMediaTranslatableContent implements Node {
+  id: ID!
+  productMediaId: ID!
+  alt: String!
+  translation(languageCode: LanguageCodeEnum!): ProductMediaTranslation
+  productMedia: ProductMedia
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product media translatable content.
+### productMediaId [#product-media-id]
+
+**`productMediaId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product media to translate.
+### alt [#alt]
+
+**`alt`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Product media alt text to translate.
+### translation [#translation]
+
+**`translation`** · [`ProductMediaTranslation`](/api-reference/products/objects/product-media-translation)
+
+Returns translated product media fields for the given language code.
+
+#### languageCode [#product-media-translatable-content-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for product media.
+### productMedia [#product-media]
+
+**`productMedia`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+Represents a product media.
+
+## Used by
+
+- [TranslatableItem (unions)](/api-reference/miscellaneous/unions/translatable-item)
+- [ProductMediaTranslation (objects)](/api-reference/products/objects/product-media-translation)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

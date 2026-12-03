@@ -1,0 +1,64 @@
+---
+title: DraftOrderCreate Object
+seo:
+  title: DraftOrderCreate Object
+  description: 'Object: DraftOrderCreate Object'
+slug: api-reference/orders/objects/draft-order-create
+sidebar:
+  label: DraftOrderCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates a new draft order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type DraftOrderCreate {
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  order: Order
+}
+```
+
+
+## Fields
+
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+
+
+## Used by
+
+- [draftOrderCreate (mutations)](/api-reference/orders/mutations/draft-order-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

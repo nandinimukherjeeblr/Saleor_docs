@@ -1,0 +1,64 @@
+---
+title: ProductVariantChannelListingUpdate Object
+seo:
+  title: ProductVariantChannelListingUpdate Object
+  description: 'Object: ProductVariantChannelListingUpdate Object'
+slug: api-reference/products/objects/product-variant-channel-listing-update
+sidebar:
+  label: ProductVariantChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage product variant prices in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantChannelListingUpdate {
+  variant: ProductVariant
+  productChannelListingErrors: [ProductChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductChannelListingError!]!
+}
+```
+
+
+## Fields
+
+### variant [#variant]
+
+**`variant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+An updated product variant instance.
+### productChannelListingErrors [#product-channel-listing-errors]
+
+**`productChannelListingErrors`** · [`[ProductChannelListingError!]!`](/api-reference/products/objects/product-channel-listing-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductChannelListingError!]!`](/api-reference/products/objects/product-channel-listing-error)
+
+
+
+## Used by
+
+- [productVariantChannelListingUpdate (mutations)](/api-reference/products/mutations/product-variant-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

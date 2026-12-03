@@ -1,0 +1,43 @@
+---
+title: PageCountableEdge Object
+seo:
+  title: PageCountableEdge Object
+  description: PageCountableEdge Object - no description
+slug: api-reference/pages/objects/page-countable-edge
+sidebar:
+  label: PageCountableEdge
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PageCountableEdge {
+  node: Page!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Page!`](/api-reference/pages/objects/page)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [PageCountableConnection (objects)](/api-reference/pages/objects/page-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

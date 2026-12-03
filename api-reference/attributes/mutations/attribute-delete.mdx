@@ -1,0 +1,72 @@
+---
+title: attributeDelete Mutation
+seo:
+  title: attributeDelete Mutation
+  description: 'Mutation: attributeDelete Mutation'
+slug: api-reference/attributes/mutations/attribute-delete
+sidebar:
+  label: attributeDelete
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Deletes an attribute.
+
+Requires one of the following permissions, depending on the attribute type: MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES for `PRODUCT_TYPE` attributes, MANAGE_PAGE_TYPES_AND_ATTRIBUTES for `PAGE_TYPE` attributes, MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES for `CUSTOMER_TYPE` attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_DELETED (async): An attribute was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+attributeDelete(externalReference: String, id: ID): AttributeDelete
+```
+
+## Returns
+
+[`AttributeDelete`](/api-reference/attributes/objects/attribute-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeDelete {
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+  attribute: Attribute
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of an attribute to delete.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of an attribute to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

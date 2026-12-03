@@ -1,0 +1,59 @@
+---
+title: paymentCheckBalance Mutation
+seo:
+  title: paymentCheckBalance Mutation
+  description: 'Mutation: paymentCheckBalance Mutation'
+slug: api-reference/deprecated/payments/mutations/payment-check-balance
+sidebar:
+  label: paymentCheckBalance
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Check payment balance.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+paymentCheckBalance(input: PaymentCheckBalanceInput!): PaymentCheckBalance
+```
+
+## Returns
+
+[`PaymentCheckBalance`](/api-reference/payments/objects/payment-check-balance)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentCheckBalance {
+  data: JSONString
+  paymentErrors: [PaymentError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PaymentError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`PaymentCheckBalanceInput!`](/api-reference/payments/inputs/payment-check-balance-input)
+
+Fields required to check payment balance.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: OrderSettingsUpdate Object
+seo:
+  title: OrderSettingsUpdate Object
+  description: 'Object: OrderSettingsUpdate Object'
+slug: api-reference/orders/objects/order-settings-update
+sidebar:
+  label: OrderSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Update shop order settings across all channels. Returns `orderSettings` for the first `channel` in alphabetical order.  
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderSettingsUpdate {
+  orderSettings: OrderSettings
+  orderSettingsErrors: [OrderSettingsError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderSettingsError!]!
+}
+```
+
+
+## Fields
+
+### orderSettings [#order-settings]
+
+**`orderSettings`** · [`OrderSettings`](/api-reference/miscellaneous/objects/order-settings)
+
+Order settings.
+### orderSettingsErrors [#order-settings-errors]
+
+**`orderSettingsErrors`** · [`[OrderSettingsError!]!`](/api-reference/orders/objects/order-settings-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderSettingsError!]!`](/api-reference/orders/objects/order-settings-error)
+
+
+
+## Used by
+
+- [orderSettingsUpdate (mutations)](/api-reference/deprecated/orders/mutations/order-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

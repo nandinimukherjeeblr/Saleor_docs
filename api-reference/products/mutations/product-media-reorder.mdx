@@ -1,0 +1,66 @@
+---
+title: productMediaReorder Mutation
+seo:
+  title: productMediaReorder Mutation
+  description: 'Mutation: productMediaReorder Mutation'
+slug: api-reference/products/mutations/product-media-reorder
+sidebar:
+  label: productMediaReorder
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Changes ordering of the product media. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productMediaReorder(mediaIds: [ID!]!, productId: ID!): ProductMediaReorder
+```
+
+## Returns
+
+[`ProductMediaReorder`](/api-reference/products/objects/product-media-reorder)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductMediaReorder {
+  product: Product
+  media: [ProductMedia!]
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### mediaIds [#media-ids]
+
+**`mediaIds`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+IDs of a product media in the desired order.
+
+### productId [#product-id]
+
+**`productId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of product that media order will be altered.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

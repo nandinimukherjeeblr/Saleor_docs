@@ -1,0 +1,42 @@
+---
+title: CheckoutLineProblemVariantNotAvailable Object
+seo:
+  title: CheckoutLineProblemVariantNotAvailable Object
+  description: 'Object: CheckoutLineProblemVariantNotAvailable Object'
+slug: api-reference/checkout/objects/checkout-line-problem-variant-not-available
+sidebar:
+  label: CheckoutLineProblemVariantNotAvailable
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+The variant assigned to the checkout line is not available.Placing the order will not be possible until solving this problem.
+
+
+
+```graphql
+type CheckoutLineProblemVariantNotAvailable {
+  line: CheckoutLine!
+}
+```
+
+
+## Fields
+
+### line [#line]
+
+**`line`** · [`CheckoutLine!`](/api-reference/checkout/objects/checkout-line)
+
+The line that has variant that is not available.
+
+## Used by
+
+- [CheckoutLineProblem (unions)](/api-reference/miscellaneous/unions/checkout-line-problem)
+- [CheckoutProblem (unions)](/api-reference/miscellaneous/unions/checkout-problem)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

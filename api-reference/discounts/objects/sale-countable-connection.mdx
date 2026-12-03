@@ -1,0 +1,49 @@
+---
+title: SaleCountableConnection Object
+seo:
+  title: SaleCountableConnection Object
+  description: SaleCountableConnection Object - no description
+slug: api-reference/discounts/objects/sale-countable-connection
+sidebar:
+  label: SaleCountableConnection
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type SaleCountableConnection {
+  pageInfo: PageInfo!
+  edges: [SaleCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[SaleCountableEdge!]!`](/api-reference/discounts/objects/sale-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [sales (queries)](/api-reference/deprecated/discounts/queries/sales)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

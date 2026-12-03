@@ -1,0 +1,61 @@
+---
+title: OrderDraftFilterInput Input Type
+seo:
+  title: OrderDraftFilterInput Input Type
+  description: OrderDraftFilterInput Input Type - no description
+slug: api-reference/orders/inputs/order-draft-filter-input
+sidebar:
+  label: OrderDraftFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderDraftFilterInput {
+  customer: String
+  created: DateRangeInput
+  search: String
+  metadata: [MetadataFilter!]
+  channels: [ID!]
+}
+```
+
+
+## Fields
+
+### customer [#customer]
+
+**`customer`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### created [#created]
+
+**`created`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [draftOrders (queries)](/api-reference/orders/queries/draft-orders)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

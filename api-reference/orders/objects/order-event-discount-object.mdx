@@ -1,0 +1,74 @@
+---
+title: OrderEventDiscountObject Object
+seo:
+  title: OrderEventDiscountObject Object
+  description: OrderEventDiscountObject Object - no description
+slug: api-reference/orders/objects/order-event-discount-object
+sidebar:
+  label: OrderEventDiscountObject
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderEventDiscountObject {
+  valueType: DiscountValueTypeEnum!
+  value: PositiveDecimal!
+  reason: String
+  amount: Money
+  oldValueType: DiscountValueTypeEnum
+  oldValue: PositiveDecimal
+  oldAmount: Money
+}
+```
+
+
+## Fields
+
+### valueType [#value-type]
+
+**`valueType`** · [`DiscountValueTypeEnum!`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Type of the discount: fixed or percent.
+### value [#value]
+
+**`value`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the discount. Can store fixed value or percent value.
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Explanation for the applied discount.
+### amount [#amount]
+
+**`amount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Returns amount of discount.
+### oldValueType [#old-value-type]
+
+**`oldValueType`** · [`DiscountValueTypeEnum`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Type of the discount: fixed or percent.
+### oldValue [#old-value]
+
+**`oldValue`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Value of the discount. Can store fixed value or percent value.
+### oldAmount [#old-amount]
+
+**`oldAmount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Returns amount of discount.
+
+## Used by
+
+- [OrderEvent (objects)](/api-reference/orders/objects/order-event)
+- [OrderEventOrderLineObject (objects)](/api-reference/orders/objects/order-event-order-line-object)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,97 @@
+---
+title: Group Object
+seo:
+  title: Group Object
+  description: 'Object: Group Object'
+slug: api-reference/users/objects/group
+sidebar:
+  label: Group
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Represents permission group data.
+
+
+
+```graphql
+type Group implements Node {
+  id: ID!
+  name: String!
+  users: [User!]
+  permissions: [Permission!]
+  userCanManage: Boolean!
+  accessibleChannels: [Channel!]
+  restrictedAccessToChannels: Boolean!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the group.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The name of the group.
+### users [#users]
+
+**`users`** · [`[User!]`](/api-reference/users/objects/user)
+
+List of group users
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+### permissions [#permissions]
+
+**`permissions`** · [`[Permission!]`](/api-reference/authentication/objects/permission)
+
+List of group permissions
+### userCanManage [#user-can-manage]
+
+**`userCanManage`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+True, if the currently authenticated user has rights to manage a group.
+### accessibleChannels [#accessible-channels]
+
+**`accessibleChannels`** · [`[Channel!]`](/api-reference/channels/objects/channel)
+
+List of channels the group has access to.
+### restrictedAccessToChannels [#restricted-access-to-channels]
+
+**`restrictedAccessToChannels`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the group have restricted access to channels.
+
+## Used by
+
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [GroupCountableEdge (objects)](/api-reference/users/objects/group-countable-edge)
+- [PermissionGroupCreate (objects)](/api-reference/users/objects/permission-group-create)
+- [PermissionGroupCreated (objects)](/api-reference/users/objects/permission-group-created)
+- [PermissionGroupDelete (objects)](/api-reference/users/objects/permission-group-delete)
+- [PermissionGroupDeleted (objects)](/api-reference/users/objects/permission-group-deleted)
+- [PermissionGroupUpdate (objects)](/api-reference/users/objects/permission-group-update)
+- [PermissionGroupUpdated (objects)](/api-reference/users/objects/permission-group-updated)
+- [User (objects)](/api-reference/users/objects/user)
+- [UserPermission (objects)](/api-reference/users/objects/user-permission)
+- [permissionGroup (queries)](/api-reference/users/queries/permission-group)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

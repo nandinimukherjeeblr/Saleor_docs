@@ -1,0 +1,67 @@
+---
+title: OrderBulkCreateFulfillmentLineInput Input Type
+seo:
+  title: OrderBulkCreateFulfillmentLineInput Input Type
+  description: OrderBulkCreateFulfillmentLineInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-fulfillment-line-input
+sidebar:
+  label: OrderBulkCreateFulfillmentLineInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateFulfillmentLineInput {
+  variantId: ID
+  variantSku: String
+  variantExternalReference: String
+  quantity: Int!
+  warehouse: ID!
+  orderLineIndex: Int!
+}
+```
+
+
+## Fields
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product variant.
+### variantSku [#variant-sku]
+
+**`variantSku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The SKU of the product variant.
+### variantExternalReference [#variant-external-reference]
+
+**`variantExternalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The external ID of the product variant.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of line items to be fulfilled from given warehouse.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the warehouse from which the item will be fulfilled.
+### orderLineIndex [#order-line-index]
+
+**`orderLineIndex`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+0-based index of order line, which the fulfillment line refers to.
+
+## Used by
+
+- [OrderBulkCreateFulfillmentInput (inputs)](/api-reference/orders/inputs/order-bulk-create-fulfillment-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,75 @@
+---
+title: VoucherDelete Object
+seo:
+  title: VoucherDelete Object
+  description: 'Object: VoucherDelete Object'
+slug: api-reference/discounts/objects/voucher-delete
+sidebar:
+  label: VoucherDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes a voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_DELETED (async): A voucher was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type VoucherDelete {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  voucher: Voucher
+}
+```
+
+
+## Fields
+
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+### voucher [#voucher]
+
+**`voucher`** · [`Voucher`](/api-reference/discounts/objects/voucher)
+
+
+
+## Used by
+
+- [voucherDelete (mutations)](/api-reference/discounts/mutations/voucher-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

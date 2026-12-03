@@ -1,0 +1,49 @@
+---
+title: AssignedSingleProductReferenceAttribute Object
+seo:
+  title: AssignedSingleProductReferenceAttribute Object
+  description: 'Object: AssignedSingleProductReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-product-reference-attribute
+sidebar:
+  label: AssignedSingleProductReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents single product reference attribute.
+
+
+
+
+
+```graphql
+type AssignedSingleProductReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Product
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Product`](/api-reference/products/objects/product)
+
+The assigned product reference.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,437 @@
+---
+title: Voucher Object
+seo:
+  title: Voucher Object
+  description: 'Object: Voucher Object'
+slug: api-reference/discounts/objects/voucher
+sidebar:
+  label: Voucher
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Vouchers allow giving discounts to particular customers on categories, collections or specific products. They can be used during checkout by providing valid voucher codes.
+
+
+
+```graphql
+type Voucher implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String
+  externalReference: String
+  codes(before: String, after: String, first: Int, last: Int): VoucherCodeCountableConnection
+  code: String
+  usageLimit: Int
+  used: Int!
+  startDate: DateTime!
+  endDate: DateTime
+  applyOncePerOrder: Boolean!
+  applyOncePerCustomer: Boolean!
+  singleUse: Boolean!
+  onlyForStaff: Boolean!
+  minCheckoutItemsQuantity: Int
+  categories(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  collections(before: String, after: String, first: Int, last: Int): CollectionCountableConnection
+  products(before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  variants(before: String, after: String, first: Int, last: Int): ProductVariantCountableConnection
+  countries: [CountryDisplay!]
+  translation(languageCode: LanguageCodeEnum!): VoucherTranslation
+  discountValueType: DiscountValueTypeEnum!
+  discountValue: Float
+  currency: String
+  minSpent: Money
+  type: VoucherTypeEnum!
+  channelListings: [VoucherChannelListing!]
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the voucher.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#voucher-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#voucher-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#voucher-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#voucher-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of the voucher.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this voucher.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### codes [#codes]
+
+**`codes`** · [`VoucherCodeCountableConnection`](/api-reference/discounts/objects/voucher-code-countable-connection)
+
+List of codes available for this voucher.
+
+
+
+#### before [#voucher-codes-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#voucher-codes-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#voucher-codes-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#voucher-codes-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### code [#code]
+
+**`code`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The code of the voucher.
+### usageLimit [#usage-limit]
+
+**`usageLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The number of times a voucher can be used.
+### used [#used]
+
+**`used`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Usage count of the voucher.
+### startDate [#start-date]
+
+**`startDate`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The start date and time of voucher.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The end date and time of voucher.
+### applyOncePerOrder [#apply-once-per-order]
+
+**`applyOncePerOrder`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the voucher should be applied once per order. If set to True, the voucher is applied to a single cheapest eligible product in checkout.
+### applyOncePerCustomer [#apply-once-per-customer]
+
+**`applyOncePerCustomer`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the voucher usage should be limited to one use per customer.
+### singleUse [#single-use]
+
+**`singleUse`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the voucher codes can be used once or multiple times.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### onlyForStaff [#only-for-staff]
+
+**`onlyForStaff`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the voucher is available only for staff members.
+### minCheckoutItemsQuantity [#min-checkout-items-quantity]
+
+**`minCheckoutItemsQuantity`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Determine minimum quantity of items for checkout.
+### categories [#categories]
+
+**`categories`** · [`CategoryCountableConnection`](/api-reference/products/objects/category-countable-connection)
+
+List of categories this voucher applies to.
+
+#### before [#voucher-categories-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#voucher-categories-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#voucher-categories-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#voucher-categories-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### collections [#collections]
+
+**`collections`** · [`CollectionCountableConnection`](/api-reference/products/objects/collection-countable-connection)
+
+List of collections this voucher applies to.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+#### before [#voucher-collections-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#voucher-collections-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#voucher-collections-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#voucher-collections-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### products [#products]
+
+**`products`** · [`ProductCountableConnection`](/api-reference/products/objects/product-countable-connection)
+
+List of products this voucher applies to.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+#### before [#voucher-products-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#voucher-products-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#voucher-products-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#voucher-products-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### variants [#variants]
+
+**`variants`** · [`ProductVariantCountableConnection`](/api-reference/products/objects/product-variant-countable-connection)
+
+List of product variants this voucher applies to.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+#### before [#voucher-variants-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#voucher-variants-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#voucher-variants-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#voucher-variants-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### countries [#countries]
+
+**`countries`** · [`[CountryDisplay!]`](/api-reference/miscellaneous/objects/country-display)
+
+List of countries available for the shipping voucher.
+### translation [#translation]
+
+**`translation`** · [`VoucherTranslation`](/api-reference/discounts/objects/voucher-translation)
+
+Returns translated voucher fields for the given language code.
+
+#### languageCode [#voucher-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for voucher.
+### discountValueType [#discount-value-type]
+
+**`discountValueType`** · [`DiscountValueTypeEnum!`](/api-reference/discounts/enums/discount-value-type-enum)
+
+Determines a type of discount for voucher - value or percentage
+### discountValue [#discount-value]
+
+**`discountValue`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Voucher value.
+### currency [#currency]
+
+**`currency`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Currency code for voucher.
+### minSpent [#min-spent]
+
+**`minSpent`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Minimum order value to apply voucher.
+### type [#type]
+
+**`type`** · [`VoucherTypeEnum!`](/api-reference/discounts/enums/voucher-type-enum)
+
+Determines a type of voucher.
+### channelListings [#channel-listings]
+
+**`channelListings`** · [`[VoucherChannelListing!]`](/api-reference/discounts/objects/voucher-channel-listing)
+
+List of availability in channels for the voucher.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [VoucherAddCatalogues (objects)](/api-reference/discounts/objects/voucher-add-catalogues)
+- [VoucherChannelListingUpdate (objects)](/api-reference/discounts/objects/voucher-channel-listing-update)
+- [VoucherCountableEdge (objects)](/api-reference/discounts/objects/voucher-countable-edge)
+- [VoucherCreate (objects)](/api-reference/discounts/objects/voucher-create)
+- [VoucherCreated (objects)](/api-reference/discounts/objects/voucher-created)
+- [VoucherDelete (objects)](/api-reference/discounts/objects/voucher-delete)
+- [VoucherDeleted (objects)](/api-reference/discounts/objects/voucher-deleted)
+- [VoucherMetadataUpdated (objects)](/api-reference/discounts/objects/voucher-metadata-updated)
+- [VoucherRemoveCatalogues (objects)](/api-reference/discounts/objects/voucher-remove-catalogues)
+- [VoucherTranslatableContent (objects)](/api-reference/discounts/objects/voucher-translatable-content)
+- [VoucherTranslate (objects)](/api-reference/discounts/objects/voucher-translate)
+- [VoucherUpdate (objects)](/api-reference/discounts/objects/voucher-update)
+- [VoucherUpdated (objects)](/api-reference/discounts/objects/voucher-updated)
+- [voucher (queries)](/api-reference/discounts/queries/voucher)
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

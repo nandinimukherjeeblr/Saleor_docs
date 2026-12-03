@@ -1,0 +1,145 @@
+---
+title: ProductChannelListing Object
+seo:
+  title: ProductChannelListing Object
+  description: 'Object: ProductChannelListing Object'
+slug: api-reference/products/objects/product-channel-listing
+sidebar:
+  label: ProductChannelListing
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents product channel listing.
+
+
+
+```graphql
+type ProductChannelListing implements Node {
+  id: ID!
+  publicationDate: Date @deprecated(reason: "Use the `publishedAt` field to fetch the publication date.")
+  publishedAt: DateTime
+  isPublished: Boolean!
+  channel: Channel!
+  visibleInListings: Boolean!
+  availableForPurchase: Date @deprecated(reason: "Use the `availableForPurchaseAt` field to fetch the available for purchase date.")
+  availableForPurchaseAt: DateTime
+  discountedPrice: Money
+  purchaseCost: MoneyRange
+  margin: Margin
+  isAvailableForPurchase: Boolean
+  pricing(address: AddressInput): ProductPricingInfo
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product channel listing.
+### publicationDate [#publication-date]
+
+**`publicationDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+
+
+:::warning[Deprecated]
+Use the `publishedAt` field to fetch the publication date.
+:::
+
+### publishedAt [#published-at]
+
+**`publishedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The product publication date time.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates if the product is published in the channel.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel in which the product is listed.
+### visibleInListings [#visible-in-listings]
+
+**`visibleInListings`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates product visibility in the channel listings.
+### availableForPurchase [#available-for-purchase]
+
+**`availableForPurchase`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+
+
+:::warning[Deprecated]
+Use the `availableForPurchaseAt` field to fetch the available for purchase date.
+:::
+
+### availableForPurchaseAt [#available-for-purchase-at]
+
+**`availableForPurchaseAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The product available for purchase date time.
+### discountedPrice [#discounted-price]
+
+**`discountedPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+The price of the cheapest variant (including discounts).
+### purchaseCost [#purchase-cost]
+
+**`purchaseCost`** · [`MoneyRange`](/api-reference/miscellaneous/objects/money-range)
+
+Purchase cost of product.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+### margin [#margin]
+
+**`margin`** · [`Margin`](/api-reference/products/objects/margin)
+
+Range of margin percentage value.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+### isAvailableForPurchase [#is-available-for-purchase]
+
+**`isAvailableForPurchase`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Refers to a state that can be set by admins to control whether a product is available for purchase in storefronts in this channel. This does not guarantee the availability of stock. When set to `False`, this product is still visible to customers, but it cannot be purchased.
+### pricing [#pricing]
+
+**`pricing`** · [`ProductPricingInfo`](/api-reference/products/objects/product-pricing-info)
+
+Lists the storefront product's pricing, the current price and discounts, only meant for displaying.
+
+#### address [#product-channel-listing-pricing-address]
+
+**`address`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Destination address used to find warehouses where stock availability for this product is checked. If address is empty, uses `Shop.companyAddress` or fallbacks to server's `settings.DEFAULT_COUNTRY` configuration.
+
+## Used by
+
+- [Product (objects)](/api-reference/products/objects/product)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,60 @@
+---
+title: MarkAsPaidStrategyEnum Enum
+seo:
+  title: MarkAsPaidStrategyEnum Enum
+  description: 'Enum: MarkAsPaidStrategyEnum Enum'
+slug: api-reference/channels/enums/mark-as-paid-strategy-enum
+sidebar:
+  label: MarkAsPaidStrategyEnum
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-08-10'
+---
+
+Determine the mark as paid strategy for the channel.
+
+    TRANSACTION_FLOW - new orders marked as paid will receive a
+    `TransactionItem` object, that will cover the `order.total`.
+
+    PAYMENT_FLOW - new orders marked as paid will receive a
+    `Payment` object, that will cover the `order.total`.
+
+
+
+```graphql
+enum MarkAsPaidStrategyEnum {
+  TRANSACTION_FLOW
+  PAYMENT_FLOW @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+}
+```
+
+
+## Values
+
+### TRANSACTION_FLOW [#transaction-flow]
+
+`TRANSACTION_FLOW`
+
+
+
+### PAYMENT_FLOW [#payment-flow]
+
+`PAYMENT_FLOW`
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+## Used by
+
+- [OrderSettings (objects)](/api-reference/miscellaneous/objects/order-settings)
+- [OrderSettingsInput (inputs)](/api-reference/orders/inputs/order-settings-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

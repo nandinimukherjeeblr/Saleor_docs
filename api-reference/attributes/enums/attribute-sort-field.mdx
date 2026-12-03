@@ -1,0 +1,113 @@
+---
+title: AttributeSortField Enum
+seo:
+  title: AttributeSortField Enum
+  description: AttributeSortField Enum - no description
+slug: api-reference/attributes/enums/attribute-sort-field
+sidebar:
+  label: AttributeSortField
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-24'
+---
+
+```graphql
+enum AttributeSortField {
+  NAME
+  SLUG
+  VALUE_REQUIRED
+  IS_VARIANT_ONLY
+  VISIBLE_IN_STOREFRONT
+  FILTERABLE_IN_STOREFRONT @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  FILTERABLE_IN_DASHBOARD @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.")
+  STOREFRONT_SEARCH_POSITION @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  AVAILABLE_IN_GRID @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+}
+```
+
+
+## Values
+
+### NAME [#name]
+
+`NAME`
+
+Sort attributes by name
+
+### SLUG [#slug]
+
+`SLUG`
+
+Sort attributes by slug
+
+### VALUE_REQUIRED [#value-required]
+
+`VALUE_REQUIRED`
+
+Sort attributes by the value required flag
+
+### IS_VARIANT_ONLY [#is-variant-only]
+
+`IS_VARIANT_ONLY`
+
+Sort attributes by the variant only flag
+
+### VISIBLE_IN_STOREFRONT [#visible-in-storefront]
+
+`VISIBLE_IN_STOREFRONT`
+
+Sort attributes by visibility in the storefront
+
+### FILTERABLE_IN_STOREFRONT [#filterable-in-storefront]
+
+`FILTERABLE_IN_STOREFRONT`
+
+Sort attributes by the filterable in storefront flag
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+
+### FILTERABLE_IN_DASHBOARD [#filterable-in-dashboard]
+
+`FILTERABLE_IN_DASHBOARD`
+
+Sort attributes by the filterable in dashboard flag
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
+:::
+
+
+### STOREFRONT_SEARCH_POSITION [#storefront-search-position]
+
+`STOREFRONT_SEARCH_POSITION`
+
+Sort attributes by their position in storefront
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+
+### AVAILABLE_IN_GRID [#available-in-grid]
+
+`AVAILABLE_IN_GRID`
+
+Sort attributes based on whether they can be displayed or not in a product grid.
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+
+## Used by
+
+- [AttributeSortingInput (inputs)](/api-reference/attributes/inputs/attribute-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

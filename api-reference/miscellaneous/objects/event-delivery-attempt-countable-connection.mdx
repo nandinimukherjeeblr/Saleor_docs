@@ -1,0 +1,49 @@
+---
+title: EventDeliveryAttemptCountableConnection Object
+seo:
+  title: EventDeliveryAttemptCountableConnection Object
+  description: EventDeliveryAttemptCountableConnection Object - no description
+slug: api-reference/miscellaneous/objects/event-delivery-attempt-countable-connection
+sidebar:
+  label: EventDeliveryAttemptCountableConnection
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type EventDeliveryAttemptCountableConnection {
+  pageInfo: PageInfo!
+  edges: [EventDeliveryAttemptCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[EventDeliveryAttemptCountableEdge!]!`](/api-reference/miscellaneous/objects/event-delivery-attempt-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [EventDelivery (objects)](/api-reference/miscellaneous/objects/event-delivery)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

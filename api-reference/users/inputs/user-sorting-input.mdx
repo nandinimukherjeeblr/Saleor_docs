@@ -1,0 +1,44 @@
+---
+title: UserSortingInput Input Type
+seo:
+  title: UserSortingInput Input Type
+  description: UserSortingInput Input Type - no description
+slug: api-reference/users/inputs/user-sorting-input
+sidebar:
+  label: UserSortingInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input UserSortingInput {
+  direction: OrderDirection!
+  field: UserSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort users.
+### field [#field]
+
+**`field`** · [`UserSortField!`](/api-reference/users/enums/user-sort-field)
+
+Sort users by the selected field.
+
+## Used by
+
+- [customers (queries)](/api-reference/users/queries/customers)
+- [staffUsers (queries)](/api-reference/users/queries/staff-users)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,59 @@
+---
+title: productCreate Mutation
+seo:
+  title: productCreate Mutation
+  description: 'Mutation: productCreate Mutation'
+slug: api-reference/products/mutations/product-create
+sidebar:
+  label: productCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productCreate(input: ProductCreateInput!): ProductCreate
+```
+
+## Returns
+
+[`ProductCreate`](/api-reference/products/objects/product-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductCreate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ProductCreateInput!`](/api-reference/products/inputs/product-create-input)
+
+Fields required to create a product.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

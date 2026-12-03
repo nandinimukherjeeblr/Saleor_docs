@@ -1,0 +1,1081 @@
+---
+title: Checkout API Guide
+slug: developer/checkout/api-guide
+sidebar:
+  label: API Guide
+seo:
+  title: Checkout API Guide
+  description: Creating a Checkout Session
+lastModified: "2026-07-20"
+---
+
+## Creating a Checkout Session
+
+A [`Checkout`](/api-reference/checkout/objects/checkout) object can be created for logged-in users and for anonymous (guest) users.
+
+To create a [`Checkout`](/api-reference/checkout/objects/checkout) object, use the [`checkoutCreate`](/api-reference/checkout/mutations/checkout-create) mutation.
+
+- If the call is made by an [authenticated user](/api-usage/authentication), the created checkout will be assigned to that user.
+
+- If the call is not made by an authenticated user, the created checkout will not have a user assigned.
+  A user email is not required at this stage, but it must be provided before adding a promo code, creating a payment, or completing the checkout.
+
+[`Checkout.channel.countries`](/api-reference/channels/objects/channel#countries) provides a list of countries to which shipping is available, derived from all shipping methods assigned to the checkout's channel. This can be useful for rendering a country picker in the checkout view.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutCreate($input: CheckoutCreateInput!) {
+  checkoutCreate(input: $input) {
+    checkout {
+      id
+      totalPrice {
+        gross {
+          amount
+          currency
+        }
+      }
+      isShippingRequired
+      shippingMethods {
+        id
+        name
+        active
+        message
+      }
+      availableCollectionPoints {
+        id
+        name
+        clickAndCollectOption
+      }
+      availablePaymentGateways {
+        id
+        name
+        config {
+          field
+          value
+        }
+      }
+    }
+    errors {
+      field
+      code
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "input": {
+    "channel": "default-channel",
+    "email": "customer@example.com",
+    "lines": [
+      {
+        "quantity": 1,
+        "variantId": "UHJvZHVjdFZhcmlhbnQ6Mjk3"
+      }
+    ],
+    "shippingAddress": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "streetAddress1": "1470  Pinewood Avenue",
+      "city": "Michigan",
+      "postalCode": "49855",
+      "country": "US",
+      "countryArea": "MI"
+    },
+    "billingAddress": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "streetAddress1": "1470  Pinewood Avenue",
+      "city": "Michigan",
+      "postalCode": "49855",
+      "country": "US",
+      "countryArea": "MI"
+    }
+  }
+}
+```
+
+```json Result
+{
+  "data": {
+    "checkoutCreate": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZmE5ZjBkMjYtMWM3NC00MDgyLTk3MzktYTIxOGE2NzVjMDZk",
+        "totalPrice": {
+          "gross": {
+            "amount": 20,
+            "currency": "USD"
+          }
+        },
+        "isShippingRequired": true,
+        "shippingMethods": [
+          {
+            "id": "U2hpcHBpbmdNZXRob2Q6MTM=",
+            "name": "UPS",
+            "active": true,
+            "message": ""
+          },
+          {
+            "id": "U2hpcHBpbmdNZXRob2Q6MTI=",
+            "name": "DHL",
+            "active": false,
+            "message": "Not available."
+          }
+        ],
+        "availableCollectionPoints": [
+          {
+            "id": "V2FyZWhvdXNlOjU0NjliNWQ3LThmOGUtNGVmOS1iMGQxLWNhYWZmYTg4MjI1OQ==",
+            "name": "Local Store"
+            "clickAndCollectOption": "LOCAL"
+          },
+          {
+            "id": "=V2FyZWhvdXNlOjU0NjliNWQ3LThmOGUtNGVmOS1iMGQxLWNhYWZmYTg4MjI1OA==",
+            "name": "Company HQ"
+            "clickAndCollectOption": "ALL"
+          }
+        ],
+        "availablePaymentGateways": [
+          {
+            "id": "app.saleor.adyen",
+            "name": "Adyen",
+            "config": []
+          }
+        ]
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Set Email
+
+When an anonymous checkout has been created without an email, the email must be set using [`CheckoutEmailUpdate`](/api-reference/checkout/mutations/checkout-email-update) before creating payment and completing the checkout.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutEmailUpdate($id: ID, $email: String!) {
+  checkoutEmailUpdate(id: $id, email: $email) {
+    checkout {
+      id
+      email
+    }
+    errors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZmE5ZjBkMjYtMWM3NC00MDgyLTk3MzktYTIxOGE2NzVjMDZk",
+  "email": "test_customer@example.com"
+}
+```
+
+```json Result
+{
+  "data": {
+    "checkoutEmailUpdate": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZmE5ZjBkMjYtMWM3NC00MDgyLTk3MzktYTIxOGE2NzVjMDZk",
+        "email": "test_customer@example.com"
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Managing Lines
+
+To add an item to the cart, use [`checkoutLinesAdd`](/api-reference/checkout/mutations/checkout-lines-add). The total price will be updated automatically.
+
+See also [`checkoutLinesDelete`](/api-reference/checkout/mutations/checkout-lines-delete) and [`checkoutLinesUpdate`](/api-reference/checkout/mutations/checkout-lines-update).
+
+If the quantity is changed to **`0`**, it will be removed from the checkout.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutLinesAdd($id: ID, $lines: [CheckoutLineInput!]!) {
+  checkoutLinesAdd(id: $id, lines: $lines) {
+    checkout {
+      lines {
+        id
+        variant {
+          name
+        }
+        quantity
+      }
+      totalPrice {
+        gross {
+          currency
+          amount
+        }
+      }
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZmE5ZjBkMjYtMWM3NC00MDgyLTk3MzktYTIxOGE2NzVjMDZk",
+  "lines": [
+    {
+      "quantity": 1,
+      "variantId": "UHJvZHVjdFZhcmlhbnQ6Mjc0"
+    }
+  ]
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutLinesAdd": {
+      "checkout": {
+        "lines": [
+          {
+            "id": "Q2hlY2tvdXRMaW5lOjI1Mw=="
+            "variant": {
+              "name": "XL"
+            },
+            "quantity": 1
+          }
+        ],
+        "totalPrice": {
+          "gross": {
+            "currency": "USD",
+            "amount": 5
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+### Creating Two Lines Using a Single Variant
+
+By default, if a single variant is added multiple times, the quantity of the variant is increased without adding a new line.
+To add the same variant as a separate line, use the `forceNewLine` flag.
+
+When `forceNewLine` is not used and the variant exists in multiple lines, **Saleor will create a new line with the provided quantity**.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutLinesAdd($id: ID, $lines: [CheckoutLineInput!]!) {
+  checkoutLinesAdd(id: $id, lines: $lines) {
+    checkout {
+      lines {
+        id
+        variant {
+          name
+        }
+        quantity
+      }
+      totalPrice {
+        gross {
+          currency
+          amount
+        }
+      }
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZmE5ZjBkMjYtMWM3NC00MDgyLTk3MzktYTIxOGE2NzVjMDZk",
+  "lines": [
+    {
+      "quantity": 1,
+      "variantId": "UHJvZHVjdFZhcmlhbnQ6Mjc0",
+      "forceNewLine": true
+    },
+    {
+      "quantity": 2,
+      "variantId": "UHJvZHVjdFZhcmlhbnQ6Mjc0"
+    }
+  ]
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutLinesAdd": {
+      "checkout": {
+        "lines": [
+          {
+            "id": "Q2hlY2tvdXRMaW5lOjI1Mw==",
+            "variant": {
+              "name": "XL"
+            },
+            "quantity": 1
+          },
+          {
+            "id": "Q2hlY2tvdXRMaW5lOjI1Mw==",
+            "variant": {
+              "name": "XL"
+            },
+            "quantity": 2
+          }
+        ],
+        "totalPrice": {
+          "gross": {
+            "currency": "USD",
+            "amount": 15
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+### Setting Custom Line Prices
+
+This feature is **only available for apps** with `HANDLE_CHECKOUTS` permission.
+
+The variant price of any item in the checkout can be overridden.
+The provided price will be treated as the base price of the variant.
+Applying a voucher or sale in the checkout will be applied on top of the overridden price.
+
+The custom price can be set with the `price` field in the
+[`CheckoutLineInput`](/api-reference/checkout/inputs/checkout-line-input)
+in the following mutations:
+
+- [`checkoutCreate`](/api-reference/checkout/mutations/checkout-create),
+- [`checkoutLinesAdd`](/api-reference/checkout/mutations/checkout-lines-add) – when adding
+  a variant that already exists in the checkout, the corresponding line gets overridden – the quantity is incremented and the price is updated.
+- [`checkoutLinesUpdate`](/api-reference/checkout/mutations/checkout-lines-update) – overrides
+  the existing line with the price provided in the mutation.
+
+<CodeGroup>
+
+```graphql GraphQL
+mutation CheckoutLinesAdd($id: ID, $lines: [CheckoutLineInput!]!) {
+  checkoutLinesAdd(id: $id, lines: $lines) {
+    checkout {
+      id
+      lines {
+        variant {
+          id
+        }
+        quantity
+        totalPrice {
+          gross {
+            amount
+            currency
+          }
+          net {
+            amount
+            currency
+          }
+        }
+      }
+    }
+    errors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw",
+  "lines": [
+    {
+      "quantity": 1,
+      "variantId": "UHJvZHVjdFZhcmlhbnQ6MzA2",
+      "price": 16.22
+    }
+  ]
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutLinesAdd": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw",
+        "lines": [
+          {
+            "variant": {
+              "id": "UHJvZHVjdFZhcmlhbnQ6MzA2"
+            },
+            "quantity": 2,
+            "totalPrice": {
+              "gross": {
+                "amount": 32.44,
+                "currency": "USD"
+              },
+              "net": {
+                "amount": 32.44,
+                "currency": "USD"
+              }
+            }
+          }
+        ]
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+#### Explaining the Override with a Reason
+
+**Added in Saleor 3.23.**
+
+An app can attach an optional `priceOverrideReason` to a custom price to record **why**
+the variant price was overridden (for debugging and auditing). Like `price`, the field is
+**only available for apps** with `HANDLE_CHECKOUTS` permission and is accepted on
+[`CheckoutLineInput`](/api-reference/checkout/inputs/checkout-line-input) and
+[`CheckoutLineUpdateInput`](/api-reference/checkout/inputs/checkout-line-update-input)
+in `checkoutCreate`, `checkoutLinesAdd`, and `checkoutLinesUpdate`.
+
+The reason must be backed by a price override. It can be set only together with a `price`,
+or on a line that already has an override (a reason-only update in `checkoutLinesUpdate`).
+Providing a reason without a current or incoming override fails with the
+[`CheckoutErrorCode.PRICE_OVERRIDE_REASON_WITHOUT_OVERRIDE`](/api-reference/checkout/enums/checkout-error-code)
+error.
+
+The reason is tied to the price-setting operation:
+
+- Setting a new `price` **without** a reason clears any previously stored reason.
+- Clearing the `price` clears the reason as well.
+- Blank or whitespace-only values are stored as no reason (`null`).
+
+The stored reason is exposed on the
+[`CheckoutLine.priceOverrideReason`](/api-reference/checkout/objects/checkout-line)
+field (readable with `MANAGE_CHECKOUTS` or `HANDLE_CHECKOUTS`). When the checkout is
+completed, the reason is copied onto the resulting
+[`OrderLine.priceOverrideReason`](/api-reference/orders/objects/order-line)
+field (readable with `MANAGE_ORDERS`).
+
+<CodeGroup>
+
+```graphql GraphQL
+mutation CheckoutLinesAdd($id: ID, $lines: [CheckoutLineInput!]!) {
+  checkoutLinesAdd(id: $id, lines: $lines) {
+    checkout {
+      id
+      lines {
+        variant {
+          id
+        }
+        quantity
+        priceOverrideReason
+      }
+    }
+    errors {
+      field
+      code
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw",
+  "lines": [
+    {
+      "quantity": 1,
+      "variantId": "UHJvZHVjdFZhcmlhbnQ6MzA2",
+      "price": 16.22,
+      "priceOverrideReason": "Loyalty program price match"
+    }
+  ]
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutLinesAdd": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw",
+        "lines": [
+          {
+            "variant": {
+              "id": "UHJvZHVjdFZhcmlhbnQ6MzA2"
+            },
+            "quantity": 1,
+            "priceOverrideReason": "Loyalty program price match"
+          }
+        ]
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Update Shipping and Billing Address
+
+Use [`checkoutShippingAddressUpdate`](/api-reference/checkout/mutations/checkout-shipping-address-update) and [`checkoutBillingAddressUpdate`](/api-reference/checkout/mutations/checkout-billing-address-update) mutations to set the destination address.
+
+Keep in mind that address affects the availability of the products.
+
+Read more about [shipping and billing](/developer/checkout/address) in checkout.
+
+<Tabs>
+<Tab title="Mutation">
+
+```graphql
+mutation checkoutShippingAddressUpdate($checkoutId: ID!, $shippingAddress: AddressInput!) {
+  checkoutShippingAddressUpdate(id: $checkoutId, shippingAddress: $shippingAddress) {
+    checkout {
+      id
+      shippingAddress {
+        ...AddressFragment
+      }
+      billingAddress {
+        ...AddressFragment
+      }
+    }
+  }
+}
+
+fragment AddressFragment on Address {
+  id
+  city
+  phone
+  postalCode
+  companyName
+  cityArea
+  streetAddress1
+  streetAddress2
+  countryArea
+  country {
+    country
+    code
+  }
+  firstName
+  lastName
+}
+```
+
+</Tab>
+
+<Tab title="Variables">
+```json
+{
+  "checkoutId": "Q2hlY2tvdXQ6MDk1MmNiNWUtMzZkYi00YTQ5LThhN2MtZjAyNGE2M2Y1NzNj",
+  "shippingAddress": {
+    "city": "New York",
+    "cityArea": "",
+    "companyName": "",
+    "country": "US",
+    "countryArea": "NY",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "",
+    "postalCode": "10019",
+    "streetAddress1": "11 W 53rd St, New York, NY",
+    "streetAddress2": ""
+  }
+}
+````
+
+</Tab>
+
+<Tab title="Response">
+```json
+{
+  "data": {
+    "checkoutShippingAddressUpdate": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6MDk1MmNiNWUtMzZkYi00YTQ5LThhN2MtZjAyNGE2M2Y1NzNj",
+        "shippingAddress": {
+          "id": "QWRkcmVzczoxMjc=",
+          "city": "NEW YORK",
+          "phone": "",
+          "postalCode": "10019",
+          "companyName": "",
+          "cityArea": "",
+          "streetAddress1": "11 W 53rd St, New York, NY",
+          "streetAddress2": "",
+          "countryArea": "NY",
+          "country": {
+            "country": "United States of America",
+            "code": "US",
+            "__typename": "CountryDisplay"
+          },
+          "firstName": "First Name",
+          "lastName": "Last Name",
+          "__typename": "Address"
+        },
+        "billingAddress": {
+          "id": "QWRkcmVzczoxMjg=",
+          "city": "NEW YORK",
+          "phone": "",
+          "postalCode": "10019",
+          "companyName": "",
+          "cityArea": "",
+          "streetAddress1": "11 W 53rd St, New York, NY",
+          "streetAddress2": "",
+          "countryArea": "NY",
+          "country": {
+            "country": "United States of America",
+            "code": "US",
+            "__typename": "CountryDisplay"
+          },
+          "firstName": "First Name",
+          "lastName": "Last Name",
+          "__typename": "Address"
+        }
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 2,
+      "maximumAvailable": 50000
+    }
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
+## Update Delivery Method
+
+Checkout supports two types of delivery: shipping methods and click & collect points. Use `checkout.delivery` to read the currently assigned delivery method.
+
+### Shipping Methods
+
+Call [`deliveryOptionsCalculate`](/api-reference/shipping/mutations/delivery-options-calculate) to get an up-to-date list of available shipping methods. This explicitly triggers the `SHIPPING_LIST_METHODS_FOR_CHECKOUT` and `CHECKOUT_FILTER_SHIPPING_METHODS` webhooks. Use the `id` from each `deliveries` entry as `deliveryMethodId` in the next step.
+
+Learn more about [delivery methods](/developer/checkout/address#selecting-the-delivery-method), [delivery method problems](/developer/checkout/problems#checkoutproblemdeliverymethodstale), and [how Saleor returns shipping methods](/developer/shipping/shipping-methods-in-orders#how-saleor-selects-shipping-methods).
+
+<CodeGroup>
+
+```graphql Mutation
+mutation DeliveryOptionsCalculate($id: ID!) {
+  deliveryOptionsCalculate(id: $id) {
+    deliveries {
+      id
+      shippingMethod {
+        name
+        active
+        price {
+          amount
+        }
+      }
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw"
+}
+```
+
+```json Result
+{
+  "data": {
+    "deliveryOptionsCalculate": {
+      "deliveries": [
+        {
+          "id": "Q2hlY2tvdXREZWxpdmVyeTozODgwOGU5ZC0wMDVlLTQ1YjQtOTU1MC1mZjAyM2YzZGZlMDM=",
+          "shippingMethod": {
+            "name": "Registered priority",
+            "active": true,
+            "price": {
+              "amount": 42.89
+            }
+          }
+        },
+        {
+          "id": "Q2hlY2tvdXREZWxpdmVyeToxMzc0NTU3Mi0xMGMxLTRiNmItYTY5MC04Y2ZjZTNhYzk0NTQ=",
+          "shippingMethod": {
+            "name": "[EXTERNAL] Provider - Economy",
+            "active": true,
+            "price": {
+              "amount": 10
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+### Click & Collect Points
+
+For click & collect, query `checkout.availableCollectionPoints` to list available warehouses. Use the warehouse `id` as `deliveryMethodId` in the next step.
+
+<CodeGroup>
+
+```graphql Query
+query Checkout($id: ID!) {
+  checkout(id: $id) {
+    availableCollectionPoints {
+      id
+      name
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw"
+}
+```
+
+```json Result
+{
+  "data": {
+    "checkout": {
+      "availableCollectionPoints": [
+        {
+          "id": "V2FyZWhvdXNlOjE1Zjk1Y2JhLTA1YjktNDM4Yi04MTM2LTkwZGQ2MWUzZjk1MA==",
+          "name": "Europe"
+        },
+        {
+          "id": "V2FyZWhvdXNlOjVlNGMwZjM3LWRmMzktNDJhMC05YTc4LTRmYTJiODBlM2ZkZA==",
+          "name": "Asia"
+        }
+      ]
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+### Assign Delivery Method
+
+Below example shows the mutation call to assign the delivery method:
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutDeliveryMethodUpdate($id: ID, $deliveryMethodId: ID) {
+  checkoutDeliveryMethodUpdate(id: $id, deliveryMethodId: $deliveryMethodId) {
+    errors {
+      message
+      field
+    }
+    checkout {
+      delivery {
+        id
+        shippingMethod {
+          id
+          name
+        }
+      }
+    }
+    __typename
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZTEzZDFjOTItOWJkNi00ODViLTgyMDctZTNhM2I5NjVkZTQw",
+  "deliveryMethodId": "U2hpcHBpbmdNZXRob2Q6MTU="
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutDeliveryMethodUpdate": {
+      "errors": [],
+      "checkout": {
+        "delivery": {
+          "id": "RGVsaXZlcnk6ZmVkZXg=",
+          "shippingMethod": {
+            "id": "U2hpcHBpbmdNZXRob2Q6MTU=",
+            "name": "FedEx"
+          }
+        }
+      },
+      "__typename": "CheckoutDeliveryMethodUpdate"
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 0,
+      "maximumAvailable": 50000
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Apply a Promo Code
+
+Use [`checkoutAddPromoCode`](/api-reference/checkout/mutations/checkout-add-promo-code) to add a voucher code or gift card to a checkout.
+
+For more details, see the [vouchers](/developer/discounts/vouchers) and [gift cards](/developer/gift-cards) guides.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutAddPromoCode($id: ID, $promoCode: String!) {
+  checkoutAddPromoCode(id: $id, promoCode: $promoCode) {
+    checkout {
+      id
+      discount {
+        amount
+        currency
+      }
+      totalPrice {
+        gross {
+          amount
+          currency
+        }
+      }
+      voucherCode
+      giftCards {
+        last4CodeChars
+      }
+    }
+    errors {
+      field
+      code
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm",
+  "promoCode": "WELCOME10"
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutAddPromoCode": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm",
+        "discount": {
+          "amount": 40,
+          "currency": "USD"
+        },
+        "totalPrice": {
+          "gross": {
+            "amount": 40,
+            "currency": "USD"
+          }
+        },
+        "voucherCode": "WELCOME10",
+        "giftCards": []
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Attach Customer to Checkout
+
+Use [`checkoutCustomerAttach`](/api-reference/checkout/mutations/checkout-customer-attach) to assign a user to an anonymous checkout.
+
+- When called by a logged-in customer, provide the `checkoutId`.
+- When called by an App, provide `checkoutId` and `customerId`, require the `IMPERSONATE_USER` permission.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutCustomerAttach($id: ID, $customerId: ID) {
+  checkoutCustomerAttach(id: $id, customerId: $customerId) {
+    checkout {
+      id
+      email
+      user {
+        id
+        email
+      }
+    }
+    errors {
+      field
+      code
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm",
+  "customerId": "VXNlcjoxNA=="
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutCustomerAttach": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm",
+        "email": "gary.fisher@example.com",
+        "user": {
+          "id": "VXNlcjoxNA==",
+          "email": "gary.fisher@example.com"
+        }
+      },
+      "errors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 1,
+      "maximumAvailable": 50000
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Detach Customer from Checkout
+
+Use [`checkoutCustomerDetach`](/api-reference/checkout/mutations/checkout-customer-detach) to remove the assigned user from a checkout.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutCustomerDetach($id: ID) {
+  checkoutCustomerDetach(id: $id) {
+    checkout {
+      id
+      email
+      user {
+        id
+      }
+    }
+    errors {
+      field
+      code
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm"
+}
+```
+
+```json Response
+{
+  "data": {
+    "checkoutCustomerDetach": {
+      "checkout": {
+        "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm",
+        "email": "gary.fisher@example.com",
+        "user": null
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Completing checkout
+
+Checkout can be completed if all [requirements are satisfied](/developer/checkout/lifecycle#completing-checkout).
+
+When the checkout is fully paid, the [`CHECKOUT_FULLY_PAID`](/api-reference/webhooks/enums/webhook-event-type-async-enum#checkout-fully-paid) webhook will be triggered.
+
+<CodeGroup>
+
+```graphql Mutation
+mutation CheckoutComplete($id: ID) {
+  checkoutComplete(id: $id) {
+    order {
+      id
+      status
+    }
+    errors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json Variables
+{
+  "id": "Q2hlY2tvdXQ6ZDYyNzk4OTgtNmE2My00NTk3LWFhYTktMTVhOWEwN2I1MzFm"
+}
+```
+
+```json Result
+{
+  "data": {
+    "checkoutComplete": {
+      "order": {
+        "id": "T3JkZXI6MjU=",
+        "status": "UNFULFILLED"
+      },
+      "errors": []
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Try creating a checkout
+
+Use a variant ID from your sandbox. You can find one with the [products example](/api-reference/products/queries/products#try-it).
+
+<GraphQLExample exampleId="checkout-create" />

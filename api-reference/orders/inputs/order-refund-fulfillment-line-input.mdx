@@ -1,0 +1,43 @@
+---
+title: OrderRefundFulfillmentLineInput Input Type
+seo:
+  title: OrderRefundFulfillmentLineInput Input Type
+  description: OrderRefundFulfillmentLineInput Input Type - no description
+slug: api-reference/orders/inputs/order-refund-fulfillment-line-input
+sidebar:
+  label: OrderRefundFulfillmentLineInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderRefundFulfillmentLineInput {
+  fulfillmentLineId: ID!
+  quantity: Int!
+}
+```
+
+
+## Fields
+
+### fulfillmentLineId [#fulfillment-line-id]
+
+**`fulfillmentLineId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the fulfillment line to refund.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of items to be refunded.
+
+## Used by
+
+- [OrderRefundProductsInput (inputs)](/api-reference/orders/inputs/order-refund-products-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

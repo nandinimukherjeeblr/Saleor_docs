@@ -1,0 +1,55 @@
+---
+title: ExportInfoInput Input Type
+seo:
+  title: ExportInfoInput Input Type
+  description: ExportInfoInput Input Type - no description
+slug: api-reference/products/inputs/export-info-input
+sidebar:
+  label: ExportInfoInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExportInfoInput {
+  attributes: [ID!]
+  warehouses: [ID!]
+  channels: [ID!]
+  fields: [ProductFieldEnum!]
+}
+```
+
+
+## Fields
+
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attribute ids witch should be exported.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouse ids witch should be exported.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels ids which should be exported.
+### fields [#fields]
+
+**`fields`** · [`[ProductFieldEnum!]`](/api-reference/products/enums/product-field-enum)
+
+List of product fields witch should be exported.
+
+## Used by
+
+- [ExportProductsInput (inputs)](/api-reference/products/inputs/export-products-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

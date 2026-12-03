@@ -1,0 +1,77 @@
+---
+title: ProductVariantOutOfStock Object
+seo:
+  title: ProductVariantOutOfStock Object
+  description: 'Object: ProductVariantOutOfStock Object'
+slug: api-reference/products/objects/product-variant-out-of-stock
+sidebar:
+  label: ProductVariantOutOfStock
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Event sent when product variant is out of stock.
+
+
+
+```graphql
+type ProductVariantOutOfStock implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant(channel: String): ProductVariant
+  warehouse: Warehouse
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+The product variant the event relates to.
+
+#### channel [#product-variant-out-of-stock-product-variant-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse`](/api-reference/products/objects/warehouse)
+
+Look up a warehouse.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

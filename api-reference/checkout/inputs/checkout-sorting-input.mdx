@@ -1,0 +1,43 @@
+---
+title: CheckoutSortingInput Input Type
+seo:
+  title: CheckoutSortingInput Input Type
+  description: CheckoutSortingInput Input Type - no description
+slug: api-reference/checkout/inputs/checkout-sorting-input
+sidebar:
+  label: CheckoutSortingInput
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CheckoutSortingInput {
+  direction: OrderDirection!
+  field: CheckoutSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort checkouts.
+### field [#field]
+
+**`field`** · [`CheckoutSortField!`](/api-reference/checkout/enums/checkout-sort-field)
+
+Sort checkouts by the selected field.
+
+## Used by
+
+- [checkouts (queries)](/api-reference/checkout/queries/checkouts)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

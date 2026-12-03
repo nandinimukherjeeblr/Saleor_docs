@@ -1,0 +1,53 @@
+---
+title: PromotionTranslate Object
+seo:
+  title: PromotionTranslate Object
+  description: 'Object: PromotionTranslate Object'
+slug: api-reference/discounts/objects/promotion-translate
+sidebar:
+  label: PromotionTranslate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a promotion. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type PromotionTranslate {
+  errors: [TranslationError!]!
+  promotion: Promotion
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### promotion [#promotion]
+
+**`promotion`** · [`Promotion`](/api-reference/discounts/objects/promotion)
+
+
+
+## Used by
+
+- [promotionTranslate (mutations)](/api-reference/discounts/mutations/promotion-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

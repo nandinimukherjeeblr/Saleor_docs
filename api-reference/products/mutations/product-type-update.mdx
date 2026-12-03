@@ -1,0 +1,65 @@
+---
+title: productTypeUpdate Mutation
+seo:
+  title: productTypeUpdate Mutation
+  description: 'Mutation: productTypeUpdate Mutation'
+slug: api-reference/products/mutations/product-type-update
+sidebar:
+  label: productTypeUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates an existing product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productTypeUpdate(id: ID!, input: ProductTypeInput!): ProductTypeUpdate
+```
+
+## Returns
+
+[`ProductTypeUpdate`](/api-reference/products/objects/product-type-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductTypeUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productType: ProductType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product type to update.
+
+### input [#input]
+
+**`input`** · [`ProductTypeInput!`](/api-reference/products/inputs/product-type-input)
+
+Fields required to update a product type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

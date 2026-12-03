@@ -1,0 +1,55 @@
+---
+title: ProductVariantPreorderDeactivate Object
+seo:
+  title: ProductVariantPreorderDeactivate Object
+  description: 'Object: ProductVariantPreorderDeactivate Object'
+slug: api-reference/products/objects/product-variant-preorder-deactivate
+sidebar:
+  label: ProductVariantPreorderDeactivate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+Deactivates product variant preorder. It changes all preorder allocation into regular allocation.
+
+DEPRECATED: Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantPreorderDeactivate {
+  productVariant: ProductVariant
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+Product variant with ended preorder.
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productVariantPreorderDeactivate (mutations)](/api-reference/deprecated/products/mutations/product-variant-preorder-deactivate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,41 @@
+---
+title: ExternalNotificationTrigger Object
+seo:
+  title: ExternalNotificationTrigger Object
+  description: 'Object: ExternalNotificationTrigger Object'
+slug: api-reference/miscellaneous/objects/external-notification-trigger
+sidebar:
+  label: ExternalNotificationTrigger
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Trigger sending a notification with the notify plugin method. Serializes nodes provided as ids parameter and includes this data in the notification payload.
+
+
+
+```graphql
+type ExternalNotificationTrigger {
+  errors: [ExternalNotificationError!]!
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[ExternalNotificationError!]!`](/api-reference/miscellaneous/objects/external-notification-error)
+
+
+
+## Used by
+
+- [externalNotificationTrigger (mutations)](/api-reference/deprecated/miscellaneous/mutations/external-notification-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

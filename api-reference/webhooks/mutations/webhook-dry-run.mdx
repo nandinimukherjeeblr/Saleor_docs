@@ -1,0 +1,64 @@
+---
+title: webhookDryRun Mutation
+seo:
+  title: webhookDryRun Mutation
+  description: 'Mutation: webhookDryRun Mutation'
+slug: api-reference/webhooks/mutations/webhook-dry-run
+sidebar:
+  label: webhookDryRun
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Performs a dry run of a webhook event. Supports a single event (the first, if multiple provided in the `query`). Requires permission relevant to processed event. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+webhookDryRun(objectId: ID!, query: String!): WebhookDryRun
+```
+
+## Returns
+
+[`WebhookDryRun`](/api-reference/webhooks/objects/webhook-dry-run)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WebhookDryRun {
+  payload: JSONString
+  errors: [WebhookDryRunError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### objectId [#object-id]
+
+**`objectId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of an object to serialize.
+
+### query [#query]
+
+**`query`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The subscription query that defines the webhook event and its payload.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

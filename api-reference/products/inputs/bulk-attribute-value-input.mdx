@@ -1,0 +1,135 @@
+---
+title: BulkAttributeValueInput Input Type
+seo:
+  title: BulkAttributeValueInput Input Type
+  description: BulkAttributeValueInput Input Type - no description
+slug: api-reference/products/inputs/bulk-attribute-value-input
+sidebar:
+  label: BulkAttributeValueInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input BulkAttributeValueInput {
+  id: ID
+  externalReference: String
+  values: [String!] @deprecated
+  dropdown: AttributeValueSelectableTypeInput
+  swatch: AttributeValueSelectableTypeInput
+  multiselect: [AttributeValueSelectableTypeInput!]
+  numeric: String
+  file: String
+  contentType: String
+  reference: ID
+  references: [ID!]
+  richText: JSONString
+  plainText: String
+  boolean: Boolean
+  date: Date
+  dateTime: DateTime
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the selected attribute.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this attribute.
+### values [#values]
+
+**`values`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The value or slug of an attribute to resolve. If the passed value is non-existent, it will be created.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### dropdown [#dropdown]
+
+**`dropdown`** · [`AttributeValueSelectableTypeInput`](/api-reference/attributes/inputs/attribute-value-selectable-type-input)
+
+Attribute value ID.
+### swatch [#swatch]
+
+**`swatch`** · [`AttributeValueSelectableTypeInput`](/api-reference/attributes/inputs/attribute-value-selectable-type-input)
+
+Attribute value ID.
+### multiselect [#multiselect]
+
+**`multiselect`** · [`[AttributeValueSelectableTypeInput!]`](/api-reference/attributes/inputs/attribute-value-selectable-type-input)
+
+List of attribute value IDs.
+### numeric [#numeric]
+
+**`numeric`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Numeric value of an attribute.
+### file [#file]
+
+**`file`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of the file attribute. Every time, a new value is created.
+### contentType [#content-type]
+
+**`contentType`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+File content type.
+### reference [#reference]
+
+**`reference`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the referenced entity for single reference attribute.
+
+
+### references [#references]
+
+**`references`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of entity IDs that will be used as references.
+### richText [#rich-text]
+
+**`richText`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Text content in JSON format.
+### plainText [#plain-text]
+
+**`plainText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Plain text content.
+### boolean [#boolean]
+
+**`boolean`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+The boolean value of an attribute to resolve. If the passed value is non-existent, it will be created.
+### date [#date]
+
+**`date`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+Represents the date value of the attribute value.
+### dateTime [#date-time]
+
+**`dateTime`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Represents the date/time value of the attribute value.
+
+## Used by
+
+- [ProductVariantBulkCreateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-create-input)
+- [ProductVariantBulkUpdateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

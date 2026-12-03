@@ -1,0 +1,71 @@
+---
+title: productReorderAttributeValues Mutation
+seo:
+  title: productReorderAttributeValues Mutation
+  description: 'Mutation: productReorderAttributeValues Mutation'
+slug: api-reference/products/mutations/product-reorder-attribute-values
+sidebar:
+  label: productReorderAttributeValues
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder product attribute values. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productReorderAttributeValues(attributeId: ID!, moves: [ReorderInput!]!, productId: ID!): ProductReorderAttributeValues
+```
+
+## Returns
+
+[`ProductReorderAttributeValues`](/api-reference/products/objects/product-reorder-attribute-values)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductReorderAttributeValues {
+  product: Product
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributeId [#attribute-id]
+
+**`attributeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an attribute.
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of reordering operations for given attribute values.
+
+### productId [#product-id]
+
+**`productId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

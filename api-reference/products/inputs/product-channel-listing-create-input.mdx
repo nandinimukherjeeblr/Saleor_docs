@@ -1,0 +1,67 @@
+---
+title: ProductChannelListingCreateInput Input Type
+seo:
+  title: ProductChannelListingCreateInput Input Type
+  description: ProductChannelListingCreateInput Input Type - no description
+slug: api-reference/products/inputs/product-channel-listing-create-input
+sidebar:
+  label: ProductChannelListingCreateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductChannelListingCreateInput {
+  channelId: ID!
+  isPublished: Boolean
+  publishedAt: DateTime
+  visibleInListings: Boolean
+  isAvailableForPurchase: Boolean
+  availableForPurchaseAt: DateTime
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if object is visible to customers.
+### publishedAt [#published-at]
+
+**`publishedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Publication date time. ISO 8601 standard.
+### visibleInListings [#visible-in-listings]
+
+**`visibleInListings`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if product is visible in product listings (doesn't apply to product collections).
+### isAvailableForPurchase [#is-available-for-purchase]
+
+**`isAvailableForPurchase`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if product should be available for purchase in this channel. This does not guarantee the availability of stock. When set to `False`, this product is still visible to customers, but it cannot be purchased.
+### availableForPurchaseAt [#available-for-purchase-at]
+
+**`availableForPurchaseAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+A start date time from which a product will be available for purchase. When not set and `isAvailable` is set to True, the current day is assumed.
+
+## Used by
+
+- [ProductBulkCreateInput (inputs)](/api-reference/products/inputs/product-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

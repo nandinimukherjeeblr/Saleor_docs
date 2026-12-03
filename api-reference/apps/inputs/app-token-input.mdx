@@ -1,0 +1,43 @@
+---
+title: AppTokenInput Input Type
+seo:
+  title: AppTokenInput Input Type
+  description: AppTokenInput Input Type - no description
+slug: api-reference/apps/inputs/app-token-input
+sidebar:
+  label: AppTokenInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AppTokenInput {
+  name: String
+  app: ID!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the token.
+### app [#app]
+
+**`app`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of app.
+
+## Used by
+
+- [appTokenCreate (mutations)](/api-reference/apps/mutations/app-token-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,79 @@
+---
+title: AccountAddressUpdate Object
+seo:
+  title: AccountAddressUpdate Object
+  description: 'Object: AccountAddressUpdate Object'
+slug: api-reference/users/objects/account-address-update
+sidebar:
+  label: AccountAddressUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Updates an address of the logged-in user. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS,IS_OWNER" />
+
+
+
+Triggers the following webhook events:
+- ADDRESS_UPDATED (async): An address was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ADDRESS_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AccountAddressUpdate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user object for which the address was edited.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+### address [#address]
+
+**`address`** · [`Address`](/api-reference/users/objects/address)
+
+
+
+## Used by
+
+- [accountAddressUpdate (mutations)](/api-reference/users/mutations/account-address-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

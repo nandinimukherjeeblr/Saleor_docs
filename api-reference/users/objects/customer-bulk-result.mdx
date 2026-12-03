@@ -1,0 +1,43 @@
+---
+title: CustomerBulkResult Object
+seo:
+  title: CustomerBulkResult Object
+  description: CustomerBulkResult Object - no description
+slug: api-reference/users/objects/customer-bulk-result
+sidebar:
+  label: CustomerBulkResult
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+type CustomerBulkResult {
+  customer: User
+  errors: [CustomerBulkUpdateError!]
+}
+```
+
+
+## Fields
+
+### customer [#customer]
+
+**`customer`** · [`User`](/api-reference/users/objects/user)
+
+Customer data.
+### errors [#errors]
+
+**`errors`** · [`[CustomerBulkUpdateError!]`](/api-reference/users/objects/customer-bulk-update-error)
+
+List of errors that occurred during the update attempt.
+
+## Used by
+
+- [CustomerBulkUpdate (objects)](/api-reference/users/objects/customer-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

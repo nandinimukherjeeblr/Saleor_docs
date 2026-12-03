@@ -1,0 +1,92 @@
+---
+title: checkoutLinesAdd Mutation
+seo:
+  title: checkoutLinesAdd Mutation
+  description: 'Mutation: checkoutLinesAdd Mutation'
+slug: api-reference/checkout/mutations/checkout-lines-add
+sidebar:
+  label: checkoutLinesAdd
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Adds a checkout line to the existing checkout.If line was already in checkout, its quantity will be increased.
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+checkoutLinesAdd(checkoutId: ID, id: ID, lines: [CheckoutLineInput!]!, token: UUID): CheckoutLinesAdd
+```
+
+## Returns
+
+[`CheckoutLinesAdd`](/api-reference/checkout/objects/checkout-lines-add)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutLinesAdd {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### checkoutId [#checkout-id]
+
+**`checkoutId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+### lines [#lines]
+
+**`lines`** · [`[CheckoutLineInput!]!`](/api-reference/checkout/inputs/checkout-line-input)
+
+A list of checkout lines, each containing information about an item in the checkout.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+Checkout token.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

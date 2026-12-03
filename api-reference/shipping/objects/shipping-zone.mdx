@@ -1,0 +1,171 @@
+---
+title: ShippingZone Object
+seo:
+  title: ShippingZone Object
+  description: 'Object: ShippingZone Object'
+slug: api-reference/shipping/objects/shipping-zone
+sidebar:
+  label: ShippingZone
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Represents a shipping zone in the shop. Zones are the concept used only for grouping shipping methods in the dashboard, and are never exposed to the customers directly.
+
+
+
+```graphql
+type ShippingZone implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  default: Boolean!
+  priceRange: MoneyRange
+  countries: [CountryDisplay!]!
+  shippingMethods: [ShippingMethodType!]
+  warehouses: [Warehouse!]!
+  channels: [Channel!]!
+  description: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of shipping zone.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shipping-zone-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shipping-zone-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#shipping-zone-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#shipping-zone-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Shipping zone name.
+### default [#default]
+
+**`default`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates if the shipping zone is default one.
+### priceRange [#price-range]
+
+**`priceRange`** · [`MoneyRange`](/api-reference/miscellaneous/objects/money-range)
+
+Lowest and highest prices for the shipping.
+### countries [#countries]
+
+**`countries`** · [`[CountryDisplay!]!`](/api-reference/miscellaneous/objects/country-display)
+
+List of countries available for the method.
+### shippingMethods [#shipping-methods]
+
+**`shippingMethods`** · [`[ShippingMethodType!]`](/api-reference/shipping/objects/shipping-method-type)
+
+List of shipping methods available for orders shipped to countries within this shipping zone.
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[Warehouse!]!`](/api-reference/products/objects/warehouse)
+
+List of warehouses for shipping zone.
+### channels [#channels]
+
+**`channels`** · [`[Channel!]!`](/api-reference/channels/objects/channel)
+
+List of channels for shipping zone.
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of a shipping zone.
+
+## Used by
+
+- [ShippingPriceCreate (objects)](/api-reference/shipping/objects/shipping-price-create)
+- [ShippingPriceCreated (objects)](/api-reference/shipping/objects/shipping-price-created)
+- [ShippingPriceDelete (objects)](/api-reference/shipping/objects/shipping-price-delete)
+- [ShippingPriceDeleted (objects)](/api-reference/shipping/objects/shipping-price-deleted)
+- [ShippingPriceUpdate (objects)](/api-reference/shipping/objects/shipping-price-update)
+- [ShippingPriceUpdated (objects)](/api-reference/shipping/objects/shipping-price-updated)
+- [ShippingZoneCountableEdge (objects)](/api-reference/shipping/objects/shipping-zone-countable-edge)
+- [ShippingZoneCreate (objects)](/api-reference/shipping/objects/shipping-zone-create)
+- [ShippingZoneCreated (objects)](/api-reference/shipping/objects/shipping-zone-created)
+- [ShippingZoneDelete (objects)](/api-reference/shipping/objects/shipping-zone-delete)
+- [ShippingZoneDeleted (objects)](/api-reference/shipping/objects/shipping-zone-deleted)
+- [ShippingZoneMetadataUpdated (objects)](/api-reference/shipping/objects/shipping-zone-metadata-updated)
+- [ShippingZoneUpdate (objects)](/api-reference/shipping/objects/shipping-zone-update)
+- [ShippingZoneUpdated (objects)](/api-reference/shipping/objects/shipping-zone-updated)
+- [shippingZone (queries)](/api-reference/shipping/queries/shipping-zone)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

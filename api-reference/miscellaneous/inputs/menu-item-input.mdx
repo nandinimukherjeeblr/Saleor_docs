@@ -1,0 +1,62 @@
+---
+title: MenuItemInput Input Type
+seo:
+  title: MenuItemInput Input Type
+  description: MenuItemInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-item-input
+sidebar:
+  label: MenuItemInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuItemInput {
+  name: String
+  url: String
+  category: ID
+  collection: ID
+  page: ID
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the menu item.
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of the pointed item.
+### category [#category]
+
+**`category`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Category to which item points.
+### collection [#collection]
+
+**`collection`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Collection to which item points.
+### page [#page]
+
+**`page`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Page to which item points.
+
+## Used by
+
+- [menuItemUpdate (mutations)](/api-reference/menu/mutations/menu-item-update)
+- [MenuCreateInput (inputs)](/api-reference/miscellaneous/inputs/menu-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

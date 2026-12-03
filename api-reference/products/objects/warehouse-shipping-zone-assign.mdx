@@ -1,0 +1,64 @@
+---
+title: WarehouseShippingZoneAssign Object
+seo:
+  title: WarehouseShippingZoneAssign Object
+  description: 'Object: WarehouseShippingZoneAssign Object'
+slug: api-reference/products/objects/warehouse-shipping-zone-assign
+sidebar:
+  label: WarehouseShippingZoneAssign
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Add shipping zone to given warehouse. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type WarehouseShippingZoneAssign {
+  warehouseErrors: [WarehouseError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WarehouseError!]!
+  warehouse: Warehouse
+}
+```
+
+
+## Fields
+
+### warehouseErrors [#warehouse-errors]
+
+**`warehouseErrors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WarehouseError!]!`](/api-reference/products/objects/warehouse-error)
+
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`Warehouse`](/api-reference/products/objects/warehouse)
+
+
+
+## Used by
+
+- [assignWarehouseShippingZone (mutations)](/api-reference/products/mutations/assign-warehouse-shipping-zone)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

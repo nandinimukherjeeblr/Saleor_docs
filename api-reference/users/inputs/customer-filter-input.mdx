@@ -1,0 +1,73 @@
+---
+title: CustomerFilterInput Input Type
+seo:
+  title: CustomerFilterInput Input Type
+  description: CustomerFilterInput Input Type - no description
+slug: api-reference/users/inputs/customer-filter-input
+sidebar:
+  label: CustomerFilterInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CustomerFilterInput {
+  dateJoined: DateRangeInput
+  numberOfOrders: IntRangeInput
+  placedOrders: DateRangeInput
+  search: String
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  updatedAt: DateTimeRangeInput
+}
+```
+
+
+## Fields
+
+### dateJoined [#date-joined]
+
+**`dateJoined`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+
+### numberOfOrders [#number-of-orders]
+
+**`numberOfOrders`** · [`IntRangeInput`](/api-reference/miscellaneous/inputs/int-range-input)
+
+
+### placedOrders [#placed-orders]
+
+**`placedOrders`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Filter by ids.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+
+## Used by
+
+- [customers (queries)](/api-reference/users/queries/customers)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

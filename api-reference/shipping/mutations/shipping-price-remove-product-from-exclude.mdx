@@ -1,0 +1,65 @@
+---
+title: shippingPriceRemoveProductFromExclude Mutation
+seo:
+  title: shippingPriceRemoveProductFromExclude Mutation
+  description: 'Mutation: shippingPriceRemoveProductFromExclude Mutation'
+slug: api-reference/shipping/mutations/shipping-price-remove-product-from-exclude
+sidebar:
+  label: shippingPriceRemoveProductFromExclude
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Remove product from excluded list for shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingPriceRemoveProductFromExclude(id: ID!, products: [ID!]!): ShippingPriceRemoveProductFromExclude
+```
+
+## Returns
+
+[`ShippingPriceRemoveProductFromExclude`](/api-reference/shipping/objects/shipping-price-remove-product-from-exclude)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingPriceRemoveProductFromExclude {
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a shipping price.
+
+### products [#products]
+
+**`products`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of products which will be removed from excluded list.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

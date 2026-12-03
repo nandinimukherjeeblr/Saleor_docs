@@ -1,0 +1,71 @@
+---
+title: ConfirmAccount Object
+seo:
+  title: ConfirmAccount Object
+  description: 'Object: ConfirmAccount Object'
+slug: api-reference/users/objects/confirm-account
+sidebar:
+  label: ConfirmAccount
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Confirm user account with token sent by email during registration.
+
+Triggers the following webhook events:
+- ACCOUNT_CONFIRMED (async): Account was confirmed.
+- CUSTOMER_UPDATED (async): Called if a customer account was confirmed.
+- STAFF_UPDATED (async): Called if a staff account was confirmed.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ACCOUNT_CONFIRMED, CUSTOMER_UPDATED, STAFF_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type ConfirmAccount {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+An activated user account.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [confirmAccount (mutations)](/api-reference/users/mutations/confirm-account)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

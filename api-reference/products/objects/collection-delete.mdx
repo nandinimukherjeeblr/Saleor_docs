@@ -1,0 +1,64 @@
+---
+title: CollectionDelete Object
+seo:
+  title: CollectionDelete Object
+  description: 'Object: CollectionDelete Object'
+slug: api-reference/products/objects/collection-delete
+sidebar:
+  label: CollectionDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionDelete {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+## Fields
+
+### collectionErrors [#collection-errors]
+
+**`collectionErrors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+
+
+## Used by
+
+- [collectionDelete (mutations)](/api-reference/products/mutations/collection-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

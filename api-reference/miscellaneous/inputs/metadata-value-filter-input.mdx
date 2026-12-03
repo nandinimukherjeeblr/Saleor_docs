@@ -1,0 +1,47 @@
+---
+title: MetadataValueFilterInput Input Type
+seo:
+  title: MetadataValueFilterInput Input Type
+  description: 'Input Type: MetadataValueFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/metadata-value-filter-input
+sidebar:
+  label: MetadataValueFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for metadata value fields.
+
+
+
+```graphql
+input MetadataValueFilterInput {
+  eq: String
+  oneOf: [String!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The value included in.
+
+## Used by
+
+- [MetadataFilterInput (inputs)](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

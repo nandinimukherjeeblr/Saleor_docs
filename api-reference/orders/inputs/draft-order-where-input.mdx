@@ -1,0 +1,169 @@
+---
+title: DraftOrderWhereInput Input Type
+seo:
+  title: DraftOrderWhereInput Input Type
+  description: DraftOrderWhereInput Input Type - no description
+slug: api-reference/orders/inputs/draft-order-where-input
+sidebar:
+  label: DraftOrderWhereInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input DraftOrderWhereInput {
+  metadata: MetadataFilterInput
+  ids: [ID!]
+  number: IntFilterInput
+  channelId: GlobalIDFilterInput
+  createdAt: DateTimeRangeInput
+  updatedAt: DateTimeRangeInput
+  user: GlobalIDFilterInput
+  userEmail: StringFilterInput
+  authorizeStatus: OrderAuthorizeStatusEnumFilterInput
+  chargeStatus: OrderChargeStatusEnumFilterInput
+  isClickAndCollect: Boolean
+  voucherCode: StringFilterInput
+  lines: [LinesFilterInput!]
+  linesCount: IntFilterInput
+  transactions: [TransactionFilterInput!]
+  totalGross: PriceFilterInput
+  totalNet: PriceFilterInput
+  productTypeId: GlobalIDFilterInput
+  events: [OrderEventFilterInput!]
+  billingAddress: AddressFilterInput
+  shippingAddress: AddressFilterInput
+  AND: [DraftOrderWhereInput!]
+  OR: [DraftOrderWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### number [#number]
+
+**`number`** · [`IntFilterInput`](/api-reference/miscellaneous/inputs/int-filter-input)
+
+Filter by order number.
+### channelId [#channel-id]
+
+**`channelId`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by channel.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter order by created at date.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter order by updated at date.
+### user [#user]
+
+**`user`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by user.
+### userEmail [#user-email]
+
+**`userEmail`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by user email.
+### authorizeStatus [#authorize-status]
+
+**`authorizeStatus`** · [`OrderAuthorizeStatusEnumFilterInput`](/api-reference/orders/inputs/order-authorize-status-enum-filter-input)
+
+Filter by authorize status.
+### chargeStatus [#charge-status]
+
+**`chargeStatus`** · [`OrderChargeStatusEnumFilterInput`](/api-reference/orders/inputs/order-charge-status-enum-filter-input)
+
+Filter by charge status.
+### isClickAndCollect [#is-click-and-collect]
+
+**`isClickAndCollect`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by whether the order uses the click and collect delivery method.
+### voucherCode [#voucher-code]
+
+**`voucherCode`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by voucher code used in the order.
+### lines [#lines]
+
+**`lines`** · [`[LinesFilterInput!]`](/api-reference/orders/inputs/lines-filter-input)
+
+Filter by line items associated with the order. Each list item represents conditions that must be satisfied by a single object. The filter matches orders that have related objects meeting all specified groups of conditions.
+### linesCount [#lines-count]
+
+**`linesCount`** · [`IntFilterInput`](/api-reference/miscellaneous/inputs/int-filter-input)
+
+Filter by number of lines in the order.
+### transactions [#transactions]
+
+**`transactions`** · [`[TransactionFilterInput!]`](/api-reference/orders/inputs/transaction-filter-input)
+
+Filter by transaction data associated with the order. Each list item represents conditions that must be satisfied by a single object. The filter matches orders that have related objects meeting all specified groups of conditions.
+### totalGross [#total-gross]
+
+**`totalGross`** · [`PriceFilterInput`](/api-reference/miscellaneous/inputs/price-filter-input)
+
+Filter by total gross amount of the order.
+### totalNet [#total-net]
+
+**`totalNet`** · [`PriceFilterInput`](/api-reference/miscellaneous/inputs/price-filter-input)
+
+Filter by total net amount of the order.
+### productTypeId [#product-type-id]
+
+**`productTypeId`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by the product type of related order lines.
+### events [#events]
+
+**`events`** · [`[OrderEventFilterInput!]`](/api-reference/orders/inputs/order-event-filter-input)
+
+Filter by order events. Each list item represents conditions that must be satisfied by a single object. The filter matches orders that have related objects meeting all specified groups of conditions.
+### billingAddress [#billing-address]
+
+**`billingAddress`** · [`AddressFilterInput`](/api-reference/users/inputs/address-filter-input)
+
+Filter by billing address of the order.
+### shippingAddress [#shipping-address]
+
+**`shippingAddress`** · [`AddressFilterInput`](/api-reference/users/inputs/address-filter-input)
+
+Filter by shipping address of the order.
+### AND [#and]
+
+**`AND`** · [`[DraftOrderWhereInput!]`](/api-reference/orders/inputs/draft-order-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[DraftOrderWhereInput!]`](/api-reference/orders/inputs/draft-order-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [draftOrders (queries)](/api-reference/orders/queries/draft-orders)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

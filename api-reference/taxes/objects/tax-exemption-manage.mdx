@@ -1,0 +1,53 @@
+---
+title: TaxExemptionManage Object
+seo:
+  title: TaxExemptionManage Object
+  description: 'Object: TaxExemptionManage Object'
+slug: api-reference/taxes/objects/tax-exemption-manage
+sidebar:
+  label: TaxExemptionManage
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Exempt checkout or order from charging the taxes. When tax exemption is enabled, taxes won't be charged for the checkout or order. Taxes may still be calculated in cases when product prices are entered with the tax included and the net price needs to be known. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxExemptionManage {
+  taxableObject: TaxSourceObject
+  errors: [TaxExemptionManageError!]!
+}
+```
+
+
+## Fields
+
+### taxableObject [#taxable-object]
+
+**`taxableObject`** · [`TaxSourceObject`](/api-reference/miscellaneous/unions/tax-source-object)
+
+
+### errors [#errors]
+
+**`errors`** · [`[TaxExemptionManageError!]!`](/api-reference/taxes/objects/tax-exemption-manage-error)
+
+
+
+## Used by
+
+- [taxExemptionManage (mutations)](/api-reference/taxes/mutations/tax-exemption-manage)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

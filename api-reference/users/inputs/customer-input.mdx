@@ -1,0 +1,124 @@
+---
+title: CustomerInput Input Type
+seo:
+  title: CustomerInput Input Type
+  description: CustomerInput Input Type - no description
+slug: api-reference/users/inputs/customer-input
+sidebar:
+  label: CustomerInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+input CustomerInput {
+  defaultBillingAddress: AddressInput
+  defaultShippingAddress: AddressInput
+  firstName: String
+  lastName: String
+  email: String
+  isActive: Boolean
+  note: String
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  languageCode: LanguageCodeEnum
+  externalReference: String
+  isConfirmed: Boolean
+  customerType: ID
+  attributes: [AttributeValueInput!]
+}
+```
+
+
+## Fields
+
+### defaultBillingAddress [#default-billing-address]
+
+**`defaultBillingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Billing address of the customer.
+### defaultShippingAddress [#default-shipping-address]
+
+**`defaultShippingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Shipping address of the customer.
+### firstName [#first-name]
+
+**`firstName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Given name.
+### lastName [#last-name]
+
+**`lastName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Family name.
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The unique email address of the user.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+User account is active.
+### note [#note]
+
+**`note`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A note about the user.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the user metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the user private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum`](/api-reference/miscellaneous/enums/language-code-enum)
+
+User language code.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the customer.
+### isConfirmed [#is-confirmed]
+
+**`isConfirmed`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+User account is confirmed.
+### customerType [#customer-type]
+
+**`customerType`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the customer type to assign to the user. If not provided when creating a customer, the default customer type is assigned.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### attributes [#attributes]
+
+**`attributes`** · [`[AttributeValueInput!]`](/api-reference/attributes/inputs/attribute-value-input)
+
+List of attribute values to assign to the user. The attributes must belong to the customer type the user ends up with.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [CustomerBulkUpdateInput (inputs)](/api-reference/users/inputs/customer-bulk-update-input)
+- [customerUpdate (mutations)](/api-reference/users/mutations/customer-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

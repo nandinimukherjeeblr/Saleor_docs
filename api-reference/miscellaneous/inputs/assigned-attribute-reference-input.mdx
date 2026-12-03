@@ -1,0 +1,67 @@
+---
+title: AssignedAttributeReferenceInput Input Type
+seo:
+  title: AssignedAttributeReferenceInput Input Type
+  description: AssignedAttributeReferenceInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/assigned-attribute-reference-input
+sidebar:
+  label: AssignedAttributeReferenceInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AssignedAttributeReferenceInput {
+  referencedIds: ContainsFilterInput
+  pageSlugs: ContainsFilterInput
+  productSlugs: ContainsFilterInput
+  productVariantSkus: ContainsFilterInput
+  categorySlugs: ContainsFilterInput
+  collectionSlugs: ContainsFilterInput
+}
+```
+
+
+## Fields
+
+### referencedIds [#referenced-ids]
+
+**`referencedIds`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to an object identified by the given ID.
+### pageSlugs [#page-slugs]
+
+**`pageSlugs`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to a page identified by the given slug.
+### productSlugs [#product-slugs]
+
+**`productSlugs`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to a product identified by the given slug.
+### productVariantSkus [#product-variant-skus]
+
+**`productVariantSkus`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to a product variant identified by the given sku.
+### categorySlugs [#category-slugs]
+
+**`categorySlugs`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to a category identified by the given slug.
+### collectionSlugs [#collection-slugs]
+
+**`collectionSlugs`** · [`ContainsFilterInput`](/api-reference/miscellaneous/inputs/contains-filter-input)
+
+Returns objects with a reference pointing to a collection identified by the given slug.
+
+## Used by
+
+- [AssignedAttributeValueInput (inputs)](/api-reference/miscellaneous/inputs/assigned-attribute-value-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

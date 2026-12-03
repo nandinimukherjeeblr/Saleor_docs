@@ -1,0 +1,49 @@
+---
+title: TransactionCreateError Object
+seo:
+  title: TransactionCreateError Object
+  description: TransactionCreateError Object - no description
+slug: api-reference/payments/objects/transaction-create-error
+sidebar:
+  label: TransactionCreateError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TransactionCreateError {
+  field: String
+  message: String
+  code: TransactionCreateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TransactionCreateErrorCode!`](/api-reference/payments/enums/transaction-create-error-code)
+
+The error code.
+
+## Used by
+
+- [TransactionCreate (objects)](/api-reference/payments/objects/transaction-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

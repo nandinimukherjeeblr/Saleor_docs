@@ -1,0 +1,67 @@
+---
+title: categoryDelete Mutation
+seo:
+  title: categoryDelete Mutation
+  description: 'Mutation: categoryDelete Mutation'
+slug: api-reference/products/mutations/category-delete
+sidebar:
+  label: categoryDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+categoryDelete(externalReference: String, id: ID): CategoryDelete
+```
+
+## Returns
+
+[`CategoryDelete`](/api-reference/products/objects/category-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CategoryDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  category: Category
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a category to delete.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a category to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

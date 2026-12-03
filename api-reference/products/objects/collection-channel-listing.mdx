@@ -1,0 +1,74 @@
+---
+title: CollectionChannelListing Object
+seo:
+  title: CollectionChannelListing Object
+  description: 'Object: CollectionChannelListing Object'
+slug: api-reference/products/objects/collection-channel-listing
+sidebar:
+  label: CollectionChannelListing
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents collection channel listing.
+
+
+
+```graphql
+type CollectionChannelListing implements Node {
+  id: ID!
+  publicationDate: Date @deprecated(reason: "Use the `publishedAt` field to fetch the publication date.")
+  publishedAt: DateTime
+  isPublished: Boolean!
+  channel: Channel!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the collection channel listing.
+### publicationDate [#publication-date]
+
+**`publicationDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+
+
+:::warning[Deprecated]
+Use the `publishedAt` field to fetch the publication date.
+:::
+
+### publishedAt [#published-at]
+
+**`publishedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The collection publication date.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates if the collection is published in the channel.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel to which the collection belongs.
+
+## Used by
+
+- [Collection (objects)](/api-reference/products/objects/collection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

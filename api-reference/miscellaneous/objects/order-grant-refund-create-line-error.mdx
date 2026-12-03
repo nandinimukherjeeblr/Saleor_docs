@@ -1,0 +1,55 @@
+---
+title: OrderGrantRefundCreateLineError Object
+seo:
+  title: OrderGrantRefundCreateLineError Object
+  description: OrderGrantRefundCreateLineError Object - no description
+slug: api-reference/miscellaneous/objects/order-grant-refund-create-line-error
+sidebar:
+  label: OrderGrantRefundCreateLineError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderGrantRefundCreateLineError {
+  field: String
+  message: String
+  code: OrderGrantRefundCreateLineErrorCode!
+  lineId: ID!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`OrderGrantRefundCreateLineErrorCode!`](/api-reference/miscellaneous/enums/order-grant-refund-create-line-error-code)
+
+The error code.
+### lineId [#line-id]
+
+**`lineId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the line related to the error.
+
+## Used by
+
+- [OrderGrantRefundCreateError (objects)](/api-reference/orders/objects/order-grant-refund-create-error)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

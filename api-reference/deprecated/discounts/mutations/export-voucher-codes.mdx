@@ -1,0 +1,76 @@
+---
+title: exportVoucherCodes Mutation
+seo:
+  title: exportVoucherCodes Mutation
+  description: 'Mutation: exportVoucherCodes Mutation'
+slug: api-reference/deprecated/discounts/mutations/export-voucher-codes
+sidebar:
+  label: exportVoucherCodes
+search:
+  tags:
+    - API reference
+    - Discounts
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Export voucher codes to csv/xlsx file.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_CODE_EXPORT_COMPLETED (async): A notification for the exported file.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_CODE_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+exportVoucherCodes(input: ExportVoucherCodesInput!): ExportVoucherCodes
+```
+
+## Returns
+
+[`ExportVoucherCodes`](/api-reference/discounts/objects/export-voucher-codes)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExportVoucherCodes {
+  exportFile: ExportFile
+  errors: [ExportError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ExportVoucherCodesInput!`](/api-reference/discounts/inputs/export-voucher-codes-input)
+
+Fields required to export voucher codes.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

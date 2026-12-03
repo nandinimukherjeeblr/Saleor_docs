@@ -1,0 +1,139 @@
+---
+title: AttributeWhereInput Input Type
+seo:
+  title: AttributeWhereInput Input Type
+  description: 'Input Type: AttributeWhereInput Input Type'
+slug: api-reference/attributes/inputs/attribute-where-input
+sidebar:
+  label: AttributeWhereInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-24'
+---
+
+Where filtering options.
+
+
+
+```graphql
+input AttributeWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  name: StringFilterInput
+  slug: StringFilterInput
+  withChoices: Boolean
+  inputType: AttributeInputTypeEnumFilterInput
+  entityType: AttributeEntityTypeEnumFilterInput
+  type: AttributeTypeEnumFilterInput
+  unit: MeasurementUnitsEnumFilterInput
+  inCollection: ID
+  inCategory: ID
+  valueRequired: Boolean
+  visibleInStorefront: Boolean
+  filterableInDashboard: Boolean @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.")
+  AND: [AttributeWhereInput!]
+  OR: [AttributeWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+
+### withChoices [#with-choices]
+
+**`withChoices`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### inputType [#input-type]
+
+**`inputType`** · [`AttributeInputTypeEnumFilterInput`](/api-reference/attributes/inputs/attribute-input-type-enum-filter-input)
+
+
+### entityType [#entity-type]
+
+**`entityType`** · [`AttributeEntityTypeEnumFilterInput`](/api-reference/attributes/inputs/attribute-entity-type-enum-filter-input)
+
+
+### type [#type]
+
+**`type`** · [`AttributeTypeEnumFilterInput`](/api-reference/attributes/inputs/attribute-type-enum-filter-input)
+
+
+### unit [#unit]
+
+**`unit`** · [`MeasurementUnitsEnumFilterInput`](/api-reference/attributes/inputs/measurement-units-enum-filter-input)
+
+
+### inCollection [#in-collection]
+
+**`inCollection`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+
+### inCategory [#in-category]
+
+**`inCategory`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+
+### valueRequired [#value-required]
+
+**`valueRequired`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### visibleInStorefront [#visible-in-storefront]
+
+**`visibleInStorefront`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### filterableInDashboard [#filterable-in-dashboard]
+
+**`filterableInDashboard`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be filtered in dashboard.
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
+:::
+
+### AND [#and]
+
+**`AND`** · [`[AttributeWhereInput!]`](/api-reference/attributes/inputs/attribute-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[AttributeWhereInput!]`](/api-reference/attributes/inputs/attribute-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [attributes (queries)](/api-reference/attributes/queries/attributes)
+- [PageType (objects)](/api-reference/pages/objects/page-type)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+- [CustomerType (objects)](/api-reference/users/objects/customer-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

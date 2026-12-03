@@ -1,0 +1,71 @@
+---
+title: productVariantChannelListingUpdate Mutation
+seo:
+  title: productVariantChannelListingUpdate Mutation
+  description: 'Mutation: productVariantChannelListingUpdate Mutation'
+slug: api-reference/products/mutations/product-variant-channel-listing-update
+sidebar:
+  label: productVariantChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage product variant prices in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantChannelListingUpdate(id: ID, input: [ProductVariantChannelListingAddInput!]!, sku: String): ProductVariantChannelListingUpdate
+```
+
+## Returns
+
+[`ProductVariantChannelListingUpdate`](/api-reference/products/objects/product-variant-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantChannelListingUpdate {
+  variant: ProductVariant
+  productChannelListingErrors: [ProductChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductChannelListingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product variant to update.
+
+### input [#input]
+
+**`input`** · [`[ProductVariantChannelListingAddInput!]!`](/api-reference/products/inputs/product-variant-channel-listing-add-input)
+
+List of fields required to create or upgrade product variant channel listings.
+
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of a product variant to update.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

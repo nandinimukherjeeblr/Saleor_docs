@@ -1,0 +1,77 @@
+---
+title: exportProducts Mutation
+seo:
+  title: exportProducts Mutation
+  description: 'Mutation: exportProducts Mutation'
+slug: api-reference/deprecated/products/mutations/export-products
+sidebar:
+  label: exportProducts
+search:
+  tags:
+    - API reference
+    - Products
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Export products to csv file. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for the exported file.
+- PRODUCT_EXPORT_COMPLETED (async): A notification for the exported file.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, PRODUCT_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+exportProducts(input: ExportProductsInput!): ExportProducts
+```
+
+## Returns
+
+[`ExportProducts`](/api-reference/products/objects/export-products)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExportProducts {
+  exportFile: ExportFile
+  exportErrors: [ExportError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ExportError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ExportProductsInput!`](/api-reference/products/inputs/export-products-input)
+
+Fields required to export product data.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

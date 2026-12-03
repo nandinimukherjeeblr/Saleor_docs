@@ -1,0 +1,65 @@
+---
+title: orderNoteAdd Mutation
+seo:
+  title: orderNoteAdd Mutation
+  description: 'Mutation: orderNoteAdd Mutation'
+slug: api-reference/orders/mutations/order-note-add
+sidebar:
+  label: orderNoteAdd
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Adds note to the order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderNoteAdd(order: ID!, input: OrderNoteInput!): OrderNoteAdd
+```
+
+## Returns
+
+[`OrderNoteAdd`](/api-reference/orders/objects/order-note-add)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderNoteAdd {
+  order: Order
+  event: OrderEvent
+  errors: [OrderNoteAddError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### order [#order]
+
+**`order`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to add a note for.
+
+### input [#input]
+
+**`input`** · [`OrderNoteInput!`](/api-reference/orders/inputs/order-note-input)
+
+Fields required to create a note for the order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

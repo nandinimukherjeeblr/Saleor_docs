@@ -1,0 +1,561 @@
+---
+title: Checkout Object
+seo:
+  title: Checkout Object
+  description: 'Object: Checkout Object'
+slug: api-reference/checkout/objects/checkout
+sidebar:
+  label: Checkout
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+Checkout object.
+
+
+
+```graphql
+type Checkout implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  created: DateTime!
+  updatedAt: DateTime!
+  lastChange: DateTime! @deprecated(reason: "Use `updatedAt` instead.")
+  user: User
+  channel: Channel!
+  billingAddress: Address
+  shippingAddress: Address
+  customerNote: String!
+  note: String! @deprecated(reason: "Use `customerNote` instead.")
+  discount: Money
+  discountName: String
+  translatedDiscountName: String
+  voucher: Voucher
+  voucherCode: String
+  availableShippingMethods: [ShippingMethod!]! @deprecated(reason: "Use `shippingMethods` instead.")
+  shippingMethods: [ShippingMethod!]!
+  availableCollectionPoints: [Warehouse!]!
+  availablePaymentGateways: [PaymentGateway!]! @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  email: String
+  giftCards: [GiftCard!]!
+  isShippingRequired: Boolean!
+  quantity: Int!
+  stockReservationExpires: DateTime
+  lines: [CheckoutLine!]!
+  shippingPrice: TaxedMoney!
+  delivery: Delivery
+  shippingMethod: ShippingMethod @deprecated(reason: "Use `delivery` instead.")
+  deliveryMethod: DeliveryMethod @deprecated(reason: "Use `delivery` instead.")
+  subtotalPrice: TaxedMoney!
+  taxExemption: Boolean!
+  token: UUID!
+  totalPrice: TaxedMoney!
+  totalBalance: Money!
+  languageCode: LanguageCodeEnum!
+  transactions: [TransactionItem!]
+  displayGrossPrices: Boolean!
+  authorizeStatus: CheckoutAuthorizeStatusEnum!
+  chargeStatus: CheckoutChargeStatusEnum!
+  storedPaymentMethods(amount: PositiveDecimal): [StoredPaymentMethod!]
+  problems: [CheckoutProblem!]
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#checkout-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#checkout-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#checkout-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#checkout-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### created [#created]
+
+**`created`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the checkout was created.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of last modification of the given checkout.
+### lastChange [#last-change]
+
+**`lastChange`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+
+
+:::warning[Deprecated]
+Use `updatedAt` instead.
+:::
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+The user assigned to the checkout. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS,HANDLE_PAYMENTS,OWNER" />
+
+
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel for which checkout was created.
+### billingAddress [#billing-address]
+
+**`billingAddress`** · [`Address`](/api-reference/users/objects/address)
+
+The billing address of the checkout.
+### shippingAddress [#shipping-address]
+
+**`shippingAddress`** · [`Address`](/api-reference/users/objects/address)
+
+The shipping address of the checkout.
+### customerNote [#customer-note]
+
+**`customerNote`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The customer note for the checkout. 
+
+
+### note [#note]
+
+**`note`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The note for the checkout.
+
+:::warning[Deprecated]
+Use `customerNote` instead.
+:::
+
+### discount [#discount]
+
+**`discount`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+The total discount applied to the checkout. Note: Only discount created via voucher are included in this field.
+### discountName [#discount-name]
+
+**`discountName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of voucher assigned to the checkout.
+### translatedDiscountName [#translated-discount-name]
+
+**`translatedDiscountName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the discountName field in the language set in Checkout.languageCode field.Note: this field is set automatically when Checkout.languageCode is defined; otherwise it's null
+### voucher [#voucher]
+
+**`voucher`** · [`Voucher`](/api-reference/discounts/objects/voucher)
+
+The voucher assigned to the checkout.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+### voucherCode [#voucher-code]
+
+**`voucherCode`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The code of voucher assigned to the checkout.
+### availableShippingMethods [#available-shipping-methods]
+
+**`availableShippingMethods`** · [`[ShippingMethod!]!`](/api-reference/shipping/objects/shipping-method)
+
+Shipping methods that can be used with this checkout.
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Optionally triggered when cached external shipping methods are invalid.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Optionally triggered when cached filtered shipping methods are invalid.
+
+:::warning[Deprecated]
+Use `shippingMethods` instead.
+:::
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+### shippingMethods [#shipping-methods]
+
+**`shippingMethods`** · [`[ShippingMethod!]!`](/api-reference/shipping/objects/shipping-method)
+
+Shipping methods that can be used with this checkout.
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Optionally triggered when cached external shipping methods are invalid.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Optionally triggered when cached filtered shipping methods are invalid.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+### availableCollectionPoints [#available-collection-points]
+
+**`availableCollectionPoints`** · [`[Warehouse!]!`](/api-reference/products/objects/warehouse)
+
+Collection points that can be used for this order.
+### availablePaymentGateways [#available-payment-gateways]
+
+**`availablePaymentGateways`** · [`[PaymentGateway!]!`](/api-reference/payments/objects/payment-gateway)
+
+List of available payment gateways.
+
+Triggers the following webhook events:
+- PAYMENT_LIST_GATEWAYS (sync): Fetch payment gateways available for checkout.
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_LIST_GATEWAYS])
+```
+
+
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Email of a customer.
+### giftCards [#gift-cards]
+
+**`giftCards`** · [`[GiftCard!]!`](/api-reference/gift-cards/objects/gift-card)
+
+List of gift cards associated with this checkout.
+### isShippingRequired [#is-shipping-required]
+
+**`isShippingRequired`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Returns True, if checkout requires shipping.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of items purchased.
+### stockReservationExpires [#stock-reservation-expires]
+
+**`stockReservationExpires`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Date when oldest stock reservation for this checkout expires or null if no stock is reserved.
+### lines [#lines]
+
+**`lines`** · [`[CheckoutLine!]!`](/api-reference/checkout/objects/checkout-line)
+
+A list of checkout lines, each containing information about an item in the checkout.
+### shippingPrice [#shipping-price]
+
+**`shippingPrice`** · [`TaxedMoney!`](/api-reference/miscellaneous/objects/taxed-money)
+
+The price of the shipping, with all the taxes included. Set to 0 when no delivery method is selected.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### delivery [#delivery]
+
+**`delivery`** · [`Delivery`](/api-reference/miscellaneous/objects/delivery)
+
+The delivery method selected for this checkout.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethod`](/api-reference/shipping/objects/shipping-method)
+
+The shipping method related with checkout.
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Optionally triggered when cached external shipping methods are invalid.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Optionally triggered when cached filtered shipping methods are invalid.
+
+:::warning[Deprecated]
+Use `delivery` instead.
+:::
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+### deliveryMethod [#delivery-method]
+
+**`deliveryMethod`** · [`DeliveryMethod`](/api-reference/miscellaneous/unions/delivery-method)
+
+The delivery method selected for this checkout.
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Optionally triggered when cached external shipping methods are invalid.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Optionally triggered when cached filtered shipping methods are invalid.
+
+:::warning[Deprecated]
+Use `delivery` instead.
+:::
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+### subtotalPrice [#subtotal-price]
+
+**`subtotalPrice`** · [`TaxedMoney!`](/api-reference/miscellaneous/objects/taxed-money)
+
+The price of the checkout before shipping, with taxes included.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### taxExemption [#tax-exemption]
+
+**`taxExemption`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Returns True if checkout has to be exempt from taxes.
+### token [#token]
+
+**`token`** · [`UUID!`](/api-reference/miscellaneous/scalars/uuid)
+
+The checkout's token.
+### totalPrice [#total-price]
+
+**`totalPrice`** · [`TaxedMoney!`](/api-reference/miscellaneous/objects/taxed-money)
+
+The sum of the checkout line prices, with all the taxes,shipping costs, and discounts included.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### totalBalance [#total-balance]
+
+**`totalBalance`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The difference between the paid and the checkout total amount.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Checkout language code.
+### transactions [#transactions]
+
+**`transactions`** · [`[TransactionItem!]`](/api-reference/payments/objects/transaction-item)
+
+List of transactions for the checkout. 
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHECKOUTS,HANDLE_PAYMENTS" />
+
+
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether displayed prices should include taxes.
+### authorizeStatus [#authorize-status]
+
+**`authorizeStatus`** · [`CheckoutAuthorizeStatusEnum!`](/api-reference/checkout/enums/checkout-authorize-status-enum)
+
+The authorize status of the checkout.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### chargeStatus [#charge-status]
+
+**`chargeStatus`** · [`CheckoutChargeStatusEnum!`](/api-reference/checkout/enums/checkout-charge-status-enum)
+
+The charge status of the checkout.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### storedPaymentMethods [#stored-payment-methods]
+
+**`storedPaymentMethods`** · [`[StoredPaymentMethod!]`](/api-reference/payments/objects/stored-payment-method)
+
+List of user's stored payment methods that can be used in this checkout session. It uses the channel that the checkout was created in. When `amount` is not provided, `checkout.total` will be used as a default value.
+
+#### amount [#checkout-stored-payment-methods-amount]
+
+**`amount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Amount that will be used to fetch stored payment methods.
+### problems [#problems]
+
+**`problems`** · [`[CheckoutProblem!]`](/api-reference/miscellaneous/unions/checkout-problem)
+
+List of problems with the checkout.
+
+## Used by
+
+- [CheckoutAddPromoCode (objects)](/api-reference/checkout/objects/checkout-add-promo-code)
+- [CheckoutBillingAddressUpdate (objects)](/api-reference/checkout/objects/checkout-billing-address-update)
+- [CheckoutCountableEdge (objects)](/api-reference/checkout/objects/checkout-countable-edge)
+- [CheckoutCreate (objects)](/api-reference/checkout/objects/checkout-create)
+- [CheckoutCreateFromOrder (objects)](/api-reference/checkout/objects/checkout-create-from-order)
+- [CheckoutCreated (objects)](/api-reference/checkout/objects/checkout-created)
+- [CheckoutCustomerAttach (objects)](/api-reference/checkout/objects/checkout-customer-attach)
+- [CheckoutCustomerDetach (objects)](/api-reference/checkout/objects/checkout-customer-detach)
+- [CheckoutCustomerNoteUpdate (objects)](/api-reference/checkout/objects/checkout-customer-note-update)
+- [CheckoutDeliveryMethodUpdate (objects)](/api-reference/checkout/objects/checkout-delivery-method-update)
+- [CheckoutEmailUpdate (objects)](/api-reference/checkout/objects/checkout-email-update)
+- [CheckoutFilterShippingMethods (objects)](/api-reference/checkout/objects/checkout-filter-shipping-methods)
+- [CheckoutFullyAuthorized (objects)](/api-reference/checkout/objects/checkout-fully-authorized)
+- [CheckoutFullyPaid (objects)](/api-reference/checkout/objects/checkout-fully-paid)
+- [CheckoutLanguageCodeUpdate (objects)](/api-reference/checkout/objects/checkout-language-code-update)
+- [CheckoutLineDelete (objects)](/api-reference/checkout/objects/checkout-line-delete)
+- [CheckoutLinesAdd (objects)](/api-reference/checkout/objects/checkout-lines-add)
+- [CheckoutLinesDelete (objects)](/api-reference/checkout/objects/checkout-lines-delete)
+- [CheckoutLinesUpdate (objects)](/api-reference/checkout/objects/checkout-lines-update)
+- [CheckoutMetadataUpdated (objects)](/api-reference/checkout/objects/checkout-metadata-updated)
+- [CheckoutPaymentCreate (objects)](/api-reference/checkout/objects/checkout-payment-create)
+- [CheckoutRemovePromoCode (objects)](/api-reference/checkout/objects/checkout-remove-promo-code)
+- [CheckoutShippingAddressUpdate (objects)](/api-reference/checkout/objects/checkout-shipping-address-update)
+- [CheckoutShippingMethodUpdate (objects)](/api-reference/checkout/objects/checkout-shipping-method-update)
+- [CheckoutUpdated (objects)](/api-reference/checkout/objects/checkout-updated)
+- [ShippingListMethodsForCheckout (objects)](/api-reference/checkout/objects/shipping-list-methods-for-checkout)
+- [checkout (queries)](/api-reference/checkout/queries/checkout)
+- [OrderOrCheckout (unions)](/api-reference/miscellaneous/unions/order-or-checkout)
+- [TaxSourceObject (unions)](/api-reference/miscellaneous/unions/tax-source-object)
+- [Payment (objects)](/api-reference/payments/objects/payment)
+- [PaymentListGateways (objects)](/api-reference/payments/objects/payment-list-gateways)
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: PaymentGatewayConfig Object
+seo:
+  title: PaymentGatewayConfig Object
+  description: PaymentGatewayConfig Object - no description
+slug: api-reference/payments/objects/payment-gateway-config
+sidebar:
+  label: PaymentGatewayConfig
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PaymentGatewayConfig {
+  id: String!
+  data: JSON
+  errors: [PaymentGatewayConfigError!]
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The app identifier.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The JSON data required to initialize the payment gateway.
+### errors [#errors]
+
+**`errors`** · [`[PaymentGatewayConfigError!]`](/api-reference/payments/objects/payment-gateway-config-error)
+
+
+
+## Used by
+
+- [PaymentGatewayInitialize (objects)](/api-reference/payments/objects/payment-gateway-initialize)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

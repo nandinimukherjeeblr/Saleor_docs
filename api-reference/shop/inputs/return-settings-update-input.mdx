@@ -1,0 +1,39 @@
+---
+title: ReturnSettingsUpdateInput Input Type
+seo:
+  title: ReturnSettingsUpdateInput Input Type
+  description: ReturnSettingsUpdateInput Input Type - no description
+slug: api-reference/shop/inputs/return-settings-update-input
+sidebar:
+  label: ReturnSettingsUpdateInput
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-08-10'
+---
+
+```graphql
+input ReturnSettingsUpdateInput {
+  returnReasonReferenceType: ID!
+}
+```
+
+
+## Fields
+
+### returnReasonReferenceType [#return-reason-reference-type]
+
+**`returnReasonReferenceType`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of a model type, that will be used to reference return reasons. All models of this type will be accepted as return reasons. 
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [returnSettingsUpdate (mutations)](/api-reference/shop/mutations/return-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

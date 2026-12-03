@@ -1,0 +1,70 @@
+---
+title: menuCreate Mutation
+seo:
+  title: menuCreate Mutation
+  description: 'Mutation: menuCreate Mutation'
+slug: api-reference/menu/mutations/menu-create
+sidebar:
+  label: menuCreate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Creates a new Menu. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_CREATED (async): A menu was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+menuCreate(input: MenuCreateInput!): MenuCreate
+```
+
+## Returns
+
+[`MenuCreate`](/api-reference/menu/objects/menu-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuCreate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menu: Menu
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`MenuCreateInput!`](/api-reference/miscellaneous/inputs/menu-create-input)
+
+Fields required to create a menu.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

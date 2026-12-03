@@ -1,0 +1,71 @@
+---
+title: checkoutCreate Mutation
+seo:
+  title: checkoutCreate Mutation
+  description: 'Mutation: checkoutCreate Mutation'
+slug: api-reference/checkout/mutations/checkout-create
+sidebar:
+  label: checkoutCreate
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Create a new checkout.
+
+`skipValidation` field requires HANDLE_CHECKOUTS and AUTHENTICATED_APP permissions.
+
+Triggers the following webhook events:
+- CHECKOUT_CREATED (async): A checkout was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+checkoutCreate(input: CheckoutCreateInput!): CheckoutCreate
+```
+
+## Returns
+
+[`CheckoutCreate`](/api-reference/checkout/objects/checkout-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutCreate {
+  created: Boolean @deprecated(reason: "Always returns `true`.")
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+  checkout: Checkout
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`CheckoutCreateInput!`](/api-reference/checkout/inputs/checkout-create-input)
+
+Fields required to create checkout.
+
+## Try it
+
+<GraphQLExample exampleId="checkout-create" />
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

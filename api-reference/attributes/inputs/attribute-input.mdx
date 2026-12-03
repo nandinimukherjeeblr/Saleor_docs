@@ -1,0 +1,99 @@
+---
+title: AttributeInput Input Type
+seo:
+  title: AttributeInput Input Type
+  description: AttributeInput Input Type - no description
+slug: api-reference/attributes/inputs/attribute-input
+sidebar:
+  label: AttributeInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeInput {
+  slug: String
+  value: AssignedAttributeValueInput
+  values: [String!] @deprecated(reason: "Use `value` instead.")
+  valuesRange: IntRangeInput @deprecated(reason: "Use `value` instead.")
+  dateTime: DateTimeRangeInput @deprecated(reason: "Use `value` instead.")
+  date: DateRangeInput @deprecated(reason: "Use `value` instead.")
+  boolean: Boolean @deprecated(reason: "Use `value` instead.")
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Internal representation of an attribute name.
+### value [#value]
+
+**`value`** · [`AssignedAttributeValueInput`](/api-reference/miscellaneous/inputs/assigned-attribute-value-input)
+
+Filter by value of the attribute. Only one value input field is allowed. If provided more than one, the error will be raised. Cannot be combined with deprecated fields of `AttributeInput`.
+### values [#values]
+
+**`values`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+Slugs identifying the attributeValues associated with the Attribute. When specified, it filters the results to include only records with one of the matching values. Requires `slug` to be provided.
+
+:::warning[Deprecated]
+Use `value` instead.
+:::
+
+### valuesRange [#values-range]
+
+**`valuesRange`** · [`IntRangeInput`](/api-reference/miscellaneous/inputs/int-range-input)
+
+The range that the returned values should be in. Requires `slug` to be provided.
+
+:::warning[Deprecated]
+Use `value` instead.
+:::
+
+### dateTime [#date-time]
+
+**`dateTime`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+The date/time range that the returned values should be in. Requires `slug` to be provided.
+
+:::warning[Deprecated]
+Use `value` instead.
+:::
+
+### date [#date]
+
+**`date`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+The date range that the returned values should be in. In case of date/time attributes, the UTC midnight of the given date is used. Requires `slug` to be provided.
+
+:::warning[Deprecated]
+Use `value` instead.
+:::
+
+### boolean [#boolean]
+
+**`boolean`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+The boolean value of the attribute. Requires `slug` to be provided.
+
+:::warning[Deprecated]
+Use `value` instead.
+:::
+
+
+## Used by
+
+- [ProductFilterInput (inputs)](/api-reference/products/inputs/product-filter-input)
+- [ProductWhereInput (inputs)](/api-reference/products/inputs/product-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

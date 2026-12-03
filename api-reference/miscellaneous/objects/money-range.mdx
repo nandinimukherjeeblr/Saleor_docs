@@ -1,0 +1,48 @@
+---
+title: MoneyRange Object
+seo:
+  title: MoneyRange Object
+  description: 'Object: MoneyRange Object'
+slug: api-reference/miscellaneous/objects/money-range
+sidebar:
+  label: MoneyRange
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a range of amounts of money.
+
+
+
+```graphql
+type MoneyRange {
+  start: Money
+  stop: Money
+}
+```
+
+
+## Fields
+
+### start [#start]
+
+**`start`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Lower bound of a price range.
+### stop [#stop]
+
+**`stop`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Upper bound of a price range.
+
+## Used by
+
+- [ProductChannelListing (objects)](/api-reference/products/objects/product-channel-listing)
+- [ShippingZone (objects)](/api-reference/shipping/objects/shipping-zone)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

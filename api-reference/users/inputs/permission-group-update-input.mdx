@@ -1,0 +1,79 @@
+---
+title: PermissionGroupUpdateInput Input Type
+seo:
+  title: PermissionGroupUpdateInput Input Type
+  description: PermissionGroupUpdateInput Input Type - no description
+slug: api-reference/users/inputs/permission-group-update-input
+sidebar:
+  label: PermissionGroupUpdateInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PermissionGroupUpdateInput {
+  addPermissions: [PermissionEnum!]
+  addUsers: [ID!]
+  addChannels: [ID!]
+  name: String
+  removePermissions: [PermissionEnum!]
+  removeUsers: [ID!]
+  removeChannels: [ID!]
+  restrictedAccessToChannels: Boolean
+}
+```
+
+
+## Fields
+
+### addPermissions [#add-permissions]
+
+**`addPermissions`** · [`[PermissionEnum!]`](/api-reference/users/enums/permission-enum)
+
+List of permission code names to assign to this group.
+### addUsers [#add-users]
+
+**`addUsers`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of users to assign to this group.
+### addChannels [#add-channels]
+
+**`addChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels to assign to this group.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Group name.
+### removePermissions [#remove-permissions]
+
+**`removePermissions`** · [`[PermissionEnum!]`](/api-reference/users/enums/permission-enum)
+
+List of permission code names to unassign from this group.
+### removeUsers [#remove-users]
+
+**`removeUsers`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of users to unassign from this group.
+### removeChannels [#remove-channels]
+
+**`removeChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels to unassign from this group.
+### restrictedAccessToChannels [#restricted-access-to-channels]
+
+**`restrictedAccessToChannels`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the group has restricted access to channels.
+
+## Used by
+
+- [permissionGroupUpdate (mutations)](/api-reference/users/mutations/permission-group-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: webhookSamplePayload Query
+seo:
+  title: webhookSamplePayload Query
+  description: 'Query: webhookSamplePayload Query'
+slug: api-reference/webhooks/queries/webhook-sample-payload
+sidebar:
+  label: webhookSamplePayload
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Retrieve a sample payload for a given webhook event based on real data. It can be useful for some integrations where sample payload is required.
+
+
+
+```graphql
+webhookSamplePayload(eventType: WebhookSampleEventTypeEnum!): JSONString
+```
+
+## Returns
+
+[`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+scalar JSONString
+```
+
+
+</details>
+
+## Arguments
+
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookSampleEventTypeEnum!`](/api-reference/webhooks/enums/webhook-sample-event-type-enum)
+
+Name of the requested event type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

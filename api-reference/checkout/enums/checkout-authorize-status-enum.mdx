@@ -1,0 +1,67 @@
+---
+title: CheckoutAuthorizeStatusEnum Enum
+seo:
+  title: CheckoutAuthorizeStatusEnum Enum
+  description: 'Enum: CheckoutAuthorizeStatusEnum Enum'
+slug: api-reference/checkout/enums/checkout-authorize-status-enum
+sidebar:
+  label: CheckoutAuthorizeStatusEnum
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Determine a current authorize status for checkout.
+
+    We treat the checkout as fully authorized when the sum of authorized and charged
+    funds cover the checkout.total.
+    We treat the checkout as partially authorized when the sum of authorized and charged
+    funds covers only part of the checkout.total
+    We treat the checkout as not authorized when the sum of authorized and charged funds
+    is 0.
+
+    NONE - the funds are not authorized
+    PARTIAL - the cover funds don't cover fully the checkout's total
+    FULL - the cover funds covers the checkout's total
+
+
+
+```graphql
+enum CheckoutAuthorizeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+}
+```
+
+
+## Values
+
+### NONE [#none]
+
+`NONE`
+
+
+
+### PARTIAL [#partial]
+
+`PARTIAL`
+
+
+
+### FULL [#full]
+
+`FULL`
+
+
+
+## Used by
+
+- [CheckoutFilterInput (inputs)](/api-reference/checkout/inputs/checkout-filter-input)
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,46 @@
+---
+title: File Object
+seo:
+  title: File Object
+  description: File Object - no description
+slug: api-reference/miscellaneous/objects/file
+sidebar:
+  label: File
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type File {
+  url: String!
+  contentType: String
+}
+```
+
+
+## Fields
+
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The URL of the file.
+### contentType [#content-type]
+
+**`contentType`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Content type of the file.
+
+## Used by
+
+- [AssignedFileAttribute (objects)](/api-reference/attributes/objects/assigned-file-attribute)
+- [AssignedSwatchAttributeValue (objects)](/api-reference/attributes/objects/assigned-swatch-attribute-value)
+- [AttributeValue (objects)](/api-reference/attributes/objects/attribute-value)
+- [FileUpload (objects)](/api-reference/miscellaneous/objects/file-upload)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

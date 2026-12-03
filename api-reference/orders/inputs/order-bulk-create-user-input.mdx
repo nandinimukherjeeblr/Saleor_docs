@@ -1,0 +1,49 @@
+---
+title: OrderBulkCreateUserInput Input Type
+seo:
+  title: OrderBulkCreateUserInput Input Type
+  description: OrderBulkCreateUserInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-user-input
+sidebar:
+  label: OrderBulkCreateUserInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateUserInput {
+  id: ID
+  email: String
+  externalReference: String
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Customer ID associated with the order.
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Customer email associated with the order.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Customer external ID associated with the order.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

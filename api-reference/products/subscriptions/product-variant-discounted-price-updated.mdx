@@ -1,0 +1,67 @@
+---
+title: productVariantDiscountedPriceUpdated Subscription
+seo:
+  title: productVariantDiscountedPriceUpdated Subscription
+  description: 'Subscription: productVariantDiscountedPriceUpdated Subscription'
+slug: api-reference/products/subscriptions/product-variant-discounted-price-updated
+sidebar:
+  label: productVariantDiscountedPriceUpdated
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Event sent when product variant discounted price is recalculated.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+productVariantDiscountedPriceUpdated(channels: [String!]): ProductVariantDiscountedPriceUpdated
+```
+
+## Returns
+
+[`ProductVariantDiscountedPriceUpdated`](/api-reference/products/objects/product-variant-discounted-price-updated)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantDiscountedPriceUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant: ProductVariant!
+  channel: Channel!
+  previousPrice: Money!
+  newPrice: Money!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

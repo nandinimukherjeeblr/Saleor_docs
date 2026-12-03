@@ -1,0 +1,64 @@
+---
+title: PageBulkPublish Object
+seo:
+  title: PageBulkPublish Object
+  description: 'Object: PageBulkPublish Object'
+slug: api-reference/pages/objects/page-bulk-publish
+sidebar:
+  label: PageBulkPublish
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Publish pages. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+type PageBulkPublish {
+  count: Int!
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+## Used by
+
+- [pageBulkPublish (mutations)](/api-reference/pages/mutations/page-bulk-publish)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: ShippingPriceTranslate Object
+seo:
+  title: ShippingPriceTranslate Object
+  description: 'Object: ShippingPriceTranslate Object'
+slug: api-reference/shipping/objects/shipping-price-translate
+sidebar:
+  label: ShippingPriceTranslate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a shipping method. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type ShippingPriceTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  shippingMethod: ShippingMethodType
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+
+
+## Used by
+
+- [shippingPriceTranslate (mutations)](/api-reference/shipping/mutations/shipping-price-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

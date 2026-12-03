@@ -1,0 +1,69 @@
+---
+title: promotionRuleCreate Mutation
+seo:
+  title: promotionRuleCreate Mutation
+  description: 'Mutation: promotionRuleCreate Mutation'
+slug: api-reference/discounts/mutations/promotion-rule-create
+sidebar:
+  label: promotionRuleCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates a new promotion rule. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_RULE_CREATED (async): A promotion rule was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_RULE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+promotionRuleCreate(input: PromotionRuleCreateInput!): PromotionRuleCreate
+```
+
+## Returns
+
+[`PromotionRuleCreate`](/api-reference/discounts/objects/promotion-rule-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PromotionRuleCreate {
+  errors: [PromotionRuleCreateError!]!
+  promotionRule: PromotionRule
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`PromotionRuleCreateInput!`](/api-reference/miscellaneous/inputs/promotion-rule-create-input)
+
+Fields required to create a promotion rule.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

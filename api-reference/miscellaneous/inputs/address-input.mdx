@@ -1,0 +1,144 @@
+---
+title: AddressInput Input Type
+seo:
+  title: AddressInput Input Type
+  description: AddressInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/address-input
+sidebar:
+  label: AddressInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AddressInput {
+  firstName: String
+  lastName: String
+  companyName: String
+  streetAddress1: String
+  streetAddress2: String
+  city: String
+  cityArea: String
+  postalCode: String
+  country: CountryCode
+  countryArea: String
+  phone: String
+  metadata: [MetadataInput!]
+  skipValidation: Boolean = false
+}
+```
+
+
+## Fields
+
+### firstName [#first-name]
+
+**`firstName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Given name.
+### lastName [#last-name]
+
+**`lastName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Family name.
+### companyName [#company-name]
+
+**`companyName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Company or organization.
+### streetAddress1 [#street-address-1]
+
+**`streetAddress1`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Address.
+### streetAddress2 [#street-address-2]
+
+**`streetAddress2`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Address.
+### city [#city]
+
+**`city`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+City.
+### cityArea [#city-area]
+
+**`cityArea`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+District.
+### postalCode [#postal-code]
+
+**`postalCode`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Postal code.
+### country [#country]
+
+**`country`** · [`CountryCode`](/api-reference/miscellaneous/enums/country-code)
+
+Country.
+### countryArea [#country-area]
+
+**`countryArea`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+State or province.
+### phone [#phone]
+
+**`phone`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Phone number.
+
+Phone numbers are validated with Google's [libphonenumber](https://github.com/google/libphonenumber) library.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Address public metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### skipValidation [#skip-validation]
+
+**`skipValidation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the address should be validated. By default, Saleor accepts only address inputs matching ruleset from [Google Address Data]&#123;https://chromium-i18n.appspot.com/ssl-address), using [i18naddress](https://github.com/mirumee/google-i18n-address) library. Some mutations may require additional permissions to use the the field. More info about permissions can be found in relevant mutation.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+Default: `false`.
+
+## Used by
+
+- [CheckoutCreateInput (inputs)](/api-reference/checkout/inputs/checkout-create-input)
+- [checkoutBillingAddressUpdate (mutations)](/api-reference/checkout/mutations/checkout-billing-address-update)
+- [checkoutShippingAddressUpdate (mutations)](/api-reference/checkout/mutations/checkout-shipping-address-update)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [DraftOrderCreateInput (inputs)](/api-reference/orders/inputs/draft-order-create-input)
+- [DraftOrderInput (inputs)](/api-reference/orders/inputs/draft-order-input)
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+- [OrderUpdateInput (inputs)](/api-reference/orders/inputs/order-update-input)
+- [WarehouseCreateInput (inputs)](/api-reference/products/inputs/warehouse-create-input)
+- [WarehouseUpdateInput (inputs)](/api-reference/products/inputs/warehouse-update-input)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductChannelListing (objects)](/api-reference/products/objects/product-channel-listing)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [shopAddressUpdate (mutations)](/api-reference/shop/mutations/shop-address-update)
+- [AccountInput (inputs)](/api-reference/users/inputs/account-input)
+- [CustomerInput (inputs)](/api-reference/users/inputs/customer-input)
+- [UserCreateInput (inputs)](/api-reference/users/inputs/user-create-input)
+- [accountAddressCreate (mutations)](/api-reference/users/mutations/account-address-create)
+- [accountAddressUpdate (mutations)](/api-reference/users/mutations/account-address-update)
+- [addressCreate (mutations)](/api-reference/users/mutations/address-create)
+- [addressUpdate (mutations)](/api-reference/users/mutations/address-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

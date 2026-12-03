@@ -1,0 +1,49 @@
+---
+title: CustomerTypeUpdateError Object
+seo:
+  title: CustomerTypeUpdateError Object
+  description: CustomerTypeUpdateError Object - no description
+slug: api-reference/users/objects/customer-type-update-error
+sidebar:
+  label: CustomerTypeUpdateError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeUpdateError {
+  field: String
+  message: String
+  code: CustomerTypeUpdateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CustomerTypeUpdateErrorCode!`](/api-reference/users/enums/customer-type-update-error-code)
+
+The error code.
+
+## Used by
+
+- [CustomerTypeUpdate (objects)](/api-reference/users/objects/customer-type-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

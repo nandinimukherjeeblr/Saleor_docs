@@ -1,0 +1,60 @@
+---
+title: productMediaCreate Mutation
+seo:
+  title: productMediaCreate Mutation
+  description: 'Mutation: productMediaCreate Mutation'
+slug: api-reference/products/mutations/product-media-create
+sidebar:
+  label: productMediaCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Create a media object (image or video URL) associated with product. For image, this mutation must be sent as a `multipart` request. More detailed specs of the upload format can be found here: https://github.com/jaydenseric/graphql-multipart-request-spec 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productMediaCreate(input: ProductMediaCreateInput!): ProductMediaCreate
+```
+
+## Returns
+
+[`ProductMediaCreate`](/api-reference/products/objects/product-media-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductMediaCreate {
+  product: Product
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ProductMediaCreateInput!`](/api-reference/products/inputs/product-media-create-input)
+
+Fields required to create a product media.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,77 @@
+---
+title: customerTypeAssignAttributes Mutation
+seo:
+  title: customerTypeAssignAttributes Mutation
+  description: 'Mutation: customerTypeAssignAttributes Mutation'
+slug: api-reference/users/mutations/customer-type-assign-attributes
+sidebar:
+  label: customerTypeAssignAttributes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Assign attributes to a given customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_UPDATED (async): A customer type was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+customerTypeAssignAttributes(attributeIds: [ID!]!, customerTypeId: ID!): CustomerTypeAssignAttributes
+```
+
+## Returns
+
+[`CustomerTypeAssignAttributes`](/api-reference/users/objects/customer-type-assign-attributes)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerTypeAssignAttributes {
+  customerType: CustomerType
+  errors: [CustomerTypeAssignAttributesError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributeIds [#attribute-ids]
+
+**`attributeIds`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+The IDs of the attributes to assign. Maximum of 100 items.
+
+### customerTypeId [#customer-type-id]
+
+**`customerTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the customer type to assign the attributes to.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

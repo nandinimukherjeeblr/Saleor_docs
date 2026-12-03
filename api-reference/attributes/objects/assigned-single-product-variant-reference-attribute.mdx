@@ -1,0 +1,49 @@
+---
+title: AssignedSingleProductVariantReferenceAttribute Object
+seo:
+  title: AssignedSingleProductVariantReferenceAttribute Object
+  description: 'Object: AssignedSingleProductVariantReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-product-variant-reference-attribute
+sidebar:
+  label: AssignedSingleProductVariantReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents single product variant reference attribute.
+
+
+
+
+
+```graphql
+type AssignedSingleProductVariantReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: ProductVariant
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`ProductVariant`](/api-reference/products/objects/product-variant)
+
+The assigned product variant reference.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

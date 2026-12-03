@@ -1,0 +1,70 @@
+---
+title: OrderAddNote Object
+seo:
+  title: OrderAddNote Object
+  description: 'Object: OrderAddNote Object'
+slug: api-reference/orders/objects/order-add-note
+sidebar:
+  label: OrderAddNote
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Adds note to the order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderAddNote {
+  order: Order
+  event: OrderEvent
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order with the note added.
+### event [#event]
+
+**`event`** · [`OrderEvent`](/api-reference/orders/objects/order-event)
+
+Order note created.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderAddNote (mutations)](/api-reference/deprecated/orders/mutations/order-add-note)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

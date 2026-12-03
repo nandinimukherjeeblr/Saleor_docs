@@ -1,0 +1,60 @@
+---
+title: CheckoutDeliveryMethodUpdate Object
+seo:
+  title: CheckoutDeliveryMethodUpdate Object
+  description: 'Object: CheckoutDeliveryMethodUpdate Object'
+slug: api-reference/checkout/objects/checkout-delivery-method-update
+sidebar:
+  label: CheckoutDeliveryMethodUpdate
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Updates the delivery method (shipping method or pick up point) of the checkout. Updates the checkout shipping_address for click and collect delivery for a warehouse address. 
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Triggered when updating the checkout delivery method with the external one.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Optionally triggered when cached filtered shipping methods are invalid.
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+
+```graphql
+type CheckoutDeliveryMethodUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+```
+
+
+## Fields
+
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+An updated checkout.
+### errors [#errors]
+
+**`errors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+## Used by
+
+- [checkoutDeliveryMethodUpdate (mutations)](/api-reference/checkout/mutations/checkout-delivery-method-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

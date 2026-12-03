@@ -1,0 +1,76 @@
+---
+title: ExternalRefresh Object
+seo:
+  title: ExternalRefresh Object
+  description: 'Object: ExternalRefresh Object'
+slug: api-reference/authentication/objects/external-refresh
+sidebar:
+  label: ExternalRefresh
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Refresh user's access by custom plugin.
+
+
+
+```graphql
+type ExternalRefresh {
+  token: String
+  refreshToken: String
+  csrfToken: String
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### token [#token]
+
+**`token`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The token, required to authenticate.
+### refreshToken [#refresh-token]
+
+**`refreshToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The refresh token, required to re-generate external access token.
+### csrfToken [#csrf-token]
+
+**`csrfToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+CSRF token required to re-generate external access token.
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user instance.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [externalRefresh (mutations)](/api-reference/authentication/mutations/external-refresh)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

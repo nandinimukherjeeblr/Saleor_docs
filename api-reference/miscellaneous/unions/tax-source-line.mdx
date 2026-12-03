@@ -1,0 +1,32 @@
+---
+title: TaxSourceLine Union
+seo:
+  title: TaxSourceLine Union
+  description: TaxSourceLine Union - no description
+slug: api-reference/miscellaneous/unions/tax-source-line
+sidebar:
+  label: TaxSourceLine
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+union TaxSourceLine = CheckoutLine | OrderLine
+```
+
+
+## Members
+
+- [`CheckoutLine`](/api-reference/checkout/objects/checkout-line)
+- [`OrderLine`](/api-reference/orders/objects/order-line)
+
+## Used by
+
+- [TaxableObjectLine (objects)](/api-reference/taxes/objects/taxable-object-line)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,67 @@
+---
+title: SaleFilterInput Input Type
+seo:
+  title: SaleFilterInput Input Type
+  description: SaleFilterInput Input Type - no description
+slug: api-reference/discounts/inputs/sale-filter-input
+sidebar:
+  label: SaleFilterInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input SaleFilterInput {
+  status: [DiscountStatusEnum!]
+  saleType: DiscountValueTypeEnum
+  started: DateTimeRangeInput
+  search: String
+  metadata: [MetadataFilter!]
+  updatedAt: DateTimeRangeInput
+}
+```
+
+
+## Fields
+
+### status [#status]
+
+**`status`** · [`[DiscountStatusEnum!]`](/api-reference/discounts/enums/discount-status-enum)
+
+
+### saleType [#sale-type]
+
+**`saleType`** · [`DiscountValueTypeEnum`](/api-reference/discounts/enums/discount-value-type-enum)
+
+
+### started [#started]
+
+**`started`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+
+## Used by
+
+- [sales (queries)](/api-reference/deprecated/discounts/queries/sales)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

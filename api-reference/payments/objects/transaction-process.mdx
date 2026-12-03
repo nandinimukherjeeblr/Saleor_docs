@@ -1,0 +1,59 @@
+---
+title: TransactionProcess Object
+seo:
+  title: TransactionProcess Object
+  description: 'Object: TransactionProcess Object'
+slug: api-reference/payments/objects/transaction-process
+sidebar:
+  label: TransactionProcess
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Processes a transaction session. It triggers the webhook `TRANSACTION_PROCESS_SESSION`, to the assigned `paymentGateways`.
+
+
+
+```graphql
+type TransactionProcess {
+  transaction: TransactionItem
+  transactionEvent: TransactionEvent
+  data: JSON
+  errors: [TransactionProcessError!]!
+}
+```
+
+
+## Fields
+
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+The processed transaction.
+### transactionEvent [#transaction-event]
+
+**`transactionEvent`** · [`TransactionEvent`](/api-reference/payments/objects/transaction-event)
+
+The event created for the processed transaction.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The json data required to finalize the payment.
+### errors [#errors]
+
+**`errors`** · [`[TransactionProcessError!]!`](/api-reference/payments/objects/transaction-process-error)
+
+
+
+## Used by
+
+- [transactionProcess (mutations)](/api-reference/payments/mutations/transaction-process)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

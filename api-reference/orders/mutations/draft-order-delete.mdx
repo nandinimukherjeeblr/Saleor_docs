@@ -1,0 +1,65 @@
+---
+title: draftOrderDelete Mutation
+seo:
+  title: draftOrderDelete Mutation
+  description: 'Mutation: draftOrderDelete Mutation'
+slug: api-reference/orders/mutations/draft-order-delete
+sidebar:
+  label: draftOrderDelete
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Deletes a draft order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+draftOrderDelete(externalReference: String, id: ID): DraftOrderDelete
+```
+
+## Returns
+
+[`DraftOrderDelete`](/api-reference/orders/objects/draft-order-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type DraftOrderDelete {
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a product to delete.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

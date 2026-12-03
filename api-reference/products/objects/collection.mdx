@@ -1,0 +1,310 @@
+---
+title: Collection Object
+seo:
+  title: Collection Object
+  description: 'Object: Collection Object'
+slug: api-reference/products/objects/collection
+sidebar:
+  label: Collection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents a collection of products.
+
+
+
+```graphql
+type Collection implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  seoTitle: String
+  seoDescription: String
+  name: String!
+  description: JSONString
+  fullDescription: JSONString
+  slug: String!
+  externalReference: String
+  channel: String
+  descriptionJson: JSONString @deprecated(reason: "Use the `description` field instead.")
+  products(filter: ProductFilterInput @deprecated(reason: "Use `where` filter instead."), where: ProductWhereInput, search: String, sortBy: ProductOrder, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  backgroundImage(size: Int, sizeRounding: ThumbnailSizeRoundingEnum = NEAREST, format: ThumbnailFormatEnum = ORIGINAL): Image
+  translation(languageCode: LanguageCodeEnum!): CollectionTranslation
+  channelListings: [CollectionChannelListing!]
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the collection.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#collection-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#collection-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#collection-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#collection-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO title of the collection.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO description of the collection.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the collection.
+### description [#description]
+
+**`description`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the collection.
+
+Rich text format. For reference see https://editorjs.io/
+### fullDescription [#full-description]
+
+**`fullDescription`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Full description of the collection. Returns null when unset.
+
+Rich text format. For reference see https://editorjs.io/
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the collection.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this collection.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Channel given to retrieve this collection. Also used by federation gateway to resolve this object in a federated query.
+### descriptionJson [#description-json]
+
+**`descriptionJson`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Description of the collection.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `description` field instead.
+:::
+
+### products [#products]
+
+**`products`** · [`ProductCountableConnection`](/api-reference/products/objects/product-countable-connection)
+
+List of products in this collection.
+
+#### filter [#collection-products-filter]
+
+**`filter`** · [`ProductFilterInput`](/api-reference/products/inputs/product-filter-input)
+
+Filtering options for products.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+#### where [#collection-products-where]
+
+**`where`** · [`ProductWhereInput`](/api-reference/products/inputs/product-where-input)
+
+Where filtering options for products.
+
+#### search [#collection-products-search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search products.
+
+#### sortBy [#collection-products-sort-by]
+
+**`sortBy`** · [`ProductOrder`](/api-reference/products/inputs/product-order)
+
+Sort products.
+
+#### before [#collection-products-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#collection-products-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#collection-products-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#collection-products-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### backgroundImage [#background-image]
+
+**`backgroundImage`** · [`Image`](/api-reference/miscellaneous/objects/image)
+
+Background image of the collection.
+
+#### size [#collection-background-image-size]
+
+**`size`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Desired longest side the image in pixels. Defaults to 4096. Images are never cropped. Pass 0 to retrieve the original size (not recommended). Thumbnails are generated only in the available sizes: 32, 64, 128, 256, 512, 1024, 2048, 4096; `sizeRounding` determines which one is used.
+
+#### sizeRounding [#collection-background-image-size-rounding]
+
+**`sizeRounding`** · [`ThumbnailSizeRoundingEnum`](/api-reference/miscellaneous/enums/thumbnail-size-rounding-enum)
+
+Determines how the requested size is matched to an available thumbnail size.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+Default: `NEAREST`.
+
+#### format [#collection-background-image-format]
+
+**`format`** · [`ThumbnailFormatEnum`](/api-reference/miscellaneous/enums/thumbnail-format-enum)
+
+The format of the image. When not provided, format of the original image will be used.
+
+Default: `ORIGINAL`.
+### translation [#translation]
+
+**`translation`** · [`CollectionTranslation`](/api-reference/products/objects/collection-translation)
+
+Returns translated collection fields for the given language code.
+
+#### languageCode [#collection-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for collection.
+### channelListings [#channel-listings]
+
+**`channelListings`** · [`[CollectionChannelListing!]`](/api-reference/products/objects/collection-channel-listing)
+
+List of channels in which the collection is available.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+## Used by
+
+- [AssignedMultiCollectionReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-collection-reference-attribute)
+- [AssignedSingleCollectionReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-collection-reference-attribute)
+- [MenuItem (objects)](/api-reference/menu/objects/menu-item)
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [CollectionAddProducts (objects)](/api-reference/products/objects/collection-add-products)
+- [CollectionChannelListingUpdate (objects)](/api-reference/products/objects/collection-channel-listing-update)
+- [CollectionCountableEdge (objects)](/api-reference/products/objects/collection-countable-edge)
+- [CollectionCreate (objects)](/api-reference/products/objects/collection-create)
+- [CollectionCreated (objects)](/api-reference/products/objects/collection-created)
+- [CollectionDelete (objects)](/api-reference/products/objects/collection-delete)
+- [CollectionDeleted (objects)](/api-reference/products/objects/collection-deleted)
+- [CollectionMetadataUpdated (objects)](/api-reference/products/objects/collection-metadata-updated)
+- [CollectionRemoveProducts (objects)](/api-reference/products/objects/collection-remove-products)
+- [CollectionReorderProducts (objects)](/api-reference/products/objects/collection-reorder-products)
+- [CollectionTranslatableContent (objects)](/api-reference/products/objects/collection-translatable-content)
+- [CollectionTranslate (objects)](/api-reference/products/objects/collection-translate)
+- [CollectionUpdate (objects)](/api-reference/products/objects/collection-update)
+- [CollectionUpdated (objects)](/api-reference/products/objects/collection-updated)
+- [Product (objects)](/api-reference/products/objects/product)
+- [collection (queries)](/api-reference/products/queries/collection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

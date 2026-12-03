@@ -1,0 +1,76 @@
+---
+title: PaymentMethodProcessTokenization Object
+seo:
+  title: PaymentMethodProcessTokenization Object
+  description: 'Object: PaymentMethodProcessTokenization Object'
+slug: api-reference/payments/objects/payment-method-process-tokenization
+sidebar:
+  label: PaymentMethodProcessTokenization
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Tokenize payment method. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION (sync): The customer continues payment method tokenization.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION])
+```
+
+
+
+```graphql
+type PaymentMethodProcessTokenization {
+  result: PaymentMethodTokenizationResult!
+  id: String
+  data: JSON
+  errors: [PaymentMethodProcessTokenizationError!]!
+}
+```
+
+
+## Fields
+
+### result [#result]
+
+**`result`** · [`PaymentMethodTokenizationResult!`](/api-reference/payments/enums/payment-method-tokenization-result)
+
+A status of the payment method tokenization.
+### id [#id]
+
+**`id`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the payment method.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+A data returned by the payment app.
+### errors [#errors]
+
+**`errors`** · [`[PaymentMethodProcessTokenizationError!]!`](/api-reference/payments/objects/payment-method-process-tokenization-error)
+
+
+
+## Used by
+
+- [paymentMethodProcessTokenization (mutations)](/api-reference/payments/mutations/payment-method-process-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

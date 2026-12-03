@@ -1,0 +1,57 @@
+---
+title: AssignedMultiCollectionReferenceAttribute Object
+seo:
+  title: AssignedMultiCollectionReferenceAttribute Object
+  description: 'Object: AssignedMultiCollectionReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-multi-collection-reference-attribute
+sidebar:
+  label: AssignedMultiCollectionReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents multi collection reference attribute.
+
+
+
+
+
+```graphql
+type AssignedMultiCollectionReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value(limit: PositiveInt = 100): [Collection!]!
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`[Collection!]!`](/api-reference/products/objects/collection)
+
+List of assigned collection references.
+
+#### limit [#assigned-multi-collection-reference-attribute-value-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of referenced collections to return. Default is 100
+
+Default: `100`.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

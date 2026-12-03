@@ -1,0 +1,43 @@
+---
+title: OrderEventCountableEdge Object
+seo:
+  title: OrderEventCountableEdge Object
+  description: OrderEventCountableEdge Object - no description
+slug: api-reference/orders/objects/order-event-countable-edge
+sidebar:
+  label: OrderEventCountableEdge
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderEventCountableEdge {
+  node: OrderEvent!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`OrderEvent!`](/api-reference/orders/objects/order-event)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [OrderEventCountableConnection (objects)](/api-reference/orders/objects/order-event-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

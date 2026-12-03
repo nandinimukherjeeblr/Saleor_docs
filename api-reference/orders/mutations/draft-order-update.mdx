@@ -1,0 +1,71 @@
+---
+title: draftOrderUpdate Mutation
+seo:
+  title: draftOrderUpdate Mutation
+  description: 'Mutation: draftOrderUpdate Mutation'
+slug: api-reference/orders/mutations/draft-order-update
+sidebar:
+  label: draftOrderUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates a draft order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+draftOrderUpdate(externalReference: String, id: ID, input: DraftOrderInput!): DraftOrderUpdate
+```
+
+## Returns
+
+[`DraftOrderUpdate`](/api-reference/orders/objects/draft-order-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type DraftOrderUpdate {
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+  order: Order
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a draft order to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a draft order to update.
+
+### input [#input]
+
+**`input`** · [`DraftOrderInput!`](/api-reference/orders/inputs/draft-order-input)
+
+Fields required to update an order.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

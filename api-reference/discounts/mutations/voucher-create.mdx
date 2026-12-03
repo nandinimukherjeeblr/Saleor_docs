@@ -1,0 +1,71 @@
+---
+title: voucherCreate Mutation
+seo:
+  title: voucherCreate Mutation
+  description: 'Mutation: voucherCreate Mutation'
+slug: api-reference/discounts/mutations/voucher-create
+sidebar:
+  label: voucherCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates a new voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_CREATED (async): A voucher was created.
+- VOUCHER_CODES_CREATED (async): A voucher codes were created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_CREATED, VOUCHER_CODES_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherCreate(input: VoucherInput!): VoucherCreate
+```
+
+## Returns
+
+[`VoucherCreate`](/api-reference/discounts/objects/voucher-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherCreate {
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+  voucher: Voucher
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`VoucherInput!`](/api-reference/discounts/inputs/voucher-input)
+
+Fields required to create a voucher.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

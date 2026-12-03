@@ -1,0 +1,49 @@
+---
+title: AssignedDateTimeAttribute Object
+seo:
+  title: AssignedDateTimeAttribute Object
+  description: 'Object: AssignedDateTimeAttribute Object'
+slug: api-reference/attributes/objects/assigned-date-time-attribute
+sidebar:
+  label: AssignedDateTimeAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a date time attribute.
+
+
+
+
+
+```graphql
+type AssignedDateTimeAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: DateTime
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The assigned date time value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

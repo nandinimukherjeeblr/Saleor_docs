@@ -1,0 +1,61 @@
+---
+title: checkoutDelete Mutation
+seo:
+  title: checkoutDelete Mutation
+  description: 'Mutation: checkoutDelete Mutation'
+slug: api-reference/checkout/mutations/checkout-delete
+sidebar:
+  label: checkoutDelete
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+Deletes a checkout.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHECKOUTS" />
+
+
+
+
+
+```graphql
+checkoutDelete(id: ID!): CheckoutDelete
+```
+
+## Returns
+
+[`CheckoutDelete`](/api-reference/checkout/objects/checkout-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutDelete {
+  errors: [CheckoutDeleteError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

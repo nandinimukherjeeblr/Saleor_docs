@@ -1,0 +1,82 @@
+---
+title: promotion Query
+seo:
+  title: promotion Query
+  description: 'Query: promotion Query'
+slug: api-reference/discounts/queries/promotion
+sidebar:
+  label: promotion
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Look up a promotion by ID or external reference.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+
+
+```graphql
+promotion(id: ID, externalReference: String): Promotion
+```
+
+## Returns
+
+[`Promotion`](/api-reference/discounts/objects/promotion)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Promotion implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  externalReference: String
+  type: PromotionTypeEnum
+  description: JSON
+  startDate: DateTime!
+  endDate: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  rules: [PromotionRule!]
+  translation(languageCode: LanguageCodeEnum!): PromotionTranslation
+  events: [PromotionEvent!]
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the promotion.
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the promotion.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

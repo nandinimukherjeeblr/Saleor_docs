@@ -1,0 +1,43 @@
+---
+title: OrderBulkCreateFulfillmentInput Input Type
+seo:
+  title: OrderBulkCreateFulfillmentInput Input Type
+  description: OrderBulkCreateFulfillmentInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-fulfillment-input
+sidebar:
+  label: OrderBulkCreateFulfillmentInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateFulfillmentInput {
+  trackingCode: String
+  lines: [OrderBulkCreateFulfillmentLineInput!]
+}
+```
+
+
+## Fields
+
+### trackingCode [#tracking-code]
+
+**`trackingCode`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Fulfillment's tracking code.
+### lines [#lines]
+
+**`lines`** · [`[OrderBulkCreateFulfillmentLineInput!]`](/api-reference/orders/inputs/order-bulk-create-fulfillment-line-input)
+
+List of items informing how to fulfill the order.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

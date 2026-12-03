@@ -1,0 +1,77 @@
+---
+title: productVariantUpdate Mutation
+seo:
+  title: productVariantUpdate Mutation
+  description: 'Mutation: productVariantUpdate Mutation'
+slug: api-reference/products/mutations/product-variant-update
+sidebar:
+  label: productVariantUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates an existing variant for product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantUpdate(externalReference: String, id: ID, input: ProductVariantInput!, sku: String): ProductVariantUpdate
+```
+
+## Returns
+
+[`ProductVariantUpdate`](/api-reference/products/objects/product-variant-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productVariant: ProductVariant
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a product variant to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product to update.
+
+### input [#input]
+
+**`input`** · [`ProductVariantInput!`](/api-reference/products/inputs/product-variant-input)
+
+Fields required to update a product variant.
+
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of a product variant to update.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

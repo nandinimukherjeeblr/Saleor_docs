@@ -1,0 +1,70 @@
+---
+title: PaymentGatewayInitializeTokenization Object
+seo:
+  title: PaymentGatewayInitializeTokenization Object
+  description: 'Object: PaymentGatewayInitializeTokenization Object'
+slug: api-reference/payments/objects/payment-gateway-initialize-tokenization
+sidebar:
+  label: PaymentGatewayInitializeTokenization
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Initializes payment gateway for tokenizing payment method session. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION (sync): The customer requested to initialize payment gateway for tokenization.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION])
+```
+
+
+
+```graphql
+type PaymentGatewayInitializeTokenization {
+  result: PaymentGatewayInitializeTokenizationResult!
+  data: JSON
+  errors: [PaymentGatewayInitializeTokenizationError!]!
+}
+```
+
+
+## Fields
+
+### result [#result]
+
+**`result`** · [`PaymentGatewayInitializeTokenizationResult!`](/api-reference/payments/enums/payment-gateway-initialize-tokenization-result)
+
+A status of the payment gateway initialization.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+A data returned by payment app.
+### errors [#errors]
+
+**`errors`** · [`[PaymentGatewayInitializeTokenizationError!]!`](/api-reference/payments/objects/payment-gateway-initialize-tokenization-error)
+
+
+
+## Used by
+
+- [paymentGatewayInitializeTokenization (mutations)](/api-reference/payments/mutations/payment-gateway-initialize-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

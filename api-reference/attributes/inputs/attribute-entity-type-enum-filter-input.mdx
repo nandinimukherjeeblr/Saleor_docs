@@ -1,0 +1,43 @@
+---
+title: AttributeEntityTypeEnumFilterInput Input Type
+seo:
+  title: AttributeEntityTypeEnumFilterInput Input Type
+  description: AttributeEntityTypeEnumFilterInput Input Type - no description
+slug: api-reference/attributes/inputs/attribute-entity-type-enum-filter-input
+sidebar:
+  label: AttributeEntityTypeEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeEntityTypeEnumFilterInput {
+  eq: AttributeEntityTypeEnum
+  oneOf: [AttributeEntityTypeEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`AttributeEntityTypeEnum`](/api-reference/attributes/enums/attribute-entity-type-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[AttributeEntityTypeEnum!]`](/api-reference/attributes/enums/attribute-entity-type-enum)
+
+The value included in.
+
+## Used by
+
+- [AttributeWhereInput (inputs)](/api-reference/attributes/inputs/attribute-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

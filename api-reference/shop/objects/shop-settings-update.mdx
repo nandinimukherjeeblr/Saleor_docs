@@ -1,0 +1,75 @@
+---
+title: ShopSettingsUpdate Object
+seo:
+  title: ShopSettingsUpdate Object
+  description: 'Object: ShopSettingsUpdate Object'
+slug: api-reference/shop/objects/shop-settings-update
+sidebar:
+  label: ShopSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Updates shop settings. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+Triggers the following webhook events:
+- SHOP_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [SHOP_METADATA_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type ShopSettingsUpdate {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+## Fields
+
+### shop [#shop]
+
+**`shop`** · [`Shop`](/api-reference/miscellaneous/objects/shop)
+
+Updated shop.
+### shopErrors [#shop-errors]
+
+**`shopErrors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShopError!]!`](/api-reference/shop/objects/shop-error)
+
+
+
+## Used by
+
+- [shopSettingsUpdate (mutations)](/api-reference/shop/mutations/shop-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: ProductChannelListingUpdate Object
+seo:
+  title: ProductChannelListingUpdate Object
+  description: 'Object: ProductChannelListingUpdate Object'
+slug: api-reference/products/objects/product-channel-listing-update
+sidebar:
+  label: ProductChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage product's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductChannelListingUpdate {
+  product: Product
+  productChannelListingErrors: [ProductChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductChannelListingError!]!
+}
+```
+
+
+## Fields
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+An updated product instance.
+### productChannelListingErrors [#product-channel-listing-errors]
+
+**`productChannelListingErrors`** · [`[ProductChannelListingError!]!`](/api-reference/products/objects/product-channel-listing-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductChannelListingError!]!`](/api-reference/products/objects/product-channel-listing-error)
+
+
+
+## Used by
+
+- [productChannelListingUpdate (mutations)](/api-reference/products/mutations/product-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

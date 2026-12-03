@@ -1,0 +1,59 @@
+---
+title: orderConfirm Mutation
+seo:
+  title: orderConfirm Mutation
+  description: 'Mutation: orderConfirm Mutation'
+slug: api-reference/orders/mutations/order-confirm
+sidebar:
+  label: orderConfirm
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Confirms an unconfirmed order by changing status to unfulfilled. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderConfirm(id: ID!): OrderConfirm
+```
+
+## Returns
+
+[`OrderConfirm`](/api-reference/orders/objects/order-confirm)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderConfirm {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an order to confirm.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

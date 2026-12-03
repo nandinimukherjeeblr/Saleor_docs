@@ -1,0 +1,57 @@
+---
+title: OrderRefundProductsInput Input Type
+seo:
+  title: OrderRefundProductsInput Input Type
+  description: OrderRefundProductsInput Input Type - no description
+slug: api-reference/orders/inputs/order-refund-products-input
+sidebar:
+  label: OrderRefundProductsInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderRefundProductsInput {
+  orderLines: [OrderRefundLineInput!]
+  fulfillmentLines: [OrderRefundFulfillmentLineInput!]
+  amountToRefund: PositiveDecimal
+  includeShippingCosts: Boolean = false
+}
+```
+
+
+## Fields
+
+### orderLines [#order-lines]
+
+**`orderLines`** · [`[OrderRefundLineInput!]`](/api-reference/orders/inputs/order-refund-line-input)
+
+List of unfulfilled lines to refund.
+### fulfillmentLines [#fulfillment-lines]
+
+**`fulfillmentLines`** · [`[OrderRefundFulfillmentLineInput!]`](/api-reference/orders/inputs/order-refund-fulfillment-line-input)
+
+List of fulfilled lines to refund.
+### amountToRefund [#amount-to-refund]
+
+**`amountToRefund`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+The total amount of refund when the value is provided manually.
+### includeShippingCosts [#include-shipping-costs]
+
+**`includeShippingCosts`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, Saleor will refund shipping costs. If amountToRefund is providedincludeShippingCosts will be ignored.
+
+Default: `false`.
+
+## Used by
+
+- [orderFulfillmentRefundProducts (mutations)](/api-reference/orders/mutations/order-fulfillment-refund-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

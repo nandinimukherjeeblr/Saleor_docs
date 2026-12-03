@@ -1,0 +1,62 @@
+---
+title: PreorderSettingsInput Input Type
+seo:
+  title: PreorderSettingsInput Input Type
+  description: 'Input Type: PreorderSettingsInput Input Type'
+slug: api-reference/products/inputs/preorder-settings-input
+sidebar:
+  label: PreorderSettingsInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+Preorder settings for a product variant.
+
+DEPRECATED: Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+
+
+
+```graphql
+input PreorderSettingsInput {
+  globalThreshold: Int @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  endDate: DateTime @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+}
+```
+
+
+## Fields
+
+### globalThreshold [#global-threshold]
+
+**`globalThreshold`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The global threshold for preorder variant.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The end date for preorder.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+
+## Used by
+
+- [ProductVariantBulkCreateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-create-input)
+- [ProductVariantBulkUpdateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-update-input)
+- [ProductVariantCreateInput (inputs)](/api-reference/products/inputs/product-variant-create-input)
+- [ProductVariantInput (inputs)](/api-reference/products/inputs/product-variant-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

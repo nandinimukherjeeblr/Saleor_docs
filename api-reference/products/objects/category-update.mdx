@@ -1,0 +1,64 @@
+---
+title: CategoryUpdate Object
+seo:
+  title: CategoryUpdate Object
+  description: 'Object: CategoryUpdate Object'
+slug: api-reference/products/objects/category-update
+sidebar:
+  label: CategoryUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates a category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CategoryUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  category: Category
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### category [#category]
+
+**`category`** · [`Category`](/api-reference/products/objects/category)
+
+
+
+## Used by
+
+- [categoryUpdate (mutations)](/api-reference/products/mutations/category-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

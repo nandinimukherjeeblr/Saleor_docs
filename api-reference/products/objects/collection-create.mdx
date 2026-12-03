@@ -1,0 +1,64 @@
+---
+title: CollectionCreate Object
+seo:
+  title: CollectionCreate Object
+  description: 'Object: CollectionCreate Object'
+slug: api-reference/products/objects/collection-create
+sidebar:
+  label: CollectionCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates a new collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionCreate {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+## Fields
+
+### collectionErrors [#collection-errors]
+
+**`collectionErrors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+
+
+## Used by
+
+- [collectionCreate (mutations)](/api-reference/products/mutations/collection-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

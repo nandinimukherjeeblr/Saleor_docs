@@ -1,0 +1,69 @@
+---
+title: externalNotificationTrigger Mutation
+seo:
+  title: externalNotificationTrigger Mutation
+  description: 'Mutation: externalNotificationTrigger Mutation'
+slug: api-reference/deprecated/miscellaneous/mutations/external-notification-trigger
+sidebar:
+  label: externalNotificationTrigger
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Trigger sending a notification with the notify plugin method. Serializes nodes provided as ids parameter and includes this data in the notification payload.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+
+
+```graphql
+externalNotificationTrigger(channel: String!, input: ExternalNotificationTriggerInput!, pluginId: String): ExternalNotificationTrigger
+```
+
+## Returns
+
+[`ExternalNotificationTrigger`](/api-reference/miscellaneous/objects/external-notification-trigger)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExternalNotificationTrigger {
+  errors: [ExternalNotificationError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Channel slug. Saleor will send a notification within a provided channel. Please, make sure that necessary plugins are active.
+
+### input [#input]
+
+**`input`** · [`ExternalNotificationTriggerInput!`](/api-reference/miscellaneous/inputs/external-notification-trigger-input)
+
+Input for External Notification Trigger.
+
+### pluginId [#plugin-id]
+
+**`pluginId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The ID of notification plugin.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

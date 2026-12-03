@@ -1,0 +1,43 @@
+---
+title: PaymentMethodTypeEnumFilterInput Input Type
+seo:
+  title: PaymentMethodTypeEnumFilterInput Input Type
+  description: PaymentMethodTypeEnumFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/payment-method-type-enum-filter-input
+sidebar:
+  label: PaymentMethodTypeEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PaymentMethodTypeEnumFilterInput {
+  eq: PaymentMethodTypeEnum
+  oneOf: [PaymentMethodTypeEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`PaymentMethodTypeEnum`](/api-reference/payments/enums/payment-method-type-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[PaymentMethodTypeEnum!]`](/api-reference/payments/enums/payment-method-type-enum)
+
+The value included in.
+
+## Used by
+
+- [PaymentMethodDetailsFilterInput (inputs)](/api-reference/miscellaneous/inputs/payment-method-details-filter-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

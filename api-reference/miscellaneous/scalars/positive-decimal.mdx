@@ -1,0 +1,73 @@
+---
+title: PositiveDecimal Scalar
+seo:
+  title: PositiveDecimal Scalar
+  description: 'Scalar: PositiveDecimal Scalar'
+slug: api-reference/miscellaneous/scalars/positive-decimal
+sidebar:
+  label: PositiveDecimal
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Nonnegative Decimal scalar implementation.
+
+Should be used in places where value must be nonnegative (0 or greater).
+
+
+
+```graphql
+scalar PositiveDecimal
+```
+
+
+## Used by
+
+- [CheckoutLineInput (inputs)](/api-reference/checkout/inputs/checkout-line-input)
+- [CheckoutLineUpdateInput (inputs)](/api-reference/checkout/inputs/checkout-line-update-input)
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [orderCapture (mutations)](/api-reference/deprecated/orders/mutations/order-capture)
+- [orderRefund (mutations)](/api-reference/deprecated/orders/mutations/order-refund)
+- [paymentCapture (mutations)](/api-reference/deprecated/payments/mutations/payment-capture)
+- [paymentRefund (mutations)](/api-reference/deprecated/payments/mutations/payment-refund)
+- [PromotionRuleInput (inputs)](/api-reference/discounts/inputs/promotion-rule-input)
+- [SaleChannelListingAddInput (inputs)](/api-reference/discounts/inputs/sale-channel-listing-add-input)
+- [SaleInput (inputs)](/api-reference/discounts/inputs/sale-input)
+- [VoucherChannelListingAddInput (inputs)](/api-reference/discounts/inputs/voucher-channel-listing-add-input)
+- [OrderDiscount (objects)](/api-reference/discounts/objects/order-discount)
+- [PromotionRule (objects)](/api-reference/discounts/objects/promotion-rule)
+- [GiftCardUpdateInput (inputs)](/api-reference/gift-cards/inputs/gift-card-update-input)
+- [MoneyInput (inputs)](/api-reference/miscellaneous/inputs/money-input)
+- [PriceInput (inputs)](/api-reference/miscellaneous/inputs/price-input)
+- [PromotionRuleCreateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-create-input)
+- [PromotionRuleUpdateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-update-input)
+- [DraftOrderCreateInput (inputs)](/api-reference/orders/inputs/draft-order-create-input)
+- [DraftOrderInput (inputs)](/api-reference/orders/inputs/draft-order-input)
+- [OrderBulkCreateDeliveryMethodInput (inputs)](/api-reference/orders/inputs/order-bulk-create-delivery-method-input)
+- [OrderBulkCreateOrderLineInput (inputs)](/api-reference/orders/inputs/order-bulk-create-order-line-input)
+- [OrderDiscountCommonInput (inputs)](/api-reference/orders/inputs/order-discount-common-input)
+- [OrderLineCreateInput (inputs)](/api-reference/orders/inputs/order-line-create-input)
+- [OrderRefundProductsInput (inputs)](/api-reference/orders/inputs/order-refund-products-input)
+- [OrderReturnProductsInput (inputs)](/api-reference/orders/inputs/order-return-products-input)
+- [TaxedMoneyInput (inputs)](/api-reference/orders/inputs/taxed-money-input)
+- [OrderEventDiscountObject (objects)](/api-reference/orders/objects/order-event-discount-object)
+- [OrderLine (objects)](/api-reference/orders/objects/order-line)
+- [OrderLineDiscount (objects)](/api-reference/orders/objects/order-line-discount)
+- [PaymentInput (inputs)](/api-reference/payments/inputs/payment-input)
+- [paymentGatewayInitialize (mutations)](/api-reference/payments/mutations/payment-gateway-initialize)
+- [transactionEventReport (mutations)](/api-reference/payments/mutations/transaction-event-report)
+- [transactionInitialize (mutations)](/api-reference/payments/mutations/transaction-initialize)
+- [transactionRequestAction (mutations)](/api-reference/payments/mutations/transaction-request-action)
+- [PaymentGatewayInitializeSession (objects)](/api-reference/payments/objects/payment-gateway-initialize-session)
+- [TransactionAction (objects)](/api-reference/payments/objects/transaction-action)
+- [TransactionProcessAction (objects)](/api-reference/payments/objects/transaction-process-action)
+- [ChannelListingUpdateInput (inputs)](/api-reference/products/inputs/channel-listing-update-input)
+- [ProductVariantChannelListingAddInput (inputs)](/api-reference/products/inputs/product-variant-channel-listing-add-input)
+- [ShippingMethodChannelListingAddInput (inputs)](/api-reference/shipping/inputs/shipping-method-channel-listing-add-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

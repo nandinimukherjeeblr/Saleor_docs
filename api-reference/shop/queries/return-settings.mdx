@@ -1,0 +1,43 @@
+---
+title: returnSettings Query
+seo:
+  title: returnSettings Query
+  description: 'Query: returnSettings Query'
+slug: api-reference/shop/queries/return-settings
+sidebar:
+  label: returnSettings
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-08-10'
+---
+
+Returns related settings. Returns `ReturnSettings` configuration, global for the entire shop.
+
+
+
+```graphql
+returnSettings: ReturnSettings!
+```
+
+## Returns
+
+[`ReturnSettings!`](/api-reference/orders/objects/return-settings)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ReturnSettings {
+  reasonReferenceType: PageType
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

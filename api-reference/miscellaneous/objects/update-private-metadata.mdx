@@ -1,0 +1,60 @@
+---
+title: UpdatePrivateMetadata Object
+seo:
+  title: UpdatePrivateMetadata Object
+  description: 'Object: UpdatePrivateMetadata Object'
+slug: api-reference/miscellaneous/objects/update-private-metadata
+sidebar:
+  label: UpdatePrivateMetadata
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Updates private metadata of an object. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+
+
+```graphql
+type UpdatePrivateMetadata {
+  metadataErrors: [MetadataError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MetadataError!]!
+  item: ObjectWithMetadata
+}
+```
+
+
+## Fields
+
+### metadataErrors [#metadata-errors]
+
+**`metadataErrors`** · [`[MetadataError!]!`](/api-reference/miscellaneous/objects/metadata-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MetadataError!]!`](/api-reference/miscellaneous/objects/metadata-error)
+
+
+### item [#item]
+
+**`item`** · [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+
+
+## Used by
+
+- [updatePrivateMetadata (mutations)](/api-reference/miscellaneous/mutations/update-private-metadata)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

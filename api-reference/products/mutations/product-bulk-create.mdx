@@ -1,0 +1,65 @@
+---
+title: productBulkCreate Mutation
+seo:
+  title: productBulkCreate Mutation
+  description: 'Mutation: productBulkCreate Mutation'
+slug: api-reference/products/mutations/product-bulk-create
+sidebar:
+  label: productBulkCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productBulkCreate(errorPolicy: ErrorPolicyEnum, products: [ProductBulkCreateInput!]!): ProductBulkCreate
+```
+
+## Returns
+
+[`ProductBulkCreate`](/api-reference/products/objects/product-bulk-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductBulkCreate {
+  count: Int!
+  results: [ProductBulkResult!]!
+  errors: [ProductBulkCreateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### products [#products]
+
+**`products`** · [`[ProductBulkCreateInput!]!`](/api-reference/products/inputs/product-bulk-create-input)
+
+Input list of products to create.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,311 @@
+---
+title: Channel Object
+seo:
+  title: Channel Object
+  description: 'Object: Channel Object'
+slug: api-reference/channels/objects/channel
+sidebar:
+  label: Channel
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-08-10'
+---
+
+Represents channel.
+
+
+
+```graphql
+type Channel implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  slug: String!
+  name: String!
+  isActive: Boolean!
+  currencyCode: String!
+  hasOrders: Boolean!
+  defaultCountry: CountryDisplay!
+  warehouses: [Warehouse!]!
+  countries: [CountryDisplay!]
+  availableShippingMethodsPerCountry(countries: [CountryCode!]): [ShippingMethodsPerCountry!]
+  stockSettings: StockSettings!
+  orderSettings: OrderSettings!
+  checkoutSettings: CheckoutSettings!
+  paymentSettings: PaymentSettings!
+  taxConfiguration: TaxConfiguration!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the channel.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#channel-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#channel-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#channel-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#channel-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the channel.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the channel.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the channel is active.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### currencyCode [#currency-code]
+
+**`currencyCode`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A currency that is assigned to the channel.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### hasOrders [#has-orders]
+
+**`hasOrders`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether a channel has associated orders.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+### defaultCountry [#default-country]
+
+**`defaultCountry`** · [`CountryDisplay!`](/api-reference/miscellaneous/objects/country-display)
+
+Default country for the channel. Default country can be used in checkout to determine the stock quantities or calculate taxes when the country was not explicitly provided.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### warehouses [#warehouses]
+
+**`warehouses`** · [`[Warehouse!]!`](/api-reference/products/objects/warehouse)
+
+List of warehouses assigned to this channel.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### countries [#countries]
+
+**`countries`** · [`[CountryDisplay!]`](/api-reference/miscellaneous/objects/country-display)
+
+List of shippable countries for the channel.
+### availableShippingMethodsPerCountry [#available-shipping-methods-per-country]
+
+**`availableShippingMethodsPerCountry`** · [`[ShippingMethodsPerCountry!]`](/api-reference/shipping/objects/shipping-methods-per-country)
+
+Shipping methods that are available for the channel.
+
+#### countries [#channel-available-shipping-methods-per-country-countries]
+
+**`countries`** · [`[CountryCode!]`](/api-reference/miscellaneous/enums/country-code)
+
+
+### stockSettings [#stock-settings]
+
+**`stockSettings`** · [`StockSettings!`](/api-reference/products/objects/stock-settings)
+
+Define the stock setting for this channel.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+### orderSettings [#order-settings]
+
+**`orderSettings`** · [`OrderSettings!`](/api-reference/miscellaneous/objects/order-settings)
+
+Channel-specific order settings.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS,MANAGE_ORDERS" />
+
+
+### checkoutSettings [#checkout-settings]
+
+**`checkoutSettings`** · [`CheckoutSettings!`](/api-reference/miscellaneous/objects/checkout-settings)
+
+Channel-specific checkout settings.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS,MANAGE_CHECKOUTS" />
+
+
+### paymentSettings [#payment-settings]
+
+**`paymentSettings`** · [`PaymentSettings!`](/api-reference/miscellaneous/objects/payment-settings)
+
+Channel-specific payment settings.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS,HANDLE_PAYMENTS" />
+
+
+### taxConfiguration [#tax-configuration]
+
+**`taxConfiguration`** · [`TaxConfiguration!`](/api-reference/taxes/objects/tax-configuration)
+
+Channel specific tax configuration.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+
+## Used by
+
+- [ChannelActivate (objects)](/api-reference/channels/objects/channel-activate)
+- [ChannelCreate (objects)](/api-reference/channels/objects/channel-create)
+- [ChannelCreated (objects)](/api-reference/channels/objects/channel-created)
+- [ChannelDeactivate (objects)](/api-reference/channels/objects/channel-deactivate)
+- [ChannelDelete (objects)](/api-reference/channels/objects/channel-delete)
+- [ChannelDeleted (objects)](/api-reference/channels/objects/channel-deleted)
+- [ChannelMetadataUpdated (objects)](/api-reference/channels/objects/channel-metadata-updated)
+- [ChannelReorderWarehouses (objects)](/api-reference/channels/objects/channel-reorder-warehouses)
+- [ChannelStatusChanged (objects)](/api-reference/channels/objects/channel-status-changed)
+- [ChannelUpdate (objects)](/api-reference/channels/objects/channel-update)
+- [ChannelUpdated (objects)](/api-reference/channels/objects/channel-updated)
+- [channel (queries)](/api-reference/channels/queries/channel)
+- [channels (queries)](/api-reference/channels/queries/channels)
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [PromotionRule (objects)](/api-reference/discounts/objects/promotion-rule)
+- [SaleChannelListing (objects)](/api-reference/discounts/objects/sale-channel-listing)
+- [VoucherChannelListing (objects)](/api-reference/discounts/objects/voucher-channel-listing)
+- [PluginConfiguration (objects)](/api-reference/miscellaneous/objects/plugin-configuration)
+- [Order (objects)](/api-reference/orders/objects/order)
+- [ListStoredPaymentMethods (objects)](/api-reference/payments/objects/list-stored-payment-methods)
+- [PaymentGatewayInitializeTokenizationSession (objects)](/api-reference/payments/objects/payment-gateway-initialize-tokenization-session)
+- [PaymentMethodInitializeTokenizationSession (objects)](/api-reference/payments/objects/payment-method-initialize-tokenization-session)
+- [PaymentMethodProcessTokenizationSession (objects)](/api-reference/payments/objects/payment-method-process-tokenization-session)
+- [StoredPaymentMethodDeleteRequested (objects)](/api-reference/payments/objects/stored-payment-method-delete-requested)
+- [CollectionChannelListing (objects)](/api-reference/products/objects/collection-channel-listing)
+- [ProductChannelListing (objects)](/api-reference/products/objects/product-channel-listing)
+- [ProductVariantBackInStockForClickAndCollect (objects)](/api-reference/products/objects/product-variant-back-in-stock-for-click-and-collect)
+- [ProductVariantBackInStockInChannel (objects)](/api-reference/products/objects/product-variant-back-in-stock-in-channel)
+- [ProductVariantChannelListing (objects)](/api-reference/products/objects/product-variant-channel-listing)
+- [ProductVariantDiscountedPriceUpdated (objects)](/api-reference/products/objects/product-variant-discounted-price-updated)
+- [ProductVariantOutOfStockForClickAndCollect (objects)](/api-reference/products/objects/product-variant-out-of-stock-for-click-and-collect)
+- [ProductVariantOutOfStockInChannel (objects)](/api-reference/products/objects/product-variant-out-of-stock-in-channel)
+- [ShippingMethodChannelListing (objects)](/api-reference/shipping/objects/shipping-method-channel-listing)
+- [ShippingZone (objects)](/api-reference/shipping/objects/shipping-zone)
+- [TaxConfiguration (objects)](/api-reference/taxes/objects/tax-configuration)
+- [TaxableObject (objects)](/api-reference/taxes/objects/taxable-object)
+- [AccountChangeEmailRequested (objects)](/api-reference/users/objects/account-change-email-requested)
+- [AccountConfirmationRequested (objects)](/api-reference/users/objects/account-confirmation-requested)
+- [AccountConfirmed (objects)](/api-reference/users/objects/account-confirmed)
+- [AccountDeleteRequested (objects)](/api-reference/users/objects/account-delete-requested)
+- [AccountDeleted (objects)](/api-reference/users/objects/account-deleted)
+- [AccountEmailChanged (objects)](/api-reference/users/objects/account-email-changed)
+- [AccountSetPasswordRequested (objects)](/api-reference/users/objects/account-set-password-requested)
+- [Group (objects)](/api-reference/users/objects/group)
+- [StaffSetPasswordRequested (objects)](/api-reference/users/objects/staff-set-password-requested)
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,45 @@
+---
+title: PriceFilterInput Input Type
+seo:
+  title: PriceFilterInput Input Type
+  description: PriceFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/price-filter-input
+sidebar:
+  label: PriceFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PriceFilterInput {
+  currency: String
+  amount: DecimalFilterInput!
+}
+```
+
+
+## Fields
+
+### currency [#currency]
+
+**`currency`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The currency of the price to filter by.
+### amount [#amount]
+
+**`amount`** · [`DecimalFilterInput!`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+The amount of the price to filter by.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

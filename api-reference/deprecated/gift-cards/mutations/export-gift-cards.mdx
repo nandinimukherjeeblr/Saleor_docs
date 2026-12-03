@@ -1,0 +1,76 @@
+---
+title: exportGiftCards Mutation
+seo:
+  title: exportGiftCards Mutation
+  description: 'Mutation: exportGiftCards Mutation'
+slug: api-reference/deprecated/gift-cards/mutations/export-gift-cards
+sidebar:
+  label: exportGiftCards
+search:
+  tags:
+    - API reference
+    - Gift cards
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Export gift cards to csv file. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for the exported file.
+- GIFT_CARD_EXPORT_COMPLETED (async): A notification for the exported file.
+
+:::warning[Deprecated]
+Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
+:::
+
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, GIFT_CARD_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+exportGiftCards(input: ExportGiftCardsInput!): ExportGiftCards
+```
+
+## Returns
+
+[`ExportGiftCards`](/api-reference/gift-cards/objects/export-gift-cards)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ExportGiftCards {
+  exportFile: ExportFile
+  errors: [ExportError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ExportGiftCardsInput!`](/api-reference/gift-cards/inputs/export-gift-cards-input)
+
+Fields required to export gift cards data.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

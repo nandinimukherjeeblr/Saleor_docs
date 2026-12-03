@@ -1,0 +1,50 @@
+---
+title: taxTypes Query
+seo:
+  title: taxTypes Query
+  description: 'Query: taxTypes Query'
+slug: api-reference/deprecated/taxes/queries/tax-types
+sidebar:
+  label: taxTypes
+search:
+  tags:
+    - API reference
+    - Taxes
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+List of all tax rates available from tax gateway.
+
+:::warning[Deprecated]
+Use `taxClasses` field instead.
+:::
+
+
+
+
+```graphql
+taxTypes: [TaxType!]
+```
+
+## Returns
+
+[`[TaxType!]`](/api-reference/taxes/objects/tax-type)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxType {
+  description: String
+  taxCode: String
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

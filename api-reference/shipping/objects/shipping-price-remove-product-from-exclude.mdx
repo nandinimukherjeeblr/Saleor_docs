@@ -1,0 +1,64 @@
+---
+title: ShippingPriceRemoveProductFromExclude Object
+seo:
+  title: ShippingPriceRemoveProductFromExclude Object
+  description: 'Object: ShippingPriceRemoveProductFromExclude Object'
+slug: api-reference/shipping/objects/shipping-price-remove-product-from-exclude
+sidebar:
+  label: ShippingPriceRemoveProductFromExclude
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Remove product from excluded list for shipping price. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingPriceRemoveProductFromExclude {
+  shippingMethod: ShippingMethodType
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+## Fields
+
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+A shipping method with new list of excluded products.
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+## Used by
+
+- [shippingPriceRemoveProductFromExclude (mutations)](/api-reference/shipping/mutations/shipping-price-remove-product-from-exclude)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

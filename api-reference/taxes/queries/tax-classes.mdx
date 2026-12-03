@@ -1,0 +1,89 @@
+---
+title: taxClasses Query
+seo:
+  title: taxClasses Query
+  description: 'Query: taxClasses Query'
+slug: api-reference/taxes/queries/tax-classes
+sidebar:
+  label: taxClasses
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+List of tax classes.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+taxClasses(sortBy: TaxClassSortingInput, filter: TaxClassFilterInput, before: String, after: String, first: Int, last: Int): TaxClassCountableConnection
+```
+
+## Returns
+
+[`TaxClassCountableConnection`](/api-reference/taxes/objects/tax-class-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxClassCountableConnection {
+  pageInfo: PageInfo!
+  edges: [TaxClassCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`TaxClassSortingInput`](/api-reference/taxes/inputs/tax-class-sorting-input)
+
+Sort tax classes.
+
+### filter [#filter]
+
+**`filter`** · [`TaxClassFilterInput`](/api-reference/taxes/inputs/tax-class-filter-input)
+
+Filtering options for tax classes.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

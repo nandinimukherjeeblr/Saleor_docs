@@ -1,0 +1,55 @@
+---
+title: DiscountedObjectWhereInput Input Type
+seo:
+  title: DiscountedObjectWhereInput Input Type
+  description: DiscountedObjectWhereInput Input Type - no description
+slug: api-reference/discounts/inputs/discounted-object-where-input
+sidebar:
+  label: DiscountedObjectWhereInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input DiscountedObjectWhereInput {
+  baseSubtotalPrice: DecimalFilterInput
+  baseTotalPrice: DecimalFilterInput
+  AND: [DiscountedObjectWhereInput!]
+  OR: [DiscountedObjectWhereInput!]
+}
+```
+
+
+## Fields
+
+### baseSubtotalPrice [#base-subtotal-price]
+
+**`baseSubtotalPrice`** · [`DecimalFilterInput`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+Filter by the base subtotal price.
+### baseTotalPrice [#base-total-price]
+
+**`baseTotalPrice`** · [`DecimalFilterInput`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+Filter by the base total price.
+### AND [#and]
+
+**`AND`** · [`[DiscountedObjectWhereInput!]`](/api-reference/discounts/inputs/discounted-object-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[DiscountedObjectWhereInput!]`](/api-reference/discounts/inputs/discounted-object-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [OrderPredicateInput (inputs)](/api-reference/discounts/inputs/order-predicate-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

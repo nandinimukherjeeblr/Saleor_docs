@@ -1,0 +1,49 @@
+---
+title: AssignedBooleanAttribute Object
+seo:
+  title: AssignedBooleanAttribute Object
+  description: 'Object: AssignedBooleanAttribute Object'
+slug: api-reference/attributes/objects/assigned-boolean-attribute
+sidebar:
+  label: AssignedBooleanAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a boolean attribute.
+
+
+
+
+
+```graphql
+type AssignedBooleanAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Boolean
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+The assigned boolean value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

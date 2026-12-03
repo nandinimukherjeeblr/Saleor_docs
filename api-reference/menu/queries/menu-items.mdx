@@ -1,0 +1,89 @@
+---
+title: menuItems Query
+seo:
+  title: menuItems Query
+  description: 'Query: menuItems Query'
+slug: api-reference/menu/queries/menu-items
+sidebar:
+  label: menuItems
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+List of the storefronts's menu items.
+
+
+
+```graphql
+menuItems(channel: String, sortBy: MenuItemSortingInput, filter: MenuItemFilterInput, before: String, after: String, first: Int, last: Int): MenuItemCountableConnection
+```
+
+## Returns
+
+[`MenuItemCountableConnection`](/api-reference/menu/objects/menu-item-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuItemCountableConnection {
+  pageInfo: PageInfo!
+  edges: [MenuItemCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`MenuItemSortingInput`](/api-reference/miscellaneous/inputs/menu-item-sorting-input)
+
+Sort menus items.
+
+### filter [#filter]
+
+**`filter`** · [`MenuItemFilterInput`](/api-reference/miscellaneous/inputs/menu-item-filter-input)
+
+Filtering options for menu items.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

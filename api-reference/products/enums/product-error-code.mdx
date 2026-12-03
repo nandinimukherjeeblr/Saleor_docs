@@ -1,0 +1,194 @@
+---
+title: ProductErrorCode Enum
+seo:
+  title: ProductErrorCode Enum
+  description: ProductErrorCode Enum - no description
+slug: api-reference/products/enums/product-error-code
+sidebar:
+  label: ProductErrorCode
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+```graphql
+enum ProductErrorCode {
+  ALREADY_EXISTS
+  ATTRIBUTE_ALREADY_ASSIGNED
+  ATTRIBUTE_CANNOT_BE_ASSIGNED
+  ATTRIBUTE_VARIANTS_DISABLED
+  MEDIA_ALREADY_ASSIGNED
+  DUPLICATED_INPUT_ITEM
+  GRAPHQL_ERROR
+  INVALID
+  INVALID_PRICE
+  PRODUCT_WITHOUT_CATEGORY
+  NOT_PRODUCTS_IMAGE
+  NOT_PRODUCTS_VARIANT
+  NOT_FOUND
+  REQUIRED
+  UNIQUE
+  CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT
+  PRODUCT_NOT_ASSIGNED_TO_CHANNEL
+  UNSUPPORTED_MEDIA_PROVIDER
+  PREORDER_VARIANT_CANNOT_BE_DEACTIVATED @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  INVALID_FILE_TYPE
+  UNSUPPORTED_MIME_TYPE
+  FILE_SIZE_LIMIT_EXCEEDED
+}
+```
+
+
+## Values
+
+### ALREADY_EXISTS [#already-exists]
+
+`ALREADY_EXISTS`
+
+
+
+### ATTRIBUTE_ALREADY_ASSIGNED [#attribute-already-assigned]
+
+`ATTRIBUTE_ALREADY_ASSIGNED`
+
+
+
+### ATTRIBUTE_CANNOT_BE_ASSIGNED [#attribute-cannot-be-assigned]
+
+`ATTRIBUTE_CANNOT_BE_ASSIGNED`
+
+
+
+### ATTRIBUTE_VARIANTS_DISABLED [#attribute-variants-disabled]
+
+`ATTRIBUTE_VARIANTS_DISABLED`
+
+
+
+### MEDIA_ALREADY_ASSIGNED [#media-already-assigned]
+
+`MEDIA_ALREADY_ASSIGNED`
+
+
+
+### DUPLICATED_INPUT_ITEM [#duplicated-input-item]
+
+`DUPLICATED_INPUT_ITEM`
+
+
+
+### GRAPHQL_ERROR [#graphql-error]
+
+`GRAPHQL_ERROR`
+
+
+
+### INVALID [#invalid]
+
+`INVALID`
+
+
+
+### INVALID_PRICE [#invalid-price]
+
+`INVALID_PRICE`
+
+
+
+### PRODUCT_WITHOUT_CATEGORY [#product-without-category]
+
+`PRODUCT_WITHOUT_CATEGORY`
+
+
+
+### NOT_PRODUCTS_IMAGE [#not-products-image]
+
+`NOT_PRODUCTS_IMAGE`
+
+
+
+### NOT_PRODUCTS_VARIANT [#not-products-variant]
+
+`NOT_PRODUCTS_VARIANT`
+
+
+
+### NOT_FOUND [#not-found]
+
+`NOT_FOUND`
+
+
+
+### REQUIRED [#required]
+
+`REQUIRED`
+
+
+
+### UNIQUE [#unique]
+
+`UNIQUE`
+
+
+
+### CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT [#cannot-manage-product-without-variant]
+
+`CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT`
+
+
+
+### PRODUCT_NOT_ASSIGNED_TO_CHANNEL [#product-not-assigned-to-channel]
+
+`PRODUCT_NOT_ASSIGNED_TO_CHANNEL`
+
+
+
+### UNSUPPORTED_MEDIA_PROVIDER [#unsupported-media-provider]
+
+`UNSUPPORTED_MEDIA_PROVIDER`
+
+
+
+### PREORDER_VARIANT_CANNOT_BE_DEACTIVATED [#preorder-variant-cannot-be-deactivated]
+
+`PREORDER_VARIANT_CANNOT_BE_DEACTIVATED`
+
+
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+
+### INVALID_FILE_TYPE [#invalid-file-type]
+
+`INVALID_FILE_TYPE`
+
+
+
+### UNSUPPORTED_MIME_TYPE [#unsupported-mime-type]
+
+`UNSUPPORTED_MIME_TYPE`
+
+
+
+### FILE_SIZE_LIMIT_EXCEEDED [#file-size-limit-exceeded]
+
+`FILE_SIZE_LIMIT_EXCEEDED`
+
+
+
+## Used by
+
+- [BulkProductError (objects)](/api-reference/products/objects/bulk-product-error)
+- [BulkStockError (objects)](/api-reference/products/objects/bulk-stock-error)
+- [CollectionChannelListingError (objects)](/api-reference/products/objects/collection-channel-listing-error)
+- [ProductChannelListingError (objects)](/api-reference/products/objects/product-channel-listing-error)
+- [ProductError (objects)](/api-reference/products/objects/product-error)
+- [ProductVariantChannelListingAvailabilityUpdateError (objects)](/api-reference/products/objects/product-variant-channel-listing-availability-update-error)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

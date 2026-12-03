@@ -1,0 +1,65 @@
+---
+title: orderVoid Mutation
+seo:
+  title: orderVoid Mutation
+  description: 'Mutation: orderVoid Mutation'
+slug: api-reference/deprecated/orders/mutations/order-void
+sidebar:
+  label: orderVoid
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Void an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+orderVoid(id: ID!): OrderVoid
+```
+
+## Returns
+
+[`OrderVoid`](/api-reference/orders/objects/order-void)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderVoid {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to void.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: WarehouseCountableConnection Object
+seo:
+  title: WarehouseCountableConnection Object
+  description: WarehouseCountableConnection Object - no description
+slug: api-reference/products/objects/warehouse-countable-connection
+sidebar:
+  label: WarehouseCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type WarehouseCountableConnection {
+  pageInfo: PageInfo!
+  edges: [WarehouseCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[WarehouseCountableEdge!]!`](/api-reference/products/objects/warehouse-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [warehouses (queries)](/api-reference/products/queries/warehouses)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,37 @@
+---
+title: ChannelDeleteInput Input Type
+seo:
+  title: ChannelDeleteInput Input Type
+  description: ChannelDeleteInput Input Type - no description
+slug: api-reference/channels/inputs/channel-delete-input
+sidebar:
+  label: ChannelDeleteInput
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ChannelDeleteInput {
+  channelId: ID!
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel to migrate orders from the origin channel. Target channel has to have the same currency as the origin.
+
+## Used by
+
+- [channelDelete (mutations)](/api-reference/channels/mutations/channel-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

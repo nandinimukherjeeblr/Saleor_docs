@@ -1,0 +1,64 @@
+---
+title: PageTypeDelete Object
+seo:
+  title: PageTypeDelete Object
+  description: 'Object: PageTypeDelete Object'
+slug: api-reference/pages/objects/page-type-delete
+sidebar:
+  label: PageTypeDelete
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Deletes a page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type PageTypeDelete {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### pageType [#page-type]
+
+**`pageType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+
+
+## Used by
+
+- [pageTypeDelete (mutations)](/api-reference/pages/mutations/page-type-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,102 @@
+---
+title: voucher Query
+seo:
+  title: voucher Query
+  description: 'Query: voucher Query'
+slug: api-reference/discounts/queries/voucher
+sidebar:
+  label: voucher
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Look up a voucher by ID or external reference.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+
+
+```graphql
+voucher(id: ID, externalReference: String, channel: String): Voucher
+```
+
+## Returns
+
+[`Voucher`](/api-reference/discounts/objects/voucher)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Voucher implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String
+  externalReference: String
+  codes(before: String, after: String, first: Int, last: Int): VoucherCodeCountableConnection
+  code: String
+  usageLimit: Int
+  used: Int!
+  startDate: DateTime!
+  endDate: DateTime
+  applyOncePerOrder: Boolean!
+  applyOncePerCustomer: Boolean!
+  singleUse: Boolean!
+  onlyForStaff: Boolean!
+  minCheckoutItemsQuantity: Int
+  categories(before: String, after: String, first: Int, last: Int): CategoryCountableConnection
+  collections(before: String, after: String, first: Int, last: Int): CollectionCountableConnection
+  products(before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  variants(before: String, after: String, first: Int, last: Int): ProductVariantCountableConnection
+  countries: [CountryDisplay!]
+  translation(languageCode: LanguageCodeEnum!): VoucherTranslation
+  discountValueType: DiscountValueTypeEnum!
+  discountValue: Float
+  currency: String
+  minSpent: Money
+  type: VoucherTypeEnum!
+  channelListings: [VoucherChannelListing!]
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the voucher.
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the voucher.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

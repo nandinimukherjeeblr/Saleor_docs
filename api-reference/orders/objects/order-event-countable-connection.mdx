@@ -1,0 +1,49 @@
+---
+title: OrderEventCountableConnection Object
+seo:
+  title: OrderEventCountableConnection Object
+  description: OrderEventCountableConnection Object - no description
+slug: api-reference/orders/objects/order-event-countable-connection
+sidebar:
+  label: OrderEventCountableConnection
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderEventCountableConnection {
+  pageInfo: PageInfo!
+  edges: [OrderEventCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[OrderEventCountableEdge!]!`](/api-reference/orders/objects/order-event-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [homepageEvents (queries)](/api-reference/deprecated/orders/queries/homepage-events)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

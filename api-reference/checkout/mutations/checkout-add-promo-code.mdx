@@ -1,0 +1,92 @@
+---
+title: checkoutAddPromoCode Mutation
+seo:
+  title: checkoutAddPromoCode Mutation
+  description: 'Mutation: checkoutAddPromoCode Mutation'
+slug: api-reference/checkout/mutations/checkout-add-promo-code
+sidebar:
+  label: checkoutAddPromoCode
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Adds a gift card or a voucher to a checkout.
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+checkoutAddPromoCode(checkoutId: ID, id: ID, promoCode: String!, token: UUID): CheckoutAddPromoCode
+```
+
+## Returns
+
+[`CheckoutAddPromoCode`](/api-reference/checkout/objects/checkout-add-promo-code)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutAddPromoCode {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### checkoutId [#checkout-id]
+
+**`checkoutId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+### promoCode [#promo-code]
+
+**`promoCode`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Gift card code or voucher code.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+Checkout token.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

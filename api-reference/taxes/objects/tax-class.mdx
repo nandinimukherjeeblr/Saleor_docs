@@ -1,0 +1,131 @@
+---
+title: TaxClass Object
+seo:
+  title: TaxClass Object
+  description: 'Object: TaxClass Object'
+slug: api-reference/taxes/objects/tax-class
+sidebar:
+  label: TaxClass
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Tax class is a named object used to define tax rates per country. Tax class can be assigned to product types, products and shipping methods to define their tax rates.
+
+
+
+```graphql
+type TaxClass implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  countries: [TaxClassCountryRate!]!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#tax-class-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#tax-class-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#tax-class-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#tax-class-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the tax class.
+### countries [#countries]
+
+**`countries`** · [`[TaxClassCountryRate!]!`](/api-reference/taxes/objects/tax-class-country-rate)
+
+Country-specific tax rates for this tax class.
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderLine (objects)](/api-reference/orders/objects/order-line)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+- [ShippingMethodType (objects)](/api-reference/shipping/objects/shipping-method-type)
+- [TaxClassCountableEdge (objects)](/api-reference/taxes/objects/tax-class-countable-edge)
+- [TaxClassCountryRate (objects)](/api-reference/taxes/objects/tax-class-country-rate)
+- [TaxClassCreate (objects)](/api-reference/taxes/objects/tax-class-create)
+- [TaxClassDelete (objects)](/api-reference/taxes/objects/tax-class-delete)
+- [TaxClassUpdate (objects)](/api-reference/taxes/objects/tax-class-update)
+- [taxClass (queries)](/api-reference/taxes/queries/tax-class)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

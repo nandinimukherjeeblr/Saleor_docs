@@ -1,0 +1,67 @@
+---
+title: Plugin Object
+seo:
+  title: Plugin Object
+  description: 'Object: Plugin Object'
+slug: api-reference/miscellaneous/objects/plugin
+sidebar:
+  label: Plugin
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Plugin.
+
+
+
+```graphql
+type Plugin {
+  id: ID!
+  name: String!
+  description: String!
+  globalConfiguration: PluginConfiguration
+  channelConfigurations: [PluginConfiguration!]!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Identifier of the plugin.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the plugin.
+### description [#description]
+
+**`description`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Description of the plugin.
+### globalConfiguration [#global-configuration]
+
+**`globalConfiguration`** · [`PluginConfiguration`](/api-reference/miscellaneous/objects/plugin-configuration)
+
+Global configuration of the plugin (not channel-specific).
+### channelConfigurations [#channel-configurations]
+
+**`channelConfigurations`** · [`[PluginConfiguration!]!`](/api-reference/miscellaneous/objects/plugin-configuration)
+
+Channel-specific plugin configuration.
+
+## Used by
+
+- [PluginCountableEdge (objects)](/api-reference/miscellaneous/objects/plugin-countable-edge)
+- [PluginUpdate (objects)](/api-reference/miscellaneous/objects/plugin-update)
+- [plugin (queries)](/api-reference/miscellaneous/queries/plugin)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

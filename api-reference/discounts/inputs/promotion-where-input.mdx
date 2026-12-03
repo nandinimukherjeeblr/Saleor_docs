@@ -1,0 +1,85 @@
+---
+title: PromotionWhereInput Input Type
+seo:
+  title: PromotionWhereInput Input Type
+  description: PromotionWhereInput Input Type - no description
+slug: api-reference/discounts/inputs/promotion-where-input
+sidebar:
+  label: PromotionWhereInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  name: StringFilterInput
+  endDate: DateTimeFilterInput
+  startDate: DateTimeFilterInput
+  isOldSale: Boolean
+  type: PromotionTypeEnumFilterInput
+  AND: [PromotionWhereInput!]
+  OR: [PromotionWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by promotion name.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTimeFilterInput`](/api-reference/miscellaneous/inputs/date-time-filter-input)
+
+Filter promotions by end date.
+### startDate [#start-date]
+
+**`startDate`** · [`DateTimeFilterInput`](/api-reference/miscellaneous/inputs/date-time-filter-input)
+
+Filter promotions by start date.
+### isOldSale [#is-old-sale]
+
+**`isOldSale`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### type [#type]
+
+**`type`** · [`PromotionTypeEnumFilterInput`](/api-reference/discounts/inputs/promotion-type-enum-filter-input)
+
+
+### AND [#and]
+
+**`AND`** · [`[PromotionWhereInput!]`](/api-reference/discounts/inputs/promotion-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[PromotionWhereInput!]`](/api-reference/discounts/inputs/promotion-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [promotions (queries)](/api-reference/discounts/queries/promotions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,49 @@
+---
+title: WebhookDryRunError Object
+seo:
+  title: WebhookDryRunError Object
+  description: WebhookDryRunError Object - no description
+slug: api-reference/webhooks/objects/webhook-dry-run-error
+sidebar:
+  label: WebhookDryRunError
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+```graphql
+type WebhookDryRunError {
+  field: String
+  message: String
+  code: WebhookDryRunErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`WebhookDryRunErrorCode!`](/api-reference/webhooks/enums/webhook-dry-run-error-code)
+
+The error code.
+
+## Used by
+
+- [WebhookDryRun (objects)](/api-reference/webhooks/objects/webhook-dry-run)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

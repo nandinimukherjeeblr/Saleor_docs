@@ -1,0 +1,59 @@
+---
+title: PreorderThreshold Object
+seo:
+  title: PreorderThreshold Object
+  description: 'Object: PreorderThreshold Object'
+slug: api-reference/products/objects/preorder-threshold
+sidebar:
+  label: PreorderThreshold
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+Represents preorder variant data for channel.
+
+DEPRECATED: Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+
+
+
+```graphql
+type PreorderThreshold {
+  quantity: Int @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  soldUnits: Int! @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+}
+```
+
+
+## Fields
+
+### quantity [#quantity]
+
+**`quantity`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Preorder threshold for product variant in this channel.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### soldUnits [#sold-units]
+
+**`soldUnits`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of sold product variant in this channel.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+
+## Used by
+
+- [ProductVariantChannelListing (objects)](/api-reference/products/objects/product-variant-channel-listing)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

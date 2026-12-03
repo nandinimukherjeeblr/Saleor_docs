@@ -1,0 +1,56 @@
+---
+title: CollectionWhereInput Input Type
+seo:
+  title: CollectionWhereInput Input Type
+  description: CollectionWhereInput Input Type - no description
+slug: api-reference/products/inputs/collection-where-input
+sidebar:
+  label: CollectionWhereInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CollectionWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  AND: [CollectionWhereInput!]
+  OR: [CollectionWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### AND [#and]
+
+**`AND`** · [`[CollectionWhereInput!]`](/api-reference/products/inputs/collection-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[CollectionWhereInput!]`](/api-reference/products/inputs/collection-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [CataloguePredicateInput (inputs)](/api-reference/discounts/inputs/catalogue-predicate-input)
+- [collections (queries)](/api-reference/products/queries/collections)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

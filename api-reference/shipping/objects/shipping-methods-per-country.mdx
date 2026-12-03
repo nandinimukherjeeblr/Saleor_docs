@@ -1,0 +1,47 @@
+---
+title: ShippingMethodsPerCountry Object
+seo:
+  title: ShippingMethodsPerCountry Object
+  description: 'Object: ShippingMethodsPerCountry Object'
+slug: api-reference/shipping/objects/shipping-methods-per-country
+sidebar:
+  label: ShippingMethodsPerCountry
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+List of shipping methods available for the country.
+
+
+
+```graphql
+type ShippingMethodsPerCountry {
+  countryCode: CountryCode!
+  shippingMethods: [ShippingMethod!]
+}
+```
+
+
+## Fields
+
+### countryCode [#country-code]
+
+**`countryCode`** · [`CountryCode!`](/api-reference/miscellaneous/enums/country-code)
+
+The country code.
+### shippingMethods [#shipping-methods]
+
+**`shippingMethods`** · [`[ShippingMethod!]`](/api-reference/shipping/objects/shipping-method)
+
+List of available shipping methods.
+
+## Used by
+
+- [Channel (objects)](/api-reference/channels/objects/channel)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

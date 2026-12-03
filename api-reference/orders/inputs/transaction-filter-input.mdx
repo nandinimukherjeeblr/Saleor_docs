@@ -1,0 +1,56 @@
+---
+title: TransactionFilterInput Input Type
+seo:
+  title: TransactionFilterInput Input Type
+  description: 'Input Type: TransactionFilterInput Input Type'
+slug: api-reference/orders/inputs/transaction-filter-input
+sidebar:
+  label: TransactionFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for transactions.
+
+
+
+```graphql
+input TransactionFilterInput {
+  paymentMethodDetails: PaymentMethodDetailsFilterInput
+  pspReference: StringFilterInput
+  metadata: MetadataFilterInput
+}
+```
+
+
+## Fields
+
+### paymentMethodDetails [#payment-method-details]
+
+**`paymentMethodDetails`** · [`PaymentMethodDetailsFilterInput`](/api-reference/miscellaneous/inputs/payment-method-details-filter-input)
+
+Filter by payment method details used to pay for the order.
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by PSP reference of transactions.
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields of transactions.
+
+## Used by
+
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

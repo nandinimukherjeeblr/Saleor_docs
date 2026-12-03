@@ -1,0 +1,112 @@
+---
+title: pages Query
+seo:
+  title: pages Query
+  description: 'Query: pages Query'
+slug: api-reference/pages/queries/pages
+sidebar:
+  label: pages
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+List of the shop's pages.
+
+
+
+```graphql
+pages(sortBy: PageSortingInput, filter: PageFilterInput, search: String, where: PageWhereInput, channel: String, before: String, after: String, first: Int, last: Int): PageCountableConnection
+```
+
+## Returns
+
+[`PageCountableConnection`](/api-reference/pages/objects/page-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PageCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`PageSortingInput`](/api-reference/pages/inputs/page-sorting-input)
+
+Sort pages.
+
+### filter [#filter]
+
+**`filter`** · [`PageFilterInput`](/api-reference/pages/inputs/page-filter-input)
+
+Filtering options for pages.
+
+:::warning[Deprecated]
++ Use `where` and `search` instead.
+:::
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search pages. Overrides filter.search input.
+
+
+
+### where [#where]
+
+**`where`** · [`PageWhereInput`](/api-reference/pages/inputs/page-where-input)
+
+Where filtering options for pages.
+
+
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

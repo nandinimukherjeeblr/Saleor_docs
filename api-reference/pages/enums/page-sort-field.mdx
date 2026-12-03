@@ -1,0 +1,96 @@
+---
+title: PageSortField Enum
+seo:
+  title: PageSortField Enum
+  description: PageSortField Enum - no description
+slug: api-reference/pages/enums/page-sort-field
+sidebar:
+  label: PageSortField
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum PageSortField {
+  TITLE
+  SLUG
+  VISIBILITY
+  CREATION_DATE @deprecated(reason: "Use `CREATED_AT` instead.")
+  PUBLICATION_DATE @deprecated(reason: "Use `PUBLISHED_AT` instead.")
+  PUBLISHED_AT
+  CREATED_AT
+  RANK
+}
+```
+
+
+## Values
+
+### TITLE [#title]
+
+`TITLE`
+
+Sort pages by title.
+
+### SLUG [#slug]
+
+`SLUG`
+
+Sort pages by slug.
+
+### VISIBILITY [#visibility]
+
+`VISIBILITY`
+
+Sort pages by visibility.
+
+### CREATION_DATE [#creation-date]
+
+`CREATION_DATE`
+
+Sort pages by creation date.
+
+:::warning[Deprecated]
+Use `CREATED_AT` instead.
+:::
+
+
+### PUBLICATION_DATE [#publication-date]
+
+`PUBLICATION_DATE`
+
+Sort pages by publication date.
+
+:::warning[Deprecated]
+Use `PUBLISHED_AT` instead.
+:::
+
+
+### PUBLISHED_AT [#published-at]
+
+`PUBLISHED_AT`
+
+Sort pages by publication date.
+
+### CREATED_AT [#created-at]
+
+`CREATED_AT`
+
+Sort pages by creation date.
+
+### RANK [#rank]
+
+`RANK`
+
+Sort pages by rank. Note: This option is available only with the `search` filter.
+
+## Used by
+
+- [PageSortingInput (inputs)](/api-reference/pages/inputs/page-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

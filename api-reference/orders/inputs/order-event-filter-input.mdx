@@ -1,0 +1,48 @@
+---
+title: OrderEventFilterInput Input Type
+seo:
+  title: OrderEventFilterInput Input Type
+  description: 'Input Type: OrderEventFilterInput Input Type'
+slug: api-reference/orders/inputs/order-event-filter-input
+sidebar:
+  label: OrderEventFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for order events data.
+
+
+
+```graphql
+input OrderEventFilterInput {
+  date: DateTimeRangeInput
+  type: OrderEventTypeEnumFilterInput
+}
+```
+
+
+## Fields
+
+### date [#date]
+
+**`date`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter order events by date.
+### type [#type]
+
+**`type`** · [`OrderEventTypeEnumFilterInput`](/api-reference/miscellaneous/inputs/order-event-type-enum-filter-input)
+
+Filter order events by type.
+
+## Used by
+
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

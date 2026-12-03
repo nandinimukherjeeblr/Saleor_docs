@@ -1,0 +1,43 @@
+---
+title: CustomerTypeSortingInput Input Type
+seo:
+  title: CustomerTypeSortingInput Input Type
+  description: CustomerTypeSortingInput Input Type - no description
+slug: api-reference/users/inputs/customer-type-sorting-input
+sidebar:
+  label: CustomerTypeSortingInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+input CustomerTypeSortingInput {
+  direction: OrderDirection!
+  field: CustomerTypeSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort customer types.
+### field [#field]
+
+**`field`** · [`CustomerTypeSortField!`](/api-reference/users/enums/customer-type-sort-field)
+
+Sort customer types by the selected field.
+
+## Used by
+
+- [customerTypes (queries)](/api-reference/users/queries/customer-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

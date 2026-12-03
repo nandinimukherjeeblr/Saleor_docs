@@ -1,0 +1,158 @@
+---
+title: AttributeCreateInput Input Type
+seo:
+  title: AttributeCreateInput Input Type
+  description: 'Input Type: AttributeCreateInput Input Type'
+slug: api-reference/attributes/inputs/attribute-create-input
+sidebar:
+  label: AttributeCreateInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-24'
+---
+
+Represents an input for create of attribute.
+
+NOTE: Deprecated fields `filterableInStorefront`, `storefrontSearchPosition` and `availableInGrid` are not supported in bulk mutations: `attributeBulkCreate`, `attributeBulkUpdate`.
+
+
+
+```graphql
+input AttributeCreateInput {
+  inputType: AttributeInputTypeEnum
+  entityType: AttributeEntityTypeEnum
+  name: String!
+  slug: String
+  type: AttributeTypeEnum!
+  unit: MeasurementUnitsEnum
+  values: [AttributeValueCreateInput!]
+  valueRequired: Boolean
+  isVariantOnly: Boolean
+  visibleInStorefront: Boolean
+  filterableInStorefront: Boolean @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  filterableInDashboard: Boolean @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.")
+  storefrontSearchPosition: Int @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  availableInGrid: Boolean @deprecated(reason: "This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.")
+  externalReference: String
+  referenceTypes: [ID!]
+}
+```
+
+
+## Fields
+
+### inputType [#input-type]
+
+**`inputType`** · [`AttributeInputTypeEnum`](/api-reference/attributes/enums/attribute-input-type-enum)
+
+The input type to use for entering attribute values in the dashboard.
+### entityType [#entity-type]
+
+**`entityType`** · [`AttributeEntityTypeEnum`](/api-reference/attributes/enums/attribute-entity-type-enum)
+
+The entity type which can be used as a reference.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of an attribute displayed in the interface.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Internal representation of an attribute name.
+### type [#type]
+
+**`type`** · [`AttributeTypeEnum!`](/api-reference/attributes/enums/attribute-type-enum)
+
+The attribute type.
+### unit [#unit]
+
+**`unit`** · [`MeasurementUnitsEnum`](/api-reference/miscellaneous/enums/measurement-units-enum)
+
+The unit of attribute values.
+### values [#values]
+
+**`values`** · [`[AttributeValueCreateInput!]`](/api-reference/attributes/inputs/attribute-value-create-input)
+
+List of attribute's values.
+### valueRequired [#value-required]
+
+**`valueRequired`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute requires values to be passed or not.
+### isVariantOnly [#is-variant-only]
+
+**`isVariantOnly`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute is for variants only.
+### visibleInStorefront [#visible-in-storefront]
+
+**`visibleInStorefront`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute should be visible or not in storefront.
+### filterableInStorefront [#filterable-in-storefront]
+
+**`filterableInStorefront`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be filtered in storefront.
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### filterableInDashboard [#filterable-in-dashboard]
+
+**`filterableInDashboard`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be filtered in dashboard.
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
+:::
+
+### storefrontSearchPosition [#storefront-search-position]
+
+**`storefrontSearchPosition`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The position of the attribute in the storefront navigation (0 by default).
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### availableInGrid [#available-in-grid]
+
+**`availableInGrid`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the attribute can be displayed in the admin product list.
+
+:::warning[Deprecated]
+This flag is not used by Saleor. Keep the logic in the storefront or use `Attribute` metadata instead.
+:::
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this attribute.
+### referenceTypes [#reference-types]
+
+**`referenceTypes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
+
+A maximum of 100 reference types can be specified.
+
+
+
+## Used by
+
+- [attributeBulkCreate (mutations)](/api-reference/attributes/mutations/attribute-bulk-create)
+- [attributeCreate (mutations)](/api-reference/attributes/mutations/attribute-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

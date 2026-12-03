@@ -1,0 +1,194 @@
+---
+title: CustomerType Object
+seo:
+  title: CustomerType Object
+  description: 'Object: CustomerType Object'
+slug: api-reference/users/objects/customer-type
+sidebar:
+  label: CustomerType
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Represents a type of customer. It allows to segment users and defines what attributes are available to users of this type.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type CustomerType implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  slug: String!
+  isDefault: Boolean!
+  attributes: [Attribute!]
+  availableAttributes(where: AttributeWhereInput, search: String, before: String, after: String, first: Int, last: Int): AttributeCountableConnection
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the customer type.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#customer-type-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#customer-type-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#customer-type-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#customer-type-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the customer type.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the customer type.
+### isDefault [#is-default]
+
+**`isDefault`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether this is the default customer type. The default customer type is assigned to every newly created user and cannot be deleted.
+### attributes [#attributes]
+
+**`attributes`** · [`[Attribute!]`](/api-reference/attributes/objects/attribute)
+
+Customer attributes assigned to this customer type. Attributes that are not visible in the storefront require one of the following permissions to be included: MANAGE_USERS, MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES.
+### availableAttributes [#available-attributes]
+
+**`availableAttributes`** · [`AttributeCountableConnection`](/api-reference/attributes/objects/attribute-countable-connection)
+
+Customer attributes that can be assigned to the customer type.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS,MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+#### where [#customer-type-available-attributes-where]
+
+**`where`** · [`AttributeWhereInput`](/api-reference/attributes/inputs/attribute-where-input)
+
+Where filtering options for attributes.
+
+#### search [#customer-type-available-attributes-search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search attributes.
+
+#### before [#customer-type-available-attributes-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#customer-type-available-attributes-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#customer-type-available-attributes-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#customer-type-available-attributes-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+## Used by
+
+- [CustomerTypeAssignAttributes (objects)](/api-reference/users/objects/customer-type-assign-attributes)
+- [CustomerTypeCountableEdge (objects)](/api-reference/users/objects/customer-type-countable-edge)
+- [CustomerTypeCreate (objects)](/api-reference/users/objects/customer-type-create)
+- [CustomerTypeCreated (objects)](/api-reference/users/objects/customer-type-created)
+- [CustomerTypeDelete (objects)](/api-reference/users/objects/customer-type-delete)
+- [CustomerTypeDeleted (objects)](/api-reference/users/objects/customer-type-deleted)
+- [CustomerTypeReorderAttributes (objects)](/api-reference/users/objects/customer-type-reorder-attributes)
+- [CustomerTypeUnassignAttributes (objects)](/api-reference/users/objects/customer-type-unassign-attributes)
+- [CustomerTypeUpdate (objects)](/api-reference/users/objects/customer-type-update)
+- [CustomerTypeUpdated (objects)](/api-reference/users/objects/customer-type-updated)
+- [User (objects)](/api-reference/users/objects/user)
+- [customerType (queries)](/api-reference/users/queries/customer-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

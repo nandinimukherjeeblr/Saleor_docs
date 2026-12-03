@@ -1,0 +1,61 @@
+---
+title: GiftCardBulkCreateInput Input Type
+seo:
+  title: GiftCardBulkCreateInput Input Type
+  description: GiftCardBulkCreateInput Input Type - no description
+slug: api-reference/gift-cards/inputs/gift-card-bulk-create-input
+sidebar:
+  label: GiftCardBulkCreateInput
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+input GiftCardBulkCreateInput {
+  count: Int!
+  balance: PriceInput!
+  tags: [String!]
+  expiryDate: Date
+  isActive: Boolean!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The number of cards to issue.
+### balance [#balance]
+
+**`balance`** · [`PriceInput!`](/api-reference/miscellaneous/inputs/price-input)
+
+Balance of the gift card.
+### tags [#tags]
+
+**`tags`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The gift card tags.
+### expiryDate [#expiry-date]
+
+**`expiryDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+The gift card expiry date.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if gift card is active.
+
+## Used by
+
+- [giftCardBulkCreate (mutations)](/api-reference/gift-cards/mutations/gift-card-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

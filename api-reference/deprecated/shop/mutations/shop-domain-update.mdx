@@ -1,0 +1,65 @@
+---
+title: shopDomainUpdate Mutation
+seo:
+  title: shopDomainUpdate Mutation
+  description: 'Mutation: shopDomainUpdate Mutation'
+slug: api-reference/deprecated/shop/mutations/shop-domain-update
+sidebar:
+  label: shopDomainUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Updates site domain of the shop. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+:::warning[Deprecated]
+Use `PUBLIC_URL` environment variable instead.
+:::
+
+
+
+
+```graphql
+shopDomainUpdate(input: SiteDomainInput): ShopDomainUpdate
+```
+
+## Returns
+
+[`ShopDomainUpdate`](/api-reference/shop/objects/shop-domain-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShopDomainUpdate {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`SiteDomainInput`](/api-reference/miscellaneous/inputs/site-domain-input)
+
+Fields required to update site.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

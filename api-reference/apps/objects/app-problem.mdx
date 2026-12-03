@@ -1,0 +1,111 @@
+---
+title: AppProblem Object
+seo:
+  title: AppProblem Object
+  description: 'Object: AppProblem Object'
+slug: api-reference/apps/objects/app-problem
+sidebar:
+  label: AppProblem
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Represents a problem associated with an app.
+
+
+
+
+
+```graphql
+type AppProblem implements Node {
+  id: ID!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  count: Int!
+  isCritical: Boolean!
+  dismissed: AppProblemDismissed
+  message: String!
+  key: String!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the app problem.
+
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the problem was created.
+
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date and time when the problem was last updated.
+
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of occurrences.
+
+
+### isCritical [#is-critical]
+
+**`isCritical`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether the problem has reached critical threshold.
+
+
+### dismissed [#dismissed]
+
+**`dismissed`** · [`AppProblemDismissed`](/api-reference/miscellaneous/objects/app-problem-dismissed)
+
+Dismissal information. Null if the problem has not been dismissed.
+
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,MANAGE_APPS" />
+
+
+### message [#message]
+
+**`message`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The problem message.
+
+
+### key [#key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Key identifying the type of problem.
+
+
+
+## Used by
+
+- [App (objects)](/api-reference/apps/objects/app)
+- [AppProblemCreate (objects)](/api-reference/apps/objects/app-problem-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

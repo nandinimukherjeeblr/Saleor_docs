@@ -1,0 +1,89 @@
+---
+title: ProductVariantDiscountedPriceUpdated Object
+seo:
+  title: ProductVariantDiscountedPriceUpdated Object
+  description: 'Object: ProductVariantDiscountedPriceUpdated Object'
+slug: api-reference/products/objects/product-variant-discounted-price-updated
+sidebar:
+  label: ProductVariantDiscountedPriceUpdated
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Event sent when product variant discounted price is recalculated.
+
+
+
+
+
+```graphql
+type ProductVariantDiscountedPriceUpdated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant: ProductVariant!
+  channel: Channel!
+  previousPrice: Money!
+  newPrice: Money!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### productVariant [#product-variant]
+
+**`productVariant`** · [`ProductVariant!`](/api-reference/products/objects/product-variant)
+
+The product variant the event relates to.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel where the price changed.
+### previousPrice [#previous-price]
+
+**`previousPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The previous discounted price.
+### newPrice [#new-price]
+
+**`newPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The new discounted price.
+
+## Used by
+
+- [productVariantDiscountedPriceUpdated (subscriptions)](/api-reference/products/subscriptions/product-variant-discounted-price-updated)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

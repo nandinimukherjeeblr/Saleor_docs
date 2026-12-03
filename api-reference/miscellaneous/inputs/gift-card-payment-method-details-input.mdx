@@ -1,0 +1,55 @@
+---
+title: GiftCardPaymentMethodDetailsInput Input Type
+seo:
+  title: GiftCardPaymentMethodDetailsInput Input Type
+  description: GiftCardPaymentMethodDetailsInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/gift-card-payment-method-details-input
+sidebar:
+  label: GiftCardPaymentMethodDetailsInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input GiftCardPaymentMethodDetailsInput {
+  name: String!
+  brand: String
+  lastChars: String
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the payment method used for the transaction. Max length is 256 characters.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### brand [#brand]
+
+**`brand`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Brand of the gift card used for the transaction. Max length is 40 characters.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### lastChars [#last-chars]
+
+**`lastChars`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Last characters of the gift card used for the transaction. Max length is 4 characters.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [PaymentMethodDetailsInput (inputs)](/api-reference/miscellaneous/inputs/payment-method-details-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

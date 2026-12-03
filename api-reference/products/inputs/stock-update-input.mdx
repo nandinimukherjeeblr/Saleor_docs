@@ -1,0 +1,43 @@
+---
+title: StockUpdateInput Input Type
+seo:
+  title: StockUpdateInput Input Type
+  description: StockUpdateInput Input Type - no description
+slug: api-reference/products/inputs/stock-update-input
+sidebar:
+  label: StockUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StockUpdateInput {
+  stock: ID!
+  quantity: Int!
+}
+```
+
+
+## Fields
+
+### stock [#stock]
+
+**`stock`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Stock.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity of items available for sell.
+
+## Used by
+
+- [ProductVariantStocksUpdateInput (inputs)](/api-reference/products/inputs/product-variant-stocks-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

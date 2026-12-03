@@ -1,0 +1,43 @@
+---
+title: PermissionGroupSortingInput Input Type
+seo:
+  title: PermissionGroupSortingInput Input Type
+  description: PermissionGroupSortingInput Input Type - no description
+slug: api-reference/users/inputs/permission-group-sorting-input
+sidebar:
+  label: PermissionGroupSortingInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PermissionGroupSortingInput {
+  direction: OrderDirection!
+  field: PermissionGroupSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort permission group.
+### field [#field]
+
+**`field`** · [`PermissionGroupSortField!`](/api-reference/users/enums/permission-group-sort-field)
+
+Sort permission group by the selected field.
+
+## Used by
+
+- [permissionGroups (queries)](/api-reference/users/queries/permission-groups)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

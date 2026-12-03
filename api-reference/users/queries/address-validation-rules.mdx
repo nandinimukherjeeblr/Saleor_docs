@@ -1,0 +1,85 @@
+---
+title: addressValidationRules Query
+seo:
+  title: addressValidationRules Query
+  description: 'Query: addressValidationRules Query'
+slug: api-reference/users/queries/address-validation-rules
+sidebar:
+  label: addressValidationRules
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Returns address validation rules.
+
+
+
+```graphql
+addressValidationRules(countryCode: CountryCode!, countryArea: String, city: String, cityArea: String): AddressValidationData
+```
+
+## Returns
+
+[`AddressValidationData`](/api-reference/users/objects/address-validation-data)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AddressValidationData {
+  countryCode: String!
+  countryName: String!
+  addressFormat: String!
+  addressLatinFormat: String!
+  allowedFields: [String!]!
+  requiredFields: [String!]!
+  upperFields: [String!]!
+  countryAreaType: String!
+  countryAreaChoices: [ChoiceValue!]!
+  cityType: String!
+  cityChoices: [ChoiceValue!]!
+  cityAreaType: String!
+  cityAreaChoices: [ChoiceValue!]!
+  postalCodeType: String!
+  postalCodeMatchers: [String!]!
+  postalCodeExamples: [String!]!
+  postalCodePrefix: String!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### countryCode [#country-code]
+
+**`countryCode`** · [`CountryCode!`](/api-reference/miscellaneous/enums/country-code)
+
+Two-letter ISO 3166-1 country code.
+
+### countryArea [#country-area]
+
+**`countryArea`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Designation of a region, province or state.
+
+### city [#city]
+
+**`city`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+City or a town name.
+
+### cityArea [#city-area]
+
+**`cityArea`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Sublocality like a district.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

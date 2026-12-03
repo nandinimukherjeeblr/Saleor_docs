@@ -1,0 +1,79 @@
+---
+title: TransactionChargeRequested Object
+seo:
+  title: TransactionChargeRequested Object
+  description: 'Object: TransactionChargeRequested Object'
+slug: api-reference/payments/objects/transaction-charge-requested
+sidebar:
+  label: TransactionChargeRequested
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Event sent when transaction charge is requested.
+
+
+
+```graphql
+type TransactionChargeRequested implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  transaction: TransactionItem
+  action: TransactionAction!
+  idempotencyKey: String!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+Look up a transaction.
+### action [#action]
+
+**`action`** · [`TransactionAction!`](/api-reference/payments/objects/transaction-action)
+
+Requested action data.
+### idempotencyKey [#idempotency-key]
+
+**`idempotencyKey`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Idempotency key assigned to this requested action. Saleor's delivery retries of this request carry the same key, so an app can use it to avoid performing the action twice. Requesting the action again is a new request and gets a new key.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

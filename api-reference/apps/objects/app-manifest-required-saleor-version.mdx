@@ -1,0 +1,43 @@
+---
+title: AppManifestRequiredSaleorVersion Object
+seo:
+  title: AppManifestRequiredSaleorVersion Object
+  description: AppManifestRequiredSaleorVersion Object - no description
+slug: api-reference/apps/objects/app-manifest-required-saleor-version
+sidebar:
+  label: AppManifestRequiredSaleorVersion
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppManifestRequiredSaleorVersion {
+  constraint: String!
+  satisfied: Boolean!
+}
+```
+
+
+## Fields
+
+### constraint [#constraint]
+
+**`constraint`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Required Saleor version as semver range.
+### satisfied [#satisfied]
+
+**`satisfied`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Informs if the Saleor version matches the required one.
+
+## Used by
+
+- [Manifest (objects)](/api-reference/apps/objects/manifest)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

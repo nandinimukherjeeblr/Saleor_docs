@@ -1,0 +1,49 @@
+---
+title: CustomerTypeCreateInput Input Type
+seo:
+  title: CustomerTypeCreateInput Input Type
+  description: CustomerTypeCreateInput Input Type - no description
+slug: api-reference/users/inputs/customer-type-create-input
+sidebar:
+  label: CustomerTypeCreateInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+input CustomerTypeCreateInput {
+  name: String
+  slug: String
+  isDefault: Boolean
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the customer type.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the customer type. If not provided, it will be generated from the name.
+### isDefault [#is-default]
+
+**`isDefault`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if the customer type should become the default one, assigned to every newly created user. Passing `true` clears the flag on the current default customer type - exactly one default customer type always exists.
+
+## Used by
+
+- [customerTypeCreate (mutations)](/api-reference/users/mutations/customer-type-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

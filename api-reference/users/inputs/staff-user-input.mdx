@@ -1,0 +1,49 @@
+---
+title: StaffUserInput Input Type
+seo:
+  title: StaffUserInput Input Type
+  description: StaffUserInput Input Type - no description
+slug: api-reference/users/inputs/staff-user-input
+sidebar:
+  label: StaffUserInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StaffUserInput {
+  status: StaffMemberStatus
+  search: String
+  ids: [ID!]
+}
+```
+
+
+## Fields
+
+### status [#status]
+
+**`status`** · [`StaffMemberStatus`](/api-reference/users/enums/staff-member-status)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [staffUsers (queries)](/api-reference/users/queries/staff-users)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

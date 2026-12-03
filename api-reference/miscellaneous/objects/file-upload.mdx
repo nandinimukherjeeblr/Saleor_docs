@@ -1,0 +1,64 @@
+---
+title: FileUpload Object
+seo:
+  title: FileUpload Object
+  description: 'Object: FileUpload Object'
+slug: api-reference/miscellaneous/objects/file-upload
+sidebar:
+  label: FileUpload
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Upload a file. This mutation must be sent as a `multipart` request. More detailed specs of the upload format can be found here: https://github.com/jaydenseric/graphql-multipart-request-spec 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_STAFF_USER" />
+
+
+
+
+
+```graphql
+type FileUpload {
+  uploadedFile: File
+  uploadErrors: [UploadError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [UploadError!]!
+}
+```
+
+
+## Fields
+
+### uploadedFile [#uploaded-file]
+
+**`uploadedFile`** · [`File`](/api-reference/miscellaneous/objects/file)
+
+
+### uploadErrors [#upload-errors]
+
+**`uploadErrors`** · [`[UploadError!]!`](/api-reference/miscellaneous/objects/upload-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[UploadError!]!`](/api-reference/miscellaneous/objects/upload-error)
+
+
+
+## Used by
+
+- [fileUpload (mutations)](/api-reference/miscellaneous/mutations/file-upload)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

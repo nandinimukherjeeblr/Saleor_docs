@@ -1,0 +1,45 @@
+---
+title: PromotionRuleTranslationInput Input Type
+seo:
+  title: PromotionRuleTranslationInput Input Type
+  description: PromotionRuleTranslationInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/promotion-rule-translation-input
+sidebar:
+  label: PromotionRuleTranslationInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PromotionRuleTranslationInput {
+  name: String
+  description: JSON
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Translated promotion description.
+
+Rich text format. For reference see https://editorjs.io/
+
+## Used by
+
+- [promotionRuleTranslate (mutations)](/api-reference/discounts/mutations/promotion-rule-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

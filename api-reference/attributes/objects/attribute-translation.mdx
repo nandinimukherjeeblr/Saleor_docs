@@ -1,0 +1,66 @@
+---
+title: AttributeTranslation Object
+seo:
+  title: AttributeTranslation Object
+  description: 'Object: AttributeTranslation Object'
+slug: api-reference/attributes/objects/attribute-translation
+sidebar:
+  label: AttributeTranslation
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents attribute translations.
+
+
+
+```graphql
+type AttributeTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String!
+  translatableContent: AttributeTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the attribute translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated attribute name.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`AttributeTranslatableContent`](/api-reference/attributes/objects/attribute-translatable-content)
+
+Represents the attribute fields to translate.
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+- [AttributeBulkTranslateResult (objects)](/api-reference/attributes/objects/attribute-bulk-translate-result)
+- [AttributeTranslatableContent (objects)](/api-reference/attributes/objects/attribute-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

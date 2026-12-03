@@ -1,0 +1,59 @@
+---
+title: OrderBulkCreate Object
+seo:
+  title: OrderBulkCreate Object
+  description: 'Object: OrderBulkCreate Object'
+slug: api-reference/orders/objects/order-bulk-create
+sidebar:
+  label: OrderBulkCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates multiple orders. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS_IMPORT" />
+
+
+
+
+
+```graphql
+type OrderBulkCreate {
+  count: Int!
+  results: [OrderBulkCreateResult!]!
+  errors: [OrderBulkCreateError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were created.
+### results [#results]
+
+**`results`** · [`[OrderBulkCreateResult!]!`](/api-reference/orders/objects/order-bulk-create-result)
+
+List of the created orders.
+### errors [#errors]
+
+**`errors`** · [`[OrderBulkCreateError!]!`](/api-reference/orders/objects/order-bulk-create-error)
+
+
+
+## Used by
+
+- [orderBulkCreate (mutations)](/api-reference/orders/mutations/order-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: attributeCreate Mutation
+seo:
+  title: attributeCreate Mutation
+  description: 'Mutation: attributeCreate Mutation'
+slug: api-reference/attributes/mutations/attribute-create
+sidebar:
+  label: attributeCreate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates an attribute.
+
+Triggers the following webhook events:
+- ATTRIBUTE_CREATED (async): An attribute was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+attributeCreate(input: AttributeCreateInput!): AttributeCreate
+```
+
+## Returns
+
+[`AttributeCreate`](/api-reference/attributes/objects/attribute-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeCreate {
+  attribute: Attribute
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AttributeCreateInput!`](/api-reference/attributes/inputs/attribute-create-input)
+
+Fields required to create an attribute.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

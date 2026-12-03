@@ -1,0 +1,43 @@
+---
+title: PluginUpdateInput Input Type
+seo:
+  title: PluginUpdateInput Input Type
+  description: PluginUpdateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/plugin-update-input
+sidebar:
+  label: PluginUpdateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PluginUpdateInput {
+  active: Boolean
+  configuration: [ConfigurationItemInput!]
+}
+```
+
+
+## Fields
+
+### active [#active]
+
+**`active`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates whether the plugin should be enabled.
+### configuration [#configuration]
+
+**`configuration`** · [`[ConfigurationItemInput!]`](/api-reference/miscellaneous/inputs/configuration-item-input)
+
+Configuration of the plugin.
+
+## Used by
+
+- [pluginUpdate (mutations)](/api-reference/miscellaneous/mutations/plugin-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

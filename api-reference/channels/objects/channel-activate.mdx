@@ -1,0 +1,75 @@
+---
+title: ChannelActivate Object
+seo:
+  title: ChannelActivate Object
+  description: 'Object: ChannelActivate Object'
+slug: api-reference/channels/objects/channel-activate
+sidebar:
+  label: ChannelActivate
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Activate a channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+Triggers the following webhook events:
+- CHANNEL_STATUS_CHANGED (async): A channel was activated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+type ChannelActivate {
+  channel: Channel
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+}
+```
+
+
+## Fields
+
+### channel [#channel]
+
+**`channel`** · [`Channel`](/api-reference/channels/objects/channel)
+
+Activated channel.
+### channelErrors [#channel-errors]
+
+**`channelErrors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+
+## Used by
+
+- [channelActivate (mutations)](/api-reference/channels/mutations/channel-activate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

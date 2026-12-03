@@ -1,0 +1,72 @@
+---
+title: CheckoutSettingsInput Input Type
+seo:
+  title: CheckoutSettingsInput Input Type
+  description: CheckoutSettingsInput Input Type - no description
+slug: api-reference/checkout/inputs/checkout-settings-input
+sidebar:
+  label: CheckoutSettingsInput
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CheckoutSettingsInput {
+  useLegacyErrorFlow: Boolean @deprecated
+  automaticallyCompleteFullyPaidCheckouts: Boolean @deprecated(reason: "Use `automatic_completion` instead.")
+  automaticCompletion: CheckoutAutoCompleteInput
+  allowLegacyGiftCardUse: Boolean
+}
+```
+
+
+## Fields
+
+### useLegacyErrorFlow [#use-legacy-error-flow]
+
+**`useLegacyErrorFlow`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Default `true`. Determines if the checkout mutations should use legacy error flow. In legacy flow, all mutations can raise an exception unrelated to the requested action - (e.g. out-of-stock exception when updating checkoutShippingAddress.) If `false`, the errors will be aggregated in `checkout.problems` field. Some of the `problems` can block the finalizing checkout process. The legacy flow will be removed in Saleor 4.0. The flow with `checkout.problems` will be the default one.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### automaticallyCompleteFullyPaidCheckouts [#automatically-complete-fully-paid-checkouts]
+
+**`automaticallyCompleteFullyPaidCheckouts`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `authorize_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount.
+
+
+
+:::warning[Deprecated]
+Use `automatic_completion` instead.
+:::
+
+### automaticCompletion [#automatic-completion]
+
+**`automaticCompletion`** · [`CheckoutAutoCompleteInput`](/api-reference/checkout/inputs/checkout-auto-complete-input)
+
+Settings for automatic completion of fully paid checkouts.
+
+
+### allowLegacyGiftCardUse [#allow-legacy-gift-card-use]
+
+**`allowLegacyGiftCardUse`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Default to `true`. Determines whether gift cards can be attached to a Checkout via `addPromoCode` mutation. Usage of this mutation with gift cards is deprecated.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [ChannelCreateInput (inputs)](/api-reference/channels/inputs/channel-create-input)
+- [ChannelUpdateInput (inputs)](/api-reference/channels/inputs/channel-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

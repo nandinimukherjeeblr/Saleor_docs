@@ -1,0 +1,111 @@
+---
+title: GiftCardFilterInput Input Type
+seo:
+  title: GiftCardFilterInput Input Type
+  description: GiftCardFilterInput Input Type - no description
+slug: api-reference/gift-cards/inputs/gift-card-filter-input
+sidebar:
+  label: GiftCardFilterInput
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-08-10'
+---
+
+```graphql
+input GiftCardFilterInput {
+  isActive: Boolean
+  metadata: [MetadataFilter!]
+  tags: [String!]
+  products: [ID!]
+  usedBy: [ID!] @deprecated
+  assignedTo: [ID!]
+  used: Boolean
+  currency: String
+  currentBalance: PriceRangeInput
+  initialBalance: PriceRangeInput
+  code: String
+  createdByEmail: String
+}
+```
+
+
+## Fields
+
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### tags [#tags]
+
+**`tags`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### products [#products]
+
+**`products`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### usedBy [#used-by]
+
+**`usedBy`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Filter by the customer who used a gift card.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### assignedTo [#assigned-to]
+
+**`assignedTo`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Filter by the customer the gift card usage is restricted to.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### used [#used]
+
+**`used`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### currency [#currency]
+
+**`currency`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### currentBalance [#current-balance]
+
+**`currentBalance`** · [`PriceRangeInput`](/api-reference/miscellaneous/inputs/price-range-input)
+
+
+### initialBalance [#initial-balance]
+
+**`initialBalance`** · [`PriceRangeInput`](/api-reference/miscellaneous/inputs/price-range-input)
+
+
+### code [#code]
+
+**`code`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### createdByEmail [#created-by-email]
+
+**`createdByEmail`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [ExportGiftCardsInput (inputs)](/api-reference/gift-cards/inputs/export-gift-cards-input)
+- [giftCards (queries)](/api-reference/gift-cards/queries/gift-cards)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

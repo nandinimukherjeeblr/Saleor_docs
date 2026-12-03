@@ -1,0 +1,77 @@
+---
+title: customerTypeReorderAttributes Mutation
+seo:
+  title: customerTypeReorderAttributes Mutation
+  description: 'Mutation: customerTypeReorderAttributes Mutation'
+slug: api-reference/users/mutations/customer-type-reorder-attributes
+sidebar:
+  label: customerTypeReorderAttributes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Reorder the attributes of a customer type.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_UPDATED (async): A customer type was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+customerTypeReorderAttributes(customerTypeId: ID!, moves: [ReorderInput!]!): CustomerTypeReorderAttributes
+```
+
+## Returns
+
+[`CustomerTypeReorderAttributes`](/api-reference/users/objects/customer-type-reorder-attributes)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerTypeReorderAttributes {
+  customerType: CustomerType
+  errors: [CustomerTypeReorderAttributesError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### customerTypeId [#customer-type-id]
+
+**`customerTypeId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a customer type.
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of attribute reordering operations.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

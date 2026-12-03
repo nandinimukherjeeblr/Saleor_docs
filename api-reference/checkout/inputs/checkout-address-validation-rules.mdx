@@ -1,0 +1,57 @@
+---
+title: CheckoutAddressValidationRules Input Type
+seo:
+  title: CheckoutAddressValidationRules Input Type
+  description: CheckoutAddressValidationRules Input Type - no description
+slug: api-reference/checkout/inputs/checkout-address-validation-rules
+sidebar:
+  label: CheckoutAddressValidationRules
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CheckoutAddressValidationRules {
+  checkRequiredFields: Boolean = true
+  checkFieldsFormat: Boolean = true
+  enableFieldsNormalization: Boolean = true
+}
+```
+
+
+## Fields
+
+### checkRequiredFields [#check-required-fields]
+
+**`checkRequiredFields`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if an error should be raised when the provided address doesn't have all the required fields. The list of required fields is dynamic and depends on the country code (use the `addressValidationRules` query to fetch them). Note: country code is mandatory for all addresses regardless of the rules provided in this input.
+
+Default: `true`.
+### checkFieldsFormat [#check-fields-format]
+
+**`checkFieldsFormat`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if an error should be raised when the provided address doesn't match the expected format. Example: using letters for postal code when the numbers are expected.
+
+Default: `true`.
+### enableFieldsNormalization [#enable-fields-normalization]
+
+**`enableFieldsNormalization`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if Saleor should apply normalization on address fields. Example: converting city field to uppercase letters.
+
+Default: `true`.
+
+## Used by
+
+- [CheckoutValidationRules (inputs)](/api-reference/checkout/inputs/checkout-validation-rules)
+- [checkoutBillingAddressUpdate (mutations)](/api-reference/checkout/mutations/checkout-billing-address-update)
+- [checkoutShippingAddressUpdate (mutations)](/api-reference/checkout/mutations/checkout-shipping-address-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

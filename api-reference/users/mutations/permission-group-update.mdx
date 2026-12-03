@@ -1,0 +1,76 @@
+---
+title: permissionGroupUpdate Mutation
+seo:
+  title: permissionGroupUpdate Mutation
+  description: 'Mutation: permissionGroupUpdate Mutation'
+slug: api-reference/users/mutations/permission-group-update
+sidebar:
+  label: permissionGroupUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Update permission group. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- PERMISSION_GROUP_UPDATED (async)
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PERMISSION_GROUP_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+permissionGroupUpdate(id: ID!, input: PermissionGroupUpdateInput!): PermissionGroupUpdate
+```
+
+## Returns
+
+[`PermissionGroupUpdate`](/api-reference/users/objects/permission-group-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PermissionGroupUpdate {
+  permissionGroupErrors: [PermissionGroupError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PermissionGroupError!]!
+  group: Group
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the group to update.
+
+### input [#input]
+
+**`input`** · [`PermissionGroupUpdateInput!`](/api-reference/users/inputs/permission-group-update-input)
+
+Input fields to create permission group.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

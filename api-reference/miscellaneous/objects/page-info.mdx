@@ -1,0 +1,96 @@
+---
+title: PageInfo Object
+seo:
+  title: PageInfo Object
+  description: 'Object: PageInfo Object'
+slug: api-reference/miscellaneous/objects/page-info
+sidebar:
+  label: PageInfo
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+The Relay compliant `PageInfo` type, containing data necessary to paginate this connection.
+
+
+
+```graphql
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+```
+
+
+## Fields
+
+### hasNextPage [#has-next-page]
+
+**`hasNextPage`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When paginating forwards, are there more items?
+### hasPreviousPage [#has-previous-page]
+
+**`hasPreviousPage`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When paginating backwards, are there more items?
+### startCursor [#start-cursor]
+
+**`startCursor`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+When paginating backwards, the cursor to continue.
+### endCursor [#end-cursor]
+
+**`endCursor`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+When paginating forwards, the cursor to continue.
+
+## Used by
+
+- [AppCountableConnection (objects)](/api-reference/apps/objects/app-countable-connection)
+- [AppExtensionCountableConnection (objects)](/api-reference/apps/objects/app-extension-countable-connection)
+- [AttributeCountableConnection (objects)](/api-reference/attributes/objects/attribute-countable-connection)
+- [AttributeValueCountableConnection (objects)](/api-reference/attributes/objects/attribute-value-countable-connection)
+- [CheckoutCountableConnection (objects)](/api-reference/checkout/objects/checkout-countable-connection)
+- [CheckoutLineCountableConnection (objects)](/api-reference/checkout/objects/checkout-line-countable-connection)
+- [PromotionCountableConnection (objects)](/api-reference/discounts/objects/promotion-countable-connection)
+- [SaleCountableConnection (objects)](/api-reference/discounts/objects/sale-countable-connection)
+- [VoucherCodeCountableConnection (objects)](/api-reference/discounts/objects/voucher-code-countable-connection)
+- [VoucherCountableConnection (objects)](/api-reference/discounts/objects/voucher-countable-connection)
+- [GiftCardCountableConnection (objects)](/api-reference/gift-cards/objects/gift-card-countable-connection)
+- [GiftCardTagCountableConnection (objects)](/api-reference/gift-cards/objects/gift-card-tag-countable-connection)
+- [MenuCountableConnection (objects)](/api-reference/menu/objects/menu-countable-connection)
+- [MenuItemCountableConnection (objects)](/api-reference/menu/objects/menu-item-countable-connection)
+- [EventDeliveryAttemptCountableConnection (objects)](/api-reference/miscellaneous/objects/event-delivery-attempt-countable-connection)
+- [EventDeliveryCountableConnection (objects)](/api-reference/miscellaneous/objects/event-delivery-countable-connection)
+- [ExportFileCountableConnection (objects)](/api-reference/miscellaneous/objects/export-file-countable-connection)
+- [PluginCountableConnection (objects)](/api-reference/miscellaneous/objects/plugin-countable-connection)
+- [TranslatableItemConnection (objects)](/api-reference/miscellaneous/objects/translatable-item-connection)
+- [OrderCountableConnection (objects)](/api-reference/orders/objects/order-countable-connection)
+- [OrderEventCountableConnection (objects)](/api-reference/orders/objects/order-event-countable-connection)
+- [PageCountableConnection (objects)](/api-reference/pages/objects/page-countable-connection)
+- [PageTypeCountableConnection (objects)](/api-reference/pages/objects/page-type-countable-connection)
+- [PaymentCountableConnection (objects)](/api-reference/payments/objects/payment-countable-connection)
+- [TransactionCountableConnection (objects)](/api-reference/payments/objects/transaction-countable-connection)
+- [CategoryCountableConnection (objects)](/api-reference/products/objects/category-countable-connection)
+- [CollectionCountableConnection (objects)](/api-reference/products/objects/collection-countable-connection)
+- [ProductCountableConnection (objects)](/api-reference/products/objects/product-countable-connection)
+- [ProductTypeCountableConnection (objects)](/api-reference/products/objects/product-type-countable-connection)
+- [ProductVariantCountableConnection (objects)](/api-reference/products/objects/product-variant-countable-connection)
+- [StockCountableConnection (objects)](/api-reference/products/objects/stock-countable-connection)
+- [WarehouseCountableConnection (objects)](/api-reference/products/objects/warehouse-countable-connection)
+- [ShippingZoneCountableConnection (objects)](/api-reference/shipping/objects/shipping-zone-countable-connection)
+- [TaxClassCountableConnection (objects)](/api-reference/taxes/objects/tax-class-countable-connection)
+- [TaxConfigurationCountableConnection (objects)](/api-reference/taxes/objects/tax-configuration-countable-connection)
+- [CustomerTypeCountableConnection (objects)](/api-reference/users/objects/customer-type-countable-connection)
+- [GroupCountableConnection (objects)](/api-reference/users/objects/group-countable-connection)
+- [UserCountableConnection (objects)](/api-reference/users/objects/user-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

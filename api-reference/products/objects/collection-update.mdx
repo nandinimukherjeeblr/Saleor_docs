@@ -1,0 +1,64 @@
+---
+title: CollectionUpdate Object
+seo:
+  title: CollectionUpdate Object
+  description: 'Object: CollectionUpdate Object'
+slug: api-reference/products/objects/collection-update
+sidebar:
+  label: CollectionUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionUpdate {
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+  collection: Collection
+}
+```
+
+
+## Fields
+
+### collectionErrors [#collection-errors]
+
+**`collectionErrors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+
+
+## Used by
+
+- [collectionUpdate (mutations)](/api-reference/products/mutations/collection-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

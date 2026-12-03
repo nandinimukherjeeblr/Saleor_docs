@@ -1,0 +1,49 @@
+---
+title: MenuItemCountableConnection Object
+seo:
+  title: MenuItemCountableConnection Object
+  description: MenuItemCountableConnection Object - no description
+slug: api-reference/menu/objects/menu-item-countable-connection
+sidebar:
+  label: MenuItemCountableConnection
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+```graphql
+type MenuItemCountableConnection {
+  pageInfo: PageInfo!
+  edges: [MenuItemCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[MenuItemCountableEdge!]!`](/api-reference/menu/objects/menu-item-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [menuItems (queries)](/api-reference/menu/queries/menu-items)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

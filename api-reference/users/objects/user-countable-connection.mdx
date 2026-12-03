@@ -1,0 +1,50 @@
+---
+title: UserCountableConnection Object
+seo:
+  title: UserCountableConnection Object
+  description: UserCountableConnection Object - no description
+slug: api-reference/users/objects/user-countable-connection
+sidebar:
+  label: UserCountableConnection
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+```graphql
+type UserCountableConnection {
+  pageInfo: PageInfo!
+  edges: [UserCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[UserCountableEdge!]!`](/api-reference/users/objects/user-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [customers (queries)](/api-reference/users/queries/customers)
+- [staffUsers (queries)](/api-reference/users/queries/staff-users)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

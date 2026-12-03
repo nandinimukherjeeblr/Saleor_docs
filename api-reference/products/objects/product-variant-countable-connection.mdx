@@ -1,0 +1,53 @@
+---
+title: ProductVariantCountableConnection Object
+seo:
+  title: ProductVariantCountableConnection Object
+  description: ProductVariantCountableConnection Object - no description
+slug: api-reference/products/objects/product-variant-countable-connection
+sidebar:
+  label: ProductVariantCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductVariantCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ProductVariantCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[ProductVariantCountableEdge!]!`](/api-reference/products/objects/product-variant-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [reportProductSales (queries)](/api-reference/deprecated/products/queries/report-product-sales)
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+- [Product (objects)](/api-reference/products/objects/product)
+- [productVariants (queries)](/api-reference/products/queries/product-variants)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

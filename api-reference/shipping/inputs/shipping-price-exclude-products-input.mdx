@@ -1,0 +1,37 @@
+---
+title: ShippingPriceExcludeProductsInput Input Type
+seo:
+  title: ShippingPriceExcludeProductsInput Input Type
+  description: ShippingPriceExcludeProductsInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-price-exclude-products-input
+sidebar:
+  label: ShippingPriceExcludeProductsInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingPriceExcludeProductsInput {
+  products: [ID!]!
+}
+```
+
+
+## Fields
+
+### products [#products]
+
+**`products`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of products which will be excluded.
+
+## Used by
+
+- [shippingPriceExcludeProducts (mutations)](/api-reference/shipping/mutations/shipping-price-exclude-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

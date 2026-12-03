@@ -1,0 +1,64 @@
+---
+title: PageDelete Object
+seo:
+  title: PageDelete Object
+  description: 'Object: PageDelete Object'
+slug: api-reference/pages/objects/page-delete
+sidebar:
+  label: PageDelete
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Deletes a page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+type PageDelete {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### page [#page]
+
+**`page`** · [`Page`](/api-reference/pages/objects/page)
+
+
+
+## Used by
+
+- [pageDelete (mutations)](/api-reference/pages/mutations/page-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

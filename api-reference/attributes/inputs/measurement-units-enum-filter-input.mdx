@@ -1,0 +1,43 @@
+---
+title: MeasurementUnitsEnumFilterInput Input Type
+seo:
+  title: MeasurementUnitsEnumFilterInput Input Type
+  description: MeasurementUnitsEnumFilterInput Input Type - no description
+slug: api-reference/attributes/inputs/measurement-units-enum-filter-input
+sidebar:
+  label: MeasurementUnitsEnumFilterInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MeasurementUnitsEnumFilterInput {
+  eq: MeasurementUnitsEnum
+  oneOf: [MeasurementUnitsEnum!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`MeasurementUnitsEnum`](/api-reference/miscellaneous/enums/measurement-units-enum)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[MeasurementUnitsEnum!]`](/api-reference/miscellaneous/enums/measurement-units-enum)
+
+The value included in.
+
+## Used by
+
+- [AttributeWhereInput (inputs)](/api-reference/attributes/inputs/attribute-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

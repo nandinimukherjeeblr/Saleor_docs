@@ -1,0 +1,72 @@
+---
+title: AttributeValueBulkDelete Object
+seo:
+  title: AttributeValueBulkDelete Object
+  description: 'Object: AttributeValueBulkDelete Object'
+slug: api-reference/attributes/objects/attribute-value-bulk-delete
+sidebar:
+  label: AttributeValueBulkDelete
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Deletes values of attributes.
+
+Requires one of the following permissions, depending on the type of each value's attribute: MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES for `PRODUCT_TYPE` attributes, MANAGE_PAGE_TYPES_AND_ATTRIBUTES for `PAGE_TYPE` attributes, MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES for `CUSTOMER_TYPE` attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_VALUE_DELETED (async): An attribute value was deleted.
+- ATTRIBUTE_UPDATED (async): An attribute was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_VALUE_DELETED, ATTRIBUTE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AttributeValueBulkDelete {
+  count: Int!
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### attributeErrors [#attribute-errors]
+
+**`attributeErrors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+## Used by
+
+- [attributeValueBulkDelete (mutations)](/api-reference/attributes/mutations/attribute-value-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,114 @@
+---
+title: checkout Query
+seo:
+  title: checkout Query
+  description: 'Query: checkout Query'
+slug: api-reference/checkout/queries/checkout
+sidebar:
+  label: checkout
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+Look up a checkout by id.
+
+
+
+<Permissions label="Requires one of the following permissions to query a checkout, if a checkout is in inactive channel" values="MANAGE_CHECKOUTS,IMPERSONATE_USER,HANDLE_PAYMENTS" />
+
+
+
+
+
+```graphql
+checkout(id: ID, token: UUID): Checkout
+```
+
+## Returns
+
+[`Checkout`](/api-reference/checkout/objects/checkout)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Checkout implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  created: DateTime!
+  updatedAt: DateTime!
+  lastChange: DateTime! @deprecated(reason: "Use `updatedAt` instead.")
+  user: User
+  channel: Channel!
+  billingAddress: Address
+  shippingAddress: Address
+  customerNote: String!
+  note: String! @deprecated(reason: "Use `customerNote` instead.")
+  discount: Money
+  discountName: String
+  translatedDiscountName: String
+  voucher: Voucher
+  voucherCode: String
+  availableShippingMethods: [ShippingMethod!]! @deprecated(reason: "Use `shippingMethods` instead.")
+  shippingMethods: [ShippingMethod!]!
+  availableCollectionPoints: [Warehouse!]!
+  availablePaymentGateways: [PaymentGateway!]! @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  email: String
+  giftCards: [GiftCard!]!
+  isShippingRequired: Boolean!
+  quantity: Int!
+  stockReservationExpires: DateTime
+  lines: [CheckoutLine!]!
+  shippingPrice: TaxedMoney!
+  delivery: Delivery
+  shippingMethod: ShippingMethod @deprecated(reason: "Use `delivery` instead.")
+  deliveryMethod: DeliveryMethod @deprecated(reason: "Use `delivery` instead.")
+  subtotalPrice: TaxedMoney!
+  taxExemption: Boolean!
+  token: UUID!
+  totalPrice: TaxedMoney!
+  totalBalance: Money!
+  languageCode: LanguageCodeEnum!
+  transactions: [TransactionItem!]
+  displayGrossPrices: Boolean!
+  authorizeStatus: CheckoutAuthorizeStatusEnum!
+  chargeStatus: CheckoutChargeStatusEnum!
+  storedPaymentMethods(amount: PositiveDecimal): [StoredPaymentMethod!]
+  problems: [CheckoutProblem!]
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+The checkout's token.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

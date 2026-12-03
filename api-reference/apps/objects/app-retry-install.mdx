@@ -1,0 +1,75 @@
+---
+title: AppRetryInstall Object
+seo:
+  title: AppRetryInstall Object
+  description: 'Object: AppRetryInstall Object'
+slug: api-reference/apps/objects/app-retry-install
+sidebar:
+  label: AppRetryInstall
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Retry failed installation of new app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_INSTALLED (async): An app was installed.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_INSTALLED], syncEvents: [])
+```
+
+
+
+```graphql
+type AppRetryInstall {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appInstallation: AppInstallation
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### appInstallation [#app-installation]
+
+**`appInstallation`** · [`AppInstallation`](/api-reference/apps/objects/app-installation)
+
+
+
+## Used by
+
+- [appRetryInstall (mutations)](/api-reference/apps/mutations/app-retry-install)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

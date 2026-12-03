@@ -1,0 +1,118 @@
+---
+title: productVariants Query
+seo:
+  title: productVariants Query
+  description: 'Query: productVariants Query'
+slug: api-reference/products/queries/product-variants
+sidebar:
+  label: productVariants
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+List of product variants. 
+
+<Permissions label="Requires one of the following permissions to include the unpublished items" values="MANAGE_ORDERS,MANAGE_DISCOUNTS,MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariants(ids: [ID!], channel: String, filter: ProductVariantFilterInput, where: ProductVariantWhereInput, search: String, sortBy: ProductVariantSortingInput, before: String, after: String, first: Int, last: Int): ProductVariantCountableConnection
+```
+
+## Returns
+
+[`ProductVariantCountableConnection`](/api-reference/products/objects/product-variant-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ProductVariantCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Filter product variants by given IDs.
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### filter [#filter]
+
+**`filter`** · [`ProductVariantFilterInput`](/api-reference/products/inputs/product-variant-filter-input)
+
+Filtering options for product variants.
+
+:::warning[Deprecated]
+Use `where` filter instead.
+:::
+
+
+### where [#where]
+
+**`where`** · [`ProductVariantWhereInput`](/api-reference/products/inputs/product-variant-where-input)
+
+Where filtering options for product variants.
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Search product variants.
+
+
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`ProductVariantSortingInput`](/api-reference/products/inputs/product-variant-sorting-input)
+
+Sort products variants.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: StockBulkResult Object
+seo:
+  title: StockBulkResult Object
+  description: StockBulkResult Object - no description
+slug: api-reference/products/objects/stock-bulk-result
+sidebar:
+  label: StockBulkResult
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type StockBulkResult {
+  stock: Stock
+  errors: [StockBulkUpdateError!]
+}
+```
+
+
+## Fields
+
+### stock [#stock]
+
+**`stock`** · [`Stock`](/api-reference/products/objects/stock)
+
+Stock data.
+### errors [#errors]
+
+**`errors`** · [`[StockBulkUpdateError!]`](/api-reference/products/objects/stock-bulk-update-error)
+
+List of errors occurred on create or update attempt.
+
+## Used by
+
+- [StockBulkUpdate (objects)](/api-reference/products/objects/stock-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

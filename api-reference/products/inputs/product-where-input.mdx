@@ -1,0 +1,185 @@
+---
+title: ProductWhereInput Input Type
+seo:
+  title: ProductWhereInput Input Type
+  description: ProductWhereInput Input Type - no description
+slug: api-reference/products/inputs/product-where-input
+sidebar:
+  label: ProductWhereInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+```graphql
+input ProductWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  name: StringFilterInput
+  slug: StringFilterInput
+  externalReference: StringFilterInput
+  productType: GlobalIDFilterInput
+  category: GlobalIDFilterInput
+  collection: GlobalIDFilterInput
+  isAvailable: Boolean
+  isPublished: Boolean
+  isVisibleInListing: Boolean
+  publishedFrom: DateTime
+  availableFrom: DateTime
+  hasCategory: Boolean
+  price: DecimalFilterInput
+  minimalPrice: DecimalFilterInput
+  attributes: [AttributeInput!]
+  stockAvailability: StockAvailability
+  stocks: ProductStockFilterInput
+  giftCard: Boolean
+  hasPreorderedVariants: Boolean @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  updatedAt: DateTimeFilterInput
+  AND: [ProductWhereInput!]
+  OR: [ProductWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by product name.
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by product slug.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by external reference.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### productType [#product-type]
+
+**`productType`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by product type.
+### category [#category]
+
+**`category`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by product category.
+### collection [#collection]
+
+**`collection`** · [`GlobalIDFilterInput`](/api-reference/miscellaneous/inputs/global-idfilter-input)
+
+Filter by collection.
+### isAvailable [#is-available]
+
+**`isAvailable`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by availability for purchase.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by public visibility.
+### isVisibleInListing [#is-visible-in-listing]
+
+**`isVisibleInListing`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by visibility on the channel.
+### publishedFrom [#published-from]
+
+**`publishedFrom`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Filter by the publication date.
+### availableFrom [#available-from]
+
+**`availableFrom`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Filter by the date of availability for purchase.
+### hasCategory [#has-category]
+
+**`hasCategory`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by product with category assigned.
+### price [#price]
+
+**`price`** · [`DecimalFilterInput`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+Filter by product variant price.
+### minimalPrice [#minimal-price]
+
+**`minimalPrice`** · [`DecimalFilterInput`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+Filter by the lowest variant price after discounts.
+### attributes [#attributes]
+
+**`attributes`** · [`[AttributeInput!]`](/api-reference/attributes/inputs/attribute-input)
+
+Filter by attributes associated with the product.
+### stockAvailability [#stock-availability]
+
+**`stockAvailability`** · [`StockAvailability`](/api-reference/products/enums/stock-availability)
+
+Filter by variants having specific stock status.
+### stocks [#stocks]
+
+**`stocks`** · [`ProductStockFilterInput`](/api-reference/products/inputs/product-stock-filter-input)
+
+Filter by stock of the product variant.
+### giftCard [#gift-card]
+
+**`giftCard`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter on whether product is a gift card or not.
+### hasPreorderedVariants [#has-preordered-variants]
+
+**`hasPreorderedVariants`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by product with preordered variants.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeFilterInput`](/api-reference/miscellaneous/inputs/date-time-filter-input)
+
+Filter by when was the most recent update.
+### AND [#and]
+
+**`AND`** · [`[ProductWhereInput!]`](/api-reference/products/inputs/product-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[ProductWhereInput!]`](/api-reference/products/inputs/product-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [CataloguePredicateInput (inputs)](/api-reference/discounts/inputs/catalogue-predicate-input)
+- [Category (objects)](/api-reference/products/objects/category)
+- [Collection (objects)](/api-reference/products/objects/collection)
+- [products (queries)](/api-reference/products/queries/products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

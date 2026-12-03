@@ -1,0 +1,79 @@
+---
+title: ShippingZoneUpdateInput Input Type
+seo:
+  title: ShippingZoneUpdateInput Input Type
+  description: ShippingZoneUpdateInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-zone-update-input
+sidebar:
+  label: ShippingZoneUpdateInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingZoneUpdateInput {
+  name: String
+  description: String
+  countries: [String!]
+  default: Boolean
+  addWarehouses: [ID!]
+  addChannels: [ID!]
+  removeWarehouses: [ID!]
+  removeChannels: [ID!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Shipping zone's name. Visible only to the staff.
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the shipping zone.
+### countries [#countries]
+
+**`countries`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of countries in this shipping zone.
+### default [#default]
+
+**`default`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Default shipping zone will be used for countries not covered by other zones.
+### addWarehouses [#add-warehouses]
+
+**`addWarehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses to assign to a shipping zone
+### addChannels [#add-channels]
+
+**`addChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels to assign to the shipping zone.
+### removeWarehouses [#remove-warehouses]
+
+**`removeWarehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses to unassign from a shipping zone
+### removeChannels [#remove-channels]
+
+**`removeChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels to unassign from the shipping zone.
+
+## Used by
+
+- [shippingZoneUpdate (mutations)](/api-reference/shipping/mutations/shipping-zone-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

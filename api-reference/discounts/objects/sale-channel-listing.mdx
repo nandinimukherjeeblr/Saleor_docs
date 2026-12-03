@@ -1,0 +1,65 @@
+---
+title: SaleChannelListing Object
+seo:
+  title: SaleChannelListing Object
+  description: 'Object: SaleChannelListing Object'
+slug: api-reference/discounts/objects/sale-channel-listing
+sidebar:
+  label: SaleChannelListing
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents sale channel listing.
+
+DEPRECATED: this type will be removed. Use `PromotionRule` type instead.
+
+
+
+```graphql
+type SaleChannelListing implements Node {
+  id: ID!
+  channel: Channel!
+  discountValue: Float!
+  currency: String!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the channel listing.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel in which the sale is available.
+### discountValue [#discount-value]
+
+**`discountValue`** · [`Float!`](/api-reference/miscellaneous/scalars/float)
+
+The value of the discount applied to the sale in the channel.
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The currency in which the discount value is specified.
+
+## Used by
+
+- [Sale (objects)](/api-reference/discounts/objects/sale)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

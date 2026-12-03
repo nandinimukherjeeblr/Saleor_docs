@@ -1,0 +1,55 @@
+---
+title: TaxClassCreateError Object
+seo:
+  title: TaxClassCreateError Object
+  description: TaxClassCreateError Object - no description
+slug: api-reference/taxes/objects/tax-class-create-error
+sidebar:
+  label: TaxClassCreateError
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxClassCreateError {
+  field: String
+  message: String
+  code: TaxClassCreateErrorCode!
+  countryCodes: [String!]!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TaxClassCreateErrorCode!`](/api-reference/taxes/enums/tax-class-create-error-code)
+
+The error code.
+### countryCodes [#country-codes]
+
+**`countryCodes`** · [`[String!]!`](/api-reference/miscellaneous/scalars/string)
+
+List of country codes for which the configuration is invalid.
+
+## Used by
+
+- [TaxClassCreate (objects)](/api-reference/taxes/objects/tax-class-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: ProductDelete Object
+seo:
+  title: ProductDelete Object
+  description: 'Object: ProductDelete Object'
+slug: api-reference/products/objects/product-delete
+sidebar:
+  label: ProductDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+## Fields
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+
+## Used by
+
+- [productDelete (mutations)](/api-reference/products/mutations/product-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

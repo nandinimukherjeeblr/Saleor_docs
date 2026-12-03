@@ -1,0 +1,64 @@
+---
+title: ShippingZoneCreate Object
+seo:
+  title: ShippingZoneCreate Object
+  description: 'Object: ShippingZoneCreate Object'
+slug: api-reference/shipping/objects/shipping-zone-create
+sidebar:
+  label: ShippingZoneCreate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Creates a new shipping zone. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingZoneCreate {
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+  shippingZone: ShippingZone
+}
+```
+
+
+## Fields
+
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ShippingZone`](/api-reference/shipping/objects/shipping-zone)
+
+
+
+## Used by
+
+- [shippingZoneCreate (mutations)](/api-reference/shipping/mutations/shipping-zone-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

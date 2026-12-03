@@ -1,0 +1,53 @@
+---
+title: checkoutCreateFromOrder Mutation
+seo:
+  title: checkoutCreateFromOrder Mutation
+  description: 'Mutation: checkoutCreateFromOrder Mutation'
+slug: api-reference/checkout/mutations/checkout-create-from-order
+sidebar:
+  label: checkoutCreateFromOrder
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Creates a new checkout from existing order.
+
+
+
+```graphql
+checkoutCreateFromOrder(id: ID!): CheckoutCreateFromOrder
+```
+
+## Returns
+
+[`CheckoutCreateFromOrder`](/api-reference/checkout/objects/checkout-create-from-order)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutCreateFromOrder {
+  unavailableVariants: [CheckoutCreateFromOrderUnavailableVariant!]
+  checkout: Checkout
+  errors: [CheckoutCreateFromOrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a order that will be used to create the checkout.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

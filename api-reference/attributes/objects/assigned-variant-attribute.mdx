@@ -1,0 +1,47 @@
+---
+title: AssignedVariantAttribute Object
+seo:
+  title: AssignedVariantAttribute Object
+  description: 'Object: AssignedVariantAttribute Object'
+slug: api-reference/attributes/objects/assigned-variant-attribute
+sidebar:
+  label: AssignedVariantAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents assigned attribute to variant with variant selection attached.
+
+
+
+```graphql
+type AssignedVariantAttribute {
+  attribute: Attribute!
+  variantSelection: Boolean!
+}
+```
+
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to variant.
+### variantSelection [#variant-selection]
+
+**`variantSelection`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines, whether assigned attribute is allowed for variant selection. Supported variant types for variant selection are: ['dropdown', 'boolean', 'swatch', 'numeric']
+
+## Used by
+
+- [ProductType (objects)](/api-reference/products/objects/product-type)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

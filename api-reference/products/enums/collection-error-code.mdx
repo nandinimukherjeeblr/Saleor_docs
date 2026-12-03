@@ -1,0 +1,91 @@
+---
+title: CollectionErrorCode Enum
+seo:
+  title: CollectionErrorCode Enum
+  description: CollectionErrorCode Enum - no description
+slug: api-reference/products/enums/collection-error-code
+sidebar:
+  label: CollectionErrorCode
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+```graphql
+enum CollectionErrorCode {
+  DUPLICATED_INPUT_ITEM
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+  REQUIRED
+  UNIQUE
+  CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT @deprecated(reason: "Products without variants can now be assigned to collections. This error will never be returned.")
+  FILE_SIZE_LIMIT_EXCEEDED
+}
+```
+
+
+## Values
+
+### DUPLICATED_INPUT_ITEM [#duplicated-input-item]
+
+`DUPLICATED_INPUT_ITEM`
+
+
+
+### GRAPHQL_ERROR [#graphql-error]
+
+`GRAPHQL_ERROR`
+
+
+
+### INVALID [#invalid]
+
+`INVALID`
+
+
+
+### NOT_FOUND [#not-found]
+
+`NOT_FOUND`
+
+
+
+### REQUIRED [#required]
+
+`REQUIRED`
+
+
+
+### UNIQUE [#unique]
+
+`UNIQUE`
+
+
+
+### CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT [#cannot-manage-product-without-variant]
+
+`CANNOT_MANAGE_PRODUCT_WITHOUT_VARIANT`
+
+
+
+:::warning[Deprecated]
+Products without variants can now be assigned to collections. This error will never be returned.
+:::
+
+
+### FILE_SIZE_LIMIT_EXCEEDED [#file-size-limit-exceeded]
+
+`FILE_SIZE_LIMIT_EXCEEDED`
+
+
+
+## Used by
+
+- [CollectionError (objects)](/api-reference/products/objects/collection-error)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

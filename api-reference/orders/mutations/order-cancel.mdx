@@ -1,0 +1,59 @@
+---
+title: orderCancel Mutation
+seo:
+  title: orderCancel Mutation
+  description: 'Mutation: orderCancel Mutation'
+slug: api-reference/orders/mutations/order-cancel
+sidebar:
+  label: orderCancel
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Cancel an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderCancel(id: ID!): OrderCancel
+```
+
+## Returns
+
+[`OrderCancel`](/api-reference/orders/objects/order-cancel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderCancel {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the order to cancel.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

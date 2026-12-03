@@ -1,0 +1,46 @@
+---
+title: _Entity Union
+seo:
+  title: _Entity Union
+  description: 'Union: _Entity Union'
+slug: api-reference/miscellaneous/unions/entity
+sidebar:
+  label: _Entity
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+_Entity union as defined by Federation spec.
+
+
+
+```graphql
+union _Entity = App | PageType | Address | User | Group | ProductVariant | Product | ProductType | ProductMedia | Category | Collection | Order
+```
+
+
+## Members
+
+- [`App`](/api-reference/apps/objects/app)
+- [`PageType`](/api-reference/pages/objects/page-type)
+- [`Address`](/api-reference/users/objects/address)
+- [`User`](/api-reference/users/objects/user)
+- [`Group`](/api-reference/users/objects/group)
+- [`ProductVariant`](/api-reference/products/objects/product-variant)
+- [`Product`](/api-reference/products/objects/product)
+- [`ProductType`](/api-reference/products/objects/product-type)
+- [`ProductMedia`](/api-reference/products/objects/product-media)
+- [`Category`](/api-reference/products/objects/category)
+- [`Collection`](/api-reference/products/objects/collection)
+- [`Order`](/api-reference/orders/objects/order)
+
+## Used by
+
+- [_entities (queries)](/api-reference/miscellaneous/queries/entities)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

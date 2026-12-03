@@ -1,0 +1,43 @@
+---
+title: CustomerTypeCountableEdge Object
+seo:
+  title: CustomerTypeCountableEdge Object
+  description: CustomerTypeCountableEdge Object - no description
+slug: api-reference/users/objects/customer-type-countable-edge
+sidebar:
+  label: CustomerTypeCountableEdge
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeCountableEdge {
+  node: CustomerType!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`CustomerType!`](/api-reference/users/objects/customer-type)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [CustomerTypeCountableConnection (objects)](/api-reference/users/objects/customer-type-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

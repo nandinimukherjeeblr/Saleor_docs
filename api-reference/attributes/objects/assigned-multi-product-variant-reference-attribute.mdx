@@ -1,0 +1,57 @@
+---
+title: AssignedMultiProductVariantReferenceAttribute Object
+seo:
+  title: AssignedMultiProductVariantReferenceAttribute Object
+  description: 'Object: AssignedMultiProductVariantReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-multi-product-variant-reference-attribute
+sidebar:
+  label: AssignedMultiProductVariantReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents multi product variant reference attribute.
+
+
+
+
+
+```graphql
+type AssignedMultiProductVariantReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value(limit: PositiveInt = 100): [ProductVariant!]!
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`[ProductVariant!]!`](/api-reference/products/objects/product-variant)
+
+List of assigned product variant references.
+
+#### limit [#assigned-multi-product-variant-reference-attribute-value-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of referenced product variants to return. Default is 100.
+
+Default: `100`.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

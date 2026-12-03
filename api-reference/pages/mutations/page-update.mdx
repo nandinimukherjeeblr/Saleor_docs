@@ -1,0 +1,65 @@
+---
+title: pageUpdate Mutation
+seo:
+  title: pageUpdate Mutation
+  description: 'Mutation: pageUpdate Mutation'
+slug: api-reference/pages/mutations/page-update
+sidebar:
+  label: pageUpdate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Updates an existing page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+pageUpdate(id: ID!, input: PageInput!): PageUpdate
+```
+
+## Returns
+
+[`PageUpdate`](/api-reference/pages/objects/page-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageUpdate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a page to update.
+
+### input [#input]
+
+**`input`** · [`PageInput!`](/api-reference/pages/inputs/page-input)
+
+Fields required to update a page.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

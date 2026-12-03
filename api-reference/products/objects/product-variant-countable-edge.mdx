@@ -1,0 +1,43 @@
+---
+title: ProductVariantCountableEdge Object
+seo:
+  title: ProductVariantCountableEdge Object
+  description: ProductVariantCountableEdge Object - no description
+slug: api-reference/products/objects/product-variant-countable-edge
+sidebar:
+  label: ProductVariantCountableEdge
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductVariantCountableEdge {
+  node: ProductVariant!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`ProductVariant!`](/api-reference/products/objects/product-variant)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [ProductVariantCountableConnection (objects)](/api-reference/products/objects/product-variant-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

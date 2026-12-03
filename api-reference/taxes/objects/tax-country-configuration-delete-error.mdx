@@ -1,0 +1,49 @@
+---
+title: TaxCountryConfigurationDeleteError Object
+seo:
+  title: TaxCountryConfigurationDeleteError Object
+  description: TaxCountryConfigurationDeleteError Object - no description
+slug: api-reference/taxes/objects/tax-country-configuration-delete-error
+sidebar:
+  label: TaxCountryConfigurationDeleteError
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxCountryConfigurationDeleteError {
+  field: String
+  message: String
+  code: TaxCountryConfigurationDeleteErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`TaxCountryConfigurationDeleteErrorCode!`](/api-reference/taxes/enums/tax-country-configuration-delete-error-code)
+
+The error code.
+
+## Used by
+
+- [TaxCountryConfigurationDelete (objects)](/api-reference/taxes/objects/tax-country-configuration-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

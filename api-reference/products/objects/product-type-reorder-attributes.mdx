@@ -1,0 +1,64 @@
+---
+title: ProductTypeReorderAttributes Object
+seo:
+  title: ProductTypeReorderAttributes Object
+  description: 'Object: ProductTypeReorderAttributes Object'
+slug: api-reference/products/objects/product-type-reorder-attributes
+sidebar:
+  label: ProductTypeReorderAttributes
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder the attributes of a product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type ProductTypeReorderAttributes {
+  productType: ProductType
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### productType [#product-type]
+
+**`productType`** · [`ProductType`](/api-reference/products/objects/product-type)
+
+Product type from which attributes are reordered.
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productTypeReorderAttributes (mutations)](/api-reference/products/mutations/product-type-reorder-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

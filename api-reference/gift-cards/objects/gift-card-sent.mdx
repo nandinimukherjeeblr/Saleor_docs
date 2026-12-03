@@ -1,0 +1,77 @@
+---
+title: GiftCardSent Object
+seo:
+  title: GiftCardSent Object
+  description: 'Object: GiftCardSent Object'
+slug: api-reference/gift-cards/objects/gift-card-sent
+sidebar:
+  label: GiftCardSent
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Event sent when gift card is e-mailed.
+
+
+
+```graphql
+type GiftCardSent implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  giftCard: GiftCard
+  channel: String
+  sentToEmail: String
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### giftCard [#gift-card]
+
+**`giftCard`** · [`GiftCard`](/api-reference/gift-cards/objects/gift-card)
+
+The gift card the event relates to.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which this gift card email was sent.
+### sentToEmail [#sent-to-email]
+
+**`sentToEmail`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+E-mail address to which gift card was sent.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

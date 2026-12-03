@@ -1,0 +1,74 @@
+---
+title: AssignedAttributeValueInput Input Type
+seo:
+  title: AssignedAttributeValueInput Input Type
+  description: AssignedAttributeValueInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/assigned-attribute-value-input
+sidebar:
+  label: AssignedAttributeValueInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AssignedAttributeValueInput {
+  slug: StringFilterInput
+  name: StringFilterInput
+  numeric: DecimalFilterInput
+  date: DateRangeInput
+  dateTime: DateTimeRangeInput
+  boolean: Boolean
+  reference: AssignedAttributeReferenceInput
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by slug assigned to AttributeValue.
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by name assigned to AttributeValue.
+### numeric [#numeric]
+
+**`numeric`** · [`DecimalFilterInput`](/api-reference/miscellaneous/inputs/decimal-filter-input)
+
+Filter by numeric value for attributes of numeric type.
+### date [#date]
+
+**`date`** · [`DateRangeInput`](/api-reference/miscellaneous/inputs/date-range-input)
+
+Filter by date value for attributes of date type.
+### dateTime [#date-time]
+
+**`dateTime`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by date time value for attributes of date time type.
+### boolean [#boolean]
+
+**`boolean`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by boolean value for attributes of boolean type.
+### reference [#reference]
+
+**`reference`** · [`AssignedAttributeReferenceInput`](/api-reference/miscellaneous/inputs/assigned-attribute-reference-input)
+
+Filter by reference attribute value.
+
+## Used by
+
+- [AttributeInput (inputs)](/api-reference/attributes/inputs/attribute-input)
+- [AssignedAttributeWhereInput (inputs)](/api-reference/miscellaneous/inputs/assigned-attribute-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

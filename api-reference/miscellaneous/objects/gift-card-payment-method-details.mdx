@@ -1,0 +1,67 @@
+---
+title: GiftCardPaymentMethodDetails Object
+seo:
+  title: GiftCardPaymentMethodDetails Object
+  description: 'Object: GiftCardPaymentMethodDetails Object'
+slug: api-reference/miscellaneous/objects/gift-card-payment-method-details
+sidebar:
+  label: GiftCardPaymentMethodDetails
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a gift card payment method used for a transaction.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type GiftCardPaymentMethodDetails implements PaymentMethodDetails {
+  name: String!
+  brand: String
+  lastChars: String
+  isSaleorGiftcard: Boolean!
+}
+```
+
+
+## Interfaces
+
+[`PaymentMethodDetails`](/api-reference/miscellaneous/interfaces/payment-method-details)
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the gift card.
+### brand [#brand]
+
+**`brand`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Brand of the gift card.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### lastChars [#last-chars]
+
+**`lastChars`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Last characters of the gift card code. Max 4 characters.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### isSaleorGiftcard [#is-saleor-giftcard]
+
+**`isSaleorGiftcard`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates whether the gift card is a built-in Saleor gift card.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

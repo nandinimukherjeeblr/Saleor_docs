@@ -1,0 +1,43 @@
+---
+title: VoucherChannelListingInput Input Type
+seo:
+  title: VoucherChannelListingInput Input Type
+  description: VoucherChannelListingInput Input Type - no description
+slug: api-reference/discounts/inputs/voucher-channel-listing-input
+sidebar:
+  label: VoucherChannelListingInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input VoucherChannelListingInput {
+  addChannels: [VoucherChannelListingAddInput!]
+  removeChannels: [ID!]
+}
+```
+
+
+## Fields
+
+### addChannels [#add-channels]
+
+**`addChannels`** · [`[VoucherChannelListingAddInput!]`](/api-reference/discounts/inputs/voucher-channel-listing-add-input)
+
+List of channels to which the voucher should be assigned.
+### removeChannels [#remove-channels]
+
+**`removeChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels from which the voucher should be unassigned.
+
+## Used by
+
+- [voucherChannelListingUpdate (mutations)](/api-reference/discounts/mutations/voucher-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

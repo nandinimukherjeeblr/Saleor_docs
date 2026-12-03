@@ -1,0 +1,63 @@
+---
+title: ShopTranslation Object
+seo:
+  title: ShopTranslation Object
+  description: 'Object: ShopTranslation Object'
+slug: api-reference/shop/objects/shop-translation
+sidebar:
+  label: ShopTranslation
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Represents shop translations.
+
+
+
+```graphql
+type ShopTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  headerText: String!
+  description: String!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the shop translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### headerText [#header-text]
+
+**`headerText`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated header text of sale.
+### description [#description]
+
+**`description`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated description of sale.
+
+## Used by
+
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,59 @@
+---
+title: SendConfirmationEmail Object
+seo:
+  title: SendConfirmationEmail Object
+  description: 'Object: SendConfirmationEmail Object'
+slug: api-reference/users/objects/send-confirmation-email
+sidebar:
+  label: SendConfirmationEmail
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Sends a notification confirmation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for account confirmation.
+- ACCOUNT_CONFIRMATION_REQUESTED (async): An account confirmation was requested. This event is always sent regardless of settings.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, ACCOUNT_CONFIRMATION_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type SendConfirmationEmail {
+  errors: [SendConfirmationEmailError!]!
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[SendConfirmationEmailError!]!`](/api-reference/users/objects/send-confirmation-email-error)
+
+
+
+## Used by
+
+- [sendConfirmationEmail (mutations)](/api-reference/users/mutations/send-confirmation-email)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

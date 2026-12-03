@@ -1,0 +1,64 @@
+---
+title: ShopSettingsTranslate Object
+seo:
+  title: ShopSettingsTranslate Object
+  description: 'Object: ShopSettingsTranslate Object'
+slug: api-reference/shop/objects/shop-settings-translate
+sidebar:
+  label: ShopSettingsTranslate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for shop settings. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type ShopSettingsTranslate {
+  shop: Shop
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+}
+```
+
+
+## Fields
+
+### shop [#shop]
+
+**`shop`** · [`Shop`](/api-reference/miscellaneous/objects/shop)
+
+Updated shop settings.
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+## Used by
+
+- [shopSettingsTranslate (mutations)](/api-reference/shop/mutations/shop-settings-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

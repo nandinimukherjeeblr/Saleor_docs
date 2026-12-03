@@ -1,0 +1,62 @@
+---
+title: stock Query
+seo:
+  title: stock Query
+  description: 'Query: stock Query'
+slug: api-reference/products/queries/stock
+sidebar:
+  label: stock
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Look up a stock by ID
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+stock(id: ID!): Stock
+```
+
+## Returns
+
+[`Stock`](/api-reference/products/objects/stock)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Stock implements Node {
+  id: ID!
+  warehouse: Warehouse!
+  productVariant: ProductVariant!
+  quantity: Int!
+  quantityAllocated: Int!
+  quantityReserved: Int!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a stock
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

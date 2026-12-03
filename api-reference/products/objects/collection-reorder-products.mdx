@@ -1,0 +1,64 @@
+---
+title: CollectionReorderProducts Object
+seo:
+  title: CollectionReorderProducts Object
+  description: 'Object: CollectionReorderProducts Object'
+slug: api-reference/products/objects/collection-reorder-products
+sidebar:
+  label: CollectionReorderProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Reorder the products of a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionReorderProducts {
+  collection: Collection
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+## Fields
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+Collection from which products are reordered.
+### collectionErrors [#collection-errors]
+
+**`collectionErrors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionError!]!`](/api-reference/products/objects/collection-error)
+
+
+
+## Used by
+
+- [collectionReorderProducts (mutations)](/api-reference/products/mutations/collection-reorder-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

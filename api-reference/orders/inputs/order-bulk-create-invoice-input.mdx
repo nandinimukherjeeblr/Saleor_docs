@@ -1,0 +1,65 @@
+---
+title: OrderBulkCreateInvoiceInput Input Type
+seo:
+  title: OrderBulkCreateInvoiceInput Input Type
+  description: OrderBulkCreateInvoiceInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-invoice-input
+sidebar:
+  label: OrderBulkCreateInvoiceInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateInvoiceInput {
+  createdAt: DateTime!
+  number: String
+  url: String
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date, when the invoice was created.
+### number [#number]
+
+**`number`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Invoice number.
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of the invoice to download.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Metadata of the invoice. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Private metadata of the invoice. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [OrderBulkCreateInput (inputs)](/api-reference/orders/inputs/order-bulk-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

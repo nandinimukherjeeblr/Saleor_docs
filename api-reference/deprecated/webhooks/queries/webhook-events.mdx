@@ -1,0 +1,56 @@
+---
+title: webhookEvents Query
+seo:
+  title: webhookEvents Query
+  description: 'Query: webhookEvents Query'
+slug: api-reference/deprecated/webhooks/queries/webhook-events
+sidebar:
+  label: webhookEvents
+search:
+  tags:
+    - API reference
+    - Webhooks
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+List of all available webhook events.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+:::warning[Deprecated]
+Use `WebhookEventTypeAsyncEnum` and `WebhookEventTypeSyncEnum` to get available event types.
+:::
+
+
+
+
+```graphql
+webhookEvents: [WebhookEvent!]
+```
+
+## Returns
+
+[`[WebhookEvent!]`](/api-reference/webhooks/objects/webhook-event)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WebhookEvent {
+  name: String!
+  eventType: WebhookEventTypeEnum!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

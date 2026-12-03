@@ -1,0 +1,78 @@
+---
+title: ProductTypeFilterInput Input Type
+seo:
+  title: ProductTypeFilterInput Input Type
+  description: ProductTypeFilterInput Input Type - no description
+slug: api-reference/products/inputs/product-type-filter-input
+sidebar:
+  label: ProductTypeFilterInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductTypeFilterInput {
+  search: String
+  configurable: ProductTypeConfigurable @deprecated(reason: "The field has no effect on the API behavior. This is a leftover from the past Simple/Configurable product distinction. Products can have multiple variants regardless of this setting.")
+  productType: ProductTypeEnum
+  metadata: [MetadataFilter!]
+  kind: ProductTypeKindEnum
+  ids: [ID!]
+  slugs: [String!]
+}
+```
+
+
+## Fields
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### configurable [#configurable]
+
+**`configurable`** · [`ProductTypeConfigurable`](/api-reference/products/enums/product-type-configurable)
+
+
+
+:::warning[Deprecated]
+The field has no effect on the API behavior. This is a leftover from the past Simple/Configurable product distinction. Products can have multiple variants regardless of this setting.
+:::
+
+### productType [#product-type]
+
+**`productType`** · [`ProductTypeEnum`](/api-reference/products/enums/product-type-enum)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### kind [#kind]
+
+**`kind`** · [`ProductTypeKindEnum`](/api-reference/products/enums/product-type-kind-enum)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### slugs [#slugs]
+
+**`slugs`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [productTypes (queries)](/api-reference/products/queries/product-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

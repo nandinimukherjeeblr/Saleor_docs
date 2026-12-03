@@ -1,0 +1,70 @@
+---
+title: customerType Query
+seo:
+  title: customerType Query
+  description: 'Query: customerType Query'
+slug: api-reference/users/queries/customer-type
+sidebar:
+  label: customerType
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Look up a customer type by ID.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP,MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES,MANAGE_USERS" />
+
+
+
+
+
+```graphql
+customerType(id: ID!): CustomerType
+```
+
+## Returns
+
+[`CustomerType`](/api-reference/users/objects/customer-type)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerType implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  slug: String!
+  isDefault: Boolean!
+  attributes: [Attribute!]
+  availableAttributes(where: AttributeWhereInput, search: String, before: String, after: String, first: Int, last: Int): AttributeCountableConnection
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the customer type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

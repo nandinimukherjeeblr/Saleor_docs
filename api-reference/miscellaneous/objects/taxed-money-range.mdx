@@ -1,0 +1,47 @@
+---
+title: TaxedMoneyRange Object
+seo:
+  title: TaxedMoneyRange Object
+  description: 'Object: TaxedMoneyRange Object'
+slug: api-reference/miscellaneous/objects/taxed-money-range
+sidebar:
+  label: TaxedMoneyRange
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents a range of monetary values.
+
+
+
+```graphql
+type TaxedMoneyRange {
+  start: TaxedMoney
+  stop: TaxedMoney
+}
+```
+
+
+## Fields
+
+### start [#start]
+
+**`start`** · [`TaxedMoney`](/api-reference/miscellaneous/objects/taxed-money)
+
+Lower bound of a price range.
+### stop [#stop]
+
+**`stop`** · [`TaxedMoney`](/api-reference/miscellaneous/objects/taxed-money)
+
+Upper bound of a price range.
+
+## Used by
+
+- [ProductPricingInfo (objects)](/api-reference/products/objects/product-pricing-info)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,50 @@
+---
+title: OrderBulkCreateError Object
+seo:
+  title: OrderBulkCreateError Object
+  description: OrderBulkCreateError Object - no description
+slug: api-reference/orders/objects/order-bulk-create-error
+sidebar:
+  label: OrderBulkCreateError
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type OrderBulkCreateError {
+  path: String
+  message: String
+  code: OrderBulkCreateErrorCode
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`OrderBulkCreateErrorCode`](/api-reference/miscellaneous/enums/order-bulk-create-error-code)
+
+The error code.
+
+## Used by
+
+- [OrderBulkCreate (objects)](/api-reference/orders/objects/order-bulk-create)
+- [OrderBulkCreateResult (objects)](/api-reference/orders/objects/order-bulk-create-result)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

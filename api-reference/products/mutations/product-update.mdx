@@ -1,0 +1,71 @@
+---
+title: productUpdate Mutation
+seo:
+  title: productUpdate Mutation
+  description: 'Mutation: productUpdate Mutation'
+slug: api-reference/products/mutations/product-update
+sidebar:
+  label: productUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates an existing product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productUpdate(externalReference: String, id: ID, input: ProductInput!): ProductUpdate
+```
+
+## Returns
+
+[`ProductUpdate`](/api-reference/products/objects/product-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a product to update.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product to update.
+
+### input [#input]
+
+**`input`** · [`ProductInput!`](/api-reference/products/inputs/product-input)
+
+Fields required to update a product.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

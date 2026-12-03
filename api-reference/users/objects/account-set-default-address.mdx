@@ -1,0 +1,75 @@
+---
+title: AccountSetDefaultAddress Object
+seo:
+  title: AccountSetDefaultAddress Object
+  description: 'Object: AccountSetDefaultAddress Object'
+slug: api-reference/users/objects/account-set-default-address
+sidebar:
+  label: AccountSetDefaultAddress
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Sets a default address for the authenticated user. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_UPDATED (async): A customer's address was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AccountSetDefaultAddress {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+An updated user instance.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [accountSetDefaultAddress (mutations)](/api-reference/users/mutations/account-set-default-address)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

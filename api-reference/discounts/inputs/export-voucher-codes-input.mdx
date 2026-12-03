@@ -1,0 +1,49 @@
+---
+title: ExportVoucherCodesInput Input Type
+seo:
+  title: ExportVoucherCodesInput Input Type
+  description: ExportVoucherCodesInput Input Type - no description
+slug: api-reference/discounts/inputs/export-voucher-codes-input
+sidebar:
+  label: ExportVoucherCodesInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExportVoucherCodesInput {
+  voucherId: ID
+  ids: [ID!]
+  fileType: FileTypesEnum!
+}
+```
+
+
+## Fields
+
+### voucherId [#voucher-id]
+
+**`voucherId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the voucher. If provided, exports all codes belonging to the voucher.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of voucher code IDs to export.
+### fileType [#file-type]
+
+**`fileType`** · [`FileTypesEnum!`](/api-reference/miscellaneous/enums/file-types-enum)
+
+Type of exported file.
+
+## Used by
+
+- [exportVoucherCodes (mutations)](/api-reference/deprecated/discounts/mutations/export-voucher-codes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

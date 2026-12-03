@@ -1,0 +1,70 @@
+---
+title: OrderLineDiscountRemove Object
+seo:
+  title: OrderLineDiscountRemove Object
+  description: 'Object: OrderLineDiscountRemove Object'
+slug: api-reference/orders/objects/order-line-discount-remove
+sidebar:
+  label: OrderLineDiscountRemove
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Remove discount applied to the order line. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderLineDiscountRemove {
+  orderLine: OrderLine
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### orderLine [#order-line]
+
+**`orderLine`** · [`OrderLine`](/api-reference/orders/objects/order-line)
+
+Order line which has removed discount.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which is related to line which has removed discount.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderLineDiscountRemove (mutations)](/api-reference/orders/mutations/order-line-discount-remove)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

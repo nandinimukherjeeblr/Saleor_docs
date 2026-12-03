@@ -1,0 +1,76 @@
+---
+title: staffUpdate Mutation
+seo:
+  title: staffUpdate Mutation
+  description: 'Mutation: staffUpdate Mutation'
+slug: api-reference/users/mutations/staff-update
+sidebar:
+  label: staffUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Updates an existing staff user. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- STAFF_UPDATED (async): A staff account was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [STAFF_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+staffUpdate(id: ID!, input: StaffUpdateInput!): StaffUpdate
+```
+
+## Returns
+
+[`StaffUpdate`](/api-reference/users/objects/staff-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StaffUpdate {
+  staffErrors: [StaffError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StaffError!]!
+  user: User
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a staff user to update.
+
+### input [#input]
+
+**`input`** · [`StaffUpdateInput!`](/api-reference/users/inputs/staff-update-input)
+
+Fields required to update a staff user.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

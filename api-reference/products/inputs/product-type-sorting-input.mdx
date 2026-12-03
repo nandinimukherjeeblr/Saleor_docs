@@ -1,0 +1,43 @@
+---
+title: ProductTypeSortingInput Input Type
+seo:
+  title: ProductTypeSortingInput Input Type
+  description: ProductTypeSortingInput Input Type - no description
+slug: api-reference/products/inputs/product-type-sorting-input
+sidebar:
+  label: ProductTypeSortingInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductTypeSortingInput {
+  direction: OrderDirection!
+  field: ProductTypeSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort product types.
+### field [#field]
+
+**`field`** · [`ProductTypeSortField!`](/api-reference/products/enums/product-type-sort-field)
+
+Sort product types by the selected field.
+
+## Used by
+
+- [productTypes (queries)](/api-reference/products/queries/product-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

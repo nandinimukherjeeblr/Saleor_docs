@@ -1,0 +1,71 @@
+---
+title: updateWarehouse Mutation
+seo:
+  title: updateWarehouse Mutation
+  description: 'Mutation: updateWarehouse Mutation'
+slug: api-reference/products/mutations/update-warehouse
+sidebar:
+  label: updateWarehouse
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates given warehouse. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+updateWarehouse(externalReference: String, id: ID, input: WarehouseUpdateInput!): WarehouseUpdate
+```
+
+## Returns
+
+[`WarehouseUpdate`](/api-reference/products/objects/warehouse-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WarehouseUpdate {
+  warehouseErrors: [WarehouseError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WarehouseError!]!
+  warehouse: Warehouse
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External reference of a warehouse.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a warehouse to update.
+
+### input [#input]
+
+**`input`** · [`WarehouseUpdateInput!`](/api-reference/products/inputs/warehouse-update-input)
+
+Fields required to update warehouse.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

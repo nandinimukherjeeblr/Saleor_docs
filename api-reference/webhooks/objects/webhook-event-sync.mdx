@@ -1,0 +1,47 @@
+---
+title: WebhookEventSync Object
+seo:
+  title: WebhookEventSync Object
+  description: 'Object: WebhookEventSync Object'
+slug: api-reference/webhooks/objects/webhook-event-sync
+sidebar:
+  label: WebhookEventSync
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Synchronous webhook event.
+
+
+
+```graphql
+type WebhookEventSync {
+  name: String!
+  eventType: WebhookEventTypeSyncEnum!
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Display name of the event.
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookEventTypeSyncEnum!`](/api-reference/webhooks/enums/webhook-event-type-sync-enum)
+
+Internal name of the event type.
+
+## Used by
+
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

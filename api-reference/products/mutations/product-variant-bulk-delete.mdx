@@ -1,0 +1,65 @@
+---
+title: productVariantBulkDelete Mutation
+seo:
+  title: productVariantBulkDelete Mutation
+  description: 'Mutation: productVariantBulkDelete Mutation'
+slug: api-reference/products/mutations/product-variant-bulk-delete
+sidebar:
+  label: productVariantBulkDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes product variants. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantBulkDelete(ids: [ID!], skus: [String!]): ProductVariantBulkDelete
+```
+
+## Returns
+
+[`ProductVariantBulkDelete`](/api-reference/products/objects/product-variant-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantBulkDelete {
+  count: Int!
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of product variant IDs to delete.
+
+### skus [#skus]
+
+**`skus`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of product variant SKUs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

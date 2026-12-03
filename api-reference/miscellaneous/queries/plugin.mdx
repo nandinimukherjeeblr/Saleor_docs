@@ -1,0 +1,61 @@
+---
+title: plugin Query
+seo:
+  title: plugin Query
+  description: 'Query: plugin Query'
+slug: api-reference/miscellaneous/queries/plugin
+sidebar:
+  label: plugin
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Look up a plugin by ID.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PLUGINS" />
+
+
+
+
+
+```graphql
+plugin(id: ID!): Plugin
+```
+
+## Returns
+
+[`Plugin`](/api-reference/miscellaneous/objects/plugin)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Plugin {
+  id: ID!
+  name: String!
+  description: String!
+  globalConfiguration: PluginConfiguration
+  channelConfigurations: [PluginConfiguration!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the plugin.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

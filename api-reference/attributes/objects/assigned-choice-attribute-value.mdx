@@ -1,0 +1,62 @@
+---
+title: AssignedChoiceAttributeValue Object
+seo:
+  title: AssignedChoiceAttributeValue Object
+  description: 'Object: AssignedChoiceAttributeValue Object'
+slug: api-reference/attributes/objects/assigned-choice-attribute-value
+sidebar:
+  label: AssignedChoiceAttributeValue
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a single choice value of the attribute.
+
+
+
+
+
+```graphql
+type AssignedChoiceAttributeValue {
+  name: String
+  slug: String
+  translation(languageCode: LanguageCodeEnum!): String
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a value displayed in the interface.
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Internal representation of a value (unique per attribute).
+### translation [#translation]
+
+**`translation`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translation of the name.
+
+#### languageCode [#assigned-choice-attribute-value-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+
+
+## Used by
+
+- [AssignedMultiChoiceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-choice-attribute)
+- [AssignedSingleChoiceAttribute (objects)](/api-reference/attributes/objects/assigned-single-choice-attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

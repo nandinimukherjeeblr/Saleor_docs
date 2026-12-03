@@ -1,0 +1,83 @@
+---
+title: paymentMethodProcessTokenization Mutation
+seo:
+  title: paymentMethodProcessTokenization Mutation
+  description: 'Mutation: paymentMethodProcessTokenization Mutation'
+slug: api-reference/payments/mutations/payment-method-process-tokenization
+sidebar:
+  label: paymentMethodProcessTokenization
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Tokenize payment method. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION (sync): The customer continues payment method tokenization.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_METHOD_PROCESS_TOKENIZATION_SESSION])
+```
+
+
+
+```graphql
+paymentMethodProcessTokenization(channel: String!, data: JSON, id: String!): PaymentMethodProcessTokenization
+```
+
+## Returns
+
+[`PaymentMethodProcessTokenization`](/api-reference/payments/objects/payment-method-process-tokenization)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentMethodProcessTokenization {
+  result: PaymentMethodTokenizationResult!
+  id: String
+  data: JSON
+  errors: [PaymentMethodProcessTokenizationError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel related to tokenization request.
+
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The data that will be passed to the payment gateway.
+
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the payment gateway app to process payment method tokenization.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

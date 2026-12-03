@@ -1,0 +1,59 @@
+---
+title: staffNotificationRecipientCreate Mutation
+seo:
+  title: staffNotificationRecipientCreate Mutation
+  description: 'Mutation: staffNotificationRecipientCreate Mutation'
+slug: api-reference/users/mutations/staff-notification-recipient-create
+sidebar:
+  label: staffNotificationRecipientCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates a new staff notification recipient. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+staffNotificationRecipientCreate(input: StaffNotificationRecipientInput!): StaffNotificationRecipientCreate
+```
+
+## Returns
+
+[`StaffNotificationRecipientCreate`](/api-reference/users/objects/staff-notification-recipient-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StaffNotificationRecipientCreate {
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+  staffNotificationRecipient: StaffNotificationRecipient
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`StaffNotificationRecipientInput!`](/api-reference/miscellaneous/inputs/staff-notification-recipient-input)
+
+Fields required to create a staff notification recipient.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

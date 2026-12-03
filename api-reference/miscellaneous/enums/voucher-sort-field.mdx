@@ -1,0 +1,97 @@
+---
+title: VoucherSortField Enum
+seo:
+  title: VoucherSortField Enum
+  description: VoucherSortField Enum - no description
+slug: api-reference/miscellaneous/enums/voucher-sort-field
+sidebar:
+  label: VoucherSortField
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum VoucherSortField {
+  CODE @deprecated
+  NAME
+  START_DATE
+  END_DATE
+  VALUE
+  TYPE
+  USAGE_LIMIT
+  MINIMUM_SPENT_AMOUNT
+}
+```
+
+
+## Values
+
+### CODE [#code]
+
+`CODE`
+
+Sort vouchers by code.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+### NAME [#name]
+
+`NAME`
+
+Sort vouchers by name.
+
+
+
+### START_DATE [#start-date]
+
+`START_DATE`
+
+Sort vouchers by start date.
+
+### END_DATE [#end-date]
+
+`END_DATE`
+
+Sort vouchers by end date.
+
+### VALUE [#value]
+
+`VALUE`
+
+Sort vouchers by value.
+
+This option requires a channel filter to work as the values can vary between channels.
+
+### TYPE [#type]
+
+`TYPE`
+
+Sort vouchers by type.
+
+### USAGE_LIMIT [#usage-limit]
+
+`USAGE_LIMIT`
+
+Sort vouchers by usage limit.
+
+### MINIMUM_SPENT_AMOUNT [#minimum-spent-amount]
+
+`MINIMUM_SPENT_AMOUNT`
+
+Sort vouchers by minimum spent amount.
+
+This option requires a channel filter to work as the values can vary between channels.
+
+## Used by
+
+- [VoucherSortingInput (inputs)](/api-reference/discounts/inputs/voucher-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

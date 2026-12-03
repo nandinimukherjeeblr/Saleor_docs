@@ -1,0 +1,64 @@
+---
+title: MenuItemTranslate Object
+seo:
+  title: MenuItemTranslate Object
+  description: 'Object: MenuItemTranslate Object'
+slug: api-reference/menu/objects/menu-item-translate
+sidebar:
+  label: MenuItemTranslate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a menu item. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type MenuItemTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  menuItem: MenuItem
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### menuItem [#menu-item]
+
+**`menuItem`** · [`MenuItem`](/api-reference/menu/objects/menu-item)
+
+
+
+## Used by
+
+- [menuItemTranslate (mutations)](/api-reference/menu/mutations/menu-item-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

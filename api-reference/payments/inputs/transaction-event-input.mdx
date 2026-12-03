@@ -1,0 +1,44 @@
+---
+title: TransactionEventInput Input Type
+seo:
+  title: TransactionEventInput Input Type
+  description: TransactionEventInput Input Type - no description
+slug: api-reference/payments/inputs/transaction-event-input
+sidebar:
+  label: TransactionEventInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TransactionEventInput {
+  pspReference: String
+  message: String
+}
+```
+
+
+## Fields
+
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+PSP Reference related to this action.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The message related to the event.
+
+## Used by
+
+- [transactionCreate (mutations)](/api-reference/payments/mutations/transaction-create)
+- [transactionUpdate (mutations)](/api-reference/payments/mutations/transaction-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

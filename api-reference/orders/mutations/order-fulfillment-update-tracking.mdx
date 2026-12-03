@@ -1,0 +1,77 @@
+---
+title: orderFulfillmentUpdateTracking Mutation
+seo:
+  title: orderFulfillmentUpdateTracking Mutation
+  description: 'Mutation: orderFulfillmentUpdateTracking Mutation'
+slug: api-reference/orders/mutations/order-fulfillment-update-tracking
+sidebar:
+  label: orderFulfillmentUpdateTracking
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates a fulfillment for an order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+Triggers the following webhook events:
+- FULFILLMENT_TRACKING_NUMBER_UPDATED (async): Fulfillment tracking number is updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [FULFILLMENT_TRACKING_NUMBER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+orderFulfillmentUpdateTracking(id: ID!, input: FulfillmentUpdateTrackingInput!): FulfillmentUpdateTracking
+```
+
+## Returns
+
+[`FulfillmentUpdateTracking`](/api-reference/orders/objects/fulfillment-update-tracking)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type FulfillmentUpdateTracking {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a fulfillment to update.
+
+### input [#input]
+
+**`input`** · [`FulfillmentUpdateTrackingInput!`](/api-reference/orders/inputs/fulfillment-update-tracking-input)
+
+Fields required to update a fulfillment.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

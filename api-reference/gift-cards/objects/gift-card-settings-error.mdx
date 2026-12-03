@@ -1,0 +1,49 @@
+---
+title: GiftCardSettingsError Object
+seo:
+  title: GiftCardSettingsError Object
+  description: GiftCardSettingsError Object - no description
+slug: api-reference/gift-cards/objects/gift-card-settings-error
+sidebar:
+  label: GiftCardSettingsError
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+type GiftCardSettingsError {
+  field: String
+  message: String
+  code: GiftCardSettingsErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`GiftCardSettingsErrorCode!`](/api-reference/gift-cards/enums/gift-card-settings-error-code)
+
+The error code.
+
+## Used by
+
+- [GiftCardSettingsUpdate (objects)](/api-reference/gift-cards/objects/gift-card-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,98 @@
+---
+title: checkoutCustomerAttach Mutation
+seo:
+  title: checkoutCustomerAttach Mutation
+  description: 'Mutation: checkoutCustomerAttach Mutation'
+slug: api-reference/checkout/mutations/checkout-customer-attach
+sidebar:
+  label: checkoutCustomerAttach
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Sets the customer as the owner of the checkout. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+checkoutCustomerAttach(checkoutId: ID, customerId: ID, id: ID, token: UUID): CheckoutCustomerAttach
+```
+
+## Returns
+
+[`CheckoutCustomerAttach`](/api-reference/checkout/objects/checkout-customer-attach)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutCustomerAttach {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### checkoutId [#checkout-id]
+
+**`checkoutId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+### customerId [#customer-id]
+
+**`customerId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of customer to attach to checkout. Requires IMPERSONATE_USER permission when customerId is different than the logged-in user.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+Checkout token.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

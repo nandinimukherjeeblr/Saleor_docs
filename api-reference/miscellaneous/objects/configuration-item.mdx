@@ -1,0 +1,65 @@
+---
+title: ConfigurationItem Object
+seo:
+  title: ConfigurationItem Object
+  description: 'Object: ConfigurationItem Object'
+slug: api-reference/miscellaneous/objects/configuration-item
+sidebar:
+  label: ConfigurationItem
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Stores information about a single configuration field.
+
+
+
+```graphql
+type ConfigurationItem {
+  name: String!
+  value: String
+  type: ConfigurationTypeFieldEnum
+  helpText: String
+  label: String
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the field.
+### value [#value]
+
+**`value`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Current value of the field.
+### type [#type]
+
+**`type`** · [`ConfigurationTypeFieldEnum`](/api-reference/miscellaneous/enums/configuration-type-field-enum)
+
+Type of the field.
+### helpText [#help-text]
+
+**`helpText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Help text for the field.
+### label [#label]
+
+**`label`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Label for the field.
+
+## Used by
+
+- [PluginConfiguration (objects)](/api-reference/miscellaneous/objects/plugin-configuration)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

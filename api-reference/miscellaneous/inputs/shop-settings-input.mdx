@@ -1,0 +1,223 @@
+---
+title: ShopSettingsInput Input Type
+seo:
+  title: ShopSettingsInput Input Type
+  description: ShopSettingsInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/shop-settings-input
+sidebar:
+  label: ShopSettingsInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+```graphql
+input ShopSettingsInput {
+  name: String
+  headerText: String
+  description: String
+  trackInventoryByDefault: Boolean
+  defaultWeightUnit: WeightUnitsEnum
+  fulfillmentAutoApprove: Boolean
+  fulfillmentAllowUnpaid: Boolean
+  defaultMailSenderName: String
+  defaultMailSenderAddress: String
+  customerSetPasswordUrl: String
+  reserveStockDurationAnonymousUser: Int
+  reserveStockDurationAuthenticatedUser: Int
+  limitQuantityPerCheckout: Int
+  enableAccountConfirmationByEmail: Boolean
+  allowLoginWithoutConfirmation: Boolean
+  allowStorefrontTraffic: Boolean
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  preserveAllAddressFields: Boolean
+  passwordLoginMode: PasswordLoginModeEnum
+  useLegacyShippingZoneStockAvailability: Boolean
+  includeTaxesInPrices: Boolean @deprecated(reason: "Use `taxConfigurationUpdate` mutation to configure this setting per channel or country.")
+  displayGrossPrices: Boolean @deprecated(reason: "Use `taxConfigurationUpdate` mutation to configure this setting per channel or country.")
+  chargeTaxesOnShipping: Boolean @deprecated(reason: "To enable taxes for a shipping method, assign a tax class to the shipping method with `shippingPriceCreate` or `shippingPriceUpdate` mutations.")
+  useLegacyUpdateWebhookEmission: Boolean @deprecated
+  accountConfirmMergeMode: AccountConfirmModeEnum
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Shop's name.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### headerText [#header-text]
+
+**`headerText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Header text.
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SEO description.
+### trackInventoryByDefault [#track-inventory-by-default]
+
+**`trackInventoryByDefault`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+This field is used as a default value for `ProductVariant.trackInventory`.
+### defaultWeightUnit [#default-weight-unit]
+
+**`defaultWeightUnit`** · [`WeightUnitsEnum`](/api-reference/miscellaneous/enums/weight-units-enum)
+
+Default weight unit.
+### fulfillmentAutoApprove [#fulfillment-auto-approve]
+
+**`fulfillmentAutoApprove`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Enable automatic approval of all new fulfillments.
+### fulfillmentAllowUnpaid [#fulfillment-allow-unpaid]
+
+**`fulfillmentAllowUnpaid`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Enable ability to approve fulfillments which are unpaid.
+### defaultMailSenderName [#default-mail-sender-name]
+
+**`defaultMailSenderName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Default email sender's name.
+### defaultMailSenderAddress [#default-mail-sender-address]
+
+**`defaultMailSenderAddress`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Default email sender's address.
+### customerSetPasswordUrl [#customer-set-password-url]
+
+**`customerSetPasswordUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of a view where customers can set their password.
+### reserveStockDurationAnonymousUser [#reserve-stock-duration-anonymous-user]
+
+**`reserveStockDurationAnonymousUser`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of minutes stock will be reserved for anonymous checkout. Enter 0 or null to disable.
+### reserveStockDurationAuthenticatedUser [#reserve-stock-duration-authenticated-user]
+
+**`reserveStockDurationAuthenticatedUser`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of minutes stock will be reserved for authenticated checkout. Enter 0 or null to disable.
+### limitQuantityPerCheckout [#limit-quantity-per-checkout]
+
+**`limitQuantityPerCheckout`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Default number of maximum line quantity in single checkout. Minimum possible value is 1, default value is 50.
+### enableAccountConfirmationByEmail [#enable-account-confirmation-by-email]
+
+**`enableAccountConfirmationByEmail`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Enable automatic account confirmation by email.
+### allowLoginWithoutConfirmation [#allow-login-without-confirmation]
+
+**`allowLoginWithoutConfirmation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Enable possibility to login without account confirmation.
+### allowStorefrontTraffic [#allow-storefront-traffic]
+
+**`allowStorefrontTraffic`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether the GraphQL API accepts storefront requests (anonymous requests and authenticated non-staff customers). When disabled, only apps and staff users may call the API directly; all other requests are rejected with an HTTP 401 and the `STOREFRONT_TRAFFIC_NOT_ALLOWED` error code.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Shop public metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Shop private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### preserveAllAddressFields [#preserve-all-address-fields]
+
+**`preserveAllAddressFields`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned.
+
+
+### passwordLoginMode [#password-login-mode]
+
+**`passwordLoginMode`** · [`PasswordLoginModeEnum`](/api-reference/authentication/enums/password-login-mode-enum)
+
+Controls whether password-based authentication is allowed.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### useLegacyShippingZoneStockAvailability [#use-legacy-shipping-zone-stock-availability]
+
+**`useLegacyShippingZoneStockAvailability`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, stock availability is filtered by shipping zones and the destination address (legacy behavior). When disabled, stock availability is determined only by the direct warehouse-channel link, ignoring shipping zones.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### includeTaxesInPrices [#include-taxes-in-prices]
+
+**`includeTaxesInPrices`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Include taxes in prices.
+
+:::warning[Deprecated]
+Use `taxConfigurationUpdate` mutation to configure this setting per channel or country.
+:::
+
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Display prices with tax in store.
+
+:::warning[Deprecated]
+Use `taxConfigurationUpdate` mutation to configure this setting per channel or country.
+:::
+
+### chargeTaxesOnShipping [#charge-taxes-on-shipping]
+
+**`chargeTaxesOnShipping`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Charge taxes on shipping.
+
+:::warning[Deprecated]
+To enable taxes for a shipping method, assign a tax class to the shipping method with `shippingPriceCreate` or `shippingPriceUpdate` mutations.
+:::
+
+### useLegacyUpdateWebhookEmission [#use-legacy-update-webhook-emission]
+
+**`useLegacyUpdateWebhookEmission`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent.
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### accountConfirmMergeMode [#account-confirm-merge-mode]
+
+**`accountConfirmMergeMode`** · [`AccountConfirmModeEnum`](/api-reference/authentication/enums/account-confirm-mode-enum)
+
+Controls the method used for merging existing orders and giftcards when password-based authentication is used. Learn more at https://docs.saleor.io/upgrade-guides/core/migrate-account-merging
+
+## Used by
+
+- [shopSettingsUpdate (mutations)](/api-reference/shop/mutations/shop-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

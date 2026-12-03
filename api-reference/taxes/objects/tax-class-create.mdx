@@ -1,0 +1,53 @@
+---
+title: TaxClassCreate Object
+seo:
+  title: TaxClassCreate Object
+  description: 'Object: TaxClassCreate Object'
+slug: api-reference/taxes/objects/tax-class-create
+sidebar:
+  label: TaxClassCreate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Creates a tax class. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxClassCreate {
+  errors: [TaxClassCreateError!]!
+  taxClass: TaxClass
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TaxClassCreateError!]!`](/api-reference/taxes/objects/tax-class-create-error)
+
+
+### taxClass [#tax-class]
+
+**`taxClass`** · [`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+
+
+## Used by
+
+- [taxClassCreate (mutations)](/api-reference/taxes/mutations/tax-class-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

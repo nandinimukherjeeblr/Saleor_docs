@@ -1,0 +1,68 @@
+---
+title: tokenCreate Mutation
+seo:
+  title: tokenCreate Mutation
+  description: 'Mutation: tokenCreate Mutation'
+slug: api-reference/authentication/mutations/token-create
+sidebar:
+  label: tokenCreate
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Create JWT token.
+
+
+
+```graphql
+tokenCreate(audience: String, email: String!, password: String!): CreateToken
+```
+
+## Returns
+
+[`CreateToken`](/api-reference/authentication/objects/create-token)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CreateToken {
+  token: String
+  refreshToken: String
+  csrfToken: String
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### audience [#audience]
+
+**`audience`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The audience that will be included to JWT tokens with prefix `custom:`.
+
+### email [#email]
+
+**`email`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Email of a user.
+
+### password [#password]
+
+**`password`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Password of a user.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,73 @@
+---
+title: customerCreate Mutation
+seo:
+  title: customerCreate Mutation
+  description: 'Mutation: customerCreate Mutation'
+slug: api-reference/users/mutations/customer-create
+sidebar:
+  label: customerCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates a new customer. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_CREATED (async): A new customer account was created.
+- CUSTOMER_METADATA_UPDATED (async): Optionally called when customer's metadata was updated.
+- NOTIFY_USER (async): A notification for setting the password.
+- ACCOUNT_SET_PASSWORD_REQUESTED (async): Setting a new password for the account is requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_CREATED, CUSTOMER_METADATA_UPDATED, NOTIFY_USER, ACCOUNT_SET_PASSWORD_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+customerCreate(input: UserCreateInput!): CustomerCreate
+```
+
+## Returns
+
+[`CustomerCreate`](/api-reference/users/objects/customer-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CustomerCreate {
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  user: User
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`UserCreateInput!`](/api-reference/users/inputs/user-create-input)
+
+Fields required to create a customer.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

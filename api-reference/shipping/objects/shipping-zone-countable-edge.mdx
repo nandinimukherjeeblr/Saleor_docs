@@ -1,0 +1,43 @@
+---
+title: ShippingZoneCountableEdge Object
+seo:
+  title: ShippingZoneCountableEdge Object
+  description: ShippingZoneCountableEdge Object - no description
+slug: api-reference/shipping/objects/shipping-zone-countable-edge
+sidebar:
+  label: ShippingZoneCountableEdge
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ShippingZoneCountableEdge {
+  node: ShippingZone!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`ShippingZone!`](/api-reference/shipping/objects/shipping-zone)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [ShippingZoneCountableConnection (objects)](/api-reference/shipping/objects/shipping-zone-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

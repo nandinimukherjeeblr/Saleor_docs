@@ -1,0 +1,53 @@
+---
+title: TaxCountryConfigurationDelete Object
+seo:
+  title: TaxCountryConfigurationDelete Object
+  description: 'Object: TaxCountryConfigurationDelete Object'
+slug: api-reference/taxes/objects/tax-country-configuration-delete
+sidebar:
+  label: TaxCountryConfigurationDelete
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Remove all tax class rates for a specific country. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxCountryConfigurationDelete {
+  taxCountryConfiguration: TaxCountryConfiguration
+  errors: [TaxCountryConfigurationDeleteError!]!
+}
+```
+
+
+## Fields
+
+### taxCountryConfiguration [#tax-country-configuration]
+
+**`taxCountryConfiguration`** · [`TaxCountryConfiguration`](/api-reference/taxes/objects/tax-country-configuration)
+
+Updated tax class rates grouped by a country.
+### errors [#errors]
+
+**`errors`** · [`[TaxCountryConfigurationDeleteError!]!`](/api-reference/taxes/objects/tax-country-configuration-delete-error)
+
+
+
+## Used by
+
+- [taxCountryConfigurationDelete (mutations)](/api-reference/taxes/mutations/tax-country-configuration-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

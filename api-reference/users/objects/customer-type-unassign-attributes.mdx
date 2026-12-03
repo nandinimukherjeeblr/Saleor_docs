@@ -1,0 +1,66 @@
+---
+title: CustomerTypeUnassignAttributes Object
+seo:
+  title: CustomerTypeUnassignAttributes Object
+  description: 'Object: CustomerTypeUnassignAttributes Object'
+slug: api-reference/users/objects/customer-type-unassign-attributes
+sidebar:
+  label: CustomerTypeUnassignAttributes
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+Unassign attributes from a given customer type. Values already assigned to users are kept in the database, but are hidden until the attribute is assigned to the user's customer type again.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_TYPE_UPDATED (async): A customer type was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_TYPE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerTypeUnassignAttributes {
+  customerType: CustomerType
+  errors: [CustomerTypeUnassignAttributesError!]!
+}
+```
+
+
+## Fields
+
+### customerType [#customer-type]
+
+**`customerType`** · [`CustomerType`](/api-reference/users/objects/customer-type)
+
+The updated customer type.
+### errors [#errors]
+
+**`errors`** · [`[CustomerTypeUnassignAttributesError!]!`](/api-reference/users/objects/customer-type-unassign-attributes-error)
+
+
+
+## Used by
+
+- [customerTypeUnassignAttributes (mutations)](/api-reference/users/mutations/customer-type-unassign-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

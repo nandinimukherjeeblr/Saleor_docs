@@ -1,0 +1,54 @@
+---
+title: TaxClassCountryRate Object
+seo:
+  title: TaxClassCountryRate Object
+  description: 'Object: TaxClassCountryRate Object'
+slug: api-reference/taxes/objects/tax-class-country-rate
+sidebar:
+  label: TaxClassCountryRate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Tax rate for a country. When tax class is null, it represents the default tax rate for that country; otherwise it's a country tax rate specific to the given tax class.
+
+
+
+```graphql
+type TaxClassCountryRate {
+  country: CountryDisplay!
+  rate: Float!
+  taxClass: TaxClass
+}
+```
+
+
+## Fields
+
+### country [#country]
+
+**`country`** · [`CountryDisplay!`](/api-reference/miscellaneous/objects/country-display)
+
+Country in which this tax rate applies.
+### rate [#rate]
+
+**`rate`** · [`Float!`](/api-reference/miscellaneous/scalars/float)
+
+Tax rate value.
+### taxClass [#tax-class]
+
+**`taxClass`** · [`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+Related tax class.
+
+## Used by
+
+- [TaxClass (objects)](/api-reference/taxes/objects/tax-class)
+- [TaxCountryConfiguration (objects)](/api-reference/taxes/objects/tax-country-configuration)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

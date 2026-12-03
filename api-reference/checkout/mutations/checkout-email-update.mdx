@@ -1,0 +1,92 @@
+---
+title: checkoutEmailUpdate Mutation
+seo:
+  title: checkoutEmailUpdate Mutation
+  description: 'Mutation: checkoutEmailUpdate Mutation'
+slug: api-reference/checkout/mutations/checkout-email-update
+sidebar:
+  label: checkoutEmailUpdate
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Updates email address in the existing checkout object.
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+checkoutEmailUpdate(checkoutId: ID, email: String!, id: ID, token: UUID): CheckoutEmailUpdate
+```
+
+## Returns
+
+[`CheckoutEmailUpdate`](/api-reference/checkout/objects/checkout-email-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CheckoutEmailUpdate {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### checkoutId [#checkout-id]
+
+**`checkoutId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+### email [#email]
+
+**`email`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+email.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The checkout's ID.
+
+### token [#token]
+
+**`token`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+Checkout token.
+
+:::warning[Deprecated]
+Use `id` instead.
+:::
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: EventDeliveryFilterInput Input Type
+seo:
+  title: EventDeliveryFilterInput Input Type
+  description: EventDeliveryFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/event-delivery-filter-input
+sidebar:
+  label: EventDeliveryFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input EventDeliveryFilterInput {
+  status: EventDeliveryStatusEnum
+  eventType: WebhookEventTypeEnum
+}
+```
+
+
+## Fields
+
+### status [#status]
+
+**`status`** · [`EventDeliveryStatusEnum`](/api-reference/webhooks/enums/event-delivery-status-enum)
+
+
+### eventType [#event-type]
+
+**`eventType`** · [`WebhookEventTypeEnum`](/api-reference/webhooks/enums/webhook-event-type-enum)
+
+
+
+## Used by
+
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

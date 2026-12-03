@@ -1,0 +1,43 @@
+---
+title: ProductAttributeAssignmentUpdateInput Input Type
+seo:
+  title: ProductAttributeAssignmentUpdateInput Input Type
+  description: ProductAttributeAssignmentUpdateInput Input Type - no description
+slug: api-reference/products/inputs/product-attribute-assignment-update-input
+sidebar:
+  label: ProductAttributeAssignmentUpdateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductAttributeAssignmentUpdateInput {
+  id: ID!
+  variantSelection: Boolean!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the attribute to assign.
+### variantSelection [#variant-selection]
+
+**`variantSelection`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Whether attribute is allowed in variant selection. Allowed types are: ['dropdown', 'boolean', 'swatch', 'numeric'].
+
+## Used by
+
+- [productAttributeAssignmentUpdate (mutations)](/api-reference/products/mutations/product-attribute-assignment-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

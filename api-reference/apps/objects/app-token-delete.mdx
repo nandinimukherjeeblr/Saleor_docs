@@ -1,0 +1,64 @@
+---
+title: AppTokenDelete Object
+seo:
+  title: AppTokenDelete Object
+  description: 'Object: AppTokenDelete Object'
+slug: api-reference/apps/objects/app-token-delete
+sidebar:
+  label: AppTokenDelete
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Deletes an authentication token assigned to app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+
+
+```graphql
+type AppTokenDelete {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appToken: AppToken
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### appToken [#app-token]
+
+**`appToken`** · [`AppToken`](/api-reference/apps/objects/app-token)
+
+
+
+## Used by
+
+- [appTokenDelete (mutations)](/api-reference/apps/mutations/app-token-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

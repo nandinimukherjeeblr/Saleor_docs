@@ -1,0 +1,43 @@
+---
+title: MenuItemSortingInput Input Type
+seo:
+  title: MenuItemSortingInput Input Type
+  description: MenuItemSortingInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-item-sorting-input
+sidebar:
+  label: MenuItemSortingInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuItemSortingInput {
+  direction: OrderDirection!
+  field: MenuItemsSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort menu items.
+### field [#field]
+
+**`field`** · [`MenuItemsSortField!`](/api-reference/miscellaneous/enums/menu-items-sort-field)
+
+Sort menu items by the selected field.
+
+## Used by
+
+- [menuItems (queries)](/api-reference/menu/queries/menu-items)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

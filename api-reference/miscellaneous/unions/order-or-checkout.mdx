@@ -1,0 +1,34 @@
+---
+title: OrderOrCheckout Union
+seo:
+  title: OrderOrCheckout Union
+  description: OrderOrCheckout Union - no description
+slug: api-reference/miscellaneous/unions/order-or-checkout
+sidebar:
+  label: OrderOrCheckout
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+union OrderOrCheckout = Checkout | Order
+```
+
+
+## Members
+
+- [`Checkout`](/api-reference/checkout/objects/checkout)
+- [`Order`](/api-reference/orders/objects/order)
+
+## Used by
+
+- [PaymentGatewayInitializeSession (objects)](/api-reference/payments/objects/payment-gateway-initialize-session)
+- [TransactionInitializeSession (objects)](/api-reference/payments/objects/transaction-initialize-session)
+- [TransactionProcessSession (objects)](/api-reference/payments/objects/transaction-process-session)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

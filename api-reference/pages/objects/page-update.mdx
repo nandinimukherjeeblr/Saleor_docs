@@ -1,0 +1,64 @@
+---
+title: PageUpdate Object
+seo:
+  title: PageUpdate Object
+  description: 'Object: PageUpdate Object'
+slug: api-reference/pages/objects/page-update
+sidebar:
+  label: PageUpdate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Updates an existing page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+type PageUpdate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### page [#page]
+
+**`page`** · [`Page`](/api-reference/pages/objects/page)
+
+
+
+## Used by
+
+- [pageUpdate (mutations)](/api-reference/pages/mutations/page-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

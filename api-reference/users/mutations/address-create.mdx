@@ -1,0 +1,77 @@
+---
+title: addressCreate Mutation
+seo:
+  title: addressCreate Mutation
+  description: 'Mutation: addressCreate Mutation'
+slug: api-reference/users/mutations/address-create
+sidebar:
+  label: addressCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates user address. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- ADDRESS_CREATED (async): A new address was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ADDRESS_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+addressCreate(input: AddressInput!, userId: ID!): AddressCreate
+```
+
+## Returns
+
+[`AddressCreate`](/api-reference/users/objects/address-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AddressCreate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AddressInput!`](/api-reference/miscellaneous/inputs/address-input)
+
+Fields required to create address.
+
+### userId [#user-id]
+
+**`userId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a user to create address for.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

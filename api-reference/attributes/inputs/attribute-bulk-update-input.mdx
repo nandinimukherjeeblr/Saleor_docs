@@ -1,0 +1,49 @@
+---
+title: AttributeBulkUpdateInput Input Type
+seo:
+  title: AttributeBulkUpdateInput Input Type
+  description: AttributeBulkUpdateInput Input Type - no description
+slug: api-reference/attributes/inputs/attribute-bulk-update-input
+sidebar:
+  label: AttributeBulkUpdateInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input AttributeBulkUpdateInput {
+  id: ID
+  externalReference: String
+  fields: AttributeUpdateInput!
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of an attribute to update.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this attribute.
+### fields [#fields]
+
+**`fields`** · [`AttributeUpdateInput!`](/api-reference/attributes/inputs/attribute-update-input)
+
+Fields to update.
+
+## Used by
+
+- [attributeBulkUpdate (mutations)](/api-reference/attributes/mutations/attribute-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

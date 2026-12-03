@@ -1,0 +1,70 @@
+---
+title: ProductMediaCreate Object
+seo:
+  title: ProductMediaCreate Object
+  description: 'Object: ProductMediaCreate Object'
+slug: api-reference/products/objects/product-media-create
+sidebar:
+  label: ProductMediaCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Create a media object (image or video URL) associated with product. For image, this mutation must be sent as a `multipart` request. More detailed specs of the upload format can be found here: https://github.com/jaydenseric/graphql-multipart-request-spec 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductMediaCreate {
+  product: Product
+  media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+### media [#media]
+
+**`media`** · [`ProductMedia`](/api-reference/products/objects/product-media)
+
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productMediaCreate (mutations)](/api-reference/products/mutations/product-media-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

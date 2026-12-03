@@ -1,0 +1,43 @@
+---
+title: OrderSettingsUpdateInput Input Type
+seo:
+  title: OrderSettingsUpdateInput Input Type
+  description: OrderSettingsUpdateInput Input Type - no description
+slug: api-reference/orders/inputs/order-settings-update-input
+sidebar:
+  label: OrderSettingsUpdateInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderSettingsUpdateInput {
+  automaticallyConfirmAllNewOrders: Boolean
+  automaticallyFulfillNonShippableGiftCard: Boolean
+}
+```
+
+
+## Fields
+
+### automaticallyConfirmAllNewOrders [#automatically-confirm-all-new-orders]
+
+**`automaticallyConfirmAllNewOrders`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+When disabled, all new orders from checkout will be marked as unconfirmed. When enabled orders from checkout will become unfulfilled immediately. By default set to True
+### automaticallyFulfillNonShippableGiftCard [#automatically-fulfill-non-shippable-gift-card]
+
+**`automaticallyFulfillNonShippableGiftCard`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, all non-shippable gift card orders will be fulfilled automatically. By default set to True.
+
+## Used by
+
+- [orderSettingsUpdate (mutations)](/api-reference/deprecated/orders/mutations/order-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

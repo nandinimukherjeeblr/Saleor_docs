@@ -1,0 +1,203 @@
+---
+title: Promotion Object
+seo:
+  title: Promotion Object
+  description: 'Object: Promotion Object'
+slug: api-reference/discounts/objects/promotion
+sidebar:
+  label: Promotion
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents the promotion that allow creating discounts based on given conditions, and is visible to all the customers.
+
+
+
+```graphql
+type Promotion implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  name: String!
+  externalReference: String
+  type: PromotionTypeEnum
+  description: JSON
+  startDate: DateTime!
+  endDate: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  rules: [PromotionRule!]
+  translation(languageCode: LanguageCodeEnum!): PromotionTranslation
+  events: [PromotionEvent!]
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#promotion-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#promotion-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#promotion-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#promotion-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the promotion.
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of this promotion.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### type [#type]
+
+**`type`** · [`PromotionTypeEnum`](/api-reference/discounts/enums/promotion-type-enum)
+
+The type of the promotion. Implicate if the discount is applied on catalogue or order level.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### description [#description]
+
+**`description`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Description of the promotion.
+### startDate [#start-date]
+
+**`startDate`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Start date of the promotion.
+### endDate [#end-date]
+
+**`endDate`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+End date of the promotion.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date time of promotion creation.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date time of last update of promotion.
+### rules [#rules]
+
+**`rules`** · [`[PromotionRule!]`](/api-reference/discounts/objects/promotion-rule)
+
+The list of promotion rules.
+### translation [#translation]
+
+**`translation`** · [`PromotionTranslation`](/api-reference/discounts/objects/promotion-translation)
+
+Returns translated promotion fields for the given language code.
+
+#### languageCode [#promotion-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for promotion.
+### events [#events]
+
+**`events`** · [`[PromotionEvent!]`](/api-reference/miscellaneous/unions/promotion-event)
+
+The list of events associated with the promotion.
+
+## Used by
+
+- [PromotionCountableEdge (objects)](/api-reference/discounts/objects/promotion-countable-edge)
+- [PromotionCreate (objects)](/api-reference/discounts/objects/promotion-create)
+- [PromotionCreated (objects)](/api-reference/discounts/objects/promotion-created)
+- [PromotionDelete (objects)](/api-reference/discounts/objects/promotion-delete)
+- [PromotionDeleted (objects)](/api-reference/discounts/objects/promotion-deleted)
+- [PromotionEnded (objects)](/api-reference/discounts/objects/promotion-ended)
+- [PromotionRule (objects)](/api-reference/discounts/objects/promotion-rule)
+- [PromotionStarted (objects)](/api-reference/discounts/objects/promotion-started)
+- [PromotionTranslate (objects)](/api-reference/discounts/objects/promotion-translate)
+- [PromotionUpdate (objects)](/api-reference/discounts/objects/promotion-update)
+- [PromotionUpdated (objects)](/api-reference/discounts/objects/promotion-updated)
+- [promotion (queries)](/api-reference/discounts/queries/promotion)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

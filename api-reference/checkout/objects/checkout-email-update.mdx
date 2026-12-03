@@ -1,0 +1,69 @@
+---
+title: CheckoutEmailUpdate Object
+seo:
+  title: CheckoutEmailUpdate Object
+  description: 'Object: CheckoutEmailUpdate Object'
+slug: api-reference/checkout/objects/checkout-email-update
+sidebar:
+  label: CheckoutEmailUpdate
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Updates email address in the existing checkout object.
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CheckoutEmailUpdate {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+## Fields
+
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+An updated checkout.
+### checkoutErrors [#checkout-errors]
+
+**`checkoutErrors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+## Used by
+
+- [checkoutEmailUpdate (mutations)](/api-reference/checkout/mutations/checkout-email-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

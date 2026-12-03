@@ -1,0 +1,67 @@
+---
+title: ShippingZoneCreateInput Input Type
+seo:
+  title: ShippingZoneCreateInput Input Type
+  description: ShippingZoneCreateInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-zone-create-input
+sidebar:
+  label: ShippingZoneCreateInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingZoneCreateInput {
+  name: String
+  description: String
+  countries: [String!]
+  default: Boolean
+  addWarehouses: [ID!]
+  addChannels: [ID!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Shipping zone's name. Visible only to the staff.
+### description [#description]
+
+**`description`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the shipping zone.
+### countries [#countries]
+
+**`countries`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of countries in this shipping zone.
+### default [#default]
+
+**`default`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Default shipping zone will be used for countries not covered by other zones.
+### addWarehouses [#add-warehouses]
+
+**`addWarehouses`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of warehouses to assign to a shipping zone
+### addChannels [#add-channels]
+
+**`addChannels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels to assign to the shipping zone.
+
+## Used by
+
+- [shippingZoneCreate (mutations)](/api-reference/shipping/mutations/shipping-zone-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

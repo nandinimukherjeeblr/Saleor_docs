@@ -1,0 +1,81 @@
+---
+title: AddressDelete Object
+seo:
+  title: AddressDelete Object
+  description: 'Object: AddressDelete Object'
+slug: api-reference/users/objects/address-delete
+sidebar:
+  label: AddressDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes an address. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- ADDRESS_DELETED (async): An address was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ADDRESS_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type AddressDelete {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user instance for which the address was deleted.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+### address [#address]
+
+**`address`** · [`Address`](/api-reference/users/objects/address)
+
+
+
+## Used by
+
+- [addressDelete (mutations)](/api-reference/users/mutations/address-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

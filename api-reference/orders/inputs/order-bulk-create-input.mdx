@@ -1,0 +1,181 @@
+---
+title: OrderBulkCreateInput Input Type
+seo:
+  title: OrderBulkCreateInput Input Type
+  description: OrderBulkCreateInput Input Type - no description
+slug: api-reference/orders/inputs/order-bulk-create-input
+sidebar:
+  label: OrderBulkCreateInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderBulkCreateInput {
+  externalReference: String
+  channel: String!
+  createdAt: DateTime!
+  status: OrderStatus
+  user: OrderBulkCreateUserInput!
+  billingAddress: AddressInput!
+  shippingAddress: AddressInput
+  currency: String!
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  customerNote: String
+  notes: [OrderBulkCreateNoteInput!]
+  languageCode: LanguageCodeEnum!
+  displayGrossPrices: Boolean
+  weight: WeightScalar
+  redirectUrl: String
+  lines: [OrderBulkCreateOrderLineInput!]!
+  deliveryMethod: OrderBulkCreateDeliveryMethodInput
+  giftCards: [String!]
+  voucherCode: String
+  discounts: [OrderDiscountCommonInput!]
+  fulfillments: [OrderBulkCreateFulfillmentInput!]
+  transactions: [TransactionCreateInput!]
+  invoices: [OrderBulkCreateInvoiceInput!]
+}
+```
+
+
+## Fields
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of the order.
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the channel associated with the order.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+The date, when the order was inserted to Saleor database.
+### status [#status]
+
+**`status`** · [`OrderStatus`](/api-reference/orders/enums/order-status)
+
+Status of the order.
+### user [#user]
+
+**`user`** · [`OrderBulkCreateUserInput!`](/api-reference/orders/inputs/order-bulk-create-user-input)
+
+Customer associated with the order.
+### billingAddress [#billing-address]
+
+**`billingAddress`** · [`AddressInput!`](/api-reference/miscellaneous/inputs/address-input)
+
+Billing address of the customer.
+### shippingAddress [#shipping-address]
+
+**`shippingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Shipping address of the customer.
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency code.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Metadata of the order. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Private metadata of the order. Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### customerNote [#customer-note]
+
+**`customerNote`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Note about customer.
+### notes [#notes]
+
+**`notes`** · [`[OrderBulkCreateNoteInput!]`](/api-reference/orders/inputs/order-bulk-create-note-input)
+
+Notes related to the order.
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Order language code.
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether displayed prices should include taxes.
+### weight [#weight]
+
+**`weight`** · [`WeightScalar`](/api-reference/miscellaneous/scalars/weight-scalar)
+
+Weight of the order in kg.
+### redirectUrl [#redirect-url]
+
+**`redirectUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of a view, where users should be redirected to see the order details.
+### lines [#lines]
+
+**`lines`** · [`[OrderBulkCreateOrderLineInput!]!`](/api-reference/orders/inputs/order-bulk-create-order-line-input)
+
+List of order lines.
+### deliveryMethod [#delivery-method]
+
+**`deliveryMethod`** · [`OrderBulkCreateDeliveryMethodInput`](/api-reference/orders/inputs/order-bulk-create-delivery-method-input)
+
+The delivery method selected for this order.
+### giftCards [#gift-cards]
+
+**`giftCards`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of gift card codes associated with the order.
+### voucherCode [#voucher-code]
+
+**`voucherCode`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Code of a voucher associated with the order.
+
+
+### discounts [#discounts]
+
+**`discounts`** · [`[OrderDiscountCommonInput!]`](/api-reference/orders/inputs/order-discount-common-input)
+
+List of discounts.
+### fulfillments [#fulfillments]
+
+**`fulfillments`** · [`[OrderBulkCreateFulfillmentInput!]`](/api-reference/orders/inputs/order-bulk-create-fulfillment-input)
+
+Fulfillments of the order.
+### transactions [#transactions]
+
+**`transactions`** · [`[TransactionCreateInput!]`](/api-reference/payments/inputs/transaction-create-input)
+
+Transactions related to the order.
+### invoices [#invoices]
+
+**`invoices`** · [`[OrderBulkCreateInvoiceInput!]`](/api-reference/orders/inputs/order-bulk-create-invoice-input)
+
+Invoices related to the order.
+
+## Used by
+
+- [orderBulkCreate (mutations)](/api-reference/orders/mutations/order-bulk-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

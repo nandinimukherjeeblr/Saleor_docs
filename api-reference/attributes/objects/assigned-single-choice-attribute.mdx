@@ -1,0 +1,49 @@
+---
+title: AssignedSingleChoiceAttribute Object
+seo:
+  title: AssignedSingleChoiceAttribute Object
+  description: 'Object: AssignedSingleChoiceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-choice-attribute
+sidebar:
+  label: AssignedSingleChoiceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents a single choice attribute.
+
+
+
+
+
+```graphql
+type AssignedSingleChoiceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: AssignedChoiceAttributeValue
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`AssignedChoiceAttributeValue`](/api-reference/attributes/objects/assigned-choice-attribute-value)
+
+The assigned choice value.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

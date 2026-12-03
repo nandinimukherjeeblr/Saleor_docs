@@ -1,0 +1,58 @@
+---
+title: ExternalLogout Object
+seo:
+  title: ExternalLogout Object
+  description: 'Object: ExternalLogout Object'
+slug: api-reference/authentication/objects/external-logout
+sidebar:
+  label: ExternalLogout
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Logout user by custom plugin.
+
+
+
+```graphql
+type ExternalLogout {
+  logoutData: JSONString
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### logoutData [#logout-data]
+
+**`logoutData`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+The data returned by authentication plugin.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [externalLogout (mutations)](/api-reference/authentication/mutations/external-logout)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

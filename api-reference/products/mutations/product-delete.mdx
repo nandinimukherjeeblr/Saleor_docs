@@ -1,0 +1,65 @@
+---
+title: productDelete Mutation
+seo:
+  title: productDelete Mutation
+  description: 'Mutation: productDelete Mutation'
+slug: api-reference/products/mutations/product-delete
+sidebar:
+  label: productDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productDelete(externalReference: String, id: ID): ProductDelete
+```
+
+## Returns
+
+[`ProductDelete`](/api-reference/products/objects/product-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  product: Product
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a product to delete.
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

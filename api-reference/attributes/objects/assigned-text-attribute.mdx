@@ -1,0 +1,61 @@
+---
+title: AssignedTextAttribute Object
+seo:
+  title: AssignedTextAttribute Object
+  description: 'Object: AssignedTextAttribute Object'
+slug: api-reference/attributes/objects/assigned-text-attribute
+sidebar:
+  label: AssignedTextAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents text attribute.
+
+
+
+
+
+```graphql
+type AssignedTextAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: JSON
+  translation(languageCode: LanguageCodeEnum!): JSON
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The assigned rich text content.
+### translation [#translation]
+
+**`translation`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Translation of the rich text content in the specified language.
+
+#### languageCode [#assigned-text-attribute-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

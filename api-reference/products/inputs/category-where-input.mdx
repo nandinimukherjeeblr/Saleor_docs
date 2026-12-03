@@ -1,0 +1,56 @@
+---
+title: CategoryWhereInput Input Type
+seo:
+  title: CategoryWhereInput Input Type
+  description: CategoryWhereInput Input Type - no description
+slug: api-reference/products/inputs/category-where-input
+sidebar:
+  label: CategoryWhereInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CategoryWhereInput {
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+  AND: [CategoryWhereInput!]
+  OR: [CategoryWhereInput!]
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### AND [#and]
+
+**`AND`** · [`[CategoryWhereInput!]`](/api-reference/products/inputs/category-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[CategoryWhereInput!]`](/api-reference/products/inputs/category-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [CataloguePredicateInput (inputs)](/api-reference/discounts/inputs/catalogue-predicate-input)
+- [categories (queries)](/api-reference/products/queries/categories)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

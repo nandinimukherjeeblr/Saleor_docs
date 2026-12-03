@@ -1,0 +1,84 @@
+---
+title: TransactionSummary Object
+description: Object TransactionSummary in Saleor’s Payments API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: TransactionSummary Object
+slug: api-reference/payments/objects/transaction-summary
+sidebar:
+  label: TransactionSummary
+search:
+  tags:
+    - API reference
+    - Payments
+---
+
+Customer-facing summary of a single payment transaction. Exposes the payment method and the amounts, without the identifiers, events and actions available on `TransactionItem`.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+```graphql
+type TransactionSummary {
+  createdAt: DateTime!
+  paymentMethodDetails: PaymentMethodDetails
+  authorizedAmount: Money!
+  authorizePendingAmount: Money!
+  chargedAmount: Money!
+  chargePendingAmount: Money!
+  refundedAmount: Money!
+  canceledAmount: Money!
+}
+```
+
+
+## Fields
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which payment transaction was created.
+### paymentMethodDetails [#payment-method-details]
+
+**`paymentMethodDetails`** · [`PaymentMethodDetails`](/api-reference/miscellaneous/interfaces/payment-method-details)
+
+The payment method used for this transaction. As this field is public, card number digits and expiration date are stripped: `firstDigits`, `lastDigits`, `expMonth` and `expYear` of `CardPaymentMethodDetails` are always `null` here. Read them through `Order.transactions` instead, which requires MANAGE_ORDERS or HANDLE_PAYMENTS.
+### authorizedAmount [#authorized-amount]
+
+**`authorizedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount authorized for this payment.
+### authorizePendingAmount [#authorize-pending-amount]
+
+**`authorizePendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing authorization requests for the transaction.
+### chargedAmount [#charged-amount]
+
+**`chargedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount charged for this payment.
+### chargePendingAmount [#charge-pending-amount]
+
+**`chargePendingAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount of ongoing charge requests for the transaction.
+### refundedAmount [#refunded-amount]
+
+**`refundedAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount refunded for this payment.
+### canceledAmount [#canceled-amount]
+
+**`canceledAmount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Total amount canceled for this payment.
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

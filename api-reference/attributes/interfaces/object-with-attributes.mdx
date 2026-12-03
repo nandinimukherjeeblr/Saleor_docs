@@ -1,0 +1,69 @@
+---
+title: ObjectWithAttributes Interface
+seo:
+  title: ObjectWithAttributes Interface
+  description: 'Interface: ObjectWithAttributes Interface'
+slug: api-reference/attributes/interfaces/object-with-attributes
+sidebar:
+  label: ObjectWithAttributes
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+An object with attributes.
+
+
+
+
+
+```graphql
+interface ObjectWithAttributes {
+  assignedAttribute(slug: String!): AssignedAttribute
+  assignedAttributes(limit: PositiveInt = 100): [AssignedAttribute!]!
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`User`](/api-reference/users/objects/user), [`Product`](/api-reference/products/objects/product), [`ProductVariant`](/api-reference/products/objects/product-variant), [`Page`](/api-reference/pages/objects/page)
+
+## Fields
+
+### assignedAttribute [#assigned-attribute]
+
+**`assignedAttribute`** · [`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+Get a single attribute attached to the object by attribute slug.
+
+
+
+#### slug [#object-with-attributes-assigned-attribute-slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the attribute
+### assignedAttributes [#assigned-attributes]
+
+**`assignedAttributes`** · [`[AssignedAttribute!]!`](/api-reference/attributes/interfaces/assigned-attribute)
+
+List of attributes assigned to the object.
+
+
+
+#### limit [#object-with-attributes-assigned-attributes-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of attributes to return. Default is 100.
+
+Default: `100`.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: ExportFileSortingInput Input Type
+seo:
+  title: ExportFileSortingInput Input Type
+  description: ExportFileSortingInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/export-file-sorting-input
+sidebar:
+  label: ExportFileSortingInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExportFileSortingInput {
+  direction: OrderDirection!
+  field: ExportFileSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort export file.
+### field [#field]
+
+**`field`** · [`ExportFileSortField!`](/api-reference/miscellaneous/enums/export-file-sort-field)
+
+Sort export file by the selected field.
+
+## Used by
+
+- [exportFiles (queries)](/api-reference/miscellaneous/queries/export-files)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: channelReorderWarehouses Mutation
+seo:
+  title: channelReorderWarehouses Mutation
+  description: 'Mutation: channelReorderWarehouses Mutation'
+slug: api-reference/channels/mutations/channel-reorder-warehouses
+sidebar:
+  label: channelReorderWarehouses
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Reorder the warehouses of a channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+
+
+```graphql
+channelReorderWarehouses(channelId: ID!, moves: [ReorderInput!]!): ChannelReorderWarehouses
+```
+
+## Returns
+
+[`ChannelReorderWarehouses`](/api-reference/channels/objects/channel-reorder-warehouses)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ChannelReorderWarehouses {
+  channel: Channel
+  errors: [ChannelError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+
+### moves [#moves]
+
+**`moves`** · [`[ReorderInput!]!`](/api-reference/miscellaneous/inputs/reorder-input)
+
+The list of reordering operations for the given channel warehouses.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

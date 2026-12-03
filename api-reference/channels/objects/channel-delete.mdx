@@ -1,0 +1,75 @@
+---
+title: ChannelDelete Object
+seo:
+  title: ChannelDelete Object
+  description: 'Object: ChannelDelete Object'
+slug: api-reference/channels/objects/channel-delete
+sidebar:
+  label: ChannelDelete
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Deletes a channel. Orders associated with the deleted channel will be moved to the target channel. Checkouts, product availability, and pricing will be removed. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+Triggers the following webhook events:
+- CHANNEL_DELETED (async): A channel was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type ChannelDelete {
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+  channel: Channel
+}
+```
+
+
+## Fields
+
+### channelErrors [#channel-errors]
+
+**`channelErrors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ChannelError!]!`](/api-reference/channels/objects/channel-error)
+
+
+### channel [#channel]
+
+**`channel`** · [`Channel`](/api-reference/channels/objects/channel)
+
+
+
+## Used by
+
+- [channelDelete (mutations)](/api-reference/channels/mutations/channel-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,48 @@
+---
+title: UUIDFilterInput Input Type
+seo:
+  title: UUIDFilterInput Input Type
+  description: 'Input Type: UUIDFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/uuidfilter-input
+sidebar:
+  label: UUIDFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for string fields.
+
+
+
+```graphql
+input UUIDFilterInput {
+  eq: UUID
+  oneOf: [UUID!]
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`UUID`](/api-reference/miscellaneous/scalars/uuid)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[UUID!]`](/api-reference/miscellaneous/scalars/uuid)
+
+The value included in.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

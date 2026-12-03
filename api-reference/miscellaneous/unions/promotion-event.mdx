@@ -1,0 +1,37 @@
+---
+title: PromotionEvent Union
+seo:
+  title: PromotionEvent Union
+  description: PromotionEvent Union - no description
+slug: api-reference/miscellaneous/unions/promotion-event
+sidebar:
+  label: PromotionEvent
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+union PromotionEvent = PromotionCreatedEvent | PromotionUpdatedEvent | PromotionStartedEvent | PromotionEndedEvent | PromotionRuleCreatedEvent | PromotionRuleUpdatedEvent | PromotionRuleDeletedEvent
+```
+
+
+## Members
+
+- [`PromotionCreatedEvent`](/api-reference/discounts/objects/promotion-created-event)
+- [`PromotionUpdatedEvent`](/api-reference/discounts/objects/promotion-updated-event)
+- [`PromotionStartedEvent`](/api-reference/discounts/objects/promotion-started-event)
+- [`PromotionEndedEvent`](/api-reference/discounts/objects/promotion-ended-event)
+- [`PromotionRuleCreatedEvent`](/api-reference/discounts/objects/promotion-rule-created-event)
+- [`PromotionRuleUpdatedEvent`](/api-reference/discounts/objects/promotion-rule-updated-event)
+- [`PromotionRuleDeletedEvent`](/api-reference/discounts/objects/promotion-rule-deleted-event)
+
+## Used by
+
+- [Promotion (objects)](/api-reference/discounts/objects/promotion)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

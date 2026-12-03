@@ -1,0 +1,83 @@
+---
+title: homepageEvents Query
+seo:
+  title: homepageEvents Query
+  description: 'Query: homepageEvents Query'
+slug: api-reference/deprecated/orders/queries/homepage-events
+sidebar:
+  label: homepageEvents
+search:
+  tags:
+    - API reference
+    - Orders
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+List of activity events to display on homepage (at the moment it only contains order-events).
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+
+
+```graphql
+homepageEvents(before: String, after: String, first: Int, last: Int): OrderEventCountableConnection
+```
+
+## Returns
+
+[`OrderEventCountableConnection`](/api-reference/orders/objects/order-event-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderEventCountableConnection {
+  pageInfo: PageInfo!
+  edges: [OrderEventCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,77 @@
+---
+title: PaymentMethodTokenizationResult Enum
+seo:
+  title: PaymentMethodTokenizationResult Enum
+  description: 'Enum: PaymentMethodTokenizationResult Enum'
+slug: api-reference/payments/enums/payment-method-tokenization-result
+sidebar:
+  label: PaymentMethodTokenizationResult
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Result of tokenization of payment method.
+
+    SUCCESSFULLY_TOKENIZED - The payment method was successfully tokenized.
+    ADDITIONAL_ACTION_REQUIRED - The additional action is required to tokenize payment
+    method.
+    PENDING - The payment method is pending tokenization.
+    FAILED_TO_TOKENIZE - The payment method was not tokenized.
+    FAILED_TO_DELIVER - The request to tokenize payment method was not delivered.
+
+
+
+```graphql
+enum PaymentMethodTokenizationResult {
+  SUCCESSFULLY_TOKENIZED
+  PENDING
+  ADDITIONAL_ACTION_REQUIRED
+  FAILED_TO_TOKENIZE
+  FAILED_TO_DELIVER
+}
+```
+
+
+## Values
+
+### SUCCESSFULLY_TOKENIZED [#successfully-tokenized]
+
+`SUCCESSFULLY_TOKENIZED`
+
+
+
+### PENDING [#pending]
+
+`PENDING`
+
+
+
+### ADDITIONAL_ACTION_REQUIRED [#additional-action-required]
+
+`ADDITIONAL_ACTION_REQUIRED`
+
+
+
+### FAILED_TO_TOKENIZE [#failed-to-tokenize]
+
+`FAILED_TO_TOKENIZE`
+
+
+
+### FAILED_TO_DELIVER [#failed-to-deliver]
+
+`FAILED_TO_DELIVER`
+
+
+
+## Used by
+
+- [PaymentMethodInitializeTokenization (objects)](/api-reference/payments/objects/payment-method-initialize-tokenization)
+- [PaymentMethodProcessTokenization (objects)](/api-reference/payments/objects/payment-method-process-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

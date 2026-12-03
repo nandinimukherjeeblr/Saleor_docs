@@ -1,0 +1,69 @@
+---
+title: giftCardBulkActivate Mutation
+seo:
+  title: giftCardBulkActivate Mutation
+  description: 'Mutation: giftCardBulkActivate Mutation'
+slug: api-reference/gift-cards/mutations/gift-card-bulk-activate
+sidebar:
+  label: giftCardBulkActivate
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+Activate gift cards. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_GIFT_CARD" />
+
+
+
+Triggers the following webhook events:
+- GIFT_CARD_STATUS_CHANGED (async): A gift card was activated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [GIFT_CARD_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+giftCardBulkActivate(ids: [ID!]!): GiftCardBulkActivate
+```
+
+## Returns
+
+[`GiftCardBulkActivate`](/api-reference/gift-cards/objects/gift-card-bulk-activate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type GiftCardBulkActivate {
+  count: Int!
+  errors: [GiftCardError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of gift card IDs to activate.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

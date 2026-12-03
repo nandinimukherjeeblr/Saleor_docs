@@ -1,0 +1,43 @@
+---
+title: PromotionCountableEdge Object
+seo:
+  title: PromotionCountableEdge Object
+  description: PromotionCountableEdge Object - no description
+slug: api-reference/discounts/objects/promotion-countable-edge
+sidebar:
+  label: PromotionCountableEdge
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionCountableEdge {
+  node: Promotion!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`Promotion!`](/api-reference/discounts/objects/promotion)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [PromotionCountableConnection (objects)](/api-reference/discounts/objects/promotion-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,75 @@
+---
+title: TaxConfigurationPerCountry Object
+seo:
+  title: TaxConfigurationPerCountry Object
+  description: 'Object: TaxConfigurationPerCountry Object'
+slug: api-reference/taxes/objects/tax-configuration-per-country
+sidebar:
+  label: TaxConfigurationPerCountry
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Country-specific exceptions of a channel's tax configuration.
+
+
+
+```graphql
+type TaxConfigurationPerCountry {
+  country: CountryDisplay!
+  chargeTaxes: Boolean!
+  taxCalculationStrategy: TaxCalculationStrategy
+  displayGrossPrices: Boolean!
+  taxAppId: String
+  useWeightedTaxForShipping: Boolean
+}
+```
+
+
+## Fields
+
+### country [#country]
+
+**`country`** · [`CountryDisplay!`](/api-reference/miscellaneous/objects/country-display)
+
+Country in which this configuration applies.
+### chargeTaxes [#charge-taxes]
+
+**`chargeTaxes`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether taxes are charged in this country.
+### taxCalculationStrategy [#tax-calculation-strategy]
+
+**`taxCalculationStrategy`** · [`TaxCalculationStrategy`](/api-reference/taxes/enums/tax-calculation-strategy)
+
+A country-specific strategy to use for tax calculation. Taxes can be calculated either using user-defined flat rates or with a tax app. If not provided, use the value from the channel's tax configuration.
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether displayed prices should include taxes for this country.
+### taxAppId [#tax-app-id]
+
+**`taxAppId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The tax app `App.identifier` that will be used to calculate the taxes for the given channel and country. If not provided, use the value from the channel's tax configuration.
+
+
+### useWeightedTaxForShipping [#use-weighted-tax-for-shipping]
+
+**`useWeightedTaxForShipping`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines.
+
+
+
+## Used by
+
+- [TaxConfiguration (objects)](/api-reference/taxes/objects/tax-configuration)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

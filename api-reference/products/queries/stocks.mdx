@@ -1,0 +1,83 @@
+---
+title: stocks Query
+seo:
+  title: stocks Query
+  description: 'Query: stocks Query'
+slug: api-reference/products/queries/stocks
+sidebar:
+  label: stocks
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+List of stocks.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+stocks(filter: StockFilterInput, before: String, after: String, first: Int, last: Int): StockCountableConnection
+```
+
+## Returns
+
+[`StockCountableConnection`](/api-reference/products/objects/stock-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StockCountableConnection {
+  pageInfo: PageInfo!
+  edges: [StockCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`StockFilterInput`](/api-reference/products/inputs/stock-filter-input)
+
+
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: CollectionChannelListingUpdate Object
+seo:
+  title: CollectionChannelListingUpdate Object
+  description: 'Object: CollectionChannelListingUpdate Object'
+slug: api-reference/products/objects/collection-channel-listing-update
+sidebar:
+  label: CollectionChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage collection's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type CollectionChannelListingUpdate {
+  collection: Collection
+  collectionChannelListingErrors: [CollectionChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionChannelListingError!]!
+}
+```
+
+
+## Fields
+
+### collection [#collection]
+
+**`collection`** · [`Collection`](/api-reference/products/objects/collection)
+
+An updated collection instance.
+### collectionChannelListingErrors [#collection-channel-listing-errors]
+
+**`collectionChannelListingErrors`** · [`[CollectionChannelListingError!]!`](/api-reference/products/objects/collection-channel-listing-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CollectionChannelListingError!]!`](/api-reference/products/objects/collection-channel-listing-error)
+
+
+
+## Used by
+
+- [collectionChannelListingUpdate (mutations)](/api-reference/products/mutations/collection-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

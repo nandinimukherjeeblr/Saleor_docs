@@ -1,0 +1,43 @@
+---
+title: MoveProductInput Input Type
+seo:
+  title: MoveProductInput Input Type
+  description: MoveProductInput Input Type - no description
+slug: api-reference/products/inputs/move-product-input
+sidebar:
+  label: MoveProductInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MoveProductInput {
+  productId: ID!
+  sortOrder: Int
+}
+```
+
+
+## Fields
+
+### productId [#product-id]
+
+**`productId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the product to move.
+### sortOrder [#sort-order]
+
+**`sortOrder`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The relative sorting position of the product (from -inf to +inf) starting from the first given product's actual position.1 moves the item one position forward, -1 moves the item one position backward, 0 leaves the item unchanged.
+
+## Used by
+
+- [collectionReorderProducts (mutations)](/api-reference/products/mutations/collection-reorder-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

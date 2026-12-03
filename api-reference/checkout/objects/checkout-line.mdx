@@ -1,0 +1,228 @@
+---
+title: CheckoutLine Object
+seo:
+  title: CheckoutLine Object
+  description: 'Object: CheckoutLine Object'
+slug: api-reference/checkout/objects/checkout-line
+sidebar:
+  label: CheckoutLine
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-08-10'
+---
+
+Represents an item in the checkout.
+
+
+
+```graphql
+type CheckoutLine implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  variant: ProductVariant!
+  quantity: Int!
+  unitPrice: TaxedMoney!
+  undiscountedUnitPrice: Money!
+  priorUnitPrice: Money
+  totalPrice: TaxedMoney!
+  undiscountedTotalPrice: Money!
+  priorTotalPrice: Money
+  requiresShipping: Boolean!
+  problems: [CheckoutLineProblem!]
+  isGift: Boolean
+  priceOverrideReason: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout line.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#checkout-line-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#checkout-line-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#checkout-line-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#checkout-line-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### variant [#variant]
+
+**`variant`** · [`ProductVariant!`](/api-reference/products/objects/product-variant)
+
+The product variant from which the checkout line was created.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The quantity of product variant assigned to the checkout line.
+### unitPrice [#unit-price]
+
+**`unitPrice`** · [`TaxedMoney!`](/api-reference/miscellaneous/objects/taxed-money)
+
+The unit price of the checkout line, with taxes and discounts.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### undiscountedUnitPrice [#undiscounted-unit-price]
+
+**`undiscountedUnitPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The unit price of the checkout line, without discounts.
+### priorUnitPrice [#prior-unit-price]
+
+**`priorUnitPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+The unit price of the checkout line prior to promotion.
+
+
+### totalPrice [#total-price]
+
+**`totalPrice`** · [`TaxedMoney!`](/api-reference/miscellaneous/objects/taxed-money)
+
+The sum of the checkout line price, taxes and discounts.
+
+Triggers the following webhook events:
+- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [CHECKOUT_CALCULATE_TAXES])
+```
+
+
+### undiscountedTotalPrice [#undiscounted-total-price]
+
+**`undiscountedTotalPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+The sum of the checkout line price, without discounts.
+### priorTotalPrice [#prior-total-price]
+
+**`priorTotalPrice`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+The sum of the checkout line price prior to promotion.
+
+
+### requiresShipping [#requires-shipping]
+
+**`requiresShipping`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Indicates whether the item need to be delivered.
+### problems [#problems]
+
+**`problems`** · [`[CheckoutLineProblem!]`](/api-reference/miscellaneous/unions/checkout-line-problem)
+
+List of problems with the checkout line.
+### isGift [#is-gift]
+
+**`isGift`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if the line is a gift.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### priceOverrideReason [#price-override-reason]
+
+**`priceOverrideReason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason explaining why a custom price was set on the line, provided by the app that set the price override.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHECKOUTS,HANDLE_CHECKOUTS" />
+
+
+
+## Used by
+
+- [Checkout (objects)](/api-reference/checkout/objects/checkout)
+- [CheckoutLineCountableEdge (objects)](/api-reference/checkout/objects/checkout-line-countable-edge)
+- [CheckoutLineProblemInsufficientStock (objects)](/api-reference/checkout/objects/checkout-line-problem-insufficient-stock)
+- [CheckoutLineProblemVariantNotAvailable (objects)](/api-reference/checkout/objects/checkout-line-problem-variant-not-available)
+- [TaxSourceLine (unions)](/api-reference/miscellaneous/unions/tax-source-line)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: PromotionRuleCreate Object
+seo:
+  title: PromotionRuleCreate Object
+  description: 'Object: PromotionRuleCreate Object'
+slug: api-reference/discounts/objects/promotion-rule-create
+sidebar:
+  label: PromotionRuleCreate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Creates a new promotion rule. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_RULE_CREATED (async): A promotion rule was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_RULE_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+type PromotionRuleCreate {
+  errors: [PromotionRuleCreateError!]!
+  promotionRule: PromotionRule
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[PromotionRuleCreateError!]!`](/api-reference/miscellaneous/objects/promotion-rule-create-error)
+
+
+### promotionRule [#promotion-rule]
+
+**`promotionRule`** · [`PromotionRule`](/api-reference/discounts/objects/promotion-rule)
+
+
+
+## Used by
+
+- [promotionRuleCreate (mutations)](/api-reference/discounts/mutations/promotion-rule-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

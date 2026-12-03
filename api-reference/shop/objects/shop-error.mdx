@@ -1,0 +1,55 @@
+---
+title: ShopError Object
+seo:
+  title: ShopError Object
+  description: ShopError Object - no description
+slug: api-reference/shop/objects/shop-error
+sidebar:
+  label: ShopError
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ShopError {
+  field: String
+  message: String
+  code: ShopErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ShopErrorCode!`](/api-reference/miscellaneous/enums/shop-error-code)
+
+The error code.
+
+## Used by
+
+- [ShopAddressUpdate (objects)](/api-reference/shop/objects/shop-address-update)
+- [ShopDomainUpdate (objects)](/api-reference/shop/objects/shop-domain-update)
+- [ShopFetchTaxRates (objects)](/api-reference/shop/objects/shop-fetch-tax-rates)
+- [ShopSettingsUpdate (objects)](/api-reference/shop/objects/shop-settings-update)
+- [StaffNotificationRecipientCreate (objects)](/api-reference/users/objects/staff-notification-recipient-create)
+- [StaffNotificationRecipientDelete (objects)](/api-reference/users/objects/staff-notification-recipient-delete)
+- [StaffNotificationRecipientUpdate (objects)](/api-reference/users/objects/staff-notification-recipient-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,277 @@
+---
+title: Page Object
+seo:
+  title: Page Object
+  description: 'Object: Page Object'
+slug: api-reference/pages/objects/page
+sidebar:
+  label: Page
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-08-10'
+---
+
+A static page that can be manually added by a shop operator through the dashboard.
+
+
+
+```graphql
+type Page implements Node & ObjectWithMetadata & ObjectWithAttributes {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  assignedAttribute(slug: String!): AssignedAttribute
+  assignedAttributes(limit: PositiveInt = 100): [AssignedAttribute!]!
+  seoTitle: String
+  seoDescription: String
+  title: String!
+  content: JSONString
+  publicationDate: Date @deprecated(reason: "Use the `publishedAt` field to fetch the publication date.")
+  publishedAt: DateTime
+  isPublished: Boolean!
+  slug: String!
+  pageType: PageType!
+  created: DateTime!
+  contentJson: JSONString! @deprecated(reason: "Use the `content` field instead.")
+  translation(languageCode: LanguageCodeEnum!): PageTranslation
+  attribute(slug: String!): SelectedAttribute @deprecated(reason: "Use `assignedAttribute` field instead.")
+  attributes: [SelectedAttribute!]! @deprecated(reason: "Use `assignedAttributes` field instead.")
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata), [`ObjectWithAttributes`](/api-reference/attributes/interfaces/object-with-attributes)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the page.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#page-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#page-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#page-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#page-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### assignedAttribute [#assigned-attribute]
+
+**`assignedAttribute`** · [`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+Get a single attribute attached to page by attribute slug.
+
+
+
+#### slug [#page-assigned-attribute-slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the attribute
+### assignedAttributes [#assigned-attributes]
+
+**`assignedAttributes`** · [`[AssignedAttribute!]!`](/api-reference/attributes/interfaces/assigned-attribute)
+
+List of attributes assigned to this page.
+
+
+
+#### limit [#page-assigned-attributes-limit]
+
+**`limit`** · [`PositiveInt`](/api-reference/miscellaneous/scalars/positive-int)
+
+Maximum number of attributes to return. Default is 100.
+
+Default: `100`.
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Title of the page for SEO.
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Description of the page for SEO.
+### title [#title]
+
+**`title`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Title of the page.
+### content [#content]
+
+**`content`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Content of the page.
+
+Rich text format. For reference see https://editorjs.io/
+### publicationDate [#publication-date]
+
+**`publicationDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+
+
+:::warning[Deprecated]
+Use the `publishedAt` field to fetch the publication date.
+:::
+
+### publishedAt [#published-at]
+
+**`publishedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The page publication date.
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if the page is published.
+### slug [#slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the page.
+### pageType [#page-type]
+
+**`pageType`** · [`PageType!`](/api-reference/pages/objects/page-type)
+
+Determines the type of page
+### created [#created]
+
+**`created`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Date and time at which page was created.
+### contentJson [#content-json]
+
+**`contentJson`** · [`JSONString!`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Content of the page.
+
+Rich text format. For reference see https://editorjs.io/
+
+:::warning[Deprecated]
+Use the `content` field instead.
+:::
+
+### translation [#translation]
+
+**`translation`** · [`PageTranslation`](/api-reference/pages/objects/page-translation)
+
+Returns translated page fields for the given language code.
+
+#### languageCode [#page-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for page.
+### attribute [#attribute]
+
+**`attribute`** · [`SelectedAttribute`](/api-reference/attributes/objects/selected-attribute)
+
+Get a single attribute attached to page by attribute slug.
+
+:::warning[Deprecated]
+Use `assignedAttribute` field instead.
+:::
+
+
+#### slug [#page-attribute-slug]
+
+**`slug`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of the attribute
+### attributes [#attributes]
+
+**`attributes`** · [`[SelectedAttribute!]!`](/api-reference/attributes/objects/selected-attribute)
+
+List of attributes assigned to this page.
+
+:::warning[Deprecated]
+Use `assignedAttributes` field instead.
+:::
+
+
+## Used by
+
+- [AssignedMultiPageReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-multi-page-reference-attribute)
+- [AssignedSinglePageReferenceAttribute (objects)](/api-reference/attributes/objects/assigned-single-page-reference-attribute)
+- [MenuItem (objects)](/api-reference/menu/objects/menu-item)
+- [OrderGrantedRefundLine (objects)](/api-reference/miscellaneous/objects/order-granted-refund-line)
+- [Fulfillment (objects)](/api-reference/orders/objects/fulfillment)
+- [FulfillmentLine (objects)](/api-reference/orders/objects/fulfillment-line)
+- [OrderGrantedRefund (objects)](/api-reference/orders/objects/order-granted-refund)
+- [PageCountableEdge (objects)](/api-reference/pages/objects/page-countable-edge)
+- [PageCreate (objects)](/api-reference/pages/objects/page-create)
+- [PageCreated (objects)](/api-reference/pages/objects/page-created)
+- [PageDelete (objects)](/api-reference/pages/objects/page-delete)
+- [PageDeleted (objects)](/api-reference/pages/objects/page-deleted)
+- [PageReorderAttributeValues (objects)](/api-reference/pages/objects/page-reorder-attribute-values)
+- [PageTranslatableContent (objects)](/api-reference/pages/objects/page-translatable-content)
+- [PageUpdate (objects)](/api-reference/pages/objects/page-update)
+- [PageUpdated (objects)](/api-reference/pages/objects/page-updated)
+- [page (queries)](/api-reference/pages/queries/page)
+- [TransactionEvent (objects)](/api-reference/payments/objects/transaction-event)
+- [TransactionItem (objects)](/api-reference/payments/objects/transaction-item)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

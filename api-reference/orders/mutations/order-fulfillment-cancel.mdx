@@ -1,0 +1,66 @@
+---
+title: orderFulfillmentCancel Mutation
+seo:
+  title: orderFulfillmentCancel Mutation
+  description: 'Mutation: orderFulfillmentCancel Mutation'
+slug: api-reference/orders/mutations/order-fulfillment-cancel
+sidebar:
+  label: orderFulfillmentCancel
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Cancels existing fulfillment and optionally restocks items. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderFulfillmentCancel(id: ID!, input: FulfillmentCancelInput): FulfillmentCancel
+```
+
+## Returns
+
+[`FulfillmentCancel`](/api-reference/orders/objects/fulfillment-cancel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type FulfillmentCancel {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a fulfillment to cancel.
+
+### input [#input]
+
+**`input`** · [`FulfillmentCancelInput`](/api-reference/orders/inputs/fulfillment-cancel-input)
+
+Fields required to cancel a fulfillment.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,73 @@
+---
+title: categoryUpdate Mutation
+seo:
+  title: categoryUpdate Mutation
+  description: 'Mutation: categoryUpdate Mutation'
+slug: api-reference/products/mutations/category-update
+sidebar:
+  label: categoryUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Updates a category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+categoryUpdate(externalReference: String, id: ID, input: CategoryInput!): CategoryUpdate
+```
+
+## Returns
+
+[`CategoryUpdate`](/api-reference/products/objects/category-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CategoryUpdate {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  category: Category
+}
+```
+
+
+</details>
+
+## Arguments
+
+### externalReference [#external-reference]
+
+**`externalReference`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+External ID of a category to update.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a category to update.
+
+### input [#input]
+
+**`input`** · [`CategoryInput!`](/api-reference/products/inputs/category-input)
+
+Fields required to update a category.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

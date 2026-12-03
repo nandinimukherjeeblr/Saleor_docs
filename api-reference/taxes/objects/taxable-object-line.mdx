@@ -1,0 +1,79 @@
+---
+title: TaxableObjectLine Object
+seo:
+  title: TaxableObjectLine Object
+  description: TaxableObjectLine Object - no description
+slug: api-reference/taxes/objects/taxable-object-line
+sidebar:
+  label: TaxableObjectLine
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type TaxableObjectLine {
+  sourceLine: TaxSourceLine!
+  quantity: Int!
+  chargeTaxes: Boolean!
+  productName: String!
+  variantName: String!
+  productSku: String
+  unitPrice: Money!
+  totalPrice: Money!
+}
+```
+
+
+## Fields
+
+### sourceLine [#source-line]
+
+**`sourceLine`** · [`TaxSourceLine!`](/api-reference/miscellaneous/unions/tax-source-line)
+
+The source line related to this tax line.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Number of items.
+### chargeTaxes [#charge-taxes]
+
+**`chargeTaxes`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if taxes are being charged for the product.
+### productName [#product-name]
+
+**`productName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The product name.
+### variantName [#variant-name]
+
+**`variantName`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The variant name.
+### productSku [#product-sku]
+
+**`productSku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The product sku.
+### unitPrice [#unit-price]
+
+**`unitPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Price of the single item in the order line. The price includes catalogue promotions, specific product and applied once per order voucher discounts. The price does not include the entire order discount.
+### totalPrice [#total-price]
+
+**`totalPrice`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Price of the order line. The price includes catalogue promotions, specific product and applied once per order voucher discounts. The price does not include the entire order discount.
+
+## Used by
+
+- [TaxableObject (objects)](/api-reference/taxes/objects/taxable-object)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

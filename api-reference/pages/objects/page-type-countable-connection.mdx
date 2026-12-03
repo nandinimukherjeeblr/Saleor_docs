@@ -1,0 +1,49 @@
+---
+title: PageTypeCountableConnection Object
+seo:
+  title: PageTypeCountableConnection Object
+  description: PageTypeCountableConnection Object - no description
+slug: api-reference/pages/objects/page-type-countable-connection
+sidebar:
+  label: PageTypeCountableConnection
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PageTypeCountableConnection {
+  pageInfo: PageInfo!
+  edges: [PageTypeCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[PageTypeCountableEdge!]!`](/api-reference/pages/objects/page-type-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [pageTypes (queries)](/api-reference/pages/queries/page-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

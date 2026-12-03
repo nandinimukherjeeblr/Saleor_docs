@@ -1,0 +1,76 @@
+---
+title: voucherCataloguesRemove Mutation
+seo:
+  title: voucherCataloguesRemove Mutation
+  description: 'Mutation: voucherCataloguesRemove Mutation'
+slug: api-reference/discounts/mutations/voucher-catalogues-remove
+sidebar:
+  label: voucherCataloguesRemove
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Removes products, categories, collections from a voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherCataloguesRemove(id: ID!, input: CatalogueInput!): VoucherRemoveCatalogues
+```
+
+## Returns
+
+[`VoucherRemoveCatalogues`](/api-reference/discounts/objects/voucher-remove-catalogues)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherRemoveCatalogues {
+  voucher: Voucher
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a voucher.
+
+### input [#input]
+
+**`input`** · [`CatalogueInput!`](/api-reference/discounts/inputs/catalogue-input)
+
+Fields required to modify catalogue IDs of voucher.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,56 @@
+---
+title: IntFilterInput Input Type
+seo:
+  title: IntFilterInput Input Type
+  description: 'Input Type: IntFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/int-filter-input
+sidebar:
+  label: IntFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for integer fields.
+
+
+
+```graphql
+input IntFilterInput {
+  eq: Int
+  oneOf: [Int!]
+  range: IntRangeInput
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[Int!]`](/api-reference/miscellaneous/scalars/int)
+
+The value included in.
+### range [#range]
+
+**`range`** · [`IntRangeInput`](/api-reference/miscellaneous/inputs/int-range-input)
+
+The value in range.
+
+## Used by
+
+- [CustomerOrderWhereInput (inputs)](/api-reference/orders/inputs/customer-order-where-input)
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+- [CustomerWhereInput (inputs)](/api-reference/users/inputs/customer-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,82 @@
+---
+title: AccountRegister Object
+seo:
+  title: AccountRegister Object
+  description: 'Object: AccountRegister Object'
+slug: api-reference/users/objects/account-register
+sidebar:
+  label: AccountRegister
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Register a new user.
+
+Triggers the following webhook events:
+- CUSTOMER_CREATED (async): A new customer account was created.
+- NOTIFY_USER (async): A notification for account confirmation.
+- ACCOUNT_CONFIRMATION_REQUESTED (async): An user confirmation was requested. This event is always sent regardless of settings.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_CREATED, NOTIFY_USER, ACCOUNT_CONFIRMATION_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type AccountRegister {
+  user: User @deprecated(reason: "The field always returns a `User` object constructed from the input data. The `user.id` is always empty. To determine whether the user exists in Saleor, query via an external app with the required permissions.")
+  requiresConfirmation: Boolean
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+
+
+:::warning[Deprecated]
+The field always returns a `User` object constructed from the input data. The `user.id` is always empty. To determine whether the user exists in Saleor, query via an external app with the required permissions.
+:::
+
+### requiresConfirmation [#requires-confirmation]
+
+**`requiresConfirmation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Informs whether users need to confirm their email address.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [accountRegister (mutations)](/api-reference/users/mutations/account-register)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

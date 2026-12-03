@@ -1,0 +1,70 @@
+---
+title: channelCreate Mutation
+seo:
+  title: channelCreate Mutation
+  description: 'Mutation: channelCreate Mutation'
+slug: api-reference/channels/mutations/channel-create
+sidebar:
+  label: channelCreate
+search:
+  tags:
+    - API reference
+    - Channels
+lastModified: '2026-04-13'
+---
+
+Creates a new channel. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_CHANNELS" />
+
+
+
+Triggers the following webhook events:
+- CHANNEL_CREATED (async): A channel was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHANNEL_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+channelCreate(input: ChannelCreateInput!): ChannelCreate
+```
+
+## Returns
+
+[`ChannelCreate`](/api-reference/channels/objects/channel-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ChannelCreate {
+  channelErrors: [ChannelError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ChannelError!]!
+  channel: Channel
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ChannelCreateInput!`](/api-reference/channels/inputs/channel-create-input)
+
+Fields required to create channel.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

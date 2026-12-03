@@ -1,0 +1,48 @@
+---
+title: taxCountryConfigurations Query
+seo:
+  title: taxCountryConfigurations Query
+  description: 'Query: taxCountryConfigurations Query'
+slug: api-reference/taxes/queries/tax-country-configurations
+sidebar:
+  label: taxCountryConfigurations
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+\n\n
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+taxCountryConfigurations: [TaxCountryConfiguration!]
+```
+
+## Returns
+
+[`[TaxCountryConfiguration!]`](/api-reference/taxes/objects/tax-country-configuration)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxCountryConfiguration {
+  country: CountryDisplay!
+  taxClassCountryRates: [TaxClassCountryRate!]!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

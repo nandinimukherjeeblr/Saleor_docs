@@ -1,0 +1,83 @@
+---
+title: DiscountError Object
+seo:
+  title: DiscountError Object
+  description: DiscountError Object - no description
+slug: api-reference/discounts/objects/discount-error
+sidebar:
+  label: DiscountError
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+type DiscountError {
+  field: String
+  message: String
+  products: [ID!]
+  code: DiscountErrorCode!
+  channels: [ID!]
+  voucherCodes: [String!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### products [#products]
+
+**`products`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of products IDs which causes the error.
+### code [#code]
+
+**`code`** · [`DiscountErrorCode!`](/api-reference/discounts/enums/discount-error-code)
+
+The error code.
+### channels [#channels]
+
+**`channels`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of channels IDs which causes the error.
+### voucherCodes [#voucher-codes]
+
+**`voucherCodes`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of voucher codes which causes the error.
+
+
+
+## Used by
+
+- [PromotionBulkDelete (objects)](/api-reference/discounts/objects/promotion-bulk-delete)
+- [SaleAddCatalogues (objects)](/api-reference/discounts/objects/sale-add-catalogues)
+- [SaleBulkDelete (objects)](/api-reference/discounts/objects/sale-bulk-delete)
+- [SaleChannelListingUpdate (objects)](/api-reference/discounts/objects/sale-channel-listing-update)
+- [SaleCreate (objects)](/api-reference/discounts/objects/sale-create)
+- [SaleDelete (objects)](/api-reference/discounts/objects/sale-delete)
+- [SaleRemoveCatalogues (objects)](/api-reference/discounts/objects/sale-remove-catalogues)
+- [SaleUpdate (objects)](/api-reference/discounts/objects/sale-update)
+- [VoucherAddCatalogues (objects)](/api-reference/discounts/objects/voucher-add-catalogues)
+- [VoucherBulkDelete (objects)](/api-reference/discounts/objects/voucher-bulk-delete)
+- [VoucherChannelListingUpdate (objects)](/api-reference/discounts/objects/voucher-channel-listing-update)
+- [VoucherCreate (objects)](/api-reference/discounts/objects/voucher-create)
+- [VoucherDelete (objects)](/api-reference/discounts/objects/voucher-delete)
+- [VoucherRemoveCatalogues (objects)](/api-reference/discounts/objects/voucher-remove-catalogues)
+- [VoucherUpdate (objects)](/api-reference/discounts/objects/voucher-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

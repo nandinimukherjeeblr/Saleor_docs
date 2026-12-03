@@ -1,0 +1,43 @@
+---
+title: GiftCardEventFilterInput Input Type
+seo:
+  title: GiftCardEventFilterInput Input Type
+  description: GiftCardEventFilterInput Input Type - no description
+slug: api-reference/gift-cards/inputs/gift-card-event-filter-input
+sidebar:
+  label: GiftCardEventFilterInput
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+input GiftCardEventFilterInput {
+  type: GiftCardEventsEnum
+  orders: [ID!]
+}
+```
+
+
+## Fields
+
+### type [#type]
+
+**`type`** · [`GiftCardEventsEnum`](/api-reference/gift-cards/enums/gift-card-events-enum)
+
+
+### orders [#orders]
+
+**`orders`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [GiftCard (objects)](/api-reference/gift-cards/objects/gift-card)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

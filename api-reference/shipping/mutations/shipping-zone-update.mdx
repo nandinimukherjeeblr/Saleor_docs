@@ -1,0 +1,65 @@
+---
+title: shippingZoneUpdate Mutation
+seo:
+  title: shippingZoneUpdate Mutation
+  description: 'Mutation: shippingZoneUpdate Mutation'
+slug: api-reference/shipping/mutations/shipping-zone-update
+sidebar:
+  label: shippingZoneUpdate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Updates a new shipping zone. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingZoneUpdate(id: ID!, input: ShippingZoneUpdateInput!): ShippingZoneUpdate
+```
+
+## Returns
+
+[`ShippingZoneUpdate`](/api-reference/shipping/objects/shipping-zone-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingZoneUpdate {
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+  shippingZone: ShippingZone
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a shipping zone to update.
+
+### input [#input]
+
+**`input`** · [`ShippingZoneUpdateInput!`](/api-reference/shipping/inputs/shipping-zone-update-input)
+
+Fields required to update a shipping zone.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

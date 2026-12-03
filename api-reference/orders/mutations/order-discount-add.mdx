@@ -1,0 +1,65 @@
+---
+title: orderDiscountAdd Mutation
+seo:
+  title: orderDiscountAdd Mutation
+  description: 'Mutation: orderDiscountAdd Mutation'
+slug: api-reference/orders/mutations/order-discount-add
+sidebar:
+  label: orderDiscountAdd
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Adds discount to the order. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+orderDiscountAdd(input: OrderDiscountCommonInput!, orderId: ID!): OrderDiscountAdd
+```
+
+## Returns
+
+[`OrderDiscountAdd`](/api-reference/orders/objects/order-discount-add)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderDiscountAdd {
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`OrderDiscountCommonInput!`](/api-reference/orders/inputs/order-discount-common-input)
+
+Fields required to create a discount for the order.
+
+### orderId [#order-id]
+
+**`orderId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an order to discount.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

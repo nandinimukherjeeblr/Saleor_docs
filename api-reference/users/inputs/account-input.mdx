@@ -1,0 +1,73 @@
+---
+title: AccountInput Input Type
+seo:
+  title: AccountInput Input Type
+  description: 'Input Type: AccountInput Input Type'
+slug: api-reference/users/inputs/account-input
+sidebar:
+  label: AccountInput
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Fields required to update the user.
+
+
+
+```graphql
+input AccountInput {
+  firstName: String
+  lastName: String
+  languageCode: LanguageCodeEnum
+  defaultBillingAddress: AddressInput
+  defaultShippingAddress: AddressInput
+  metadata: [MetadataInput!]
+}
+```
+
+
+## Fields
+
+### firstName [#first-name]
+
+**`firstName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Given name.
+### lastName [#last-name]
+
+**`lastName`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Family name.
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum`](/api-reference/miscellaneous/enums/language-code-enum)
+
+User language code.
+### defaultBillingAddress [#default-billing-address]
+
+**`defaultBillingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Billing address of the customer.
+### defaultShippingAddress [#default-shipping-address]
+
+**`defaultShippingAddress`** · [`AddressInput`](/api-reference/miscellaneous/inputs/address-input)
+
+Shipping address of the customer.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Fields required to update the user metadata. Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+
+## Used by
+
+- [accountUpdate (mutations)](/api-reference/users/mutations/account-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

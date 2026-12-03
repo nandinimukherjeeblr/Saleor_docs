@@ -1,0 +1,77 @@
+---
+title: productVariantBulkTranslate Mutation
+seo:
+  title: productVariantBulkTranslate Mutation
+  description: 'Mutation: productVariantBulkTranslate Mutation'
+slug: api-reference/products/mutations/product-variant-bulk-translate
+sidebar:
+  label: productVariantBulkTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for product variants. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+Triggers the following webhook events:
+- TRANSLATION_CREATED (async): A translation was created.
+- TRANSLATION_UPDATED (async): A translation was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [TRANSLATION_CREATED, TRANSLATION_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+productVariantBulkTranslate(errorPolicy: ErrorPolicyEnum, translations: [ProductVariantBulkTranslateInput!]!): ProductVariantBulkTranslate
+```
+
+## Returns
+
+[`ProductVariantBulkTranslate`](/api-reference/products/objects/product-variant-bulk-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantBulkTranslate {
+  count: Int!
+  results: [ProductVariantBulkTranslateResult!]!
+  errors: [ProductVariantBulkTranslateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### translations [#translations]
+
+**`translations`** · [`[ProductVariantBulkTranslateInput!]!`](/api-reference/products/inputs/product-variant-bulk-translate-input)
+
+List of product variant translations.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

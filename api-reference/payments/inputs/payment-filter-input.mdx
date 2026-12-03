@@ -1,0 +1,49 @@
+---
+title: PaymentFilterInput Input Type
+seo:
+  title: PaymentFilterInput Input Type
+  description: 'Input Type: PaymentFilterInput Input Type'
+slug: api-reference/payments/inputs/payment-filter-input
+sidebar:
+  label: PaymentFilterInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-08-10'
+---
+
+Filtering options for payments.
+
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+
+
+
+```graphql
+input PaymentFilterInput {
+  ids: [ID!]
+  checkouts: [ID!]
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Filter by ids.
+### checkouts [#checkouts]
+
+**`checkouts`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [payments (queries)](/api-reference/deprecated/payments/queries/payments)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

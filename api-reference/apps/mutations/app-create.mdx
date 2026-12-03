@@ -1,0 +1,69 @@
+---
+title: appCreate Mutation
+seo:
+  title: appCreate Mutation
+  description: 'Mutation: appCreate Mutation'
+slug: api-reference/apps/mutations/app-create
+sidebar:
+  label: appCreate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Creates a new app. 
+
+<Permissions label="Requires the following permissions" values="AUTHENTICATED_STAFF_USER,MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_INSTALLED (async): An app was installed.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_INSTALLED], syncEvents: [])
+```
+
+
+
+```graphql
+appCreate(input: AppInput!): AppCreate
+```
+
+## Returns
+
+[`AppCreate`](/api-reference/apps/objects/app-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppCreate {
+  authToken: String
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AppInput!`](/api-reference/apps/inputs/app-input)
+
+Fields required to create a new app.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

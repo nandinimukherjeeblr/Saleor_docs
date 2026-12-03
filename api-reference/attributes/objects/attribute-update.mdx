@@ -1,0 +1,71 @@
+---
+title: AttributeUpdate Object
+seo:
+  title: AttributeUpdate Object
+  description: 'Object: AttributeUpdate Object'
+slug: api-reference/attributes/objects/attribute-update
+sidebar:
+  label: AttributeUpdate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Updates attribute.
+
+Requires one of the following permissions, depending on the attribute type: MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES for `PRODUCT_TYPE` attributes, MANAGE_PAGE_TYPES_AND_ATTRIBUTES for `PAGE_TYPE` attributes, MANAGE_CUSTOMER_TYPES_AND_ATTRIBUTES for `CUSTOMER_TYPE` attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_UPDATED (async): An attribute was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type AttributeUpdate {
+  attribute: Attribute
+  attributeErrors: [AttributeError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AttributeError!]!
+}
+```
+
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute`](/api-reference/attributes/objects/attribute)
+
+The updated attribute.
+### attributeErrors [#attribute-errors]
+
+**`attributeErrors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AttributeError!]!`](/api-reference/attributes/objects/attribute-error)
+
+
+
+## Used by
+
+- [attributeUpdate (mutations)](/api-reference/attributes/mutations/attribute-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,54 @@
+---
+title: DateTimeFilterInput Input Type
+seo:
+  title: DateTimeFilterInput Input Type
+  description: 'Input Type: DateTimeFilterInput Input Type'
+slug: api-reference/miscellaneous/inputs/date-time-filter-input
+sidebar:
+  label: DateTimeFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Define the filtering options for date time fields.
+
+
+
+```graphql
+input DateTimeFilterInput {
+  eq: DateTime
+  oneOf: [DateTime!]
+  range: DateTimeRangeInput
+}
+```
+
+
+## Fields
+
+### eq [#eq]
+
+**`eq`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+The value equal to.
+### oneOf [#one-of]
+
+**`oneOf`** · [`[DateTime!]`](/api-reference/miscellaneous/scalars/date-time)
+
+The value included in.
+### range [#range]
+
+**`range`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+The value in range.
+
+## Used by
+
+- [PromotionWhereInput (inputs)](/api-reference/discounts/inputs/promotion-where-input)
+- [ProductWhereInput (inputs)](/api-reference/products/inputs/product-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

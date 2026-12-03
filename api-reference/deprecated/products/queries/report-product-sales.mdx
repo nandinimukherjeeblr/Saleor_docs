@@ -1,0 +1,95 @@
+---
+title: reportProductSales Query
+seo:
+  title: reportProductSales Query
+  description: 'Query: reportProductSales Query'
+slug: api-reference/deprecated/products/queries/report-product-sales
+sidebar:
+  label: reportProductSales
+search:
+  tags:
+    - API reference
+    - Products
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+List of top selling products.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+
+
+```graphql
+reportProductSales(period: ReportingPeriod!, channel: String!, before: String, after: String, first: Int, last: Int): ProductVariantCountableConnection
+```
+
+## Returns
+
+[`ProductVariantCountableConnection`](/api-reference/products/objects/product-variant-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ProductVariantCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### period [#period]
+
+**`period`** · [`ReportingPeriod!`](/api-reference/miscellaneous/enums/reporting-period)
+
+Span of time.
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

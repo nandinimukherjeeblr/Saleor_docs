@@ -1,0 +1,58 @@
+---
+title: ExternalAuthenticationUrl Object
+seo:
+  title: ExternalAuthenticationUrl Object
+  description: 'Object: ExternalAuthenticationUrl Object'
+slug: api-reference/authentication/objects/external-authentication-url
+sidebar:
+  label: ExternalAuthenticationUrl
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Prepare external authentication URL for user by custom plugin.
+
+
+
+```graphql
+type ExternalAuthenticationUrl {
+  authenticationData: JSONString
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### authenticationData [#authentication-data]
+
+**`authenticationData`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+The data returned by authentication plugin.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [externalAuthenticationUrl (mutations)](/api-reference/authentication/mutations/external-authentication-url)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

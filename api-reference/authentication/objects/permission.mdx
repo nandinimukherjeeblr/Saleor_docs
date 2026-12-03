@@ -1,0 +1,52 @@
+---
+title: Permission Object
+seo:
+  title: Permission Object
+  description: 'Object: Permission Object'
+slug: api-reference/authentication/objects/permission
+sidebar:
+  label: Permission
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Represents a permission object in a friendly form.
+
+
+
+```graphql
+type Permission {
+  code: PermissionEnum!
+  name: String!
+}
+```
+
+
+## Fields
+
+### code [#code]
+
+**`code`** · [`PermissionEnum!`](/api-reference/users/enums/permission-enum)
+
+Internal code for permission.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Describe action(s) allowed to do by permission.
+
+## Used by
+
+- [App (objects)](/api-reference/apps/objects/app)
+- [AppExtension (objects)](/api-reference/apps/objects/app-extension)
+- [AppManifestExtension (objects)](/api-reference/apps/objects/app-manifest-extension)
+- [Manifest (objects)](/api-reference/apps/objects/manifest)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+- [Group (objects)](/api-reference/users/objects/group)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

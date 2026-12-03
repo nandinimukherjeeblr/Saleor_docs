@@ -1,0 +1,44 @@
+---
+title: OrderSortingInput Input Type
+seo:
+  title: OrderSortingInput Input Type
+  description: OrderSortingInput Input Type - no description
+slug: api-reference/orders/inputs/order-sorting-input
+sidebar:
+  label: OrderSortingInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderSortingInput {
+  direction: OrderDirection!
+  field: OrderSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort orders.
+### field [#field]
+
+**`field`** · [`OrderSortField!`](/api-reference/orders/enums/order-sort-field)
+
+Sort orders by the selected field.
+
+## Used by
+
+- [draftOrders (queries)](/api-reference/orders/queries/draft-orders)
+- [orders (queries)](/api-reference/orders/queries/orders)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

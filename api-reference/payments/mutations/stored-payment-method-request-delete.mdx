@@ -1,0 +1,75 @@
+---
+title: storedPaymentMethodRequestDelete Mutation
+seo:
+  title: storedPaymentMethodRequestDelete Mutation
+  description: 'Mutation: storedPaymentMethodRequestDelete Mutation'
+slug: api-reference/payments/mutations/stored-payment-method-request-delete
+sidebar:
+  label: storedPaymentMethodRequestDelete
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Request to delete a stored payment method on payment provider side. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- STORED_PAYMENT_METHOD_DELETE_REQUESTED (sync): The customer requested to delete a payment method.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [STORED_PAYMENT_METHOD_DELETE_REQUESTED])
+```
+
+
+
+```graphql
+storedPaymentMethodRequestDelete(channel: String!, id: ID!): StoredPaymentMethodRequestDelete
+```
+
+## Returns
+
+[`StoredPaymentMethodRequestDelete`](/api-reference/payments/objects/stored-payment-method-request-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StoredPaymentMethodRequestDelete {
+  result: StoredPaymentMethodRequestDeleteResult!
+  errors: [PaymentMethodRequestDeleteError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel related to delete request.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the payment method.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

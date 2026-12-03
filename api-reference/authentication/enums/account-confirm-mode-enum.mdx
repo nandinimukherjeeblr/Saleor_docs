@@ -1,0 +1,60 @@
+---
+title: AccountConfirmModeEnum Enum
+seo:
+  title: AccountConfirmModeEnum Enum
+  description: 'Enum: AccountConfirmModeEnum Enum'
+slug: api-reference/authentication/enums/account-confirm-mode-enum
+sidebar:
+  label: AccountConfirmModeEnum
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-08-10'
+---
+
+AccountConfirmMode set the account merging mode for anonymous objects.
+
+    This dictates the behavior of the `confirmAccount()` mutation for
+    password-based authentication when attempting to merge orders & giftcard
+    that aren't associated to a user account.
+
+    Modes:
+
+    - MERGE_DISABLED disables merging only when the authentication method
+      is password (i.e., when not using OIDC)
+    - REQUIRE_PASSWORD enables account merging who accounts that use password
+      authentication but it requires the user to enter their password
+
+
+
+```graphql
+enum AccountConfirmModeEnum {
+  MERGE_DISABLED
+  REQUIRE_PASSWORD
+}
+```
+
+
+## Values
+
+### MERGE_DISABLED [#merge-disabled]
+
+`MERGE_DISABLED`
+
+
+
+### REQUIRE_PASSWORD [#require-password]
+
+`REQUIRE_PASSWORD`
+
+
+
+## Used by
+
+- [ShopSettingsInput (inputs)](/api-reference/miscellaneous/inputs/shop-settings-input)
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

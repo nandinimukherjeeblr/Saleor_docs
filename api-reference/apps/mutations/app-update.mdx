@@ -1,0 +1,76 @@
+---
+title: appUpdate Mutation
+seo:
+  title: appUpdate Mutation
+  description: 'Mutation: appUpdate Mutation'
+slug: api-reference/apps/mutations/app-update
+sidebar:
+  label: appUpdate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Updates an existing app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_UPDATED (async): An app was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+appUpdate(id: ID!, input: AppInput!): AppUpdate
+```
+
+## Returns
+
+[`AppUpdate`](/api-reference/apps/objects/app-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppUpdate {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an app to update.
+
+### input [#input]
+
+**`input`** · [`AppInput!`](/api-reference/apps/inputs/app-input)
+
+Fields required to update an existing app.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

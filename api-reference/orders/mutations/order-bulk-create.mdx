@@ -1,0 +1,71 @@
+---
+title: orderBulkCreate Mutation
+seo:
+  title: orderBulkCreate Mutation
+  description: 'Mutation: orderBulkCreate Mutation'
+slug: api-reference/orders/mutations/order-bulk-create
+sidebar:
+  label: orderBulkCreate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Creates multiple orders. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS_IMPORT" />
+
+
+
+
+
+```graphql
+orderBulkCreate(errorPolicy: ErrorPolicyEnum, orders: [OrderBulkCreateInput!]!, stockUpdatePolicy: StockUpdatePolicyEnum): OrderBulkCreate
+```
+
+## Returns
+
+[`OrderBulkCreate`](/api-reference/orders/objects/order-bulk-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type OrderBulkCreate {
+  count: Int!
+  results: [OrderBulkCreateResult!]!
+  errors: [OrderBulkCreateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### orders [#orders]
+
+**`orders`** · [`[OrderBulkCreateInput!]!`](/api-reference/orders/inputs/order-bulk-create-input)
+
+Input list of orders to create. Orders limit: 50.
+
+### stockUpdatePolicy [#stock-update-policy]
+
+**`stockUpdatePolicy`** · [`StockUpdatePolicyEnum`](/api-reference/miscellaneous/enums/stock-update-policy-enum)
+
+Determine how stock should be updated, while processing the order. DEFAULT: UPDATE - Only do update, if there is enough stocks.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

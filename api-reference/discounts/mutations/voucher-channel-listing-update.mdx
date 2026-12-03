@@ -1,0 +1,76 @@
+---
+title: voucherChannelListingUpdate Mutation
+seo:
+  title: voucherChannelListingUpdate Mutation
+  description: 'Mutation: voucherChannelListingUpdate Mutation'
+slug: api-reference/discounts/mutations/voucher-channel-listing-update
+sidebar:
+  label: voucherChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Manage voucher's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherChannelListingUpdate(id: ID!, input: VoucherChannelListingInput!): VoucherChannelListingUpdate
+```
+
+## Returns
+
+[`VoucherChannelListingUpdate`](/api-reference/discounts/objects/voucher-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherChannelListingUpdate {
+  voucher: Voucher
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a voucher to update.
+
+### input [#input]
+
+**`input`** · [`VoucherChannelListingInput!`](/api-reference/discounts/inputs/voucher-channel-listing-input)
+
+Fields required to update voucher channel listings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

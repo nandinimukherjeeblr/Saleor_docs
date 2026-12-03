@@ -1,0 +1,44 @@
+---
+title: PriceInput Input Type
+seo:
+  title: PriceInput Input Type
+  description: PriceInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/price-input
+sidebar:
+  label: PriceInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PriceInput {
+  currency: String!
+  amount: PositiveDecimal!
+}
+```
+
+
+## Fields
+
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency code.
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Amount of money.
+
+## Used by
+
+- [GiftCardBulkCreateInput (inputs)](/api-reference/gift-cards/inputs/gift-card-bulk-create-input)
+- [GiftCardCreateInput (inputs)](/api-reference/gift-cards/inputs/gift-card-create-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

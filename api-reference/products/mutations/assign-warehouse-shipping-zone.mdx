@@ -1,0 +1,65 @@
+---
+title: assignWarehouseShippingZone Mutation
+seo:
+  title: assignWarehouseShippingZone Mutation
+  description: 'Mutation: assignWarehouseShippingZone Mutation'
+slug: api-reference/products/mutations/assign-warehouse-shipping-zone
+sidebar:
+  label: assignWarehouseShippingZone
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Add shipping zone to given warehouse. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+assignWarehouseShippingZone(id: ID!, shippingZoneIds: [ID!]!): WarehouseShippingZoneAssign
+```
+
+## Returns
+
+[`WarehouseShippingZoneAssign`](/api-reference/products/objects/warehouse-shipping-zone-assign)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WarehouseShippingZoneAssign {
+  warehouseErrors: [WarehouseError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WarehouseError!]!
+  warehouse: Warehouse
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a warehouse to update.
+
+### shippingZoneIds [#shipping-zone-ids]
+
+**`shippingZoneIds`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zone IDs.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

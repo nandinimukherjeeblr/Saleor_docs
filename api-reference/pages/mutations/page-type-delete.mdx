@@ -1,0 +1,59 @@
+---
+title: pageTypeDelete Mutation
+seo:
+  title: pageTypeDelete Mutation
+  description: 'Mutation: pageTypeDelete Mutation'
+slug: api-reference/pages/mutations/page-type-delete
+sidebar:
+  label: pageTypeDelete
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Deletes a page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+pageTypeDelete(id: ID!): PageTypeDelete
+```
+
+## Returns
+
+[`PageTypeDelete`](/api-reference/pages/objects/page-type-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PageTypeDelete {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the page type to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

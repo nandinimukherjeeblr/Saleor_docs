@@ -1,0 +1,59 @@
+---
+title: AppToken Object
+seo:
+  title: AppToken Object
+  description: 'Object: AppToken Object'
+slug: api-reference/apps/objects/app-token
+sidebar:
+  label: AppToken
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Represents token data.
+
+
+
+```graphql
+type AppToken implements Node {
+  id: ID!
+  name: String
+  authToken: String
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the app token.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of the authenticated token.
+### authToken [#auth-token]
+
+**`authToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Last 4 characters of the token.
+
+## Used by
+
+- [App (objects)](/api-reference/apps/objects/app)
+- [AppTokenCreate (objects)](/api-reference/apps/objects/app-token-create)
+- [AppTokenDelete (objects)](/api-reference/apps/objects/app-token-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

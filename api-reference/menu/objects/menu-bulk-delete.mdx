@@ -1,0 +1,75 @@
+---
+title: MenuBulkDelete Object
+seo:
+  title: MenuBulkDelete Object
+  description: 'Object: MenuBulkDelete Object'
+slug: api-reference/menu/objects/menu-bulk-delete
+sidebar:
+  label: MenuBulkDelete
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Deletes menus. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_DELETED (async): A menu was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type MenuBulkDelete {
+  count: Int!
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### menuErrors [#menu-errors]
+
+**`menuErrors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+## Used by
+
+- [menuBulkDelete (mutations)](/api-reference/menu/mutations/menu-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

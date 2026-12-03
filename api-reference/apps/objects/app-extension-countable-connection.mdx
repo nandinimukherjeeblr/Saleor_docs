@@ -1,0 +1,49 @@
+---
+title: AppExtensionCountableConnection Object
+seo:
+  title: AppExtensionCountableConnection Object
+  description: AppExtensionCountableConnection Object - no description
+slug: api-reference/apps/objects/app-extension-countable-connection
+sidebar:
+  label: AppExtensionCountableConnection
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppExtensionCountableConnection {
+  pageInfo: PageInfo!
+  edges: [AppExtensionCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[AppExtensionCountableEdge!]!`](/api-reference/apps/objects/app-extension-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [appExtensions (queries)](/api-reference/apps/queries/app-extensions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,56 @@
+---
+title: ProductTypeSortField Enum
+seo:
+  title: ProductTypeSortField Enum
+  description: ProductTypeSortField Enum - no description
+slug: api-reference/products/enums/product-type-sort-field
+sidebar:
+  label: ProductTypeSortField
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+enum ProductTypeSortField {
+  NAME
+  DIGITAL @deprecated(reason: "DIGITAL will removed in Saleor 3.24.0. Use SHIPPING_REQUIRED instead.")
+  SHIPPING_REQUIRED
+}
+```
+
+
+## Values
+
+### NAME [#name]
+
+`NAME`
+
+Sort products by name.
+
+### DIGITAL [#digital]
+
+`DIGITAL`
+
+Sort products by type.
+
+:::warning[Deprecated]
+DIGITAL will removed in Saleor 3.24.0. Use SHIPPING_REQUIRED instead.
+:::
+
+
+### SHIPPING_REQUIRED [#shipping-required]
+
+`SHIPPING_REQUIRED`
+
+Sort products by shipping.
+
+## Used by
+
+- [ProductTypeSortingInput (inputs)](/api-reference/products/inputs/product-type-sorting-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,44 @@
+---
+title: PaymentGatewayToInitialize Input Type
+seo:
+  title: PaymentGatewayToInitialize Input Type
+  description: PaymentGatewayToInitialize Input Type - no description
+slug: api-reference/payments/inputs/payment-gateway-to-initialize
+sidebar:
+  label: PaymentGatewayToInitialize
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PaymentGatewayToInitialize {
+  id: String!
+  data: JSON
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the payment gateway app to initialize.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The data that will be passed to the payment gateway.
+
+## Used by
+
+- [paymentGatewayInitialize (mutations)](/api-reference/payments/mutations/payment-gateway-initialize)
+- [transactionInitialize (mutations)](/api-reference/payments/mutations/transaction-initialize)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

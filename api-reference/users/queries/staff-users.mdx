@@ -1,0 +1,89 @@
+---
+title: staffUsers Query
+seo:
+  title: staffUsers Query
+  description: 'Query: staffUsers Query'
+slug: api-reference/users/queries/staff-users
+sidebar:
+  label: staffUsers
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+List of the shop's staff users.
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+
+
+```graphql
+staffUsers(filter: StaffUserInput, sortBy: UserSortingInput, before: String, after: String, first: Int, last: Int): UserCountableConnection
+```
+
+## Returns
+
+[`UserCountableConnection`](/api-reference/users/objects/user-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type UserCountableConnection {
+  pageInfo: PageInfo!
+  edges: [UserCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`StaffUserInput`](/api-reference/users/inputs/staff-user-input)
+
+Filtering options for staff users.
+
+### sortBy [#sort-by]
+
+**`sortBy`** · [`UserSortingInput`](/api-reference/users/inputs/user-sorting-input)
+
+Sort staff users.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

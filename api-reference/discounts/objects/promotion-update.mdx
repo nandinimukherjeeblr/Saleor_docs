@@ -1,0 +1,66 @@
+---
+title: PromotionUpdate Object
+seo:
+  title: PromotionUpdate Object
+  description: 'Object: PromotionUpdate Object'
+slug: api-reference/discounts/objects/promotion-update
+sidebar:
+  label: PromotionUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Updates an existing promotion. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_UPDATED (async): A promotion was updated.
+- PROMOTION_STARTED (async): Optionally called if promotion was started.
+- PROMOTION_ENDED (async): Optionally called if promotion was ended.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_UPDATED, PROMOTION_STARTED, PROMOTION_ENDED], syncEvents: [])
+```
+
+
+
+```graphql
+type PromotionUpdate {
+  errors: [PromotionUpdateError!]!
+  promotion: Promotion
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[PromotionUpdateError!]!`](/api-reference/miscellaneous/objects/promotion-update-error)
+
+
+### promotion [#promotion]
+
+**`promotion`** · [`Promotion`](/api-reference/discounts/objects/promotion)
+
+
+
+## Used by
+
+- [promotionUpdate (mutations)](/api-reference/discounts/mutations/promotion-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

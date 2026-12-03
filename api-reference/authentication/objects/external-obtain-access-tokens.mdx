@@ -1,0 +1,76 @@
+---
+title: ExternalObtainAccessTokens Object
+seo:
+  title: ExternalObtainAccessTokens Object
+  description: 'Object: ExternalObtainAccessTokens Object'
+slug: api-reference/authentication/objects/external-obtain-access-tokens
+sidebar:
+  label: ExternalObtainAccessTokens
+search:
+  tags:
+    - API reference
+    - Authentication
+lastModified: '2026-04-13'
+---
+
+Obtain external access tokens for user by custom plugin.
+
+
+
+```graphql
+type ExternalObtainAccessTokens {
+  token: String
+  refreshToken: String
+  csrfToken: String
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+}
+```
+
+
+## Fields
+
+### token [#token]
+
+**`token`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The token, required to authenticate.
+### refreshToken [#refresh-token]
+
+**`refreshToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The refresh token, required to re-generate external access token.
+### csrfToken [#csrf-token]
+
+**`csrfToken`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+CSRF token required to re-generate external access token.
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+A user instance.
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+## Used by
+
+- [externalObtainAccessTokens (mutations)](/api-reference/authentication/mutations/external-obtain-access-tokens)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

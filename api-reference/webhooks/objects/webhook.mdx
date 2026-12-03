@@ -1,0 +1,177 @@
+---
+title: Webhook Object
+seo:
+  title: Webhook Object
+  description: 'Object: Webhook Object'
+slug: api-reference/webhooks/objects/webhook
+sidebar:
+  label: Webhook
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-08-10'
+---
+
+Webhook.
+
+
+
+```graphql
+type Webhook implements Node {
+  id: ID!
+  name: String
+  identifier: String
+  events: [WebhookEvent!]! @deprecated(reason: "Use `asyncEvents` or `syncEvents` instead.")
+  syncEvents: [WebhookEventSync!]!
+  asyncEvents: [WebhookEventAsync!]!
+  app: App!
+  eventDeliveries(sortBy: EventDeliverySortingInput, filter: EventDeliveryFilterInput, before: String, after: String, first: Int, last: Int): EventDeliveryCountableConnection
+  targetUrl: String!
+  isActive: Boolean!
+  secretKey: String @deprecated(reason: "As of Saleor 3.5, webhook payloads default to signing using a verifiable JWS.")
+  subscriptionQuery: String
+  customHeaders: JSONString
+  payloadGeneration: WebhookPayloadGenerationEnum!
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of webhook.
+### name [#name]
+
+**`name`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The name of webhook.
+### identifier [#identifier]
+
+**`identifier`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The unique identifier of the webhook, set by the app. Unique per app, null when not set.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### events [#events]
+
+**`events`** · [`[WebhookEvent!]!`](/api-reference/webhooks/objects/webhook-event)
+
+List of webhook events.
+
+:::warning[Deprecated]
+Use `asyncEvents` or `syncEvents` instead.
+:::
+
+### syncEvents [#sync-events]
+
+**`syncEvents`** · [`[WebhookEventSync!]!`](/api-reference/webhooks/objects/webhook-event-sync)
+
+List of synchronous webhook events.
+### asyncEvents [#async-events]
+
+**`asyncEvents`** · [`[WebhookEventAsync!]!`](/api-reference/webhooks/objects/webhook-event-async)
+
+List of asynchronous webhook events.
+### app [#app]
+
+**`app`** · [`App!`](/api-reference/apps/objects/app)
+
+The app associated with Webhook.
+### eventDeliveries [#event-deliveries]
+
+**`eventDeliveries`** · [`EventDeliveryCountableConnection`](/api-reference/miscellaneous/objects/event-delivery-countable-connection)
+
+Event deliveries.
+
+#### sortBy [#webhook-event-deliveries-sort-by]
+
+**`sortBy`** · [`EventDeliverySortingInput`](/api-reference/webhooks/inputs/event-delivery-sorting-input)
+
+Event delivery sorter.
+
+#### filter [#webhook-event-deliveries-filter]
+
+**`filter`** · [`EventDeliveryFilterInput`](/api-reference/miscellaneous/inputs/event-delivery-filter-input)
+
+Event delivery filter options.
+
+#### before [#webhook-event-deliveries-before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+#### after [#webhook-event-deliveries-after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+#### first [#webhook-event-deliveries-first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+#### last [#webhook-event-deliveries-last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+### targetUrl [#target-url]
+
+**`targetUrl`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Target URL for webhook.
+### isActive [#is-active]
+
+**`isActive`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Informs if webhook is activated.
+### secretKey [#secret-key]
+
+**`secretKey`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Used to create a hash signature for each payload.
+
+:::warning[Deprecated]
+As of Saleor 3.5, webhook payloads default to signing using a verifiable JWS.
+:::
+
+### subscriptionQuery [#subscription-query]
+
+**`subscriptionQuery`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Used to define payloads for specific events.
+### customHeaders [#custom-headers]
+
+**`customHeaders`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Custom headers, which will be added to HTTP request.
+### payloadGeneration [#payload-generation]
+
+**`payloadGeneration`** · [`WebhookPayloadGenerationEnum!`](/api-reference/webhooks/enums/webhook-payload-generation-enum)
+
+Determines when the subscription payload is built for asynchronous events that defer payload generation. Ignored for webhooks without a subscription query, for synchronous events and for events that do not defer their payload.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [App (objects)](/api-reference/apps/objects/app)
+- [WebhookCreate (objects)](/api-reference/webhooks/objects/webhook-create)
+- [WebhookDelete (objects)](/api-reference/webhooks/objects/webhook-delete)
+- [WebhookUpdate (objects)](/api-reference/webhooks/objects/webhook-update)
+- [webhook (queries)](/api-reference/webhooks/queries/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

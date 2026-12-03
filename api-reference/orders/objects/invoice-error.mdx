@@ -1,0 +1,54 @@
+---
+title: InvoiceError Object
+seo:
+  title: InvoiceError Object
+  description: InvoiceError Object - no description
+slug: api-reference/orders/objects/invoice-error
+sidebar:
+  label: InvoiceError
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+type InvoiceError {
+  field: String
+  message: String
+  code: InvoiceErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`InvoiceErrorCode!`](/api-reference/orders/enums/invoice-error-code)
+
+The error code.
+
+## Used by
+
+- [InvoiceCreate (objects)](/api-reference/orders/objects/invoice-create)
+- [InvoiceDelete (objects)](/api-reference/orders/objects/invoice-delete)
+- [InvoiceRequest (objects)](/api-reference/orders/objects/invoice-request)
+- [InvoiceRequestDelete (objects)](/api-reference/orders/objects/invoice-request-delete)
+- [InvoiceSendNotification (objects)](/api-reference/orders/objects/invoice-send-notification)
+- [InvoiceUpdate (objects)](/api-reference/orders/objects/invoice-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

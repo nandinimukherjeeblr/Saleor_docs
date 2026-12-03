@@ -1,0 +1,75 @@
+---
+title: VoucherAddCatalogues Object
+seo:
+  title: VoucherAddCatalogues Object
+  description: 'Object: VoucherAddCatalogues Object'
+slug: api-reference/discounts/objects/voucher-add-catalogues
+sidebar:
+  label: VoucherAddCatalogues
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Adds products, categories, collections to a voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type VoucherAddCatalogues {
+  voucher: Voucher
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+## Fields
+
+### voucher [#voucher]
+
+**`voucher`** · [`Voucher`](/api-reference/discounts/objects/voucher)
+
+Voucher of which catalogue IDs will be modified.
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+## Used by
+
+- [voucherCataloguesAdd (mutations)](/api-reference/discounts/mutations/voucher-catalogues-add)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

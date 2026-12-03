@@ -1,0 +1,79 @@
+---
+title: PromotionCreateError Object
+seo:
+  title: PromotionCreateError Object
+  description: PromotionCreateError Object - no description
+slug: api-reference/miscellaneous/objects/promotion-create-error
+sidebar:
+  label: PromotionCreateError
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PromotionCreateError {
+  field: String
+  message: String
+  code: PromotionCreateErrorCode!
+  index: Int
+  rulesLimit: Int
+  rulesLimitExceedBy: Int
+  giftsLimit: Int
+  giftsLimitExceedBy: Int
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PromotionCreateErrorCode!`](/api-reference/miscellaneous/enums/promotion-create-error-code)
+
+The error code.
+### index [#index]
+
+**`index`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Index of an input list item that caused the error.
+### rulesLimit [#rules-limit]
+
+**`rulesLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Limit of rules with orderPredicate defined.
+### rulesLimitExceedBy [#rules-limit-exceed-by]
+
+**`rulesLimitExceedBy`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Number of rules with orderPredicate defined exceeding the limit.
+### giftsLimit [#gifts-limit]
+
+**`giftsLimit`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Limit of gifts assigned to promotion rule.
+### giftsLimitExceedBy [#gifts-limit-exceed-by]
+
+**`giftsLimitExceedBy`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Number of gifts defined for this promotion rule exceeding the limit.
+
+## Used by
+
+- [PromotionCreate (objects)](/api-reference/discounts/objects/promotion-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

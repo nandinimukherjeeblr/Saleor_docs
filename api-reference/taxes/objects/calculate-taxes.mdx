@@ -1,0 +1,65 @@
+---
+title: CalculateTaxes Object
+seo:
+  title: CalculateTaxes Object
+  description: 'Object: CalculateTaxes Object'
+slug: api-reference/taxes/objects/calculate-taxes
+sidebar:
+  label: CalculateTaxes
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Synchronous webhook for calculating checkout/order taxes.
+
+
+
+```graphql
+type CalculateTaxes implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  taxBase: TaxableObject!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### taxBase [#tax-base]
+
+**`taxBase`** · [`TaxableObject!`](/api-reference/taxes/objects/taxable-object)
+
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

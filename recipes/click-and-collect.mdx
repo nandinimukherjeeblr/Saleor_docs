@@ -1,0 +1,69 @@
+---
+title: Click and Collect Recipe
+slug: recipes/click-and-collect
+sidebar: {}
+seo:
+  title: Click and Collect
+  description: Saleor's click and collect functionality enables customers to order products online and collect them from physical locations. This hybrid e-commerce model satisfies customers who want to minimize time spent in stores while still shopping from their favorite retailers. This report provides a comprehensive guide to configuring and implementing click and collect in your Saleor-powered e-commerce platform.
+lastModified: "2026-08-17"
+---
+
+Saleor's click and collect functionality enables customers to order products online and collect them from physical locations. This hybrid e-commerce model satisfies customers who want to minimize time spent in stores while still shopping from their favorite retailers. This report provides a comprehensive guide to configuring and implementing click and collect in your Saleor-powered e-commerce platform.
+
+## Setting Up Collection Points
+
+:::tip[Configuration template]
+
+Use [Saleor Configurator](/developer/tools/configurator#start-from-a-recipe) with the [`click-and-collect` template](https://github.com/saleor/configurator/blob/main/recipes/README.md#click--collect-click-and-collect) to configure pickup warehouses and a shipping zone. Adapt the example locations, then implement collection-point selection in your storefront as described below.
+
+:::
+
+Each physical location where customers can collect orders must be represented as a **Warehouse** in Saleor, even if you don't track inventory at that specific location. The Warehouse entity represents the physical address for pickup.
+
+In the Warehouse screen's "Pickup" section, select "all warehouses" if you want to consider other warehouses when showing availability for this location.
+
+<CardGroup>
+  <Card title="Warehouses Documentation" href="/developer/stock/overview#warehouse-creation" arrow>
+
+Learn how to configure warehouses.
+
+</Card>
+</CardGroup>
+
+## Storefront Changes
+
+You can find available collection points in the `Checkout.availableCollectionPoints` field. To select a collection point, use the `checkoutDeliveryMethodUpdate` mutation. This will update the checkout's shipping address to the chosen collection point.
+
+<CardGroup>
+  <Card title="Storefront Quickstart" href="/quickstart/storefront" arrow>
+
+Get started with the NextJS example storefront.
+
+</Card>
+  <Card title="Checkout Shipping Documentation" href="/developer/checkout/address" arrow>
+
+Learn about shipping and checkout APIs.
+
+</Card>
+</CardGroup>
+
+## Delivery Status
+
+When a customer picks up their order, staff users can mark the fulfillment as delivered in the Saleor Dashboard.
+
+To integrate with your existing order management system, you can create an app that automatically syncs status with the Saleor API.
+
+<CardGroup>
+    <Card title="Building Apps" href="/developer/extending/apps/overview" arrow>
+
+Learn how to create your own integrations.
+
+</Card>
+
+    <Card title="Order Fulfillment" href="/developer/order/order-fulfillment" arrow>
+
+Learn about order fulfillment APIs.
+
+</Card>
+
+</CardGroup>

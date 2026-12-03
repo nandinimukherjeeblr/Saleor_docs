@@ -1,0 +1,64 @@
+---
+title: ShippingZoneBulkDelete Object
+seo:
+  title: ShippingZoneBulkDelete Object
+  description: 'Object: ShippingZoneBulkDelete Object'
+slug: api-reference/shipping/objects/shipping-zone-bulk-delete
+sidebar:
+  label: ShippingZoneBulkDelete
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Deletes shipping zones. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+type ShippingZoneBulkDelete {
+  count: Int!
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+## Fields
+
+### count [#count]
+
+**`count`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Returns how many objects were affected.
+### shippingErrors [#shipping-errors]
+
+**`shippingErrors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ShippingError!]!`](/api-reference/shipping/objects/shipping-error)
+
+
+
+## Used by
+
+- [shippingZoneBulkDelete (mutations)](/api-reference/shipping/mutations/shipping-zone-bulk-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

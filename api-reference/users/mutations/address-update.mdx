@@ -1,0 +1,77 @@
+---
+title: addressUpdate Mutation
+seo:
+  title: addressUpdate Mutation
+  description: 'Mutation: addressUpdate Mutation'
+slug: api-reference/users/mutations/address-update
+sidebar:
+  label: addressUpdate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Updates an address. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- ADDRESS_UPDATED (async): An address was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ADDRESS_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+addressUpdate(id: ID!, input: AddressInput!): AddressUpdate
+```
+
+## Returns
+
+[`AddressUpdate`](/api-reference/users/objects/address-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AddressUpdate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the address to update.
+
+### input [#input]
+
+**`input`** · [`AddressInput!`](/api-reference/miscellaneous/inputs/address-input)
+
+Fields required to update the address.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

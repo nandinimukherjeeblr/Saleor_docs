@@ -1,0 +1,39 @@
+---
+title: RefundSettingsUpdateInput Input Type
+seo:
+  title: RefundSettingsUpdateInput Input Type
+  description: RefundSettingsUpdateInput Input Type - no description
+slug: api-reference/shop/inputs/refund-settings-update-input
+sidebar:
+  label: RefundSettingsUpdateInput
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+```graphql
+input RefundSettingsUpdateInput {
+  refundReasonReferenceType: ID!
+}
+```
+
+
+## Fields
+
+### refundReasonReferenceType [#refund-reason-reference-type]
+
+**`refundReasonReferenceType`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of a model type, that will be used to reference refund reasons. All models with of this type will be accepted as refund reasons. 
+
+
+
+## Used by
+
+- [refundSettingsUpdate (mutations)](/api-reference/shop/mutations/refund-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

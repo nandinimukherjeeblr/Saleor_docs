@@ -1,0 +1,50 @@
+---
+title: ProductTypeCountableConnection Object
+seo:
+  title: ProductTypeCountableConnection Object
+  description: ProductTypeCountableConnection Object - no description
+slug: api-reference/products/objects/product-type-countable-connection
+sidebar:
+  label: ProductTypeCountableConnection
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ProductTypeCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ProductTypeCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[ProductTypeCountableEdge!]!`](/api-reference/products/objects/product-type-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+- [productTypes (queries)](/api-reference/products/queries/product-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

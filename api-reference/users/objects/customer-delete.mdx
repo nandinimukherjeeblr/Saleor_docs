@@ -1,0 +1,75 @@
+---
+title: CustomerDelete Object
+seo:
+  title: CustomerDelete Object
+  description: 'Object: CustomerDelete Object'
+slug: api-reference/users/objects/customer-delete
+sidebar:
+  label: CustomerDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes a customer. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_USERS" />
+
+
+
+Triggers the following webhook events:
+- CUSTOMER_DELETED (async): A customer account was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type CustomerDelete {
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  user: User
+}
+```
+
+
+## Fields
+
+### accountErrors [#account-errors]
+
+**`accountErrors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AccountError!]!`](/api-reference/users/objects/account-error)
+
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+
+
+## Used by
+
+- [customerDelete (mutations)](/api-reference/users/mutations/customer-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

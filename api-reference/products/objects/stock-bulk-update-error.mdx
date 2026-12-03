@@ -1,0 +1,50 @@
+---
+title: StockBulkUpdateError Object
+seo:
+  title: StockBulkUpdateError Object
+  description: StockBulkUpdateError Object - no description
+slug: api-reference/products/objects/stock-bulk-update-error
+sidebar:
+  label: StockBulkUpdateError
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+type StockBulkUpdateError {
+  field: String
+  message: String
+  code: StockBulkUpdateErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`StockBulkUpdateErrorCode!`](/api-reference/products/enums/stock-bulk-update-error-code)
+
+The error code.
+
+## Used by
+
+- [StockBulkResult (objects)](/api-reference/products/objects/stock-bulk-result)
+- [StockBulkUpdate (objects)](/api-reference/products/objects/stock-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

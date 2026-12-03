@@ -1,0 +1,64 @@
+---
+title: PromotionDelete Object
+seo:
+  title: PromotionDelete Object
+  description: 'Object: PromotionDelete Object'
+slug: api-reference/discounts/objects/promotion-delete
+sidebar:
+  label: PromotionDelete
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Deletes a promotion. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- PROMOTION_DELETED (async): A promotion was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PROMOTION_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+type PromotionDelete {
+  errors: [PromotionDeleteError!]!
+  promotion: Promotion
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[PromotionDeleteError!]!`](/api-reference/miscellaneous/objects/promotion-delete-error)
+
+
+### promotion [#promotion]
+
+**`promotion`** · [`Promotion`](/api-reference/discounts/objects/promotion)
+
+
+
+## Used by
+
+- [promotionDelete (mutations)](/api-reference/discounts/mutations/promotion-delete)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

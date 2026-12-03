@@ -1,0 +1,164 @@
+---
+title: TaxConfiguration Object
+seo:
+  title: TaxConfiguration Object
+  description: 'Object: TaxConfiguration Object'
+slug: api-reference/taxes/objects/tax-configuration
+sidebar:
+  label: TaxConfiguration
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Channel-specific tax configuration.
+
+
+
+```graphql
+type TaxConfiguration implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  channel: Channel!
+  chargeTaxes: Boolean!
+  taxCalculationStrategy: TaxCalculationStrategy
+  displayGrossPrices: Boolean!
+  pricesEnteredWithTax: Boolean!
+  countries: [TaxConfigurationPerCountry!]!
+  taxAppId: String
+  useWeightedTaxForShipping: Boolean
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#tax-configuration-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#tax-configuration-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#tax-configuration-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#tax-configuration-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+A channel to which the tax configuration applies to.
+### chargeTaxes [#charge-taxes]
+
+**`chargeTaxes`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether taxes are charged in the given channel.
+### taxCalculationStrategy [#tax-calculation-strategy]
+
+**`taxCalculationStrategy`** · [`TaxCalculationStrategy`](/api-reference/taxes/enums/tax-calculation-strategy)
+
+The default strategy to use for tax calculation in the given channel. Taxes can be calculated either using user-defined flat rates or with a tax app. Empty value means that no method is selected and taxes are not calculated.
+### displayGrossPrices [#display-gross-prices]
+
+**`displayGrossPrices`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether displayed prices should include taxes.
+### pricesEnteredWithTax [#prices-entered-with-tax]
+
+**`pricesEnteredWithTax`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether prices are entered with the tax included.
+### countries [#countries]
+
+**`countries`** · [`[TaxConfigurationPerCountry!]!`](/api-reference/taxes/objects/tax-configuration-per-country)
+
+List of country-specific exceptions in tax configuration.
+### taxAppId [#tax-app-id]
+
+**`taxAppId`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The tax app `App.identifier` that will be used to calculate the taxes for the given channel. Empty value for `TAX_APP` set as `taxCalculationStrategy` means that Saleor will iterate over all installed tax apps. If multiple tax apps exist with provided tax app id use the `App` with newest `created` date. Will become mandatory in 4.0 for `TAX_APP` `taxCalculationStrategy`.
+
+
+### useWeightedTaxForShipping [#use-weighted-tax-for-shipping]
+
+**`useWeightedTaxForShipping`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines.
+
+
+
+## Used by
+
+- [Channel (objects)](/api-reference/channels/objects/channel)
+- [TaxConfigurationCountableEdge (objects)](/api-reference/taxes/objects/tax-configuration-countable-edge)
+- [TaxConfigurationUpdate (objects)](/api-reference/taxes/objects/tax-configuration-update)
+- [taxConfiguration (queries)](/api-reference/taxes/queries/tax-configuration)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

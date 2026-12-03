@@ -1,0 +1,63 @@
+---
+title: PageTranslationInput Input Type
+seo:
+  title: PageTranslationInput Input Type
+  description: PageTranslationInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/page-translation-input
+sidebar:
+  label: PageTranslationInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input PageTranslationInput {
+  slug: String
+  seoTitle: String
+  seoDescription: String
+  title: String
+  content: JSONString
+}
+```
+
+
+## Fields
+
+### slug [#slug]
+
+**`slug`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### seoTitle [#seo-title]
+
+**`seoTitle`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### seoDescription [#seo-description]
+
+**`seoDescription`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### title [#title]
+
+**`title`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### content [#content]
+
+**`content`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated page content.
+
+Rich text format. For reference see https://editorjs.io/
+
+## Used by
+
+- [pageTranslate (mutations)](/api-reference/pages/mutations/page-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: PageTypeCreate Object
+seo:
+  title: PageTypeCreate Object
+  description: 'Object: PageTypeCreate Object'
+slug: api-reference/pages/objects/page-type-create
+sidebar:
+  label: PageTypeCreate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Creates a new page type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGE_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+type PageTypeCreate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  pageType: PageType
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### pageType [#page-type]
+
+**`pageType`** · [`PageType`](/api-reference/pages/objects/page-type)
+
+
+
+## Used by
+
+- [pageTypeCreate (mutations)](/api-reference/pages/mutations/page-type-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

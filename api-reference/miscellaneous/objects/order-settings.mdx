@@ -1,0 +1,116 @@
+---
+title: OrderSettings Object
+seo:
+  title: OrderSettings Object
+  description: 'Object: OrderSettings Object'
+slug: api-reference/miscellaneous/objects/order-settings
+sidebar:
+  label: OrderSettings
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents the channel-specific order settings.
+
+
+
+```graphql
+type OrderSettings {
+  automaticallyConfirmAllNewOrders: Boolean!
+  automaticallyFulfillNonShippableGiftCard: Boolean!
+  expireOrdersAfter: Minute
+  markAsPaidStrategy: MarkAsPaidStrategyEnum!
+  deleteExpiredOrdersAfter: Day!
+  allowUnpaidOrders: Boolean!
+  includeDraftOrderInVoucherUsage: Boolean!
+  draftOrderLinePriceFreezePeriod: Hour
+  useLegacyLineDiscountPropagation: Boolean!
+}
+```
+
+
+## Fields
+
+### automaticallyConfirmAllNewOrders [#automatically-confirm-all-new-orders]
+
+**`automaticallyConfirmAllNewOrders`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When disabled, all new orders from checkout will be marked as unconfirmed. When enabled orders from checkout will become unfulfilled immediately.
+### automaticallyFulfillNonShippableGiftCard [#automatically-fulfill-non-shippable-gift-card]
+
+**`automaticallyFulfillNonShippableGiftCard`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+When enabled, all non-shippable gift card orders will be fulfilled automatically.
+### expireOrdersAfter [#expire-orders-after]
+
+**`expireOrdersAfter`** · [`Minute`](/api-reference/miscellaneous/scalars/minute)
+
+Expiration time in minutes. Default null - means do not expire any orders.
+### markAsPaidStrategy [#mark-as-paid-strategy]
+
+**`markAsPaidStrategy`** · [`MarkAsPaidStrategyEnum!`](/api-reference/channels/enums/mark-as-paid-strategy-enum)
+
+Determine what strategy will be used to mark the order as paid. Based on the chosen option, the proper object will be created and attached to the order when it's manually marked as paid.
+`PAYMENT_FLOW` - [default option] creates the `Payment` object.
+`TRANSACTION_FLOW` - creates the `TransactionItem` object.
+### deleteExpiredOrdersAfter [#delete-expired-orders-after]
+
+**`deleteExpiredOrdersAfter`** · [`Day!`](/api-reference/miscellaneous/scalars/day)
+
+The time in days after expired orders will be deleted.
+### allowUnpaidOrders [#allow-unpaid-orders]
+
+**`allowUnpaidOrders`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if it is possible to place unpaid order by calling `checkoutComplete` mutation.
+### includeDraftOrderInVoucherUsage [#include-draft-order-in-voucher-usage]
+
+**`includeDraftOrderInVoucherUsage`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if voucher applied on draft order should be count toward voucher usage.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### draftOrderLinePriceFreezePeriod [#draft-order-line-price-freeze-period]
+
+**`draftOrderLinePriceFreezePeriod`** · [`Hour`](/api-reference/miscellaneous/scalars/hour)
+
+Time in hours after which the draft order line price will be refreshed.
+
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+### useLegacyLineDiscountPropagation [#use-legacy-line-discount-propagation]
+
+**`useLegacyLineDiscountPropagation`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+This flag only affects orders created from checkout and applies specifically to vouchers of the types: `SPECIFIC_PRODUCT` and `ENTIRE_ORDER` with `applyOncePerOrder` enabled.
+- When legacy propagation is enabled, discounts from these vouchers are represented as `OrderDiscount` objects, attached to the order and returned in the `Order.discounts` field. Additionally, percentage-based vouchers are converted to fixed-value discounts.
+- When legacy propagation is disabled, discounts are represented as `OrderLineDiscount` objects, attached to individual lines and returned in the `OrderLine.discounts` field. In this case, percentage-based vouchers retain their original type.
+In future releases, `OrderLineDiscount` will become the default behavior, and this flag will be deprecated and removed.
+
+
+
+## Used by
+
+- [Channel (objects)](/api-reference/channels/objects/channel)
+- [orderSettings (queries)](/api-reference/deprecated/orders/queries/order-settings)
+- [OrderSettingsUpdate (objects)](/api-reference/orders/objects/order-settings-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

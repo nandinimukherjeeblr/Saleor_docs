@@ -1,0 +1,62 @@
+---
+title: AppInstall Object
+seo:
+  title: AppInstall Object
+  description: 'Object: AppInstall Object'
+slug: api-reference/apps/objects/app-install
+sidebar:
+  label: AppInstall
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Install new app by using app manifest. 
+
+<Permissions label="Requires the following permissions" values="AUTHENTICATED_STAFF_USER,MANAGE_APPS" />
+
+
+
+
+
+```graphql
+type AppInstall {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appInstallation: AppInstallation
+}
+```
+
+
+## Fields
+
+### appErrors [#app-errors]
+
+**`appErrors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[AppError!]!`](/api-reference/apps/objects/app-error)
+
+
+### appInstallation [#app-installation]
+
+**`appInstallation`** · [`AppInstallation`](/api-reference/apps/objects/app-installation)
+
+
+
+## Used by
+
+- [appInstall (mutations)](/api-reference/apps/mutations/app-install)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

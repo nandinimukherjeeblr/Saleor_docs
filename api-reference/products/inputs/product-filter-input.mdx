@@ -1,0 +1,176 @@
+---
+title: ProductFilterInput Input Type
+seo:
+  title: ProductFilterInput Input Type
+  description: ProductFilterInput Input Type - no description
+slug: api-reference/products/inputs/product-filter-input
+sidebar:
+  label: ProductFilterInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-24'
+---
+
+```graphql
+input ProductFilterInput {
+  isPublished: Boolean
+  collections: [ID!]
+  categories: [ID!]
+  hasCategory: Boolean
+  attributes: [AttributeInput!]
+  stockAvailability: StockAvailability
+  stocks: ProductStockFilterInput
+  search: String
+  metadata: [MetadataFilter!]
+  publishedFrom: DateTime
+  isAvailable: Boolean
+  availableFrom: DateTime
+  isVisibleInListing: Boolean
+  price: PriceRangeInput
+  minimalPrice: PriceRangeInput
+  updatedAt: DateTimeRangeInput
+  productTypes: [ID!]
+  giftCard: Boolean
+  ids: [ID!]
+  hasPreorderedVariants: Boolean @deprecated(reason: "Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.")
+  slugs: [String!]
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+}
+```
+
+
+## Fields
+
+### isPublished [#is-published]
+
+**`isPublished`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### collections [#collections]
+
+**`collections`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### categories [#categories]
+
+**`categories`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### hasCategory [#has-category]
+
+**`hasCategory`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+
+### attributes [#attributes]
+
+**`attributes`** · [`[AttributeInput!]`](/api-reference/attributes/inputs/attribute-input)
+
+
+### stockAvailability [#stock-availability]
+
+**`stockAvailability`** · [`StockAvailability`](/api-reference/products/enums/stock-availability)
+
+Filter by variants having specific stock status.
+### stocks [#stocks]
+
+**`stocks`** · [`ProductStockFilterInput`](/api-reference/products/inputs/product-stock-filter-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### publishedFrom [#published-from]
+
+**`publishedFrom`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Filter by the publication date.
+### isAvailable [#is-available]
+
+**`isAvailable`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by availability for purchase.
+### availableFrom [#available-from]
+
+**`availableFrom`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Filter by the date of availability for purchase.
+### isVisibleInListing [#is-visible-in-listing]
+
+**`isVisibleInListing`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by visibility in product listings.
+### price [#price]
+
+**`price`** · [`PriceRangeInput`](/api-reference/miscellaneous/inputs/price-range-input)
+
+
+### minimalPrice [#minimal-price]
+
+**`minimalPrice`** · [`PriceRangeInput`](/api-reference/miscellaneous/inputs/price-range-input)
+
+Filter by the lowest variant price after discounts.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter by when was the most recent update.
+### productTypes [#product-types]
+
+**`productTypes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### giftCard [#gift-card]
+
+**`giftCard`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter on whether product is a gift card or not.
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### hasPreorderedVariants [#has-preordered-variants]
+
+**`hasPreorderedVariants`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Filter by product with preordered variants.
+
+:::warning[Deprecated]
+Preorder is deprecated and will be removed. Model pre-sales with regular stock instead: create the planned quantity in a warehouse, or set `trackInventory` to false to sell without a stock limit.
+:::
+
+### slugs [#slugs]
+
+**`slugs`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel by which the data should be filtered.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+
+## Used by
+
+- [ExportProductsInput (inputs)](/api-reference/products/inputs/export-products-input)
+- [Category (objects)](/api-reference/products/objects/category)
+- [Collection (objects)](/api-reference/products/objects/collection)
+- [products (queries)](/api-reference/products/queries/products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

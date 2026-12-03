@@ -1,0 +1,67 @@
+---
+title: OrderGrantedRefundStatusEnum Enum
+seo:
+  title: OrderGrantedRefundStatusEnum Enum
+  description: 'Enum: OrderGrantedRefundStatusEnum Enum'
+slug: api-reference/orders/enums/order-granted-refund-status-enum
+sidebar:
+  label: OrderGrantedRefundStatusEnum
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Represents the status of a granted refund.
+
+    NONE - the refund on related transactionItem is not processed
+    PENDING - the refund on related transactionItem is pending
+    FULL - the refund on related transactionItem is fully processed
+    FAIL - the refund on related transactionItem failed
+
+
+
+```graphql
+enum OrderGrantedRefundStatusEnum {
+  NONE
+  PENDING
+  SUCCESS
+  FAILURE
+}
+```
+
+
+## Values
+
+### NONE [#none]
+
+`NONE`
+
+
+
+### PENDING [#pending]
+
+`PENDING`
+
+
+
+### SUCCESS [#success]
+
+`SUCCESS`
+
+
+
+### FAILURE [#failure]
+
+`FAILURE`
+
+
+
+## Used by
+
+- [OrderGrantedRefund (objects)](/api-reference/orders/objects/order-granted-refund)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,50 @@
+---
+title: StaffNotificationRecipientInput Input Type
+seo:
+  title: StaffNotificationRecipientInput Input Type
+  description: StaffNotificationRecipientInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/staff-notification-recipient-input
+sidebar:
+  label: StaffNotificationRecipientInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StaffNotificationRecipientInput {
+  user: ID
+  email: String
+  active: Boolean
+}
+```
+
+
+## Fields
+
+### user [#user]
+
+**`user`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the user subscribed to email notifications..
+### email [#email]
+
+**`email`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Email address of a user subscribed to email notifications.
+### active [#active]
+
+**`active`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if a notification active.
+
+## Used by
+
+- [staffNotificationRecipientCreate (mutations)](/api-reference/users/mutations/staff-notification-recipient-create)
+- [staffNotificationRecipientUpdate (mutations)](/api-reference/users/mutations/staff-notification-recipient-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

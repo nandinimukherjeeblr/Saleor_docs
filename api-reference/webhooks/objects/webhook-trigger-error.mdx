@@ -1,0 +1,49 @@
+---
+title: WebhookTriggerError Object
+seo:
+  title: WebhookTriggerError Object
+  description: WebhookTriggerError Object - no description
+slug: api-reference/webhooks/objects/webhook-trigger-error
+sidebar:
+  label: WebhookTriggerError
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+```graphql
+type WebhookTriggerError {
+  field: String
+  message: String
+  code: WebhookTriggerErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`WebhookTriggerErrorCode!`](/api-reference/webhooks/enums/webhook-trigger-error-code)
+
+The error code.
+
+## Used by
+
+- [WebhookTrigger (objects)](/api-reference/webhooks/objects/webhook-trigger)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

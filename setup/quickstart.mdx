@@ -1,0 +1,49 @@
+---
+title: Saleor Quickstart
+slug: setup/quickstart
+sidebar:
+  label: Quickstart
+seo:
+  title: Saleor Quickstart
+  description: Explore the quickest ways to get started with Saleor.
+lastModified: "2026-06-09"
+---
+
+## Saleor Cloud
+
+Before you continue, make sure you went through:
+
+- [Setting up your Saleor Cloud account](/quickstart/cloud)
+
+### Storefront
+
+The underlying technology is [saleor/storefront](https://github.com/saleor/storefront). It was built using Next.js with App Router, TypeScript, and Tailwind CSS.
+
+To get a fully-featured storefront connected to your Saleor project, clone the [`saleor/storefront`](https://github.com/saleor/storefront) repository and follow the setup instructions in its README.
+
+### Starter
+
+To set up a minimalistic Next.js & TypeScript boilerplate that only implements the basic features of Saleor, clone the [`saleor-next-starter`](https://github.com/saleor/saleor-next-starter) repository:
+
+```shell
+git clone https://github.com/saleor/saleor-next-starter.git
+```
+
+## Self-hosted
+
+Before you continue, make sure you have installed:
+
+- [Docker](https://docs.docker.com/install/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+
+### Saleor Platform
+
+If you want to run Saleor API along with all the major applications locally, you can use [`saleor-platform`](https://github.com/saleor/saleor-platform).
+
+You can clone it like so:
+
+```shell
+git clone https://github.com/saleor/saleor-platform.git --recursive --jobs 3
+```
+
+To complete the setup, follow [the instructions in the README file](https://github.com/saleor/saleor-platform#how-to-run-it).

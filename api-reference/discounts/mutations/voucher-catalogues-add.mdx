@@ -1,0 +1,76 @@
+---
+title: voucherCataloguesAdd Mutation
+seo:
+  title: voucherCataloguesAdd Mutation
+  description: 'Mutation: voucherCataloguesAdd Mutation'
+slug: api-reference/discounts/mutations/voucher-catalogues-add
+sidebar:
+  label: voucherCataloguesAdd
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Adds products, categories, collections to a voucher. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+Triggers the following webhook events:
+- VOUCHER_UPDATED (async): A voucher was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [VOUCHER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+voucherCataloguesAdd(id: ID!, input: CatalogueInput!): VoucherAddCatalogues
+```
+
+## Returns
+
+[`VoucherAddCatalogues`](/api-reference/discounts/objects/voucher-add-catalogues)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type VoucherAddCatalogues {
+  voucher: Voucher
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a voucher.
+
+### input [#input]
+
+**`input`** · [`CatalogueInput!`](/api-reference/discounts/inputs/catalogue-input)
+
+Fields required to modify catalogue IDs of voucher.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: MenuItemTranslation Object
+seo:
+  title: MenuItemTranslation Object
+  description: 'Object: MenuItemTranslation Object'
+slug: api-reference/menu/objects/menu-item-translation
+sidebar:
+  label: MenuItemTranslation
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Represents menu item translations.
+
+
+
+```graphql
+type MenuItemTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String!
+  translatableContent: MenuItemTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the menu item translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated menu item name.
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`MenuItemTranslatableContent`](/api-reference/menu/objects/menu-item-translatable-content)
+
+Represents the menu item fields to translate.
+
+## Used by
+
+- [MenuItem (objects)](/api-reference/menu/objects/menu-item)
+- [MenuItemTranslatableContent (objects)](/api-reference/menu/objects/menu-item-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,61 @@
+---
+title: DeliveryOptionsCalculate Object
+seo:
+  title: DeliveryOptionsCalculate Object
+  description: 'Object: DeliveryOptionsCalculate Object'
+slug: api-reference/shipping/objects/delivery-options-calculate
+sidebar:
+  label: DeliveryOptionsCalculate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Calculates available delivery options for a checkout.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+Triggers the following webhook events:
+- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Triggered to fetch external shipping methods.
+- CHECKOUT_FILTER_SHIPPING_METHODS (sync): Triggered to filter shipping methods.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [SHIPPING_LIST_METHODS_FOR_CHECKOUT, CHECKOUT_FILTER_SHIPPING_METHODS])
+```
+
+
+
+```graphql
+type DeliveryOptionsCalculate {
+  deliveries: [Delivery!]!
+  errors: [DeliveryOptionsCalculateError!]!
+}
+```
+
+
+## Fields
+
+### deliveries [#deliveries]
+
+**`deliveries`** · [`[Delivery!]!`](/api-reference/miscellaneous/objects/delivery)
+
+List of the available deliveries.
+### errors [#errors]
+
+**`errors`** · [`[DeliveryOptionsCalculateError!]!`](/api-reference/shipping/objects/delivery-options-calculate-error)
+
+
+
+## Used by
+
+- [deliveryOptionsCalculate (mutations)](/api-reference/shipping/mutations/delivery-options-calculate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

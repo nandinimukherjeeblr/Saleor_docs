@@ -1,0 +1,53 @@
+---
+title: PluginConfiguration Object
+seo:
+  title: PluginConfiguration Object
+  description: 'Object: PluginConfiguration Object'
+slug: api-reference/miscellaneous/objects/plugin-configuration
+sidebar:
+  label: PluginConfiguration
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Stores information about a configuration of plugin.
+
+
+
+```graphql
+type PluginConfiguration {
+  active: Boolean!
+  channel: Channel
+  configuration: [ConfigurationItem!]
+}
+```
+
+
+## Fields
+
+### active [#active]
+
+**`active`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Determines if plugin is active or not.
+### channel [#channel]
+
+**`channel`** · [`Channel`](/api-reference/channels/objects/channel)
+
+The channel to which the plugin configuration is assigned to.
+### configuration [#configuration]
+
+**`configuration`** · [`[ConfigurationItem!]`](/api-reference/miscellaneous/objects/configuration-item)
+
+Configuration of the plugin.
+
+## Used by
+
+- [Plugin (objects)](/api-reference/miscellaneous/objects/plugin)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,97 @@
+---
+title: GiftCardUpdateInput Input Type
+seo:
+  title: GiftCardUpdateInput Input Type
+  description: GiftCardUpdateInput Input Type - no description
+slug: api-reference/gift-cards/inputs/gift-card-update-input
+sidebar:
+  label: GiftCardUpdateInput
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+input GiftCardUpdateInput {
+  addTags: [String!]
+  expiryDate: Date
+  metadata: [MetadataInput!]
+  privateMetadata: [MetadataInput!]
+  startDate: Date @deprecated
+  endDate: Date @deprecated(reason: "Use `expiryDate` from `expirySettings` instead.")
+  removeTags: [String!]
+  balanceAmount: PositiveDecimal
+}
+```
+
+
+## Fields
+
+### addTags [#add-tags]
+
+**`addTags`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The gift card tags to add.
+### expiryDate [#expiry-date]
+
+**`expiryDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+The gift card expiry date.
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Gift Card public metadata. 
+
+Can be read by any API client authorized to read the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataInput!]`](/api-reference/miscellaneous/inputs/metadata-input)
+
+Gift Card private metadata. 
+
+Requires permissions to modify and to read the metadata of the object it's attached to.
+
+Warning: never store sensitive information, including financial data such as credit card details.
+### startDate [#start-date]
+
+**`startDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+Start date of the gift card in ISO 8601 format.
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+### endDate [#end-date]
+
+**`endDate`** · [`Date`](/api-reference/miscellaneous/scalars/date)
+
+End date of the gift card in ISO 8601 format.
+
+:::warning[Deprecated]
+Use `expiryDate` from `expirySettings` instead.
+:::
+
+### removeTags [#remove-tags]
+
+**`removeTags`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+The gift card tags to remove.
+### balanceAmount [#balance-amount]
+
+**`balanceAmount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+The gift card balance amount.
+
+## Used by
+
+- [giftCardUpdate (mutations)](/api-reference/gift-cards/mutations/gift-card-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

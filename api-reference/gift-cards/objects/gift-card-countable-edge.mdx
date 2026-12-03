@@ -1,0 +1,43 @@
+---
+title: GiftCardCountableEdge Object
+seo:
+  title: GiftCardCountableEdge Object
+  description: GiftCardCountableEdge Object - no description
+slug: api-reference/gift-cards/objects/gift-card-countable-edge
+sidebar:
+  label: GiftCardCountableEdge
+search:
+  tags:
+    - API reference
+    - Gift cards
+lastModified: '2026-04-13'
+---
+
+```graphql
+type GiftCardCountableEdge {
+  node: GiftCard!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`GiftCard!`](/api-reference/gift-cards/objects/gift-card)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [GiftCardCountableConnection (objects)](/api-reference/gift-cards/objects/gift-card-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

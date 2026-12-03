@@ -1,0 +1,59 @@
+---
+title: productTypeDelete Mutation
+seo:
+  title: productTypeDelete Mutation
+  description: 'Mutation: productTypeDelete Mutation'
+slug: api-reference/products/mutations/product-type-delete
+sidebar:
+  label: productTypeDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes a product type. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES" />
+
+
+
+
+
+```graphql
+productTypeDelete(id: ID!): ProductTypeDelete
+```
+
+## Returns
+
+[`ProductTypeDelete`](/api-reference/products/objects/product-type-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductTypeDelete {
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+  productType: ProductType
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product type to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

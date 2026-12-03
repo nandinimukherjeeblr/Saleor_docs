@@ -1,0 +1,43 @@
+---
+title: Node Interface
+seo:
+  title: Node Interface
+  description: 'Interface: Node Interface'
+slug: api-reference/miscellaneous/interfaces/node
+sidebar:
+  label: Node
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+An object with an ID
+
+
+
+```graphql
+interface Node {
+  id: ID!
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`Webhook`](/api-reference/webhooks/objects/webhook), [`App`](/api-reference/apps/objects/app), [`AppToken`](/api-reference/apps/objects/app-token), [`AppExtension`](/api-reference/apps/objects/app-extension), [`AppProblem`](/api-reference/apps/objects/app-problem), [`User`](/api-reference/users/objects/user), [`Attribute`](/api-reference/attributes/objects/attribute), [`ProductType`](/api-reference/products/objects/product-type), [`Product`](/api-reference/products/objects/product), [`Category`](/api-reference/products/objects/category), [`CategoryTranslation`](/api-reference/products/objects/category-translation), [`CategoryTranslatableContent`](/api-reference/products/objects/category-translatable-content), [`ProductVariant`](/api-reference/products/objects/product-variant), [`ProductVariantChannelListing`](/api-reference/products/objects/product-variant-channel-listing), [`Channel`](/api-reference/channels/objects/channel), [`Warehouse`](/api-reference/products/objects/warehouse), [`Address`](/api-reference/users/objects/address), [`ShippingZone`](/api-reference/shipping/objects/shipping-zone), [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type), [`ShippingMethodTranslation`](/api-reference/shipping/objects/shipping-method-translation), [`ShippingMethodTranslatableContent`](/api-reference/shipping/objects/shipping-method-translatable-content), [`ShippingMethodChannelListing`](/api-reference/shipping/objects/shipping-method-channel-listing), [`ShippingMethodPostalCodeRule`](/api-reference/shipping/objects/shipping-method-postal-code-rule), [`TaxClass`](/api-reference/taxes/objects/tax-class), [`Stock`](/api-reference/products/objects/stock), [`ShippingMethod`](/api-reference/shipping/objects/shipping-method), [`TaxConfiguration`](/api-reference/taxes/objects/tax-configuration), [`AttributeValue`](/api-reference/attributes/objects/attribute-value), [`AttributeValueTranslation`](/api-reference/attributes/objects/attribute-value-translation), [`AttributeValueTranslatableContent`](/api-reference/attributes/objects/attribute-value-translatable-content), [`AttributeTranslatableContent`](/api-reference/attributes/objects/attribute-translatable-content), [`AttributeTranslation`](/api-reference/attributes/objects/attribute-translation), [`ProductMedia`](/api-reference/products/objects/product-media), [`ProductMediaTranslation`](/api-reference/products/objects/product-media-translation), [`ProductMediaTranslatableContent`](/api-reference/products/objects/product-media-translatable-content), [`ProductVariantTranslation`](/api-reference/products/objects/product-variant-translation), [`ProductVariantTranslatableContent`](/api-reference/products/objects/product-variant-translatable-content), [`ProductChannelListing`](/api-reference/products/objects/product-channel-listing), [`Collection`](/api-reference/products/objects/collection), [`CollectionTranslation`](/api-reference/products/objects/collection-translation), [`CollectionTranslatableContent`](/api-reference/products/objects/collection-translatable-content), [`CollectionChannelListing`](/api-reference/products/objects/collection-channel-listing), [`ProductTranslation`](/api-reference/products/objects/product-translation), [`ProductTranslatableContent`](/api-reference/products/objects/product-translatable-content), [`PageType`](/api-reference/pages/objects/page-type), [`Checkout`](/api-reference/checkout/objects/checkout), [`Voucher`](/api-reference/discounts/objects/voucher), [`VoucherTranslation`](/api-reference/discounts/objects/voucher-translation), [`VoucherTranslatableContent`](/api-reference/discounts/objects/voucher-translatable-content), [`VoucherChannelListing`](/api-reference/discounts/objects/voucher-channel-listing), [`GiftCard`](/api-reference/gift-cards/objects/gift-card), [`GiftCardEvent`](/api-reference/gift-cards/objects/gift-card-event), [`GiftCardTag`](/api-reference/gift-cards/objects/gift-card-tag), [`CheckoutLine`](/api-reference/checkout/objects/checkout-line), [`TransactionItem`](/api-reference/payments/objects/transaction-item), [`Order`](/api-reference/orders/objects/order), [`Fulfillment`](/api-reference/orders/objects/fulfillment), [`FulfillmentLine`](/api-reference/orders/objects/fulfillment-line), [`OrderLine`](/api-reference/orders/objects/order-line), [`Allocation`](/api-reference/products/objects/allocation), [`Page`](/api-reference/pages/objects/page), [`PageTranslation`](/api-reference/pages/objects/page-translation), [`PageTranslatableContent`](/api-reference/pages/objects/page-translatable-content), [`Invoice`](/api-reference/orders/objects/invoice), [`Payment`](/api-reference/payments/objects/payment), [`Transaction`](/api-reference/payments/objects/transaction), [`OrderEvent`](/api-reference/orders/objects/order-event), [`OrderDiscount`](/api-reference/discounts/objects/order-discount), [`TransactionEvent`](/api-reference/payments/objects/transaction-event), [`Group`](/api-reference/users/objects/group), [`CustomerEvent`](/api-reference/users/objects/customer-event), [`CustomerType`](/api-reference/users/objects/customer-type), [`EventDelivery`](/api-reference/miscellaneous/objects/event-delivery), [`EventDeliveryAttempt`](/api-reference/webhooks/objects/event-delivery-attempt), [`MenuItemTranslatableContent`](/api-reference/menu/objects/menu-item-translatable-content), [`MenuItemTranslation`](/api-reference/menu/objects/menu-item-translation), [`MenuItem`](/api-reference/menu/objects/menu-item), [`Menu`](/api-reference/menu/objects/menu), [`PromotionTranslatableContent`](/api-reference/discounts/objects/promotion-translatable-content), [`PromotionTranslation`](/api-reference/discounts/objects/promotion-translation), [`PromotionRuleTranslatableContent`](/api-reference/discounts/objects/promotion-rule-translatable-content), [`PromotionRuleTranslation`](/api-reference/discounts/objects/promotion-rule-translation), [`SaleTranslatableContent`](/api-reference/discounts/objects/sale-translatable-content), [`SaleTranslation`](/api-reference/discounts/objects/sale-translation), [`Sale`](/api-reference/discounts/objects/sale), [`SaleChannelListing`](/api-reference/discounts/objects/sale-channel-listing), [`ShopTranslation`](/api-reference/shop/objects/shop-translation), [`StaffNotificationRecipient`](/api-reference/miscellaneous/objects/staff-notification-recipient), [`Promotion`](/api-reference/discounts/objects/promotion), [`PromotionRule`](/api-reference/discounts/objects/promotion-rule), [`PromotionCreatedEvent`](/api-reference/discounts/objects/promotion-created-event), [`PromotionUpdatedEvent`](/api-reference/discounts/objects/promotion-updated-event), [`PromotionStartedEvent`](/api-reference/discounts/objects/promotion-started-event), [`PromotionEndedEvent`](/api-reference/discounts/objects/promotion-ended-event), [`PromotionRuleCreatedEvent`](/api-reference/discounts/objects/promotion-rule-created-event), [`PromotionRuleUpdatedEvent`](/api-reference/discounts/objects/promotion-rule-updated-event), [`PromotionRuleDeletedEvent`](/api-reference/discounts/objects/promotion-rule-deleted-event), [`ExportFile`](/api-reference/miscellaneous/objects/export-file), [`ExportEvent`](/api-reference/miscellaneous/objects/export-event), [`AppInstallation`](/api-reference/apps/objects/app-installation)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the object.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

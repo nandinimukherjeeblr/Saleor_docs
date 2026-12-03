@@ -1,0 +1,80 @@
+---
+title: AttributeValueTranslation Object
+seo:
+  title: AttributeValueTranslation Object
+  description: 'Object: AttributeValueTranslation Object'
+slug: api-reference/attributes/objects/attribute-value-translation
+sidebar:
+  label: AttributeValueTranslation
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents attribute value translations.
+
+
+
+```graphql
+type AttributeValueTranslation implements Node {
+  id: ID!
+  language: LanguageDisplay!
+  name: String!
+  richText: JSONString
+  plainText: String
+  translatableContent: AttributeValueTranslatableContent
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the attribute value translation.
+### language [#language]
+
+**`language`** · [`LanguageDisplay!`](/api-reference/miscellaneous/objects/language-display)
+
+Translation language.
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Translated attribute value name.
+### richText [#rich-text]
+
+**`richText`** · [`JSONString`](/api-reference/miscellaneous/scalars/jsonstring)
+
+Translated rich-text attribute value.
+
+Rich text format. For reference see https://editorjs.io/
+### plainText [#plain-text]
+
+**`plainText`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Translated plain text attribute value .
+### translatableContent [#translatable-content]
+
+**`translatableContent`** · [`AttributeValueTranslatableContent`](/api-reference/attributes/objects/attribute-value-translatable-content)
+
+Represents the attribute value fields to translate.
+
+## Used by
+
+- [AttributeValue (objects)](/api-reference/attributes/objects/attribute-value)
+- [AttributeValueBulkTranslateResult (objects)](/api-reference/attributes/objects/attribute-value-bulk-translate-result)
+- [AttributeValueTranslatableContent (objects)](/api-reference/attributes/objects/attribute-value-translatable-content)
+- [TranslationTypes (unions)](/api-reference/miscellaneous/unions/translation-types)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

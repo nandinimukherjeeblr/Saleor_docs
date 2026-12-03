@@ -1,0 +1,76 @@
+---
+title: menuItemUpdate Mutation
+seo:
+  title: menuItemUpdate Mutation
+  description: 'Mutation: menuItemUpdate Mutation'
+slug: api-reference/menu/mutations/menu-item-update
+sidebar:
+  label: menuItemUpdate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Updates a menu item. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_ITEM_UPDATED (async): A menu item was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_ITEM_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+menuItemUpdate(id: ID!, input: MenuItemInput!): MenuItemUpdate
+```
+
+## Returns
+
+[`MenuItemUpdate`](/api-reference/menu/objects/menu-item-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuItemUpdate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menuItem: MenuItem
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a menu item to update.
+
+### input [#input]
+
+**`input`** · [`MenuItemInput!`](/api-reference/miscellaneous/inputs/menu-item-input)
+
+Fields required to update a menu item. Only one of `url`, `category`, `page`, `collection` is allowed per item.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

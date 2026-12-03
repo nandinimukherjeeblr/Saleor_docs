@@ -1,0 +1,83 @@
+---
+title: PaymentMethodProcessTokenizationSession Object
+seo:
+  title: PaymentMethodProcessTokenizationSession Object
+  description: 'Object: PaymentMethodProcessTokenizationSession Object'
+slug: api-reference/payments/objects/payment-method-process-tokenization-session
+sidebar:
+  label: PaymentMethodProcessTokenizationSession
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Event sent when user continues a tokenization of payment method.
+
+
+
+```graphql
+type PaymentMethodProcessTokenizationSession implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  user: User!
+  channel: Channel!
+  data: JSON
+  id: String!
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### user [#user]
+
+**`user`** · [`User!`](/api-reference/users/objects/user)
+
+The user related to the requested action.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+Channel related to the requested action.
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+Payment gateway data in JSON format, received from storefront.
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The ID returned by app from `PAYMENT_METHOD_INITIALIZE_TOKENIZATION_SESSION` webhook.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

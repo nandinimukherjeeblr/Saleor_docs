@@ -1,0 +1,55 @@
+---
+title: ShippingMethodChannelListingAddInput Input Type
+seo:
+  title: ShippingMethodChannelListingAddInput Input Type
+  description: ShippingMethodChannelListingAddInput Input Type - no description
+slug: api-reference/shipping/inputs/shipping-method-channel-listing-add-input
+sidebar:
+  label: ShippingMethodChannelListingAddInput
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ShippingMethodChannelListingAddInput {
+  channelId: ID!
+  price: PositiveDecimal
+  minimumOrderPrice: PositiveDecimal
+  maximumOrderPrice: PositiveDecimal
+}
+```
+
+
+## Fields
+
+### channelId [#channel-id]
+
+**`channelId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a channel.
+### price [#price]
+
+**`price`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Shipping price of the shipping method in this channel.
+### minimumOrderPrice [#minimum-order-price]
+
+**`minimumOrderPrice`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Minimum order price to use this shipping method.
+### maximumOrderPrice [#maximum-order-price]
+
+**`maximumOrderPrice`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Maximum order price to use this shipping method.
+
+## Used by
+
+- [ShippingMethodChannelListingInput (inputs)](/api-reference/shipping/inputs/shipping-method-channel-listing-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

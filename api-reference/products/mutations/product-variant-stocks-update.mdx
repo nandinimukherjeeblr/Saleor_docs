@@ -1,0 +1,96 @@
+---
+title: productVariantStocksUpdate Mutation
+seo:
+  title: productVariantStocksUpdate Mutation
+  description: 'Mutation: productVariantStocksUpdate Mutation'
+slug: api-reference/products/mutations/product-variant-stocks-update
+sidebar:
+  label: productVariantStocksUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Updates stocks for product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- PRODUCT_VARIANT_STOCK_UPDATED (async): A product variant stock is updated.
+- PRODUCT_VARIANT_BACK_IN_STOCK (async): A product variant stock transitioned from no availability to available quantity.
+- PRODUCT_VARIANT_OUT_OF_STOCK (async): A product variant stock transitioned from available quantity to no availability.
+- PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL (async): A product variant is back in stock in a channel (non click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL (async): A product variant is out of stock in a channel (non click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT (async): A product variant is back in stock in a channel (click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT (async): A product variant is out of stock in a channel (click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_STOCK_UPDATED, PRODUCT_VARIANT_BACK_IN_STOCK, PRODUCT_VARIANT_OUT_OF_STOCK, PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL, PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL, PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT, PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT], syncEvents: [])
+```
+
+
+
+```graphql
+productVariantStocksUpdate(sku: String, stocks: [StockInput!]!, variantId: ID): ProductVariantStocksUpdate
+```
+
+## Returns
+
+[`ProductVariantStocksUpdate`](/api-reference/products/objects/product-variant-stocks-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantStocksUpdate {
+  productVariant: ProductVariant
+  bulkStockErrors: [BulkStockError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [BulkStockError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of product variant for which stocks will be updated.
+
+### stocks [#stocks]
+
+**`stocks`** · [`[StockInput!]!`](/api-reference/products/inputs/stock-input)
+
+Input list of stocks to create or update.
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a product variant for which stocks will be updated.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

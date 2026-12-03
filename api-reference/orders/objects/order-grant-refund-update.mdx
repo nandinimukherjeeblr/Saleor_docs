@@ -1,0 +1,59 @@
+---
+title: OrderGrantRefundUpdate Object
+seo:
+  title: OrderGrantRefundUpdate Object
+  description: 'Object: OrderGrantRefundUpdate Object'
+slug: api-reference/orders/objects/order-grant-refund-update
+sidebar:
+  label: OrderGrantRefundUpdate
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Updates granted refund. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type OrderGrantRefundUpdate {
+  order: Order
+  grantedRefund: OrderGrantedRefund
+  errors: [OrderGrantRefundUpdateError!]!
+}
+```
+
+
+## Fields
+
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which has assigned updated grant refund.
+### grantedRefund [#granted-refund]
+
+**`grantedRefund`** · [`OrderGrantedRefund`](/api-reference/orders/objects/order-granted-refund)
+
+Created granted refund.
+### errors [#errors]
+
+**`errors`** · [`[OrderGrantRefundUpdateError!]!`](/api-reference/orders/objects/order-grant-refund-update-error)
+
+
+
+## Used by
+
+- [orderGrantRefundUpdate (mutations)](/api-reference/orders/mutations/order-grant-refund-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

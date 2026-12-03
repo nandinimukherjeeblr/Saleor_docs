@@ -1,0 +1,68 @@
+---
+title: productVariantOutOfStockInChannel Subscription
+seo:
+  title: productVariantOutOfStockInChannel Subscription
+  description: 'Subscription: productVariantOutOfStockInChannel Subscription'
+slug: api-reference/products/subscriptions/product-variant-out-of-stock-in-channel
+sidebar:
+  label: productVariantOutOfStockInChannel
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Event sent when a product variant becomes out of stock across all non click-and-collect warehouses in a channel.
+
+Note: Only triggered when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+
+
+<Callout type="warning">
+**Feature Preview.** This API can change in later releases.
+</Callout>
+
+
+
+
+
+```graphql
+productVariantOutOfStockInChannel(channels: [String!]): ProductVariantOutOfStockInChannel
+```
+
+## Returns
+
+[`ProductVariantOutOfStockInChannel`](/api-reference/products/objects/product-variant-out-of-stock-in-channel)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantOutOfStockInChannel implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  productVariant: ProductVariant!
+  channel: Channel!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channels [#channels]
+
+**`channels`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+List of channel slugs. The event will be sent only if the object belongs to one of the provided channels. If the channel slug list is empty, objects that belong to any channel will be sent. Maximally 500 items.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

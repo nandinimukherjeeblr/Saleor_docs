@@ -1,0 +1,49 @@
+---
+title: SelectedAttribute Object
+seo:
+  title: SelectedAttribute Object
+  description: 'Object: SelectedAttribute Object'
+slug: api-reference/attributes/objects/selected-attribute
+sidebar:
+  label: SelectedAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents an assigned attribute to an object.
+
+
+
+```graphql
+type SelectedAttribute {
+  attribute: Attribute!
+  values: [AttributeValue!]!
+}
+```
+
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Name of an attribute displayed in the interface.
+### values [#values]
+
+**`values`** · [`[AttributeValue!]!`](/api-reference/attributes/objects/attribute-value)
+
+Values of an attribute.
+
+## Used by
+
+- [Page (objects)](/api-reference/pages/objects/page)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

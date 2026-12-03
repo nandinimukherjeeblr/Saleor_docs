@@ -1,0 +1,55 @@
+---
+title: CustomerTypeReorderAttributesError Object
+seo:
+  title: CustomerTypeReorderAttributesError Object
+  description: CustomerTypeReorderAttributesError Object - no description
+slug: api-reference/users/objects/customer-type-reorder-attributes-error
+sidebar:
+  label: CustomerTypeReorderAttributesError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerTypeReorderAttributesError {
+  field: String
+  message: String
+  code: CustomerTypeReorderAttributesErrorCode!
+  attributes: [ID!]
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CustomerTypeReorderAttributesErrorCode!`](/api-reference/users/enums/customer-type-reorder-attributes-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+
+## Used by
+
+- [CustomerTypeReorderAttributes (objects)](/api-reference/users/objects/customer-type-reorder-attributes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

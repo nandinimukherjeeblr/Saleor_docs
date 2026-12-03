@@ -1,0 +1,61 @@
+---
+title: returnSettingsUpdate Mutation
+seo:
+  title: returnSettingsUpdate Mutation
+  description: 'Mutation: returnSettingsUpdate Mutation'
+slug: api-reference/shop/mutations/return-settings-update
+sidebar:
+  label: returnSettingsUpdate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-08-10'
+---
+
+Update return settings across all channels.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+
+
+```graphql
+returnSettingsUpdate(input: ReturnSettingsUpdateInput!): ReturnSettingsUpdate
+```
+
+## Returns
+
+[`ReturnSettingsUpdate`](/api-reference/shop/objects/return-settings-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ReturnSettingsUpdate {
+  returnSettings: ReturnSettings
+  returnSettingsErrors: [ReturnSettingsUpdateError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ReturnSettingsUpdateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ReturnSettingsUpdateInput!`](/api-reference/shop/inputs/return-settings-update-input)
+
+Fields required to update return settings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

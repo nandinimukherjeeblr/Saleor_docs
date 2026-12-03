@@ -1,0 +1,64 @@
+---
+title: CategoryTranslate Object
+seo:
+  title: CategoryTranslate Object
+  description: 'Object: CategoryTranslate Object'
+slug: api-reference/products/objects/category-translate
+sidebar:
+  label: CategoryTranslate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for a category. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type CategoryTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  category: Category
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### category [#category]
+
+**`category`** · [`Category`](/api-reference/products/objects/category)
+
+
+
+## Used by
+
+- [categoryTranslate (mutations)](/api-reference/products/mutations/category-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,42 @@
+---
+title: LinesFilterInput Input Type
+seo:
+  title: LinesFilterInput Input Type
+  description: 'Input Type: LinesFilterInput Input Type'
+slug: api-reference/orders/inputs/lines-filter-input
+sidebar:
+  label: LinesFilterInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Filter input for order lines data.
+
+
+
+```graphql
+input LinesFilterInput {
+  metadata: MetadataFilterInput
+}
+```
+
+
+## Fields
+
+### metadata [#metadata]
+
+**`metadata`** · [`MetadataFilterInput`](/api-reference/miscellaneous/inputs/metadata-filter-input)
+
+Filter by metadata fields of order lines.
+
+## Used by
+
+- [DraftOrderWhereInput (inputs)](/api-reference/orders/inputs/draft-order-where-input)
+- [OrderWhereInput (inputs)](/api-reference/orders/inputs/order-where-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

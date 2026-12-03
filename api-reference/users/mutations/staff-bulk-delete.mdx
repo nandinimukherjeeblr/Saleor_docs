@@ -1,0 +1,70 @@
+---
+title: staffBulkDelete Mutation
+seo:
+  title: staffBulkDelete Mutation
+  description: 'Mutation: staffBulkDelete Mutation'
+slug: api-reference/users/mutations/staff-bulk-delete
+sidebar:
+  label: staffBulkDelete
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Deletes staff users. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- STAFF_DELETED (async): A staff account was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [STAFF_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+staffBulkDelete(ids: [ID!]!): StaffBulkDelete
+```
+
+## Returns
+
+[`StaffBulkDelete`](/api-reference/users/objects/staff-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type StaffBulkDelete {
+  count: Int!
+  staffErrors: [StaffError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StaffError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of user IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

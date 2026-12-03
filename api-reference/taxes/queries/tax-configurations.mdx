@@ -1,0 +1,83 @@
+---
+title: taxConfigurations Query
+seo:
+  title: taxConfigurations Query
+  description: 'Query: taxConfigurations Query'
+slug: api-reference/taxes/queries/tax-configurations
+sidebar:
+  label: taxConfigurations
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+List of tax configurations.
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_STAFF_USER,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+taxConfigurations(filter: TaxConfigurationFilterInput, before: String, after: String, first: Int, last: Int): TaxConfigurationCountableConnection
+```
+
+## Returns
+
+[`TaxConfigurationCountableConnection`](/api-reference/taxes/objects/tax-configuration-countable-connection)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TaxConfigurationCountableConnection {
+  pageInfo: PageInfo!
+  edges: [TaxConfigurationCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+</details>
+
+## Arguments
+
+### filter [#filter]
+
+**`filter`** · [`TaxConfigurationFilterInput`](/api-reference/taxes/inputs/tax-configuration-filter-input)
+
+Filtering options for tax configurations.
+
+### before [#before]
+
+**`before`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come before the specified cursor.
+
+### after [#after]
+
+**`after`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Return the elements in the list that come after the specified cursor.
+
+### first [#first]
+
+**`first`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+### last [#last]
+
+**`last`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

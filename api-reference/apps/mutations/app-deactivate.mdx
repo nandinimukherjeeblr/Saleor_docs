@@ -1,0 +1,70 @@
+---
+title: appDeactivate Mutation
+seo:
+  title: appDeactivate Mutation
+  description: 'Mutation: appDeactivate Mutation'
+slug: api-reference/apps/mutations/app-deactivate
+sidebar:
+  label: appDeactivate
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Deactivate the app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_STATUS_CHANGED (async): An app was deactivated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_STATUS_CHANGED], syncEvents: [])
+```
+
+
+
+```graphql
+appDeactivate(id: ID!): AppDeactivate
+```
+
+## Returns
+
+[`AppDeactivate`](/api-reference/apps/objects/app-deactivate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppDeactivate {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of app to deactivate.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,82 @@
+---
+title: accountAddressCreate Mutation
+seo:
+  title: accountAddressCreate Mutation
+  description: 'Mutation: accountAddressCreate Mutation'
+slug: api-reference/users/mutations/account-address-create
+sidebar:
+  label: accountAddressCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Create a new address for the customer.
+
+Requires one of following set of permissions: AUTHENTICATED_USER or AUTHENTICATED_APP + IMPERSONATE_USER.
+
+Triggers the following webhook events:
+- CUSTOMER_UPDATED (async): A customer account was updated.
+- ADDRESS_CREATED (async): An address was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CUSTOMER_UPDATED, ADDRESS_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+accountAddressCreate(customerId: ID, input: AddressInput!, type: AddressTypeEnum): AccountAddressCreate
+```
+
+## Returns
+
+[`AccountAddressCreate`](/api-reference/users/objects/account-address-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AccountAddressCreate {
+  user: User
+  accountErrors: [AccountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AccountError!]!
+  address: Address
+}
+```
+
+
+</details>
+
+## Arguments
+
+### customerId [#customer-id]
+
+**`customerId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of customer the application is impersonating. The field can be used and is required by apps only. Requires IMPERSONATE_USER and AUTHENTICATED_APP permission.
+
+
+
+### input [#input]
+
+**`input`** · [`AddressInput!`](/api-reference/miscellaneous/inputs/address-input)
+
+Fields required to create address.
+
+### type [#type]
+
+**`type`** · [`AddressTypeEnum`](/api-reference/miscellaneous/enums/address-type-enum)
+
+A type of address. If provided, the new address will be automatically assigned as the customer's default address of that type.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: WebhookUpdate Object
+seo:
+  title: WebhookUpdate Object
+  description: 'Object: WebhookUpdate Object'
+slug: api-reference/webhooks/objects/webhook-update
+sidebar:
+  label: WebhookUpdate
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-04-13'
+---
+
+Updates a webhook subscription. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+type WebhookUpdate {
+  webhookErrors: [WebhookError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WebhookError!]!
+  webhook: Webhook
+}
+```
+
+
+## Fields
+
+### webhookErrors [#webhook-errors]
+
+**`webhookErrors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[WebhookError!]!`](/api-reference/webhooks/objects/webhook-error)
+
+
+### webhook [#webhook]
+
+**`webhook`** · [`Webhook`](/api-reference/webhooks/objects/webhook)
+
+
+
+## Used by
+
+- [webhookUpdate (mutations)](/api-reference/webhooks/mutations/webhook-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

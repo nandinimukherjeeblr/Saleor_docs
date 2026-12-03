@@ -1,0 +1,41 @@
+---
+title: StockSettings Object
+seo:
+  title: StockSettings Object
+  description: 'Object: StockSettings Object'
+slug: api-reference/products/objects/stock-settings
+sidebar:
+  label: StockSettings
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents the channel stock settings.
+
+
+
+```graphql
+type StockSettings {
+  allocationStrategy: AllocationStrategyEnum!
+}
+```
+
+
+## Fields
+
+### allocationStrategy [#allocation-strategy]
+
+**`allocationStrategy`** · [`AllocationStrategyEnum!`](/api-reference/products/enums/allocation-strategy-enum)
+
+Allocation strategy defines the preference of warehouses for allocations and reservations.
+
+## Used by
+
+- [Channel (objects)](/api-reference/channels/objects/channel)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

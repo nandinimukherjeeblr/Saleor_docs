@@ -1,0 +1,51 @@
+---
+title: OrderPredicateInput Input Type
+seo:
+  title: OrderPredicateInput Input Type
+  description: OrderPredicateInput Input Type - no description
+slug: api-reference/discounts/inputs/order-predicate-input
+sidebar:
+  label: OrderPredicateInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input OrderPredicateInput {
+  discountedObjectPredicate: DiscountedObjectWhereInput
+  AND: [OrderPredicateInput!]
+  OR: [OrderPredicateInput!]
+}
+```
+
+
+## Fields
+
+### discountedObjectPredicate [#discounted-object-predicate]
+
+**`discountedObjectPredicate`** · [`DiscountedObjectWhereInput`](/api-reference/discounts/inputs/discounted-object-where-input)
+
+Defines the conditions related to checkout and order objects.
+### AND [#and]
+
+**`AND`** · [`[OrderPredicateInput!]`](/api-reference/discounts/inputs/order-predicate-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[OrderPredicateInput!]`](/api-reference/discounts/inputs/order-predicate-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [PromotionRuleInput (inputs)](/api-reference/discounts/inputs/promotion-rule-input)
+- [PromotionRuleCreateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-create-input)
+- [PromotionRuleUpdateInput (inputs)](/api-reference/miscellaneous/inputs/promotion-rule-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

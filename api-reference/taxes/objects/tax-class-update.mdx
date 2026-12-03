@@ -1,0 +1,53 @@
+---
+title: TaxClassUpdate Object
+seo:
+  title: TaxClassUpdate Object
+  description: 'Object: TaxClassUpdate Object'
+slug: api-reference/taxes/objects/tax-class-update
+sidebar:
+  label: TaxClassUpdate
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+Updates a tax class. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TAXES" />
+
+
+
+
+
+```graphql
+type TaxClassUpdate {
+  errors: [TaxClassUpdateError!]!
+  taxClass: TaxClass
+}
+```
+
+
+## Fields
+
+### errors [#errors]
+
+**`errors`** · [`[TaxClassUpdateError!]!`](/api-reference/taxes/objects/tax-class-update-error)
+
+
+### taxClass [#tax-class]
+
+**`taxClass`** · [`TaxClass`](/api-reference/taxes/objects/tax-class)
+
+
+
+## Used by
+
+- [taxClassUpdate (mutations)](/api-reference/taxes/mutations/tax-class-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,43 @@
+---
+title: EventDeliveryAttemptCountableEdge Object
+seo:
+  title: EventDeliveryAttemptCountableEdge Object
+  description: EventDeliveryAttemptCountableEdge Object - no description
+slug: api-reference/miscellaneous/objects/event-delivery-attempt-countable-edge
+sidebar:
+  label: EventDeliveryAttemptCountableEdge
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type EventDeliveryAttemptCountableEdge {
+  node: EventDeliveryAttempt!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`EventDeliveryAttempt!`](/api-reference/webhooks/objects/event-delivery-attempt)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [EventDeliveryAttemptCountableConnection (objects)](/api-reference/miscellaneous/objects/event-delivery-attempt-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

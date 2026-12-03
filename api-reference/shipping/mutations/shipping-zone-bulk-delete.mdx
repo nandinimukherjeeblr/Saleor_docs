@@ -1,0 +1,59 @@
+---
+title: shippingZoneBulkDelete Mutation
+seo:
+  title: shippingZoneBulkDelete Mutation
+  description: 'Mutation: shippingZoneBulkDelete Mutation'
+slug: api-reference/shipping/mutations/shipping-zone-bulk-delete
+sidebar:
+  label: shippingZoneBulkDelete
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Deletes shipping zones. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingZoneBulkDelete(ids: [ID!]!): ShippingZoneBulkDelete
+```
+
+## Returns
+
+[`ShippingZoneBulkDelete`](/api-reference/shipping/objects/shipping-zone-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingZoneBulkDelete {
+  count: Int!
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of shipping zone IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

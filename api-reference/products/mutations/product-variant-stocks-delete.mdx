@@ -1,0 +1,88 @@
+---
+title: productVariantStocksDelete Mutation
+seo:
+  title: productVariantStocksDelete Mutation
+  description: 'Mutation: productVariantStocksDelete Mutation'
+slug: api-reference/products/mutations/product-variant-stocks-delete
+sidebar:
+  label: productVariantStocksDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-08-10'
+---
+
+Deletes stocks from product variant. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- PRODUCT_VARIANT_OUT_OF_STOCK (async): A product variant stock is deleted from a warehouse.
+- PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL (async): A product variant is out of stock in a channel (non click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+- PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT (async): A product variant is out of stock in a channel (click-and-collect warehouses).
+
+Note: Triggered only when the `useLegacyShippingZoneStockAvailability` shop setting is disabled.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_OUT_OF_STOCK, PRODUCT_VARIANT_OUT_OF_STOCK_IN_CHANNEL, PRODUCT_VARIANT_OUT_OF_STOCK_FOR_CLICK_AND_COLLECT], syncEvents: [])
+```
+
+
+
+```graphql
+productVariantStocksDelete(sku: String, variantId: ID, warehouseIds: [ID!]): ProductVariantStocksDelete
+```
+
+## Returns
+
+[`ProductVariantStocksDelete`](/api-reference/products/objects/product-variant-stocks-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantStocksDelete {
+  productVariant: ProductVariant
+  stockErrors: [StockError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StockError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### sku [#sku]
+
+**`sku`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+SKU of product variant for which stocks will be deleted.
+
+### variantId [#variant-id]
+
+**`variantId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of product variant for which stocks will be deleted.
+
+### warehouseIds [#warehouse-ids]
+
+**`warehouseIds`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+Input list of warehouse IDs.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

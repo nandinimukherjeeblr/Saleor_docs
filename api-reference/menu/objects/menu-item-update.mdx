@@ -1,0 +1,75 @@
+---
+title: MenuItemUpdate Object
+seo:
+  title: MenuItemUpdate Object
+  description: 'Object: MenuItemUpdate Object'
+slug: api-reference/menu/objects/menu-item-update
+sidebar:
+  label: MenuItemUpdate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Updates a menu item. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_ITEM_UPDATED (async): A menu item was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_ITEM_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type MenuItemUpdate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menuItem: MenuItem
+}
+```
+
+
+## Fields
+
+### menuErrors [#menu-errors]
+
+**`menuErrors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[MenuError!]!`](/api-reference/menu/objects/menu-error)
+
+
+### menuItem [#menu-item]
+
+**`menuItem`** · [`MenuItem`](/api-reference/menu/objects/menu-item)
+
+
+
+## Used by
+
+- [menuItemUpdate (mutations)](/api-reference/menu/mutations/menu-item-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,85 @@
+---
+title: TransactionWhereInput Input Type
+seo:
+  title: TransactionWhereInput Input Type
+  description: TransactionWhereInput Input Type - no description
+slug: api-reference/payments/inputs/transaction-where-input
+sidebar:
+  label: TransactionWhereInput
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TransactionWhereInput {
+  ids: [ID!]
+  pspReference: StringFilterInput
+  appIdentifier: StringFilterInput
+  createdAt: DateTimeRangeInput
+  modifiedAt: DateTimeRangeInput
+  events: [TransactionEventFilterInput!]
+  AND: [TransactionWhereInput!]
+  OR: [TransactionWhereInput!]
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### pspReference [#psp-reference]
+
+**`pspReference`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by PSP reference.
+### appIdentifier [#app-identifier]
+
+**`appIdentifier`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+Filter by app identifier.
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter transactions by created at date.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### modifiedAt [#modified-at]
+
+**`modifiedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+Filter transactions by modified at date.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### events [#events]
+
+**`events`** · [`[TransactionEventFilterInput!]`](/api-reference/payments/inputs/transaction-event-filter-input)
+
+Filter by transaction events. Each list item represents conditions that must be satisfied by a single event. The filter matches transactions that have related events meeting all specified groups of conditions.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### AND [#and]
+
+**`AND`** · [`[TransactionWhereInput!]`](/api-reference/payments/inputs/transaction-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[TransactionWhereInput!]`](/api-reference/payments/inputs/transaction-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [transactions (queries)](/api-reference/payments/queries/transactions)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

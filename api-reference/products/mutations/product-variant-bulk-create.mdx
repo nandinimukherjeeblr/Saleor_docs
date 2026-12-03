@@ -1,0 +1,73 @@
+---
+title: productVariantBulkCreate Mutation
+seo:
+  title: productVariantBulkCreate Mutation
+  description: 'Mutation: productVariantBulkCreate Mutation'
+slug: api-reference/products/mutations/product-variant-bulk-create
+sidebar:
+  label: productVariantBulkCreate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Creates product variants for a given product. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productVariantBulkCreate(errorPolicy: ErrorPolicyEnum, product: ID!, variants: [ProductVariantBulkCreateInput!]!): ProductVariantBulkCreate
+```
+
+## Returns
+
+[`ProductVariantBulkCreate`](/api-reference/products/objects/product-variant-bulk-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductVariantBulkCreate {
+  count: Int!
+  productVariants: [ProductVariant!]!
+  results: [ProductVariantBulkResult!]!
+  bulkProductErrors: [BulkProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [BulkProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+### product [#product]
+
+**`product`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of the product to create the variants for.
+
+### variants [#variants]
+
+**`variants`** · [`[ProductVariantBulkCreateInput!]!`](/api-reference/products/inputs/product-variant-bulk-create-input)
+
+Input list of product variants to create.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

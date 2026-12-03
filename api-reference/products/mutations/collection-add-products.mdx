@@ -1,0 +1,65 @@
+---
+title: collectionAddProducts Mutation
+seo:
+  title: collectionAddProducts Mutation
+  description: 'Mutation: collectionAddProducts Mutation'
+slug: api-reference/products/mutations/collection-add-products
+sidebar:
+  label: collectionAddProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Adds products to a collection. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionAddProducts(collectionId: ID!, products: [ID!]!): CollectionAddProducts
+```
+
+## Returns
+
+[`CollectionAddProducts`](/api-reference/products/objects/collection-add-products)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionAddProducts {
+  collection: Collection
+  collectionErrors: [CollectionError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### collectionId [#collection-id]
+
+**`collectionId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection.
+
+### products [#products]
+
+**`products`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of product IDs.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

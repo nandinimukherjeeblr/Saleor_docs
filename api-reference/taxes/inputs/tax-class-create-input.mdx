@@ -1,0 +1,43 @@
+---
+title: TaxClassCreateInput Input Type
+seo:
+  title: TaxClassCreateInput Input Type
+  description: TaxClassCreateInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-class-create-input
+sidebar:
+  label: TaxClassCreateInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxClassCreateInput {
+  name: String!
+  createCountryRates: [CountryRateInput!]
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the tax class.
+### createCountryRates [#create-country-rates]
+
+**`createCountryRates`** · [`[CountryRateInput!]`](/api-reference/taxes/inputs/country-rate-input)
+
+List of country-specific tax rates to create for this tax class.
+
+## Used by
+
+- [taxClassCreate (mutations)](/api-reference/taxes/mutations/tax-class-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

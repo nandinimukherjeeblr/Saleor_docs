@@ -1,0 +1,69 @@
+---
+title: OrderBulkCreated Object
+seo:
+  title: OrderBulkCreated Object
+  description: 'Object: OrderBulkCreated Object'
+slug: api-reference/orders/objects/order-bulk-created
+sidebar:
+  label: OrderBulkCreated
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Event sent when orders are imported.
+
+
+
+```graphql
+type OrderBulkCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  orders: [Order!]
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### orders [#orders]
+
+**`orders`** · [`[Order!]`](/api-reference/orders/objects/order)
+
+The orders the event relates to.
+
+## Used by
+
+- [orderBulkCreated (subscriptions)](/api-reference/orders/subscriptions/order-bulk-created)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

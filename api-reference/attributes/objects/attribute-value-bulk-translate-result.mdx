@@ -1,0 +1,43 @@
+---
+title: AttributeValueBulkTranslateResult Object
+seo:
+  title: AttributeValueBulkTranslateResult Object
+  description: AttributeValueBulkTranslateResult Object - no description
+slug: api-reference/attributes/objects/attribute-value-bulk-translate-result
+sidebar:
+  label: AttributeValueBulkTranslateResult
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AttributeValueBulkTranslateResult {
+  translation: AttributeValueTranslation
+  errors: [AttributeValueBulkTranslateError!]
+}
+```
+
+
+## Fields
+
+### translation [#translation]
+
+**`translation`** · [`AttributeValueTranslation`](/api-reference/attributes/objects/attribute-value-translation)
+
+Attribute value translation data.
+### errors [#errors]
+
+**`errors`** · [`[AttributeValueBulkTranslateError!]`](/api-reference/miscellaneous/objects/attribute-value-bulk-translate-error)
+
+List of errors occurred on translation attempt.
+
+## Used by
+
+- [AttributeValueBulkTranslate (objects)](/api-reference/attributes/objects/attribute-value-bulk-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

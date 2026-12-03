@@ -1,0 +1,45 @@
+---
+title: _entities Query
+seo:
+  title: _entities Query
+  description: _entities Query - no description
+slug: api-reference/miscellaneous/queries/entities
+sidebar:
+  label: _entities
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+_entities(representations: [_Any!]!): [_Entity]
+```
+
+## Returns
+
+[`[_Entity]`](/api-reference/miscellaneous/unions/entity)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+union _Entity = App | PageType | Address | User | Group | ProductVariant | Product | ProductType | ProductMedia | Category | Collection | Order
+```
+
+
+</details>
+
+## Arguments
+
+### representations [#representations]
+
+**`representations`** · [`[_Any!]!`](/api-reference/miscellaneous/scalars/any)
+
+
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

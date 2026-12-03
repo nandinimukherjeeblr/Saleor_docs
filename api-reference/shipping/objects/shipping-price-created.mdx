@@ -1,0 +1,83 @@
+---
+title: ShippingPriceCreated Object
+seo:
+  title: ShippingPriceCreated Object
+  description: 'Object: ShippingPriceCreated Object'
+slug: api-reference/shipping/objects/shipping-price-created
+sidebar:
+  label: ShippingPriceCreated
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Event sent when new shipping price is created.
+
+
+
+```graphql
+type ShippingPriceCreated implements Event {
+  issuedAt: DateTime
+  version: String
+  issuingPrincipal: IssuingPrincipal
+  recipient: App
+  shippingMethod(channel: String): ShippingMethodType
+  shippingZone(channel: String): ShippingZone
+}
+```
+
+
+## Interfaces
+
+[`Event`](/api-reference/miscellaneous/interfaces/event)
+
+## Fields
+
+### issuedAt [#issued-at]
+
+**`issuedAt`** · [`DateTime`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of the event.
+### version [#version]
+
+**`version`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Saleor version that triggered the event.
+### issuingPrincipal [#issuing-principal]
+
+**`issuingPrincipal`** · [`IssuingPrincipal`](/api-reference/miscellaneous/unions/issuing-principal)
+
+The user or application that triggered the event.
+### recipient [#recipient]
+
+**`recipient`** · [`App`](/api-reference/apps/objects/app)
+
+The application receiving the webhook.
+### shippingMethod [#shipping-method]
+
+**`shippingMethod`** · [`ShippingMethodType`](/api-reference/shipping/objects/shipping-method-type)
+
+The shipping method the event relates to.
+
+#### channel [#shipping-price-created-shipping-method-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+### shippingZone [#shipping-zone]
+
+**`shippingZone`** · [`ShippingZone`](/api-reference/shipping/objects/shipping-zone)
+
+The shipping zone the shipping method belongs to.
+
+#### channel [#shipping-price-created-shipping-zone-channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel for which the data should be returned.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

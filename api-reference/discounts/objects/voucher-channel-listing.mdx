@@ -1,0 +1,69 @@
+---
+title: VoucherChannelListing Object
+seo:
+  title: VoucherChannelListing Object
+  description: 'Object: VoucherChannelListing Object'
+slug: api-reference/discounts/objects/voucher-channel-listing
+sidebar:
+  label: VoucherChannelListing
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Represents voucher channel listing.
+
+
+
+```graphql
+type VoucherChannelListing implements Node {
+  id: ID!
+  channel: Channel!
+  discountValue: Float!
+  currency: String!
+  minSpent: Money
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of channel listing.
+### channel [#channel]
+
+**`channel`** · [`Channel!`](/api-reference/channels/objects/channel)
+
+The channel in which voucher can be applied.
+### discountValue [#discount-value]
+
+**`discountValue`** · [`Float!`](/api-reference/miscellaneous/scalars/float)
+
+The value of the discount on voucher in a channel.
+### currency [#currency]
+
+**`currency`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Currency code for voucher in a channel.
+### minSpent [#min-spent]
+
+**`minSpent`** · [`Money`](/api-reference/miscellaneous/objects/money)
+
+Minimum order value for voucher to apply in channel.
+
+## Used by
+
+- [Voucher (objects)](/api-reference/discounts/objects/voucher)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,37 @@
+---
+title: CountryFilterInput Input Type
+seo:
+  title: CountryFilterInput Input Type
+  description: CountryFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/country-filter-input
+sidebar:
+  label: CountryFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input CountryFilterInput {
+  attachedToShippingZones: Boolean
+}
+```
+
+
+## Fields
+
+### attachedToShippingZones [#attached-to-shipping-zones]
+
+**`attachedToShippingZones`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Boolean for filtering countries by having shipping zone assigned.If 'true', return countries with shipping zone assigned.If 'false', return countries without any shipping zone assigned.If the argument is not provided (null), return all countries.
+
+## Used by
+
+- [Shop (objects)](/api-reference/miscellaneous/objects/shop)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

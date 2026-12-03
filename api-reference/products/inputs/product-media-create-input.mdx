@@ -1,0 +1,55 @@
+---
+title: ProductMediaCreateInput Input Type
+seo:
+  title: ProductMediaCreateInput Input Type
+  description: ProductMediaCreateInput Input Type - no description
+slug: api-reference/products/inputs/product-media-create-input
+sidebar:
+  label: ProductMediaCreateInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ProductMediaCreateInput {
+  alt: String
+  image: Upload
+  product: ID!
+  mediaUrl: String
+}
+```
+
+
+## Fields
+
+### alt [#alt]
+
+**`alt`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Alt text for a product media.
+### image [#image]
+
+**`image`** · [`Upload`](/api-reference/miscellaneous/scalars/upload)
+
+Represents an image file in a multipart request.
+### product [#product]
+
+**`product`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an product.
+### mediaUrl [#media-url]
+
+**`mediaUrl`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Represents an URL to an external media.
+
+## Used by
+
+- [productMediaCreate (mutations)](/api-reference/products/mutations/product-media-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

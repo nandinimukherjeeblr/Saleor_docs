@@ -1,0 +1,58 @@
+---
+title: CustomerBulkUpdateError Object
+seo:
+  title: CustomerBulkUpdateError Object
+  description: CustomerBulkUpdateError Object - no description
+slug: api-reference/users/objects/customer-bulk-update-error
+sidebar:
+  label: CustomerBulkUpdateError
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-08-10'
+---
+
+```graphql
+type CustomerBulkUpdateError {
+  path: String
+  message: String
+  code: CustomerBulkUpdateErrorCode!
+  attributes: [ID!]
+}
+```
+
+
+## Fields
+
+### path [#path]
+
+**`path`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Path to field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`CustomerBulkUpdateErrorCode!`](/api-reference/users/enums/customer-bulk-update-error-code)
+
+The error code.
+### attributes [#attributes]
+
+**`attributes`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+List of attributes IDs which causes the error.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [CustomerBulkResult (objects)](/api-reference/users/objects/customer-bulk-result)
+- [CustomerBulkUpdate (objects)](/api-reference/users/objects/customer-bulk-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

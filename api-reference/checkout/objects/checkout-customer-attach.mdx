@@ -1,0 +1,75 @@
+---
+title: CheckoutCustomerAttach Object
+seo:
+  title: CheckoutCustomerAttach Object
+  description: 'Object: CheckoutCustomerAttach Object'
+slug: api-reference/checkout/objects/checkout-customer-attach
+sidebar:
+  label: CheckoutCustomerAttach
+search:
+  tags:
+    - API reference
+    - Checkout
+lastModified: '2026-04-13'
+---
+
+Sets the customer as the owner of the checkout. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP,AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- CHECKOUT_UPDATED (async): A checkout was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [CHECKOUT_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type CheckoutCustomerAttach {
+  checkout: Checkout
+  checkoutErrors: [CheckoutError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CheckoutError!]!
+}
+```
+
+
+## Fields
+
+### checkout [#checkout]
+
+**`checkout`** · [`Checkout`](/api-reference/checkout/objects/checkout)
+
+An updated checkout.
+### checkoutErrors [#checkout-errors]
+
+**`checkoutErrors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[CheckoutError!]!`](/api-reference/checkout/objects/checkout-error)
+
+
+
+## Used by
+
+- [checkoutCustomerAttach (mutations)](/api-reference/checkout/mutations/checkout-customer-attach)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

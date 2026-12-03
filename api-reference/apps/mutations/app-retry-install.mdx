@@ -1,0 +1,78 @@
+---
+title: appRetryInstall Mutation
+seo:
+  title: appRetryInstall Mutation
+  description: 'Mutation: appRetryInstall Mutation'
+slug: api-reference/apps/mutations/app-retry-install
+sidebar:
+  label: appRetryInstall
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Retry failed installation of new app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_INSTALLED (async): An app was installed.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_INSTALLED], syncEvents: [])
+```
+
+
+
+```graphql
+appRetryInstall(activateAfterInstallation: Boolean = true, id: ID!): AppRetryInstall
+```
+
+## Returns
+
+[`AppRetryInstall`](/api-reference/apps/objects/app-retry-install)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppRetryInstall {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  appInstallation: AppInstallation
+}
+```
+
+
+</details>
+
+## Arguments
+
+### activateAfterInstallation [#activate-after-installation]
+
+**`activateAfterInstallation`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Determine if app will be set active or not.
+
+Default: `true`.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of failed installation.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: PluginUpdate Object
+seo:
+  title: PluginUpdate Object
+  description: 'Object: PluginUpdate Object'
+slug: api-reference/miscellaneous/objects/plugin-update
+sidebar:
+  label: PluginUpdate
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Update plugin configuration. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PLUGINS" />
+
+
+
+
+
+```graphql
+type PluginUpdate {
+  plugin: Plugin
+  pluginsErrors: [PluginError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PluginError!]!
+}
+```
+
+
+## Fields
+
+### plugin [#plugin]
+
+**`plugin`** · [`Plugin`](/api-reference/miscellaneous/objects/plugin)
+
+
+### pluginsErrors [#plugins-errors]
+
+**`pluginsErrors`** · [`[PluginError!]!`](/api-reference/miscellaneous/objects/plugin-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PluginError!]!`](/api-reference/miscellaneous/objects/plugin-error)
+
+
+
+## Used by
+
+- [pluginUpdate (mutations)](/api-reference/miscellaneous/mutations/plugin-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

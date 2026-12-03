@@ -1,0 +1,65 @@
+---
+title: shopSettingsTranslate Mutation
+seo:
+  title: shopSettingsTranslate Mutation
+  description: 'Mutation: shopSettingsTranslate Mutation'
+slug: api-reference/shop/mutations/shop-settings-translate
+sidebar:
+  label: shopSettingsTranslate
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for shop settings. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+shopSettingsTranslate(input: ShopSettingsTranslationInput!, languageCode: LanguageCodeEnum!): ShopSettingsTranslate
+```
+
+## Returns
+
+[`ShopSettingsTranslate`](/api-reference/shop/objects/shop-settings-translate)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShopSettingsTranslate {
+  shop: Shop
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ShopSettingsTranslationInput!`](/api-reference/miscellaneous/inputs/shop-settings-translation-input)
+
+Fields required to update shop settings translations.
+
+### languageCode [#language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+Translation language code.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

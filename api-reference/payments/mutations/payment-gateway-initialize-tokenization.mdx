@@ -1,0 +1,82 @@
+---
+title: paymentGatewayInitializeTokenization Mutation
+seo:
+  title: paymentGatewayInitializeTokenization Mutation
+  description: 'Mutation: paymentGatewayInitializeTokenization Mutation'
+slug: api-reference/payments/mutations/payment-gateway-initialize-tokenization
+sidebar:
+  label: paymentGatewayInitializeTokenization
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Initializes payment gateway for tokenizing payment method session. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_USER" />
+
+
+
+Triggers the following webhook events:
+- PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION (sync): The customer requested to initialize payment gateway for tokenization.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [], syncEvents: [PAYMENT_GATEWAY_INITIALIZE_TOKENIZATION_SESSION])
+```
+
+
+
+```graphql
+paymentGatewayInitializeTokenization(channel: String!, data: JSON, id: String!): PaymentGatewayInitializeTokenization
+```
+
+## Returns
+
+[`PaymentGatewayInitializeTokenization`](/api-reference/payments/objects/payment-gateway-initialize-tokenization)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentGatewayInitializeTokenization {
+  result: PaymentGatewayInitializeTokenizationResult!
+  data: JSON
+  errors: [PaymentGatewayInitializeTokenizationError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### channel [#channel]
+
+**`channel`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Slug of a channel related to tokenization request.
+
+### data [#data]
+
+**`data`** · [`JSON`](/api-reference/miscellaneous/scalars/json)
+
+The data that will be passed to the payment gateway.
+
+### id [#id]
+
+**`id`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The identifier of the payment gateway app to initialize tokenization.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

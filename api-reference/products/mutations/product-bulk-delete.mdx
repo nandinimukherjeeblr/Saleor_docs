@@ -1,0 +1,59 @@
+---
+title: productBulkDelete Mutation
+seo:
+  title: productBulkDelete Mutation
+  description: 'Mutation: productBulkDelete Mutation'
+slug: api-reference/products/mutations/product-bulk-delete
+sidebar:
+  label: productBulkDelete
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Deletes products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+productBulkDelete(ids: [ID!]!): ProductBulkDelete
+```
+
+## Returns
+
+[`ProductBulkDelete`](/api-reference/products/objects/product-bulk-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ProductBulkDelete {
+  count: Int!
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of product IDs to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

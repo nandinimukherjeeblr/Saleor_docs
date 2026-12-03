@@ -1,0 +1,53 @@
+---
+title: AssignedAttribute Interface
+seo:
+  title: AssignedAttribute Interface
+  description: 'Interface: AssignedAttribute Interface'
+slug: api-reference/attributes/interfaces/assigned-attribute
+sidebar:
+  label: AssignedAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-08-10'
+---
+
+Represents an attribute assigned to an object.
+
+
+
+
+
+```graphql
+interface AssignedAttribute {
+  attribute: Attribute!
+}
+```
+
+
+<span id="implemented-by" />
+
+## Implementations
+
+[`AssignedNumericAttribute`](/api-reference/attributes/objects/assigned-numeric-attribute), [`AssignedTextAttribute`](/api-reference/attributes/objects/assigned-text-attribute), [`AssignedPlainTextAttribute`](/api-reference/attributes/objects/assigned-plain-text-attribute), [`AssignedFileAttribute`](/api-reference/attributes/objects/assigned-file-attribute), [`AssignedSingleChoiceAttribute`](/api-reference/attributes/objects/assigned-single-choice-attribute), [`AssignedMultiChoiceAttribute`](/api-reference/attributes/objects/assigned-multi-choice-attribute), [`AssignedSwatchAttribute`](/api-reference/attributes/objects/assigned-swatch-attribute), [`AssignedBooleanAttribute`](/api-reference/attributes/objects/assigned-boolean-attribute), [`AssignedDateAttribute`](/api-reference/attributes/objects/assigned-date-attribute), [`AssignedDateTimeAttribute`](/api-reference/attributes/objects/assigned-date-time-attribute), [`AssignedSinglePageReferenceAttribute`](/api-reference/attributes/objects/assigned-single-page-reference-attribute), [`AssignedSingleProductReferenceAttribute`](/api-reference/attributes/objects/assigned-single-product-reference-attribute), [`AssignedSingleProductVariantReferenceAttribute`](/api-reference/attributes/objects/assigned-single-product-variant-reference-attribute), [`AssignedSingleCategoryReferenceAttribute`](/api-reference/attributes/objects/assigned-single-category-reference-attribute), [`AssignedSingleCollectionReferenceAttribute`](/api-reference/attributes/objects/assigned-single-collection-reference-attribute), [`AssignedMultiPageReferenceAttribute`](/api-reference/attributes/objects/assigned-multi-page-reference-attribute), [`AssignedMultiProductReferenceAttribute`](/api-reference/attributes/objects/assigned-multi-product-reference-attribute), [`AssignedMultiProductVariantReferenceAttribute`](/api-reference/attributes/objects/assigned-multi-product-variant-reference-attribute), [`AssignedMultiCategoryReferenceAttribute`](/api-reference/attributes/objects/assigned-multi-category-reference-attribute), [`AssignedMultiCollectionReferenceAttribute`](/api-reference/attributes/objects/assigned-multi-collection-reference-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+
+## Used by
+
+- [ObjectWithAttributes (interfaces)](/api-reference/attributes/interfaces/object-with-attributes)
+- [Page (objects)](/api-reference/pages/objects/page)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [User (objects)](/api-reference/users/objects/user)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

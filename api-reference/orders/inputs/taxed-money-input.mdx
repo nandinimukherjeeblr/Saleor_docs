@@ -1,0 +1,44 @@
+---
+title: TaxedMoneyInput Input Type
+seo:
+  title: TaxedMoneyInput Input Type
+  description: TaxedMoneyInput Input Type - no description
+slug: api-reference/orders/inputs/taxed-money-input
+sidebar:
+  label: TaxedMoneyInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxedMoneyInput {
+  gross: PositiveDecimal!
+  net: PositiveDecimal!
+}
+```
+
+
+## Fields
+
+### gross [#gross]
+
+**`gross`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Gross value of an item.
+### net [#net]
+
+**`net`** · [`PositiveDecimal!`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+Net value of an item.
+
+## Used by
+
+- [OrderBulkCreateDeliveryMethodInput (inputs)](/api-reference/orders/inputs/order-bulk-create-delivery-method-input)
+- [OrderBulkCreateOrderLineInput (inputs)](/api-reference/orders/inputs/order-bulk-create-order-line-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

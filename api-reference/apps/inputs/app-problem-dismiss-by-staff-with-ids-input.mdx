@@ -1,0 +1,41 @@
+---
+title: AppProblemDismissByStaffWithIdsInput Input Type
+seo:
+  title: AppProblemDismissByStaffWithIdsInput Input Type
+  description: 'Input Type: AppProblemDismissByStaffWithIdsInput Input Type'
+slug: api-reference/apps/inputs/app-problem-dismiss-by-staff-with-ids-input
+sidebar:
+  label: AppProblemDismissByStaffWithIdsInput
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Input for staff callers to dismiss problems by IDs.
+
+
+
+```graphql
+input AppProblemDismissByStaffWithIdsInput {
+  ids: [ID!]!
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]!`](/api-reference/miscellaneous/scalars/id)
+
+List of problem IDs to dismiss. Max 100.
+
+## Used by
+
+- [AppProblemDismissInput (inputs)](/api-reference/apps/inputs/app-problem-dismiss-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

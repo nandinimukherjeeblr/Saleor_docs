@@ -1,0 +1,61 @@
+---
+title: ExportFileFilterInput Input Type
+seo:
+  title: ExportFileFilterInput Input Type
+  description: ExportFileFilterInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/export-file-filter-input
+sidebar:
+  label: ExportFileFilterInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input ExportFileFilterInput {
+  createdAt: DateTimeRangeInput
+  updatedAt: DateTimeRangeInput
+  status: JobStatusEnum
+  user: String
+  app: String
+}
+```
+
+
+## Fields
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+### status [#status]
+
+**`status`** · [`JobStatusEnum`](/api-reference/miscellaneous/enums/job-status-enum)
+
+
+### user [#user]
+
+**`user`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### app [#app]
+
+**`app`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+
+## Used by
+
+- [exportFiles (queries)](/api-reference/miscellaneous/queries/export-files)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,73 @@
+---
+title: VoucherFilterInput Input Type
+seo:
+  title: VoucherFilterInput Input Type
+  description: VoucherFilterInput Input Type - no description
+slug: api-reference/discounts/inputs/voucher-filter-input
+sidebar:
+  label: VoucherFilterInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input VoucherFilterInput {
+  status: [DiscountStatusEnum!]
+  timesUsed: IntRangeInput
+  discountType: [VoucherDiscountType!]
+  started: DateTimeRangeInput
+  search: String
+  metadata: [MetadataFilter!]
+  ids: [ID!]
+}
+```
+
+
+## Fields
+
+### status [#status]
+
+**`status`** · [`[DiscountStatusEnum!]`](/api-reference/discounts/enums/discount-status-enum)
+
+
+### timesUsed [#times-used]
+
+**`timesUsed`** · [`IntRangeInput`](/api-reference/miscellaneous/inputs/int-range-input)
+
+
+### discountType [#discount-type]
+
+**`discountType`** · [`[VoucherDiscountType!]`](/api-reference/discounts/enums/voucher-discount-type)
+
+
+### started [#started]
+
+**`started`** · [`DateTimeRangeInput`](/api-reference/miscellaneous/inputs/date-time-range-input)
+
+
+### search [#search]
+
+**`search`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataFilter!]`](/api-reference/miscellaneous/inputs/metadata-filter)
+
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+
+## Used by
+
+- [vouchers (queries)](/api-reference/discounts/queries/vouchers)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

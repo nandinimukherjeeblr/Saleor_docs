@@ -1,0 +1,59 @@
+---
+title: shippingZoneCreate Mutation
+seo:
+  title: shippingZoneCreate Mutation
+  description: 'Mutation: shippingZoneCreate Mutation'
+slug: api-reference/shipping/mutations/shipping-zone-create
+sidebar:
+  label: shippingZoneCreate
+search:
+  tags:
+    - API reference
+    - Shipping
+lastModified: '2026-04-13'
+---
+
+Creates a new shipping zone. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SHIPPING" />
+
+
+
+
+
+```graphql
+shippingZoneCreate(input: ShippingZoneCreateInput!): ShippingZoneCreate
+```
+
+## Returns
+
+[`ShippingZoneCreate`](/api-reference/shipping/objects/shipping-zone-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShippingZoneCreate {
+  shippingErrors: [ShippingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShippingError!]!
+  shippingZone: ShippingZone
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`ShippingZoneCreateInput!`](/api-reference/shipping/inputs/shipping-zone-create-input)
+
+Fields required to create a shipping zone.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

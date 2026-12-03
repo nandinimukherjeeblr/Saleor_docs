@@ -1,0 +1,70 @@
+---
+title: appDelete Mutation
+seo:
+  title: appDelete Mutation
+  description: 'Mutation: appDelete Mutation'
+slug: api-reference/apps/mutations/app-delete
+sidebar:
+  label: appDelete
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+Deletes an app. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS" />
+
+
+
+Triggers the following webhook events:
+- APP_DELETED (async): An app was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [APP_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+appDelete(id: ID!): AppDelete
+```
+
+## Returns
+
+[`AppDelete`](/api-reference/apps/objects/app-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppDelete {
+  appErrors: [AppError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [AppError!]!
+  app: App
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of an app to delete.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

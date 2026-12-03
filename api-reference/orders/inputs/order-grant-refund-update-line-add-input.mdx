@@ -1,0 +1,57 @@
+---
+title: OrderGrantRefundUpdateLineAddInput Input Type
+seo:
+  title: OrderGrantRefundUpdateLineAddInput Input Type
+  description: OrderGrantRefundUpdateLineAddInput Input Type - no description
+slug: api-reference/orders/inputs/order-grant-refund-update-line-add-input
+sidebar:
+  label: OrderGrantRefundUpdateLineAddInput
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-08-10'
+---
+
+```graphql
+input OrderGrantRefundUpdateLineAddInput {
+  id: ID!
+  quantity: Int!
+  reason: String
+  reasonReference: ID
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the order line.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+The quantity of line items to be marked to refund.
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason of the granted refund for the line.
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a `Page` (Model) to reference in reason for the line.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+## Used by
+
+- [OrderGrantRefundUpdateInput (inputs)](/api-reference/orders/inputs/order-grant-refund-update-input)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

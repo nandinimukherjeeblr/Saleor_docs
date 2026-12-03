@@ -1,0 +1,67 @@
+---
+title: webhookDelete Mutation
+seo:
+  title: webhookDelete Mutation
+  description: 'Mutation: webhookDelete Mutation'
+slug: api-reference/webhooks/mutations/webhook-delete
+sidebar:
+  label: webhookDelete
+search:
+  tags:
+    - API reference
+    - Webhooks
+lastModified: '2026-08-19'
+---
+
+Deletes a webhook. Before the deletion, the webhook is deactivated to pause any deliveries that are already scheduled. The deletion might fail if delivery is in progress. In such a case, the webhook is not deleted but remains deactivated. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_APPS,AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+webhookDelete(id: ID, identifier: String): WebhookDelete
+```
+
+## Returns
+
+[`WebhookDelete`](/api-reference/webhooks/objects/webhook-delete)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type WebhookDelete {
+  webhookErrors: [WebhookError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [WebhookError!]!
+  webhook: Webhook
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a webhook to delete. Cannot be used together with `identifier`.
+
+### identifier [#identifier]
+
+**`identifier`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+App-provided identifier of a webhook to delete. Identifiers are unique per app only, so this argument is available exclusively to an app referencing its own webhook; staff users must use `id`. Cannot be used together with `id`.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

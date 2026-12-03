@@ -1,0 +1,49 @@
+---
+title: ExportFileCountableConnection Object
+seo:
+  title: ExportFileCountableConnection Object
+  description: ExportFileCountableConnection Object - no description
+slug: api-reference/miscellaneous/objects/export-file-countable-connection
+sidebar:
+  label: ExportFileCountableConnection
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ExportFileCountableConnection {
+  pageInfo: PageInfo!
+  edges: [ExportFileCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[ExportFileCountableEdge!]!`](/api-reference/miscellaneous/objects/export-file-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [exportFiles (queries)](/api-reference/miscellaneous/queries/export-files)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,64 @@
+---
+title: SaleChannelListingUpdate Object
+seo:
+  title: SaleChannelListingUpdate Object
+  description: 'Object: SaleChannelListingUpdate Object'
+slug: api-reference/discounts/objects/sale-channel-listing-update
+sidebar:
+  label: SaleChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+Manage sale's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_DISCOUNTS" />
+
+
+
+
+
+```graphql
+type SaleChannelListingUpdate {
+  sale: Sale
+  discountErrors: [DiscountError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [DiscountError!]!
+}
+```
+
+
+## Fields
+
+### sale [#sale]
+
+**`sale`** · [`Sale`](/api-reference/discounts/objects/sale)
+
+An updated sale instance.
+### discountErrors [#discount-errors]
+
+**`discountErrors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[DiscountError!]!`](/api-reference/discounts/objects/discount-error)
+
+
+
+## Used by
+
+- [saleChannelListingUpdate (mutations)](/api-reference/deprecated/discounts/mutations/sale-channel-listing-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

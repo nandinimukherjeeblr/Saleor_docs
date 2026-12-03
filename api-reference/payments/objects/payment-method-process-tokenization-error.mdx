@@ -1,0 +1,49 @@
+---
+title: PaymentMethodProcessTokenizationError Object
+seo:
+  title: PaymentMethodProcessTokenizationError Object
+  description: PaymentMethodProcessTokenizationError Object - no description
+slug: api-reference/payments/objects/payment-method-process-tokenization-error
+sidebar:
+  label: PaymentMethodProcessTokenizationError
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+```graphql
+type PaymentMethodProcessTokenizationError {
+  field: String
+  message: String
+  code: PaymentMethodProcessTokenizationErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`PaymentMethodProcessTokenizationErrorCode!`](/api-reference/payments/enums/payment-method-process-tokenization-error-code)
+
+The error code.
+
+## Used by
+
+- [PaymentMethodProcessTokenization (objects)](/api-reference/payments/objects/payment-method-process-tokenization)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,65 @@
+---
+title: collectionChannelListingUpdate Mutation
+seo:
+  title: collectionChannelListingUpdate Mutation
+  description: 'Mutation: collectionChannelListingUpdate Mutation'
+slug: api-reference/products/mutations/collection-channel-listing-update
+sidebar:
+  label: collectionChannelListingUpdate
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Manage collection's availability in channels. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+collectionChannelListingUpdate(id: ID!, input: CollectionChannelListingUpdateInput!): CollectionChannelListingUpdate
+```
+
+## Returns
+
+[`CollectionChannelListingUpdate`](/api-reference/products/objects/collection-channel-listing-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type CollectionChannelListingUpdate {
+  collection: Collection
+  collectionChannelListingErrors: [CollectionChannelListingError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [CollectionChannelListingError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+ID of a collection to update.
+
+### input [#input]
+
+**`input`** · [`CollectionChannelListingUpdateInput!`](/api-reference/products/inputs/collection-channel-listing-update-input)
+
+Fields required to create or update collection channel listings.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

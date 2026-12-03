@@ -1,0 +1,70 @@
+---
+title: menuItemCreate Mutation
+seo:
+  title: menuItemCreate Mutation
+  description: 'Mutation: menuItemCreate Mutation'
+slug: api-reference/menu/mutations/menu-item-create
+sidebar:
+  label: menuItemCreate
+search:
+  tags:
+    - API reference
+    - Menu
+lastModified: '2026-04-13'
+---
+
+Creates a new menu item. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_MENUS" />
+
+
+
+Triggers the following webhook events:
+- MENU_ITEM_CREATED (async): A menu item was created.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [MENU_ITEM_CREATED], syncEvents: [])
+```
+
+
+
+```graphql
+menuItemCreate(input: MenuItemCreateInput!): MenuItemCreate
+```
+
+## Returns
+
+[`MenuItemCreate`](/api-reference/menu/objects/menu-item-create)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type MenuItemCreate {
+  menuErrors: [MenuError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [MenuError!]!
+  menuItem: MenuItem
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`MenuItemCreateInput!`](/api-reference/miscellaneous/inputs/menu-item-create-input)
+
+Fields required to update a menu item. Only one of `url`, `category`, `page`, `collection` is allowed per item.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

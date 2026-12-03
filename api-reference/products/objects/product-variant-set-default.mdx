@@ -1,0 +1,64 @@
+---
+title: ProductVariantSetDefault Object
+seo:
+  title: ProductVariantSetDefault Object
+  description: 'Object: ProductVariantSetDefault Object'
+slug: api-reference/products/objects/product-variant-set-default
+sidebar:
+  label: ProductVariantSetDefault
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Set default variant for a product. Mutation triggers PRODUCT_UPDATED webhook. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+
+
+```graphql
+type ProductVariantSetDefault {
+  product: Product
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+```
+
+
+## Fields
+
+### product [#product]
+
+**`product`** · [`Product`](/api-reference/products/objects/product)
+
+
+### productErrors [#product-errors]
+
+**`productErrors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ProductError!]!`](/api-reference/products/objects/product-error)
+
+
+
+## Used by
+
+- [productVariantSetDefault (mutations)](/api-reference/products/mutations/product-variant-set-default)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,61 @@
+---
+title: appSelfUpdate Mutation
+description: Mutation appSelfUpdate in Saleor’s Apps API. Explore its schema, type relationships, descriptions, and compatibility notes.
+seo:
+  title: appSelfUpdate Mutation
+slug: api-reference/apps/mutations/app-self-update
+sidebar:
+  label: appSelfUpdate
+search:
+  tags:
+    - API reference
+    - Apps
+---
+
+Updates the app that calls this mutation. Only the app itself can change these fields - staff users cannot set them via `appUpdate`.
+
+Added in Saleor 3.23. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="AUTHENTICATED_APP" />
+
+
+
+
+
+```graphql
+appSelfUpdate(input: AppSelfUpdateInput!): AppSelfUpdate
+```
+
+## Returns
+
+[`AppSelfUpdate`](/api-reference/apps/objects/app-self-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AppSelfUpdate {
+  app: App
+  errors: [AppSelfUpdateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### input [#input]
+
+**`input`** · [`AppSelfUpdateInput!`](/api-reference/apps/inputs/app-self-update-input)
+
+Fields to update on the calling app.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

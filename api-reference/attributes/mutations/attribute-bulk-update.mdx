@@ -1,0 +1,72 @@
+---
+title: attributeBulkUpdate Mutation
+seo:
+  title: attributeBulkUpdate Mutation
+  description: 'Mutation: attributeBulkUpdate Mutation'
+slug: api-reference/attributes/mutations/attribute-bulk-update
+sidebar:
+  label: attributeBulkUpdate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Updates attributes.
+
+Triggers the following webhook events:
+- ATTRIBUTE_UPDATED (async): An attribute was updated. Optionally called when new attribute value was created or deleted.
+- ATTRIBUTE_VALUE_CREATED (async): Called optionally when an attribute value was created.
+- ATTRIBUTE_VALUE_DELETED (async): Called optionally when an attribute value was deleted.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [ATTRIBUTE_UPDATED, ATTRIBUTE_VALUE_CREATED, ATTRIBUTE_VALUE_DELETED], syncEvents: [])
+```
+
+
+
+```graphql
+attributeBulkUpdate(attributes: [AttributeBulkUpdateInput!]!, errorPolicy: ErrorPolicyEnum): AttributeBulkUpdate
+```
+
+## Returns
+
+[`AttributeBulkUpdate`](/api-reference/attributes/objects/attribute-bulk-update)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type AttributeBulkUpdate {
+  count: Int!
+  results: [AttributeBulkUpdateResult!]!
+  errors: [AttributeBulkUpdateError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### attributes [#attributes]
+
+**`attributes`** · [`[AttributeBulkUpdateInput!]!`](/api-reference/attributes/inputs/attribute-bulk-update-input)
+
+Input list of attributes to update.
+
+### errorPolicy [#error-policy]
+
+**`errorPolicy`** · [`ErrorPolicyEnum`](/api-reference/miscellaneous/enums/error-policy-enum)
+
+Policies of error handling. DEFAULT: REJECT_EVERYTHING
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

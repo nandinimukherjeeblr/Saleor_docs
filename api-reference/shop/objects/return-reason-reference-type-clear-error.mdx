@@ -1,0 +1,49 @@
+---
+title: ReturnReasonReferenceTypeClearError Object
+seo:
+  title: ReturnReasonReferenceTypeClearError Object
+  description: ReturnReasonReferenceTypeClearError Object - no description
+slug: api-reference/shop/objects/return-reason-reference-type-clear-error
+sidebar:
+  label: ReturnReasonReferenceTypeClearError
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-08-10'
+---
+
+```graphql
+type ReturnReasonReferenceTypeClearError {
+  field: String
+  message: String
+  code: ReturnSettingsErrorCode!
+}
+```
+
+
+## Fields
+
+### field [#field]
+
+**`field`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Name of a field that caused the error. A value of `null` indicates that the error isn't associated with a particular field.
+### message [#message]
+
+**`message`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The error message.
+### code [#code]
+
+**`code`** · [`ReturnSettingsErrorCode!`](/api-reference/shop/enums/return-settings-error-code)
+
+Failed to clear return reason reference type
+
+## Used by
+
+- [ReturnReasonReferenceTypeClear (objects)](/api-reference/orders/objects/return-reason-reference-type-clear)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

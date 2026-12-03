@@ -1,0 +1,39 @@
+---
+title: skip Directive
+seo:
+  title: skip Directive
+  description: 'Directive: skip Directive'
+slug: api-reference/miscellaneous/directives/skip
+sidebar:
+  label: skip
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Directs the executor to skip this field or fragment when the `if` argument is true.
+
+
+
+```graphql
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+```
+
+
+## Locations
+
+`FIELD`, `FRAGMENT_SPREAD`, `INLINE_FRAGMENT`
+
+## Arguments
+
+### if [#if]
+
+**`if`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+Skipped when true.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

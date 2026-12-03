@@ -1,0 +1,43 @@
+---
+title: ExportFileCountableEdge Object
+seo:
+  title: ExportFileCountableEdge Object
+  description: ExportFileCountableEdge Object - no description
+slug: api-reference/miscellaneous/objects/export-file-countable-edge
+sidebar:
+  label: ExportFileCountableEdge
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type ExportFileCountableEdge {
+  node: ExportFile!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`ExportFile!`](/api-reference/miscellaneous/objects/export-file)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [ExportFileCountableConnection (objects)](/api-reference/miscellaneous/objects/export-file-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

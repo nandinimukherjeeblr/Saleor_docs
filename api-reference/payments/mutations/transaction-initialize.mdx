@@ -1,0 +1,84 @@
+---
+title: transactionInitialize Mutation
+seo:
+  title: transactionInitialize Mutation
+  description: 'Mutation: transactionInitialize Mutation'
+slug: api-reference/payments/mutations/transaction-initialize
+sidebar:
+  label: transactionInitialize
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Initializes a transaction session. It triggers the webhook `TRANSACTION_INITIALIZE_SESSION`, to the requested `paymentGateways`. There is a limit of 100 transaction items per checkout / order.
+
+
+
+```graphql
+transactionInitialize(action: TransactionFlowStrategyEnum, amount: PositiveDecimal, customerIpAddress: String, id: ID!, idempotencyKey: String, paymentGateway: PaymentGatewayToInitialize!): TransactionInitialize
+```
+
+## Returns
+
+[`TransactionInitialize`](/api-reference/payments/objects/transaction-initialize)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type TransactionInitialize {
+  transaction: TransactionItem
+  transactionEvent: TransactionEvent
+  data: JSON
+  errors: [TransactionInitializeError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### action [#action]
+
+**`action`** · [`TransactionFlowStrategyEnum`](/api-reference/payments/enums/transaction-flow-strategy-enum)
+
+The expected action called for the transaction. By default, the `channel.paymentSettings.defaultTransactionFlowStrategy` will be used.The field can be used only by app that has `HANDLE_PAYMENTS` permission.
+
+### amount [#amount]
+
+**`amount`** · [`PositiveDecimal`](/api-reference/miscellaneous/scalars/positive-decimal)
+
+The amount requested for initializing the payment gateway. If not provided, the difference between checkout.total - transactions that are already processed will be send.
+
+### customerIpAddress [#customer-ip-address]
+
+**`customerIpAddress`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The customer's IP address. If not provided Saleor will try to determine the customer's IP address on its own. The customer's IP address will be passed to the payment app. The IP should be in ipv4 or ipv6 format. The field can be used only by an app that has `HANDLE_PAYMENTS` permission.
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The ID of the checkout or order.
+
+### idempotencyKey [#idempotency-key]
+
+**`idempotencyKey`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+The idempotency key assigned to the action. It will be passed to the payment app to discover potential duplicate actions. If not provided, the default one will be generated. If empty string provided, INVALID error code will be raised.
+
+### paymentGateway [#payment-gateway]
+
+**`paymentGateway`** · [`PaymentGatewayToInitialize!`](/api-reference/payments/inputs/payment-gateway-to-initialize)
+
+Payment gateway used to initialize the transaction.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

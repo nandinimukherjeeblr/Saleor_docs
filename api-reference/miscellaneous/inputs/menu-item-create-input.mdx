@@ -1,0 +1,73 @@
+---
+title: MenuItemCreateInput Input Type
+seo:
+  title: MenuItemCreateInput Input Type
+  description: MenuItemCreateInput Input Type - no description
+slug: api-reference/miscellaneous/inputs/menu-item-create-input
+sidebar:
+  label: MenuItemCreateInput
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+input MenuItemCreateInput {
+  name: String!
+  url: String
+  category: ID
+  collection: ID
+  page: ID
+  menu: ID!
+  parent: ID
+}
+```
+
+
+## Fields
+
+### name [#name]
+
+**`name`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+Name of the menu item.
+### url [#url]
+
+**`url`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+URL of the pointed item.
+### category [#category]
+
+**`category`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Category to which item points.
+### collection [#collection]
+
+**`collection`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Collection to which item points.
+### page [#page]
+
+**`page`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Page to which item points.
+### menu [#menu]
+
+**`menu`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Menu to which item belongs.
+### parent [#parent]
+
+**`parent`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of the parent menu. If empty, menu will be top level menu.
+
+## Used by
+
+- [menuItemCreate (mutations)](/api-reference/menu/mutations/menu-item-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

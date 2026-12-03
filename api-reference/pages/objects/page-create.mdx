@@ -1,0 +1,64 @@
+---
+title: PageCreate Object
+seo:
+  title: PageCreate Object
+  description: 'Object: PageCreate Object'
+slug: api-reference/pages/objects/page-create
+sidebar:
+  label: PageCreate
+search:
+  tags:
+    - API reference
+    - Pages
+lastModified: '2026-04-13'
+---
+
+Creates a new page. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PAGES" />
+
+
+
+
+
+```graphql
+type PageCreate {
+  pageErrors: [PageError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PageError!]!
+  page: Page
+}
+```
+
+
+## Fields
+
+### pageErrors [#page-errors]
+
+**`pageErrors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[PageError!]!`](/api-reference/pages/objects/page-error)
+
+
+### page [#page]
+
+**`page`** · [`Page`](/api-reference/pages/objects/page)
+
+
+
+## Used by
+
+- [pageCreate (mutations)](/api-reference/pages/mutations/page-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

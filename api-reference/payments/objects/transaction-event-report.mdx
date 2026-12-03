@@ -1,0 +1,74 @@
+---
+title: TransactionEventReport Object
+seo:
+  title: TransactionEventReport Object
+  description: 'Object: TransactionEventReport Object'
+slug: api-reference/payments/objects/transaction-event-report
+sidebar:
+  label: TransactionEventReport
+search:
+  tags:
+    - API reference
+    - Payments
+lastModified: '2026-04-13'
+---
+
+Report the event for the transaction.
+
+Requires the following permissions: OWNER and HANDLE_PAYMENTS for apps, HANDLE_PAYMENTS for staff users. Staff user cannot update a transaction that is owned by the app.
+
+Triggers the following webhook events:
+- TRANSACTION_ITEM_METADATA_UPDATED (async): Optionally called when transaction's metadata was updated.
+- CHECKOUT_FULLY_PAID (async): Optionally called when the checkout charge status changed to `FULL` or `OVERCHARGED`.
+- ORDER_UPDATED (async): Optionally called when the transaction is related to the order and the order was updated.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [TRANSACTION_ITEM_METADATA_UPDATED, CHECKOUT_FULLY_PAID, ORDER_UPDATED], syncEvents: [])
+```
+
+
+
+```graphql
+type TransactionEventReport {
+  alreadyProcessed: Boolean
+  transaction: TransactionItem
+  transactionEvent: TransactionEvent
+  errors: [TransactionEventReportError!]!
+}
+```
+
+
+## Fields
+
+### alreadyProcessed [#already-processed]
+
+**`alreadyProcessed`** · [`Boolean`](/api-reference/miscellaneous/scalars/boolean)
+
+Defines if the reported event hasn't been processed earlier.
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+The transaction related to the reported event.
+### transactionEvent [#transaction-event]
+
+**`transactionEvent`** · [`TransactionEvent`](/api-reference/payments/objects/transaction-event)
+
+The event assigned to this report. if `alreadyProcessed` is set to `true`, the previously processed event will be returned.
+### errors [#errors]
+
+**`errors`** · [`[TransactionEventReportError!]!`](/api-reference/payments/objects/transaction-event-report-error)
+
+
+
+## Used by
+
+- [transactionEventReport (mutations)](/api-reference/payments/mutations/transaction-event-report)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

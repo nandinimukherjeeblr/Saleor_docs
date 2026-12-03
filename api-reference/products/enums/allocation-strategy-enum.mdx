@@ -1,0 +1,54 @@
+---
+title: AllocationStrategyEnum Enum
+seo:
+  title: AllocationStrategyEnum Enum
+  description: 'Enum: AllocationStrategyEnum Enum'
+slug: api-reference/products/enums/allocation-strategy-enum
+sidebar:
+  label: AllocationStrategyEnum
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Determine the allocation strategy for the channel.
+
+    PRIORITIZE_SORTING_ORDER - allocate stocks according to the warehouses' order
+    within the channel
+
+    PRIORITIZE_HIGH_STOCK - allocate stock in a warehouse with the most stock
+
+
+
+```graphql
+enum AllocationStrategyEnum {
+  PRIORITIZE_SORTING_ORDER
+  PRIORITIZE_HIGH_STOCK
+}
+```
+
+
+## Values
+
+### PRIORITIZE_SORTING_ORDER [#prioritize-sorting-order]
+
+`PRIORITIZE_SORTING_ORDER`
+
+
+
+### PRIORITIZE_HIGH_STOCK [#prioritize-high-stock]
+
+`PRIORITIZE_HIGH_STOCK`
+
+
+
+## Used by
+
+- [StockSettingsInput (inputs)](/api-reference/products/inputs/stock-settings-input)
+- [StockSettings (objects)](/api-reference/products/objects/stock-settings)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

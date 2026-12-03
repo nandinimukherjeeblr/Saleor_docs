@@ -1,0 +1,126 @@
+---
+title: OrderGrantedRefund Object
+seo:
+  title: OrderGrantedRefund Object
+  description: 'Object: OrderGrantedRefund Object'
+slug: api-reference/orders/objects/order-granted-refund
+sidebar:
+  label: OrderGrantedRefund
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+The details of granted refund.
+
+
+
+```graphql
+type OrderGrantedRefund {
+  id: ID!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  amount: Money!
+  reason: String
+  reasonReference: Page
+  user: User
+  app: App
+  shippingCostsIncluded: Boolean!
+  lines: [OrderGrantedRefundLine!]
+  status: OrderGrantedRefundStatusEnum!
+  transactionEvents: [TransactionEvent!]
+  transaction: TransactionItem
+}
+```
+
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+
+### createdAt [#created-at]
+
+**`createdAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of creation.
+### updatedAt [#updated-at]
+
+**`updatedAt`** · [`DateTime!`](/api-reference/miscellaneous/scalars/date-time)
+
+Time of last update.
+### amount [#amount]
+
+**`amount`** · [`Money!`](/api-reference/miscellaneous/objects/money)
+
+Refund amount.
+### reason [#reason]
+
+**`reason`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Reason of the refund.
+
+
+### reasonReference [#reason-reference]
+
+**`reasonReference`** · [`Page`](/api-reference/pages/objects/page)
+
+Reason Model (Page) reference for refund.
+
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+User who performed the action. Requires of of the following permissions: MANAGE_USERS, MANAGE_STAFF, OWNER.
+### app [#app]
+
+**`app`** · [`App`](/api-reference/apps/objects/app)
+
+App that performed the action.
+### shippingCostsIncluded [#shipping-costs-included]
+
+**`shippingCostsIncluded`** · [`Boolean!`](/api-reference/miscellaneous/scalars/boolean)
+
+If true, the refunded amount includes the shipping price.If false, the refunded amount does not include the shipping price.
+### lines [#lines]
+
+**`lines`** · [`[OrderGrantedRefundLine!]`](/api-reference/miscellaneous/objects/order-granted-refund-line)
+
+Lines assigned to the granted refund.
+### status [#status]
+
+**`status`** · [`OrderGrantedRefundStatusEnum!`](/api-reference/orders/enums/order-granted-refund-status-enum)
+
+Status of the granted refund calculated based on transactionItem assigned to granted refund.
+
+
+### transactionEvents [#transaction-events]
+
+**`transactionEvents`** · [`[TransactionEvent!]`](/api-reference/payments/objects/transaction-event)
+
+List of refund events associated with the granted refund.
+
+
+### transaction [#transaction]
+
+**`transaction`** · [`TransactionItem`](/api-reference/payments/objects/transaction-item)
+
+The transaction assigned to the granted refund.
+
+
+
+## Used by
+
+- [Order (objects)](/api-reference/orders/objects/order)
+- [OrderGrantRefundCreate (objects)](/api-reference/orders/objects/order-grant-refund-create)
+- [OrderGrantRefundUpdate (objects)](/api-reference/orders/objects/order-grant-refund-update)
+- [TransactionRefundRequested (objects)](/api-reference/payments/objects/transaction-refund-requested)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

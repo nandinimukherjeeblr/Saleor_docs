@@ -1,0 +1,49 @@
+---
+title: EventDeliveryCountableConnection Object
+seo:
+  title: EventDeliveryCountableConnection Object
+  description: EventDeliveryCountableConnection Object - no description
+slug: api-reference/miscellaneous/objects/event-delivery-countable-connection
+sidebar:
+  label: EventDeliveryCountableConnection
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+```graphql
+type EventDeliveryCountableConnection {
+  pageInfo: PageInfo!
+  edges: [EventDeliveryCountableEdge!]!
+  totalCount: Int
+}
+```
+
+
+## Fields
+
+### pageInfo [#page-info]
+
+**`pageInfo`** · [`PageInfo!`](/api-reference/miscellaneous/objects/page-info)
+
+Pagination data for this connection.
+### edges [#edges]
+
+**`edges`** · [`[EventDeliveryCountableEdge!]!`](/api-reference/miscellaneous/objects/event-delivery-countable-edge)
+
+
+### totalCount [#total-count]
+
+**`totalCount`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+A total count of items in the collection.
+
+## Used by
+
+- [Webhook (objects)](/api-reference/webhooks/objects/webhook)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

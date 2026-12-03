@@ -1,0 +1,77 @@
+---
+title: StaffCreate Object
+seo:
+  title: StaffCreate Object
+  description: 'Object: StaffCreate Object'
+slug: api-reference/users/objects/staff-create
+sidebar:
+  label: StaffCreate
+search:
+  tags:
+    - API reference
+    - Users
+lastModified: '2026-04-13'
+---
+
+Creates a new staff user. Apps are not allowed to perform this mutation. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_STAFF" />
+
+
+
+Triggers the following webhook events:
+- STAFF_CREATED (async): A new staff account was created.
+- NOTIFY_USER (async): A notification for setting the password.
+- STAFF_SET_PASSWORD_REQUESTED (async): Setting a new password for the staff account is requested.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [STAFF_CREATED, NOTIFY_USER, STAFF_SET_PASSWORD_REQUESTED], syncEvents: [])
+```
+
+
+
+```graphql
+type StaffCreate {
+  staffErrors: [StaffError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [StaffError!]!
+  user: User
+}
+```
+
+
+## Fields
+
+### staffErrors [#staff-errors]
+
+**`staffErrors`** · [`[StaffError!]!`](/api-reference/users/objects/staff-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[StaffError!]!`](/api-reference/users/objects/staff-error)
+
+
+### user [#user]
+
+**`user`** · [`User`](/api-reference/users/objects/user)
+
+
+
+## Used by
+
+- [staffCreate (mutations)](/api-reference/users/mutations/staff-create)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

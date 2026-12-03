@@ -1,0 +1,49 @@
+---
+title: AssignedSingleCategoryReferenceAttribute Object
+seo:
+  title: AssignedSingleCategoryReferenceAttribute Object
+  description: 'Object: AssignedSingleCategoryReferenceAttribute Object'
+slug: api-reference/attributes/objects/assigned-single-category-reference-attribute
+sidebar:
+  label: AssignedSingleCategoryReferenceAttribute
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Represents single category reference attribute.
+
+
+
+
+
+```graphql
+type AssignedSingleCategoryReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Category
+}
+```
+
+
+## Interfaces
+
+[`AssignedAttribute`](/api-reference/attributes/interfaces/assigned-attribute)
+
+## Fields
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute!`](/api-reference/attributes/objects/attribute)
+
+Attribute assigned to an object.
+### value [#value]
+
+**`value`** · [`Category`](/api-reference/products/objects/category)
+
+The assigned category reference.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

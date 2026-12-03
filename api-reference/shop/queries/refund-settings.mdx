@@ -1,0 +1,43 @@
+---
+title: refundSettings Query
+seo:
+  title: refundSettings Query
+  description: 'Query: refundSettings Query'
+slug: api-reference/shop/queries/refund-settings
+sidebar:
+  label: refundSettings
+search:
+  tags:
+    - API reference
+    - Shop
+lastModified: '2026-04-13'
+---
+
+Refunds related settings. Returns `RefundSettings` configuration, global for the entire shop.
+
+
+
+```graphql
+refundSettings: RefundSettings!
+```
+
+## Returns
+
+[`RefundSettings!`](/api-reference/orders/objects/refund-settings)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type RefundSettings {
+  reasonReferenceType: PageType
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

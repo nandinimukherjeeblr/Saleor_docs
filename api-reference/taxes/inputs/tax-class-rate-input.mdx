@@ -1,0 +1,43 @@
+---
+title: TaxClassRateInput Input Type
+seo:
+  title: TaxClassRateInput Input Type
+  description: TaxClassRateInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-class-rate-input
+sidebar:
+  label: TaxClassRateInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxClassRateInput {
+  taxClassId: ID
+  rate: Float
+}
+```
+
+
+## Fields
+
+### taxClassId [#tax-class-id]
+
+**`taxClassId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+ID of a tax class for which to update the tax rate
+### rate [#rate]
+
+**`rate`** · [`Float`](/api-reference/miscellaneous/scalars/float)
+
+Tax rate value.
+
+## Used by
+
+- [taxCountryConfigurationUpdate (mutations)](/api-reference/taxes/mutations/tax-country-configuration-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

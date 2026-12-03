@@ -1,0 +1,43 @@
+---
+title: AppExtensionCountableEdge Object
+seo:
+  title: AppExtensionCountableEdge Object
+  description: AppExtensionCountableEdge Object - no description
+slug: api-reference/apps/objects/app-extension-countable-edge
+sidebar:
+  label: AppExtensionCountableEdge
+search:
+  tags:
+    - API reference
+    - Apps
+lastModified: '2026-04-13'
+---
+
+```graphql
+type AppExtensionCountableEdge {
+  node: AppExtension!
+  cursor: String!
+}
+```
+
+
+## Fields
+
+### node [#node]
+
+**`node`** · [`AppExtension!`](/api-reference/apps/objects/app-extension)
+
+The item at the end of the edge.
+### cursor [#cursor]
+
+**`cursor`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+A cursor for use in pagination.
+
+## Used by
+
+- [AppExtensionCountableConnection (objects)](/api-reference/apps/objects/app-extension-countable-connection)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

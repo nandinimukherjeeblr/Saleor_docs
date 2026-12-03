@@ -1,0 +1,65 @@
+---
+title: paymentVoid Mutation
+seo:
+  title: paymentVoid Mutation
+  description: 'Mutation: paymentVoid Mutation'
+slug: api-reference/deprecated/payments/mutations/payment-void
+sidebar:
+  label: paymentVoid
+search:
+  tags:
+    - API reference
+    - Payments
+deprecated: true
+lastModified: '2026-08-10'
+---
+
+Voids the authorized payment. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+:::warning[Deprecated]
+The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.
+:::
+
+
+
+
+```graphql
+paymentVoid(paymentId: ID!): PaymentVoid
+```
+
+## Returns
+
+[`PaymentVoid`](/api-reference/payments/objects/payment-void)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type PaymentVoid {
+  payment: Payment
+  paymentErrors: [PaymentError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [PaymentError!]!
+}
+```
+
+
+</details>
+
+## Arguments
+
+### paymentId [#payment-id]
+
+**`paymentId`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Payment ID.
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

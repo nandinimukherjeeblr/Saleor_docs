@@ -1,0 +1,65 @@
+---
+title: AttributeValueWhereInput Input Type
+seo:
+  title: AttributeValueWhereInput Input Type
+  description: 'Input Type: AttributeValueWhereInput Input Type'
+slug: api-reference/attributes/inputs/attribute-value-where-input
+sidebar:
+  label: AttributeValueWhereInput
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Where filtering options for attribute values.
+
+
+
+```graphql
+input AttributeValueWhereInput {
+  ids: [ID!]
+  name: StringFilterInput
+  slug: StringFilterInput
+  AND: [AttributeValueWhereInput!]
+  OR: [AttributeValueWhereInput!]
+}
+```
+
+
+## Fields
+
+### ids [#ids]
+
+**`ids`** · [`[ID!]`](/api-reference/miscellaneous/scalars/id)
+
+
+### name [#name]
+
+**`name`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+
+### slug [#slug]
+
+**`slug`** · [`StringFilterInput`](/api-reference/miscellaneous/inputs/string-filter-input)
+
+
+### AND [#and]
+
+**`AND`** · [`[AttributeValueWhereInput!]`](/api-reference/attributes/inputs/attribute-value-where-input)
+
+List of conditions that must be met.
+### OR [#or]
+
+**`OR`** · [`[AttributeValueWhereInput!]`](/api-reference/attributes/inputs/attribute-value-where-input)
+
+A list of conditions of which at least one must be met.
+
+## Used by
+
+- [Attribute (objects)](/api-reference/attributes/objects/attribute)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

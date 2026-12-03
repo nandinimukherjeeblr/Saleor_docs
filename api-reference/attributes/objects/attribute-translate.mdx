@@ -1,0 +1,64 @@
+---
+title: AttributeTranslate Object
+seo:
+  title: AttributeTranslate Object
+  description: 'Object: AttributeTranslate Object'
+slug: api-reference/attributes/objects/attribute-translate
+sidebar:
+  label: AttributeTranslate
+search:
+  tags:
+    - API reference
+    - Attributes
+lastModified: '2026-04-13'
+---
+
+Creates/updates translations for an attribute. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_TRANSLATIONS" />
+
+
+
+
+
+```graphql
+type AttributeTranslate {
+  translationErrors: [TranslationError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [TranslationError!]!
+  attribute: Attribute
+}
+```
+
+
+## Fields
+
+### translationErrors [#translation-errors]
+
+**`translationErrors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[TranslationError!]!`](/api-reference/miscellaneous/objects/translation-error)
+
+
+### attribute [#attribute]
+
+**`attribute`** · [`Attribute`](/api-reference/attributes/objects/attribute)
+
+
+
+## Used by
+
+- [attributeTranslate (mutations)](/api-reference/attributes/mutations/attribute-translate)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

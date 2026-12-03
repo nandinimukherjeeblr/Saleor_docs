@@ -1,0 +1,43 @@
+---
+title: TaxClassSortingInput Input Type
+seo:
+  title: TaxClassSortingInput Input Type
+  description: TaxClassSortingInput Input Type - no description
+slug: api-reference/taxes/inputs/tax-class-sorting-input
+sidebar:
+  label: TaxClassSortingInput
+search:
+  tags:
+    - API reference
+    - Taxes
+lastModified: '2026-04-13'
+---
+
+```graphql
+input TaxClassSortingInput {
+  direction: OrderDirection!
+  field: TaxClassSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort tax classes.
+### field [#field]
+
+**`field`** · [`TaxClassSortField!`](/api-reference/taxes/enums/tax-class-sort-field)
+
+Sort tax classes by the selected field.
+
+## Used by
+
+- [taxClasses (queries)](/api-reference/taxes/queries/tax-classes)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

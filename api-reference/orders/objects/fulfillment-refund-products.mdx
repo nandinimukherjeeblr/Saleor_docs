@@ -1,0 +1,70 @@
+---
+title: FulfillmentRefundProducts Object
+seo:
+  title: FulfillmentRefundProducts Object
+  description: 'Object: FulfillmentRefundProducts Object'
+slug: api-reference/orders/objects/fulfillment-refund-products
+sidebar:
+  label: FulfillmentRefundProducts
+search:
+  tags:
+    - API reference
+    - Orders
+lastModified: '2026-04-13'
+---
+
+Refund products. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_ORDERS" />
+
+
+
+
+
+```graphql
+type FulfillmentRefundProducts {
+  fulfillment: Fulfillment
+  order: Order
+  orderErrors: [OrderError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [OrderError!]!
+}
+```
+
+
+## Fields
+
+### fulfillment [#fulfillment]
+
+**`fulfillment`** · [`Fulfillment`](/api-reference/orders/objects/fulfillment)
+
+A refunded fulfillment.
+### order [#order]
+
+**`order`** · [`Order`](/api-reference/orders/objects/order)
+
+Order which fulfillment was refunded.
+### orderErrors [#order-errors]
+
+**`orderErrors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[OrderError!]!`](/api-reference/orders/objects/order-error)
+
+
+
+## Used by
+
+- [orderFulfillmentRefundProducts (mutations)](/api-reference/orders/mutations/order-fulfillment-refund-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

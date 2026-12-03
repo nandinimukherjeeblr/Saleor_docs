@@ -1,0 +1,76 @@
+---
+title: ExportProducts Object
+seo:
+  title: ExportProducts Object
+  description: 'Object: ExportProducts Object'
+slug: api-reference/products/objects/export-products
+sidebar:
+  label: ExportProducts
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Export products to csv file. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_PRODUCTS" />
+
+
+
+Triggers the following webhook events:
+- NOTIFY_USER (async): A notification for the exported file.
+- PRODUCT_EXPORT_COMPLETED (async): A notification for the exported file.
+
+
+
+**Applied directives**
+
+```graphql
+@webhookEventsInfo(asyncEvents: [NOTIFY_USER, PRODUCT_EXPORT_COMPLETED], syncEvents: [])
+```
+
+
+
+```graphql
+type ExportProducts {
+  exportFile: ExportFile
+  exportErrors: [ExportError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ExportError!]!
+}
+```
+
+
+## Fields
+
+### exportFile [#export-file]
+
+**`exportFile`** · [`ExportFile`](/api-reference/miscellaneous/objects/export-file)
+
+The newly created export file job which is responsible for export data.
+### exportErrors [#export-errors]
+
+**`exportErrors`** · [`[ExportError!]!`](/api-reference/miscellaneous/objects/export-error)
+
+
+
+:::warning[Deprecated]
+Use `errors` field instead.
+:::
+
+### errors [#errors]
+
+**`errors`** · [`[ExportError!]!`](/api-reference/miscellaneous/objects/export-error)
+
+
+
+## Used by
+
+- [exportProducts (mutations)](/api-reference/deprecated/products/mutations/export-products)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

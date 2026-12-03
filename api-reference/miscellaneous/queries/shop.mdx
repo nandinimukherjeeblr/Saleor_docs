@@ -1,0 +1,91 @@
+---
+title: shop Query
+seo:
+  title: shop Query
+  description: 'Query: shop Query'
+slug: api-reference/miscellaneous/queries/shop
+sidebar:
+  label: shop
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-08-10'
+---
+
+Return information about the shop.
+
+
+
+```graphql
+shop: Shop!
+```
+
+## Returns
+
+[`Shop!`](/api-reference/miscellaneous/objects/shop)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type Shop implements ObjectWithMetadata {
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  id: ID!
+  availablePaymentGateways(currency: String @deprecated(reason: "Use `channel` argument instead."), channel: String): [PaymentGateway!]! @deprecated(reason: "The legacy Payments API is deprecated and will be removed. Use the Transactions API instead.")
+  availableExternalAuthentications: [ExternalAuthentication!]!
+  availableShippingMethods(channel: String!, address: AddressInput): [ShippingMethod!]
+  channelCurrencies: [String!]!
+  countries(languageCode: LanguageCodeEnum @deprecated, filter: CountryFilterInput): [CountryDisplay!]!
+  defaultCountry: CountryDisplay
+  defaultMailSenderName: String
+  defaultMailSenderAddress: String
+  description: String
+  domain: Domain!
+  languages: [LanguageDisplay!]!
+  name: String!
+  permissions: [Permission!]!
+  phonePrefixes: [String!]!
+  headerText: String
+  fulfillmentAutoApprove: Boolean!
+  fulfillmentAllowUnpaid: Boolean!
+  trackInventoryByDefault: Boolean
+  allowStorefrontTraffic: Boolean!
+  defaultWeightUnit: WeightUnitsEnum
+  translation(languageCode: LanguageCodeEnum!): ShopTranslation
+  reserveStockDurationAnonymousUser: Int
+  reserveStockDurationAuthenticatedUser: Int
+  limitQuantityPerCheckout: Int
+  companyAddress: Address
+  customerSetPasswordUrl: String
+  staffNotificationRecipients: [StaffNotificationRecipient!]
+  enableAccountConfirmationByEmail: Boolean
+  allowLoginWithoutConfirmation: Boolean
+  limits: LimitInfo! @deprecated
+  announcements: [Announcement!]!
+  version: String!
+  schemaVersion: String!
+  availableTaxApps: [App!]!
+  preserveAllAddressFields: Boolean!
+  passwordLoginMode: PasswordLoginModeEnum!
+  includeTaxesInPrices: Boolean! @deprecated(reason: "Use `Channel.taxConfiguration.pricesEnteredWithTax` to determine whether prices are entered with tax.")
+  displayGrossPrices: Boolean! @deprecated(reason: "Use `Channel.taxConfiguration` to determine whether to display gross or net prices.")
+  chargeTaxesOnShipping: Boolean! @deprecated(reason: "Use `ShippingMethodType.taxClass` to determine whether taxes are calculated for shipping methods; if a tax class is set, the taxes will be calculated, otherwise no tax rate will be applied.")
+  useLegacyShippingZoneStockAvailability: Boolean!
+  accountConfirmMergeMode: AccountConfirmModeEnum!
+  useLegacyUpdateWebhookEmission: Boolean @deprecated
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

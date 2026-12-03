@@ -1,0 +1,57 @@
+---
+title: shopFetchTaxRates Mutation
+seo:
+  title: shopFetchTaxRates Mutation
+  description: 'Mutation: shopFetchTaxRates Mutation'
+slug: api-reference/deprecated/shop/mutations/shop-fetch-tax-rates
+sidebar:
+  label: shopFetchTaxRates
+search:
+  tags:
+    - API reference
+    - Shop
+deprecated: true
+lastModified: '2026-04-13'
+---
+
+Fetch tax rates. 
+
+
+
+<Permissions label="Requires one of the following permissions" values="MANAGE_SETTINGS" />
+
+
+
+:::warning[Deprecated]
+No longer supported
+:::
+
+
+
+
+```graphql
+shopFetchTaxRates: ShopFetchTaxRates
+```
+
+## Returns
+
+[`ShopFetchTaxRates`](/api-reference/shop/objects/shop-fetch-tax-rates)
+
+<details>
+<summary>Show return type</summary>
+
+
+```graphql
+type ShopFetchTaxRates {
+  shop: Shop
+  shopErrors: [ShopError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ShopError!]!
+}
+```
+
+
+</details>
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

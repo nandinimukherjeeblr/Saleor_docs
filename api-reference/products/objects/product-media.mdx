@@ -1,0 +1,198 @@
+---
+title: ProductMedia Object
+seo:
+  title: ProductMedia Object
+  description: 'Object: ProductMedia Object'
+slug: api-reference/products/objects/product-media
+sidebar:
+  label: ProductMedia
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+Represents a product media.
+
+
+
+```graphql
+type ProductMedia implements Node & ObjectWithMetadata {
+  id: ID!
+  privateMetadata: [MetadataItem!]!
+  privateMetafield(key: String!): String
+  privateMetafields(keys: [String!]): Metadata
+  metadata: [MetadataItem!]!
+  metafield(key: String!): String
+  metafields(keys: [String!]): Metadata
+  sortOrder: Int
+  alt: String!
+  translation(languageCode: LanguageCodeEnum!): ProductMediaTranslation
+  type: ProductMediaType!
+  oembedData: JSONString!
+  url(size: Int, sizeRounding: ThumbnailSizeRoundingEnum = NEAREST, format: ThumbnailFormatEnum = ORIGINAL): String!
+  productId: ID
+}
+```
+
+
+## Interfaces
+
+[`Node`](/api-reference/miscellaneous/interfaces/node), [`ObjectWithMetadata`](/api-reference/miscellaneous/interfaces/object-with-metadata)
+
+## Fields
+
+### id [#id]
+
+**`id`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+The unique ID of the product media.
+### privateMetadata [#private-metadata]
+
+**`privateMetadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of private metadata items. Requires staff permissions to access.
+### privateMetafield [#private-metafield]
+
+**`privateMetafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from private metadata. Requires staff permissions to access.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#product-media-private-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### privateMetafields [#private-metafields]
+
+**`privateMetafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#product-media-private-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### metadata [#metadata]
+
+**`metadata`** · [`[MetadataItem!]!`](/api-reference/miscellaneous/objects/metadata-item)
+
+List of public metadata items. Can be accessed without permissions.
+### metafield [#metafield]
+
+**`metafield`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+A single key from public metadata.
+
+Tip: Use GraphQL aliases to fetch multiple keys.
+
+#### key [#product-media-metafield-key]
+
+**`key`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+
+### metafields [#metafields]
+
+**`metafields`** · [`Metadata`](/api-reference/miscellaneous/scalars/metadata)
+
+Public metadata. Use `keys` to control which fields you want to include. The default is to include everything.
+
+#### keys [#product-media-metafields-keys]
+
+**`keys`** · [`[String!]`](/api-reference/miscellaneous/scalars/string)
+
+
+### sortOrder [#sort-order]
+
+**`sortOrder`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+The sort order of the media.
+### alt [#alt]
+
+**`alt`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The alt text of the media.
+### translation [#translation]
+
+**`translation`** · [`ProductMediaTranslation`](/api-reference/products/objects/product-media-translation)
+
+Returns translated product media fields for the given language code.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+#### languageCode [#product-media-translation-language-code]
+
+**`languageCode`** · [`LanguageCodeEnum!`](/api-reference/miscellaneous/enums/language-code-enum)
+
+A language code to return the translation for product media.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+### type [#type]
+
+**`type`** · [`ProductMediaType!`](/api-reference/products/enums/product-media-type)
+
+The type of the media.
+### oembedData [#oembed-data]
+
+**`oembedData`** · [`JSONString!`](/api-reference/miscellaneous/scalars/jsonstring)
+
+The oEmbed data of the media.
+### url [#url]
+
+**`url`** · [`String!`](/api-reference/miscellaneous/scalars/string)
+
+The URL of the media.
+
+#### size [#product-media-url-size]
+
+**`size`** · [`Int`](/api-reference/miscellaneous/scalars/int)
+
+Desired longest side the image in pixels. Defaults to 4096. Images are never cropped. Pass 0 to retrieve the original size (not recommended). Thumbnails are generated only in the available sizes: 32, 64, 128, 256, 512, 1024, 2048, 4096; `sizeRounding` determines which one is used.
+
+#### sizeRounding [#product-media-url-size-rounding]
+
+**`sizeRounding`** · [`ThumbnailSizeRoundingEnum`](/api-reference/miscellaneous/enums/thumbnail-size-rounding-enum)
+
+Determines how the requested size is matched to an available thumbnail size.
+
+<Badge variant="accent">Added in Saleor 3.23</Badge>
+
+Default: `NEAREST`.
+
+#### format [#product-media-url-format]
+
+**`format`** · [`ThumbnailFormatEnum`](/api-reference/miscellaneous/enums/thumbnail-format-enum)
+
+The format of the image. When not provided, format of the original image will be used.
+
+Default: `ORIGINAL`.
+### productId [#product-id]
+
+**`productId`** · [`ID`](/api-reference/miscellaneous/scalars/id)
+
+Product id the media refers to.
+
+## Used by
+
+- [_Entity (unions)](/api-reference/miscellaneous/unions/entity)
+- [Product (objects)](/api-reference/products/objects/product)
+- [ProductMediaCreate (objects)](/api-reference/products/objects/product-media-create)
+- [ProductMediaCreated (objects)](/api-reference/products/objects/product-media-created)
+- [ProductMediaDelete (objects)](/api-reference/products/objects/product-media-delete)
+- [ProductMediaDeleted (objects)](/api-reference/products/objects/product-media-deleted)
+- [ProductMediaReorder (objects)](/api-reference/products/objects/product-media-reorder)
+- [ProductMediaTranslatableContent (objects)](/api-reference/products/objects/product-media-translatable-content)
+- [ProductMediaTranslate (objects)](/api-reference/products/objects/product-media-translate)
+- [ProductMediaUpdate (objects)](/api-reference/products/objects/product-media-update)
+- [ProductMediaUpdated (objects)](/api-reference/products/objects/product-media-updated)
+- [ProductVariant (objects)](/api-reference/products/objects/product-variant)
+- [VariantMediaAssign (objects)](/api-reference/products/objects/variant-media-assign)
+- [VariantMediaUnassign (objects)](/api-reference/products/objects/variant-media-unassign)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

@@ -1,0 +1,36 @@
+---
+title: CheckoutLineProblem Union
+seo:
+  title: CheckoutLineProblem Union
+  description: 'Union: CheckoutLineProblem Union'
+slug: api-reference/miscellaneous/unions/checkout-line-problem
+sidebar:
+  label: CheckoutLineProblem
+search:
+  tags:
+    - API reference
+    - Miscellaneous
+lastModified: '2026-04-13'
+---
+
+Represents an problem in the checkout line.
+
+
+
+```graphql
+union CheckoutLineProblem = CheckoutLineProblemInsufficientStock | CheckoutLineProblemVariantNotAvailable
+```
+
+
+## Members
+
+- [`CheckoutLineProblemInsufficientStock`](/api-reference/checkout/objects/checkout-line-problem-insufficient-stock)
+- [`CheckoutLineProblemVariantNotAvailable`](/api-reference/checkout/objects/checkout-line-problem-variant-not-available)
+
+## Used by
+
+- [CheckoutLine (objects)](/api-reference/checkout/objects/checkout-line)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

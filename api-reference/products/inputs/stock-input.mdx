@@ -1,0 +1,47 @@
+---
+title: StockInput Input Type
+seo:
+  title: StockInput Input Type
+  description: StockInput Input Type - no description
+slug: api-reference/products/inputs/stock-input
+sidebar:
+  label: StockInput
+search:
+  tags:
+    - API reference
+    - Products
+lastModified: '2026-04-13'
+---
+
+```graphql
+input StockInput {
+  warehouse: ID!
+  quantity: Int!
+}
+```
+
+
+## Fields
+
+### warehouse [#warehouse]
+
+**`warehouse`** · [`ID!`](/api-reference/miscellaneous/scalars/id)
+
+Warehouse in which stock is located.
+### quantity [#quantity]
+
+**`quantity`** · [`Int!`](/api-reference/miscellaneous/scalars/int)
+
+Quantity of items available for sell.
+
+## Used by
+
+- [ProductVariantBulkCreateInput (inputs)](/api-reference/products/inputs/product-variant-bulk-create-input)
+- [ProductVariantCreateInput (inputs)](/api-reference/products/inputs/product-variant-create-input)
+- [ProductVariantStocksUpdateInput (inputs)](/api-reference/products/inputs/product-variant-stocks-update-input)
+- [productVariantStocksCreate (mutations)](/api-reference/products/mutations/product-variant-stocks-create)
+- [productVariantStocksUpdate (mutations)](/api-reference/products/mutations/product-variant-stocks-update)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).

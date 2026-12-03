@@ -1,0 +1,54 @@
+---
+title: SaleSortingInput Input Type
+seo:
+  title: SaleSortingInput Input Type
+  description: SaleSortingInput Input Type - no description
+slug: api-reference/discounts/inputs/sale-sorting-input
+sidebar:
+  label: SaleSortingInput
+search:
+  tags:
+    - API reference
+    - Discounts
+lastModified: '2026-04-13'
+---
+
+```graphql
+input SaleSortingInput {
+  direction: OrderDirection!
+  channel: String @deprecated(reason: "Use root-level channel argument instead.")
+  field: SaleSortField!
+}
+```
+
+
+## Fields
+
+### direction [#direction]
+
+**`direction`** · [`OrderDirection!`](/api-reference/miscellaneous/enums/order-direction)
+
+Specifies the direction in which to sort sales.
+### channel [#channel]
+
+**`channel`** · [`String`](/api-reference/miscellaneous/scalars/string)
+
+Specifies the channel in which to sort the data.
+
+:::warning[Deprecated]
+Use root-level channel argument instead.
+:::
+
+### field [#field]
+
+**`field`** · [`SaleSortField!`](/api-reference/discounts/enums/sale-sort-field)
+
+Sort sales by the selected field.
+
+## Used by
+
+- [sales (queries)](/api-reference/deprecated/discounts/queries/sales)
+
+---
+
+Schema: **Saleor 3.23.43**. [Download SDL](/schema/saleor.graphql).
