@@ -1,0 +1,286 @@
+---
+title: Documentation quality
+slug: overview/why-saleor/doc-quality-dashboard
+sidebar:
+  order: 7
+seo:
+  title: Documentation quality dashboard
+  description: Review and track writing, spelling, formatting, and technical issues in the Why Saleor documentation.
+---
+
+import { useCallback, useEffect, useState } from "react";
+
+export const pages = [
+  { slug: "overview/why-saleor/composable", name: "composable.mdx" },
+  { slug: "overview/why-saleor/extensibility", name: "extensibility.mdx" },
+  { slug: "overview/why-saleor/graphql", name: "graphql.mdx" },
+  { slug: "overview/why-saleor/multi-market", name: "multi-market.mdx" },
+  { slug: "overview/why-saleor/open-source", name: "open-source.mdx" },
+  { slug: "overview/why-saleor/scalable", name: "scalable.mdx" },
+];
+
+export const findings = [
+  {
+    category: "Grammar",
+    file: "extensibility.mdx",
+    slug: "overview/why-saleor/extensibility",
+    signal: "the Saleor's dashboard",
+    excerpt: "includes the Saleor's dashboard",
+    suggestion: "Remove “the”: “includes Saleor's dashboard.”",
+  },
+  {
+    category: "Grammar",
+    file: "graphql.mdx",
+    slug: "overview/why-saleor/graphql",
+    signal: "than it is to remember the nuances of",
+    excerpt: "apart than it is to remember the nuances of",
+    suggestion:
+      "Keep the comparison parallel: “easier to distinguish ... than to remember ...”.",
+  },
+  {
+    category: "Grammar",
+    file: "scalable.mdx",
+    slug: "overview/why-saleor/scalable",
+    signal: "some of the tomorrow's tech",
+    excerpt: "some of the tomorrow's tech",
+    suggestion: "Use “some of tomorrow's technology” or “some technologies of tomorrow.”",
+  },
+  {
+    category: "Spelling",
+    file: "extensibility.mdx",
+    slug: "overview/why-saleor/extensibility",
+    signal: "your EPR",
+    excerpt: "your EPR",
+    suggestion: "Correct the acronym to “ERP” (enterprise resource planning).",
+  },
+  {
+    category: "Formatting",
+    file: "extensibility.mdx",
+    slug: "overview/why-saleor/extensibility",
+    signal: "NewRelic",
+    excerpt: "NewRelic",
+    suggestion: "Use the product's standard brand styling: “New Relic.”",
+  },
+  {
+    category: "Technical",
+    file: "graphql.mdx",
+    slug: "overview/why-saleor/graphql",
+    signal:
+      "GraphQL is often faster than REST because it allows you to fetch all the data you need in a single request.",
+    excerpt:
+      "GraphQL is often faster than REST because it allows you to fetch all the data you need in a single request.",
+    suggestion:
+      "Avoid a blanket performance claim. Explain that GraphQL can reduce round trips, while actual latency depends on query cost, resolvers, and response size.",
+  },
+  {
+    category: "Technical",
+    file: "graphql.mdx",
+    slug: "overview/why-saleor/graphql",
+    signal: "Saleor was the first commerce platform to fully adopt GraphQL.",
+    excerpt: "Saleor was the first commerce platform to fully adopt GraphQL.",
+    suggestion:
+      "Substantiate this historical claim with a reliable source, or soften it to a verifiable statement such as “Saleor adopted GraphQL early.”",
+  },
+  {
+    category: "Technical",
+    file: "extensibility.mdx",
+    slug: "overview/why-saleor/extensibility",
+    signal: "bring this latency down to 1ms",
+    excerpt: "bring this latency down to 1ms",
+    suggestion:
+      "Qualify the 1 ms figure with its measurement conditions or a source; latency varies with deployment and network configuration.",
+  },
+  {
+    category: "Technical",
+    file: "extensibility.mdx",
+    slug: "overview/why-saleor/extensibility",
+    signal: "it is faster than Python or JavaScript in raw CPU benchmarks",
+    excerpt: "it is faster than Python or JavaScript in raw CPU benchmarks",
+    suggestion:
+      "Avoid presenting WebAssembly as universally faster. Qualify the claim by workload and cite benchmark results.",
+  },
+];
+
+export const categories = [
+  { name: "Grammar", label: "Grammatical errors" },
+  { name: "Spelling", label: "Spelling errors" },
+  { name: "Formatting", label: "Formatting errors" },
+  { name: "Technical", label: "Technical errors" },
+];
+
+export const isFindingActive = (finding, documents) => {
+  const normalize = (text) => text.replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+  return normalize(documents[finding.slug] ?? "").includes(normalize(finding.signal));
+};
+
+export const DocQualityDashboard = () => {
+  const [documents, setDocuments] = useState(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [error, setError] = useState("");
+  const [lastChecked, setLastChecked] = useState(null);
+
+  const refresh = useCallback(async () => {
+    setIsRefreshing(true);
+    setError("");
+
+    try {
+      const currentPages = await Promise.all(
+        pages.map(async (page) => {
+          const response = await fetch(`/${page.slug}`, { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Could not load ${page.name} (HTTP ${response.status}).`);
+          }
+
+          const html = await response.text();
+          const parsed = new DOMParser().parseFromString(html, "text/html");
+          parsed.querySelectorAll("script, style, noscript").forEach((element) => element.remove());
+          const content = parsed.querySelector("main") ?? parsed.body;
+          return [page.slug, content.textContent ?? ""];
+        }),
+      );
+
+      setDocuments(Object.fromEntries(currentPages));
+      setLastChecked(new Date());
+    } catch (refreshError) {
+      setError(
+        refreshError instanceof Error
+          ? refreshError.message
+          : "Could not refresh the documentation. Please try again.",
+      );
+      setDocuments(null);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  const activeCount = documents
+    ? findings.filter((finding) => isFindingActive(finding, documents)).length
+    : 0;
+
+  return (
+    <section>
+      <div
+        style={{
+          alignItems: "center",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "1rem",
+          justifyContent: "space-between",
+          margin: "1.5rem 0",
+        }}
+      >
+        <div>
+          <p style={{ margin: 0 }}>
+            Checks the current documentation pages for tracked issues. After a fix is published,
+            refresh to update its status.
+          </p>
+          {lastChecked && (
+            <p style={{ fontSize: "0.875rem", margin: "0.5rem 0 0", opacity: 0.75 }}>
+              Last checked {lastChecked.toLocaleTimeString()}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={refresh}
+          disabled={isRefreshing}
+          aria-label="Refresh documentation quality checks"
+          style={{
+            border: "1px solid currentColor",
+            borderRadius: "0.5rem",
+            cursor: isRefreshing ? "wait" : "pointer",
+            font: "inherit",
+            opacity: isRefreshing ? 0.65 : 1,
+            padding: "0.6rem 1rem",
+          }}
+        >
+          {isRefreshing ? "Refreshing…" : "Refresh"}
+        </button>
+      </div>
+
+      {error && (
+        <p role="alert" style={{ color: "#b42318" }}>
+          {error}
+        </p>
+      )}
+
+      {isRefreshing && !documents && <p role="status">Checking documentation pages…</p>}
+
+      {documents && (
+        <>
+          <p aria-live="polite">
+            {activeCount} active {activeCount === 1 ? "issue" : "issues"} ·{" "}
+            {findings.length - activeCount} resolved
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gap: "1rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))",
+            }}
+          >
+            {categories.map((category) => {
+              const categoryFindings = findings.filter(
+                (finding) => finding.category === category.name,
+              );
+              const categoryActiveCount = categoryFindings.filter((finding) =>
+                isFindingActive(finding, documents),
+              ).length;
+
+              return (
+                <section
+                  key={category}
+                  aria-labelledby={`quality-${category.name.toLowerCase()}`}
+                  style={{
+                    border: "1px solid var(--border-color, #d0d5dd)",
+                    borderRadius: "0.75rem",
+                    padding: "1rem",
+                  }}
+                >
+                  <h2 id={`quality-${category.name.toLowerCase()}`} style={{ fontSize: "1.15rem" }}>
+                    {category.label}
+                  </h2>
+                  <p style={{ marginTop: "-0.5rem", opacity: 0.75 }}>
+                    {categoryActiveCount} active · {categoryFindings.length - categoryActiveCount}{" "}
+                    resolved
+                  </p>
+                  {categoryFindings.map((finding) => {
+                    const isActive = isFindingActive(finding, documents);
+
+                    return (
+                      <article
+                        key={`${finding.file}-${finding.signal}`}
+                        style={{
+                          borderTop: "1px solid var(--border-color, #d0d5dd)",
+                          padding: "0.85rem 0",
+                        }}
+                      >
+                        <p style={{ margin: "0 0 0.5rem" }}>
+                          <strong>{isActive ? "Active" : "Resolved"}</strong>
+                          {" · "}
+                          <a href={`/${finding.slug}`}>{finding.file}</a>
+                        </p>
+                        <blockquote style={{ margin: "0 0 0.5rem", opacity: 0.85 }}>
+                          “{finding.excerpt}”
+                        </blockquote>
+                        <p style={{ margin: 0 }}>
+                          <strong>Suggested fix:</strong> {finding.suggestion}
+                        </p>
+                      </article>
+                    );
+                  })}
+                </section>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </section>
+  );
+};
+
+<DocQualityDashboard />
